@@ -19,7 +19,7 @@ class CreateTaskUseCase @Inject constructor(
         description: String? = null,
     ): Result<String> {
         val trimmedTitle = title.trim()
-        if (trimmedTitle.isEmpty()) return Result.failure(BlankTitleException)
+        if (trimmedTitle.isEmpty()) return Result.failure(BlankTitleException())
 
         val now = clockProvider.now()
         val task = Task(
