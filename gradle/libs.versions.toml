@@ -4,6 +4,7 @@ kotlin = "2.5.0"
 ksp = "2.3.16"
 hilt = "2.61"
 detekt = "1.23.8"
+javaxInject = "1"
 composeBom = "2026.12.00"
 coreKtx = "1.20.0"
 activityCompose = "1.13.1"
@@ -60,6 +61,7 @@ compose-material-icons-extended = { module = "androidx.compose.material:material
 compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
 compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
 
+javax-inject = { module = "javax.inject:javax.inject", version.ref = "javaxInject" }
 hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
 hilt-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
 hilt-android-testing = { module = "com.google.dagger:hilt-android-testing", version.ref = "hilt" }
