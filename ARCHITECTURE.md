@@ -1,0 +1,182 @@
+# ARCHITECTURE.md
+
+## 1. Module graph
+
+Dependency direction is strictly downward. Feature modules never depend on each
+other; they communicate through `:core:domain` contracts and, where a feature
+must render another's data (dashboard), through read-only domain models + use
+cases only.
+
+```
+:app
+ ├── :feature:dashboard
+ ├── :feature:tasks
+ ├── :feature:timers
+ ├── :feature:people
+ ├── :feature:quotes
+ ├── :feature:reminders
+ ├── :core:ui
+ ├── :core:data
+ └── :core:domain
+```
+
+```
+:feature:* ──> :core:ui ──────> :core:domain
+     │
+     ├────────> :core:domain
+     └────────> :core:data (DI wiring only, via repository interfaces)
+```
+
+`:core:data` -> `:core:domain`
+`:core:ui`   -> `:core:domain` (for model-driven rendering) and nothing else
+`:core:domain` -> no project dependencies (pure Kotlin + kotlinx-datetime)
+
+Enforced with a detekt/`forbiddenApis`-style Gradle check in a future step:
+no `:feature:*` may appear in another `:feature:*`'s `implementation`.
+
+## 2. Layering inside a feature
+
+```
+feature/tasks/
+├── data/            (empty of impl; repository impls live in :core:data)
+├── domain/          (feature-local use cases that are not shared)
+└── presentation/
+    ├── TasksViewModel.kt
+    ├── TasksUiState.kt
+    ├── TasksRoute.kt      collects state, dispatches intents
+    ├── TasksScreen.kt     stateless renderer, previewable
+    └── components/        focused composables, each with @Preview
+```
+
+`TasksScreen` takes `(state, onIntent)` and knows nothing about Hilt or
+Navigation. `TasksRoute` is the only Hilt-aware composable per screen. This
+keeps every screen previewable and screenshot-testable (Paparazzi).
+
+## 3. MVI contract
+
+```kotlin
+interface UiIntent
+data class UiState(...)
+data class UiEffect(...)   // one-shot: navigation, snackbar, share
+```
+
+- ViewModel: `StateFlow<UiState>` (always initialised, never null) and
+  `Channel<UiEffect>` exposed as `Flow<UiEffect>`.
+- Reducers are pure functions so they can be unit tested without coroutines.
+- No `LiveData`. No `MutableState` in ViewModels.
+
+## 4. Room schema (v1)
+
+Database name `tiringbiring.db`. Exported schema committed to `/schemas/`.
+
+### tasks
+| column | type | notes |
+|---|---|---|
+| id | TEXT PK | UUID |
+| title | TEXT NOT NULL | |
+| description | TEXT | |
+| due_at | INTEGER | epoch millis, nullable |
+| priority | INTEGER NOT NULL | 1..4 |
+| project_id | TEXT | FK projects.id, SET_NULL |
+| parent_task_id | TEXT | FK tasks.id, CASCADE, self-referential for subtasks |
+| recurrence_rule | TEXT | RFC-5545 subset, null = one-off |
+| streak_count | INTEGER NOT NULL | default 0 |
+| streak_last_date | TEXT | ISO-8601 local date |
+| completed_at | INTEGER | null = open |
+| sort_order | INTEGER NOT NULL | manual ordering, fractional index |
+| created_at / updated_at | INTEGER NOT NULL | |
+
+Indices: `due_at`, `completed_at`, `project_id`, `parent_task_id`.
+`tags` via `task_tags` join (task_id, tag_id). `focus_session_id` nullable FK.
+
+### projects, tags, task_tags
+Simple tables; `task_tags` is a composite-PK join.
+
+### timer_profiles
+`id`, `name`, `work_minutes`, `short_break_minutes`, `long_break_minutes`,
+`sessions_before_long_break`, `auto_start_next`, `sound`, `vibration`,
+`created_at`.
+
+### timer_sessions
+`id`, `profile_id` (nullable), `task_id` (nullable), `mode` (POMODORO | FLOW),
+`started_at`, `ended_at`, `planned_seconds`, `elapsed_seconds`,
+`completed` (bool), `interruptions`.
+
+### people
+`id`, `name`, `nickname`, `photo_uri`, `relationship`, `birthday` (nullable
+`LocalDate` as ISO TEXT), `birthday_reminder` (bool), `notes`, `contact_cadence_days`,
+`last_contacted_at`, `created_at`, `updated_at`.
+
+`person_facts`: `id`, `person_id` FK CASCADE, `label`, `value`, `sort_order`.
+Extendable key-value, seeded labels for favFlower / favColor / favFood /
+favMusic / petName plus user-defined.
+
+`interactions`: `id`, `person_id` FK CASCADE, `occurred_at`, `type`
+(CALL | MEETING | MESSAGE | GIFT | OTHER), `notes`.
+
+`person_reminders`: `id`, `person_id` FK CASCADE, `label`, `remind_at`,
+`recurring_yearly` (bool), `notify_days_before` (int).
+
+### quotes
+Bundled read-only asset (`assets/quotes.json`) loaded once into Room table
+`quotes` (id, text, author, category) on first run, so favourites and search are
+SQL rather than in-memory.
+
+`quote_favorites`: `quote_id` PK, `saved_at`.
+
+### reminders
+`id`, `title`, `notes`, `remind_at`, `recurrence_rule` (nullable),
+`snoozed_until` (nullable), `linked_task_id` (nullable), `linked_person_id`
+(nullable), `fired_at` (nullable), `created_at`.
+
+### Missed bucket
+Not a table. A derived query: open tasks / reminders where `due_at < now`.
+Indexed so the 15-minute WorkManager sweep is a cheap index scan.
+
+## 5. DI graph
+
+`SingletonComponent`:
+- `@Provides` Room database, DAOs, DataStore
+- Repositories bound `@Binds` interface -> impl from `:core:data`
+- Use cases constructed by `@Inject constructor` (constructor injection, no
+  modules needed)
+- `@ApplicationContext` scoped singletons: `NotificationChannels`,
+  `AlarmScheduler`, `QuoteCatalog`, `ClockProvider`
+
+Everything time-dependent takes an injected `ClockProvider` so tests are
+deterministic instead of `System.currentTimeMillis()`.
+
+## 6. Scheduling contracts
+
+- `AlarmScheduler` — single owner of `AlarmManager`. Every exact alarm is
+  registered in the `reminders` table with its `requestCode`, so
+  `BOOT_COMPLETED` / `TIMEZONE_CHANGED` / `MY_PACKAGE_REPLACED` can re-derive the
+  full alarm set from the database rather than from memory.
+- `MissedTaskWorker` — 15-minute periodic WorkManager sweep; idempotent; only
+  writes when the missed set changes, to avoid notification spam.
+- `DailyQuoteWorker` — reschedules itself for the user's configured time
+  (WorkManager for delivery, AlarmManager fallback for exactness when the
+  permission is granted).
+
+## 7. Navigation
+
+Single `NavHost` in `:app`, type-safe destinations (Kotlin serialization),
+`SharedTransitionLayout` wrapping the whole graph so list -> detail flights work
+across module boundaries. Nested graphs per feature:
+`tasks_graph`, `timers_graph`, `people_graph`, `quotes_graph`,
+`reminders_graph`, `settings_graph`.
+
+Each feature exposes a `*Navigation.kt` file with only its destination builders
+and `navigateTo*` extension functions — features never reference each other's
+screens directly.
+
+## 8. Decisions log
+
+| # | Decision | Rationale |
+|---|---|---|
+| 1 | No comments in code | Explicit project rule; naming carries intent |
+| 2 | Fractional sort index | Drag-reorder writes one row, not N |
+| 3 | Missed = derived query | Single source of truth; no state to desync |
+| 4 | Bundled quotes into Room | Makes search/favourites SQL, not JSON scans |
+| 5 | ClockProvider injected | Deterministic time in tests |
+| 6 | Feature-local use cases stay in feature | Only cross-feature contracts go in `:core:domain` |
