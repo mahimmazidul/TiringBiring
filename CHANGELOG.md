@@ -43,6 +43,23 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the README; generated from the shipped design tokens, not device screenshots.
 - First unit tests for the tasks slice (`CreateTaskUseCaseTest`, JUnit 5 + MockK
   + Truth).
+- Dashboard now reads real data: an animated donut fed by
+  `ObserveTaskSummaryUseCase`, a filled-out "Your day" card, and a quick-add
+  speed-dial FAB whose actions are supplied by the host so it only ever offers
+  destinations that exist.
+- Tasks gained gestures: swipe start-to-end to complete, end-to-start to delete
+  (sage and ember washes), both funnelling into the same use cases as the tap
+  paths; long-press drag-reorder with haptic lift, `zIndex` elevation and a
+  fractional `sort_index` write through `ReorderTasksUseCase`.
+- `ReorderTasksUseCase` tests covering midpoint drops, moves to the top,
+  no-op moves and out-of-range indices.
+
+### Changed
+- Task ordering is now manual: `ObserveOpenTasksUseCase` sorts by `sort_index`
+  only, with priority shown as a dot instead of driving the sort order. Without
+  this, dragging a row inside a priority-sorted list could not take effect.
+- Edge-to-edge insets: the adaptive shell owns the navigation-bar inset for the
+  bottom bar and rail; screens pad for the status bar only.
 
 ### Changed
 - Build configuration extracted into `build-logic` convention plugins

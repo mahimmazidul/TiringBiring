@@ -38,21 +38,22 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] Staggered card entrance
 - [x] Typewriter greeting
 - [x] Animated day-phase badge and loading shimmer
-- [ ] Animated donut (needs task data from Step 4)
-- [ ] Quick-add speed-dial FAB
+- [x] Animated donut driven by live task data (`ObserveTaskSummaryUseCase`)
+- [x] Quick-add speed-dial FAB (expands into the destinations that exist)
 
 ### Step 4 — Tasks module
 - [x] Room entity, DAO, mappers and repository (`tasks` table, v1, 4 indices)
 - [x] Domain use cases: observe open tasks, observe summary, create, toggle completion, delete, restore
 - [~] Task list and editor — list, priority picker, create sheet and empty state shipped; detail screen pending
 - [x] Delete with undo bar (batch list already flows through `DeleteTasksUseCase` / `RestoreTasksUseCase`)
-- [ ] Swipe complete / delete gesture containers
-- [ ] Drag-reorder with spring physics (`sort_index` column already in place)
+- [x] Swipe complete / delete gesture containers (sage and ember washes)
+- [x] Long-press drag-reorder writing a fractional `sort_index`
 - [ ] Missed tab and missed-task worker
 - [ ] Filters, projects, tags
 - [ ] Streaks
 - [ ] Shared element list -> detail
 - [ ] Task detail route and `SharedTransitionLayout` flight
+- [ ] Index renormalisation once neighbouring indices converge
 
 ## Sprint 3 — Timers & quotes
 
@@ -150,4 +151,19 @@ Commits pushed: 45 on dev (last: docs(roadmap) session log)
 Next session starts at: ROADMAP.md -> Step 3 (dashboard donut + speed-dial FAB),
                then Step 4 remainder: swipe containers, drag-reorder, task detail
                with SharedTransitionLayout.
+```
+
+```
+## Session Summary (step 3 + step 4 remainder)
+Done:          dashboard wired to live task data with an animated donut and a
+               speed-dial FAB; tasks gained swipe-to-complete / swipe-to-delete
+               washes and long-press drag-reorder backed by a fractional
+               sort_index and ReorderTasksUseCase; ordering switched to manual
+               so drags actually stick; adaptive shell now owns nav-bar insets;
+               README dashboard preview redrawn to match what ships.
+Updated MDs:   ROADMAP.md, ARCHITECTURE.md, CHANGELOG.md
+Commits pushed: dashboard donut + speed dial, swipe and drag-reorder, quick
+               action split, drag constants extraction
+Next session starts at: ROADMAP.md -> Step 4 tail (task detail route with
+               SharedTransitionLayout, index renormalisation), then Step 5 timers.
 ```

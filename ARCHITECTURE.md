@@ -218,6 +218,14 @@ layout-agnostic: they fill the space they are given.
 - **Fractional `sort_index` (REAL) over integer reindexing.** A drag between two
   neighbours writes one row instead of rewriting the whole list; the index is
   only renormalised when the gap between neighbours falls under epsilon.
+- **Manual order beats priority order in the list.** `ObserveOpenTasksUseCase`
+  sorts by `sort_index` alone, so a dragged row stays where the user put it;
+  priority is surfaced as a coloured dot and will drive filters and sections
+  rather than the sort. Drag in a priority-sorted list would otherwise be a
+  no-op the user cannot explain.
+- **Swipe and drag coexist through gesture type, not mode.** Swipe uses the
+  horizontal `SwipeToDismissBox` axis; reorder starts only after a long press
+  with haptic feedback, so neither steals the other's gesture.
 
 | # | Decision | Rationale |
 |---|---|---|
