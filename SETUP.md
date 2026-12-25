@@ -27,7 +27,7 @@ Install on a connected device:
 ```bash
 ./gradlew lint                  # Android lint
 ./gradlew detekt                # static analysis
-./gradlew testDebugUnitTest     # unit tests
+./gradlew :core:domain:test testDebugUnitTest     # unit tests
 ./gradlew connectedAndroidTest  # instrumented tests (needs emulator)
 ./gradlew verifyPaparazziDebug  # screenshot tests
 ./gradlew assembleRelease       # unsigned release build
