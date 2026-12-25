@@ -193,3 +193,20 @@ Commits pushed: kindred palette + type, six destinations
 Next session starts at: ROADMAP.md -> Step 5 tail: flow mode and notification
                controls, then the People schema and screens.
 ```
+
+```
+## Session Summary (step 5 tail + step 7 schema)
+Done:          Timers finished: flow mode as a second TimerMode with a 5:1 break
+               budget and a 15 minute ceiling, an explicit Take a break action,
+               per-phase session history, phase notifications on a TIMERS
+               channel and the POST_NOTIFICATIONS prompt. People groundwork:
+               Room v3 with people + person_moments and MIGRATION_2_3,
+               PersonRepository / PersonMomentRepository, BirthdayEngine and
+               CareEngine with 14 unit tests, and the people use cases.
+Updated MDs:   ROADMAP.md, ARCHITECTURE.md, CHANGELOG.md
+Commits pushed: flow mode + notifications (3 fixes), people schema, repository
+               split for detekt, docs
+Next session starts at: ROADMAP.md -> Step 7 tail: person card grid with a
+               shared element, person detail with moments, then Step 6 quotes.
+```
+
