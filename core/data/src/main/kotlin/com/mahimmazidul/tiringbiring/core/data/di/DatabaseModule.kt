@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.mahimmazidul.tiringbiring.core.data.local.TiringBiringDatabase
 import com.mahimmazidul.tiringbiring.core.data.local.dao.AppMetaDao
+import com.mahimmazidul.tiringbiring.core.data.local.dao.TaskDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -27,4 +28,7 @@ object DatabaseModule {
 
     @Provides
     fun provideAppMetaDao(database: TiringBiringDatabase): AppMetaDao = database.appMetaDao()
+
+    @Provides
+    fun provideTaskDao(database: TiringBiringDatabase): TaskDao = database.taskDao()
 }

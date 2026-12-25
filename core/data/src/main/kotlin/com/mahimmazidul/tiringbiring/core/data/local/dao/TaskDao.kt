@@ -1,0 +1,46 @@
+package com.mahimmazidul.tiringbiring.core.data.local.dao
+
+import androidx.room.Dao
+import androidx.room.Query
+import androidx.room.Upsert
+import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskEntity
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface TaskDao {
+
+    @Query("SELECT * FROM tasks WHERE parent_task_id IS NULL ORDER BY is_completed ASC, sort_index ASC")
+    fun observeAll(): Flow<List<TaskEntity>>
+
+    @Query("SELECT * FROM tasks WHERE id = :taskId")
+    fun observeById(taskId: String): Flow<TaskEntity?>
+
+    @Query("SELECT * FROM tasks WHERE id = :taskId")
+    suspend fun findById(taskId: String): TaskEntity?
+
+    @Upsert
+    suspend fun upsert(entity: TaskEntity)
+
+    @Upsert
+    suspend fun upsertAll(entities: List<TaskEntity>)
+
+    @Query(
+        "UPDATE tasks SET is_completed = :completed, completed_at = :completedAt, updated_at = :updatedAt " +
+            "WHERE id = :taskId",
+    )
+    suspend fun setCompleted(
+        taskId: String,
+        completed: Boolean,
+        completedAt: Long?,
+        updatedAt: Long,
+    )
+
+    @Query("DELETE FROM tasks WHERE id IN (:taskIds)")
+    suspend fun deleteByIds(taskIds: List<String>)
+
+    @Query("UPDATE tasks SET sort_index = :sortIndex, updated_at = :updatedAt WHERE id = :taskId")
+    suspend fun updateSortIndex(taskId: String, sortIndex: Double, updatedAt: Long)
+
+    @Query("SELECT COUNT(*) FROM tasks")
+    suspend fun count(): Int
+}
