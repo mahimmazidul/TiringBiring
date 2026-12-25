@@ -35,7 +35,11 @@ fun TiringBiringNavHost(
         },
     ) {
         composable(route = AppDestinations.DASHBOARD) {
-            DashboardRoute()
+            DashboardRoute(
+                onOpenTasks = {
+                    navController.navigate(AppDestinations.TASKS) { launchSingleTop = true }
+                },
+            )
         }
 
         composable(route = AppDestinations.TASKS) {

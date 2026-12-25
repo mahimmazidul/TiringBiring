@@ -8,6 +8,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun DashboardRoute(
+    onOpenTasks: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DashboardViewModel = hiltViewModel(),
 ) {
@@ -15,6 +16,7 @@ fun DashboardRoute(
 
     DashboardScreen(
         uiState = uiState,
+        onOpenTasks = onOpenTasks,
         modifier = modifier,
     )
 }

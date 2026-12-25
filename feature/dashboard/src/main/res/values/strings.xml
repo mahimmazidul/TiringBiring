@@ -9,6 +9,7 @@
 
     <string name="dashboard_empty_title">A blank page</string>
     <string name="dashboard_empty_body">Nothing is planned for today yet. Add a task, or simply breathe.</string>
+    <string name="dashboard_tasks_title">Your day</string>
 
     <string name="dashboard_phase_dawn">Dawn</string>
     <string name="dashboard_phase_morning">Morning</string>
@@ -17,4 +18,23 @@
     <string name="dashboard_phase_night">Night</string>
 
     <string name="dashboard_loading">Waking up your day</string>
+
+    <string name="dashboard_quick_open">Quick add</string>
+    <string name="dashboard_quick_close">Close quick add</string>
+    <string name="dashboard_quick_new_task">New task</string>
+
+    <plurals name="dashboard_tasks_progress">
+        <item quantity="one">%1$d of %2$d task done</item>
+        <item quantity="other">%1$d of %2$d tasks done</item>
+    </plurals>
+
+    <plurals name="dashboard_donut_total">
+        <item quantity="one">of %1$d task</item>
+        <item quantity="other">of %1$d tasks</item>
+    </plurals>
+
+    <plurals name="dashboard_donut_description">
+        <item quantity="one">%1$d task left</item>
+        <item quantity="other">%1$d tasks left</item>
+    </plurals>
 </resources>

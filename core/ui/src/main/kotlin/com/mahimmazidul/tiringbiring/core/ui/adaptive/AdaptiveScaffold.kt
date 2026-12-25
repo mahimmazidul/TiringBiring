@@ -10,6 +10,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
@@ -81,7 +85,9 @@ private fun CompactLayout(
             items = items,
             selectedIndex = selectedIndex,
             onSelect = onSelect,
-            modifier = Modifier.padding(bottom = TiringTheme.spacing.sm),
+            modifier = Modifier
+                .padding(bottom = TiringTheme.spacing.sm)
+                .navigationBarsPadding(),
         )
     }
 }
@@ -125,6 +131,7 @@ private fun SideRail(
             .fillMaxHeight()
             .width(RailWidth)
             .background(colors.background)
+            .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(vertical = spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(spacing.sm),

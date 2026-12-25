@@ -25,12 +25,13 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.NightsStay
@@ -47,13 +48,16 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhase
+import com.mahimmazidul.tiringbiring.core.ui.components.GlassCard
 import com.mahimmazidul.tiringbiring.core.ui.components.StaggeredEntrance
 import com.mahimmazidul.tiringbiring.core.ui.components.TypewriterText
 import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
@@ -62,28 +66,36 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringEasing
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.dashboard.R
+import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.QuickAction
+import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.QuickAddSpeedDial
+import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.TaskDonut
 
 @Composable
 fun DashboardScreen(
     uiState: DashboardUiState,
+    onOpenTasks: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
+    val spacing = TiringTheme.spacing
+    val quickActions = listOf(
+        QuickAction(
+            label = stringResource(R.string.dashboard_quick_new_task),
+            icon = Icons.Rounded.CheckCircle,
+            onClick = onOpenTasks,
+        ),
+    )
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    colors = listOf(colors.gradientStart, colors.gradientEnd),
-                ),
-            )
-            .windowInsetsPadding(WindowInsets.systemBars),
+            .background(Brush.verticalGradient(colors = listOf(colors.gradientStart, colors.gradientEnd)))
+            .windowInsetsPadding(WindowInsets.statusBars),
     ) {
         AnimatedContent(
             targetState = uiState,
             transitionSpec = {
-                (fadeIn(TiringTween.enter()) + scaleIn(initialScale = 0.98f)) togetherWith
+                (fadeIn(TiringTween.enter()) + scaleIn(initialScale = ContentEntryScale)) togetherWith
                     fadeOut(TiringTween.exit())
             },
             label = "dashboardState",
@@ -93,6 +105,13 @@ fun DashboardScreen(
                 is DashboardUiState.Ready -> DashboardContent(state)
             }
         }
+
+        QuickAddSpeedDial(
+            actions = quickActions,
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(spacing.screenGutter),
+        )
     }
 }
 
@@ -116,10 +135,10 @@ private fun DashboardContent(state: DashboardUiState.Ready) {
         }
 
         StaggeredEntrance(index = 1) {
-            QuietDayCard()
+            TaskCard(summary = state.taskSummary)
         }
 
-        Spacer(modifier = Modifier.weight(1f))
+        Spacer(modifier = Modifier.weight(WeightFill))
     }
 }
 
@@ -140,7 +159,7 @@ private fun DashboardHeader(
 
         Spacer(modifier = Modifier.width(spacing.md))
 
-        Column(modifier = Modifier.weight(1f)) {
+        Column(modifier = Modifier.weight(WeightFill)) {
             TypewriterText(
                 text = greetingFor(displayName = displayName, dayPhase = dayPhase),
                 style = typography.headlineMedium,
@@ -165,8 +184,8 @@ private fun DayPhaseBadge(
     val infinite = rememberInfiniteTransition(label = "dayPhaseBadge")
 
     val glow by infinite.animateFloat(
-        initialValue = 0.25f,
-        targetValue = 0.75f,
+        initialValue = MIN_GLOW,
+        targetValue = MAX_GLOW,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = GLOW_DURATION_MILLIS, easing = TiringEasing.standard),
             repeatMode = RepeatMode.Reverse,
@@ -188,104 +207,81 @@ private fun DayPhaseBadge(
 
     Box(
         modifier = modifier
-            .size(BADGE_SIZE)
+            .size(BadgeSize)
             .semantics { contentDescription = label },
         contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier
-                .size(BADGE_SIZE)
+                .size(BadgeSize)
                 .graphicsLayer { alpha = glow }
                 .clip(CircleShape)
-                .background(colors.amber.copy(alpha = 0.22f)),
+                .background(colors.amber.copy(alpha = HALO_ALPHA)),
         )
 
         Box(
             modifier = Modifier
-                .size(BADGE_SIZE)
+                .size(BadgeSize)
                 .graphicsLayer { rotationZ = tilt }
                 .clip(CircleShape)
                 .background(colors.surfaceElevated)
-                .border(width = 1.dp, color = colors.outline.copy(alpha = 0.6f), shape = CircleShape),
+                .border(width = BorderWidth, color = colors.outline.copy(alpha = BORDER_ALPHA), shape = CircleShape),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
                 imageVector = dayPhaseIcon(dayPhase),
                 contentDescription = null,
                 tint = colors.amber,
-                modifier = Modifier.size(ICON_SIZE),
+                modifier = Modifier.size(IconSize),
             )
         }
     }
 }
 
 @Composable
-private fun QuietDayCard(modifier: Modifier = Modifier) {
+private fun TaskCard(
+    summary: TaskSummary,
+    modifier: Modifier = Modifier,
+) {
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
     val typography = TiringTheme.typography
-    val shape = RoundedCornerShape(Radii.lg)
+    val hasTasks = summary.total > 0
 
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(colors.surface)
-            .border(width = 1.dp, color = colors.outline.copy(alpha = 0.5f), shape = shape)
-            .padding(spacing.lg),
-        verticalArrangement = Arrangement.spacedBy(spacing.md),
-    ) {
-        BreathingOrbit()
+    GlassCard(modifier = modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TaskDonut(summary = summary)
 
-        Text(
-            text = stringResource(R.string.dashboard_empty_title),
-            style = typography.headlineSmall,
-            color = colors.ink,
-        )
+            Spacer(modifier = Modifier.width(spacing.lg))
 
-        Text(
-            text = stringResource(R.string.dashboard_empty_body),
-            style = typography.bodyMedium,
-            color = colors.mist,
-        )
-    }
-}
+            Column(
+                modifier = Modifier.weight(WeightFill),
+                verticalArrangement = Arrangement.spacedBy(spacing.xs),
+            ) {
+                Text(
+                    text = stringResource(
+                        if (hasTasks) R.string.dashboard_tasks_title else R.string.dashboard_empty_title,
+                    ),
+                    style = typography.headlineSmall,
+                    color = colors.ink,
+                )
 
-@Composable
-private fun BreathingOrbit(modifier: Modifier = Modifier) {
-    val colors = TiringTheme.colors
-    val infinite = rememberInfiniteTransition(label = "breathingOrbit")
-
-    val breath by infinite.animateFloat(
-        initialValue = 0.55f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = BREATH_DURATION_MILLIS, easing = TiringEasing.standard),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "breath",
-    )
-
-    Canvas(modifier = modifier.size(ORBIT_SIZE)) {
-        val center = Offset(size.width / 2f, size.height / 2f)
-        val radius = size.minDimension / 2f
-
-        drawCircle(
-            color = colors.amber.copy(alpha = 0.14f * breath),
-            radius = radius,
-            center = center,
-        )
-        drawCircle(
-            color = colors.amber.copy(alpha = 0.5f),
-            radius = radius * 0.5f,
-            center = center,
-            style = androidx.compose.ui.graphics.drawscope.Stroke(width = STROKE_WIDTH_PX),
-        )
-        drawCircle(
-            color = colors.amber,
-            radius = radius * 0.18f * breath,
-            center = center,
-        )
+                Text(
+                    text = if (hasTasks) {
+                        pluralStringResource(
+                            R.plurals.dashboard_tasks_progress,
+                            summary.total,
+                            summary.completed,
+                            summary.total,
+                        )
+                    } else {
+                        stringResource(R.string.dashboard_empty_body)
+                    },
+                    style = typography.bodyMedium,
+                    color = colors.mist,
+                )
+            }
+        }
     }
 }
 
@@ -296,8 +292,8 @@ private fun DashboardLoading() {
     val infinite = rememberInfiniteTransition(label = "dashboardLoading")
 
     val shimmer by infinite.animateFloat(
-        initialValue = 0.3f,
-        targetValue = 0.8f,
+        initialValue = MIN_GLOW,
+        targetValue = MAX_GLOW,
         animationSpec = infiniteRepeatable(
             animation = tween(durationMillis = SHIMMER_DURATION_MILLIS, easing = TiringEasing.standard),
             repeatMode = RepeatMode.Reverse,
@@ -322,7 +318,7 @@ private fun DashboardLoading() {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(SHIMMER_BLOCK_HEIGHT)
+                .height(ShimmerBlockHeight)
                 .clip(RoundedCornerShape(Radii.md))
                 .background(colors.surface.copy(alpha = shimmer)),
         )
@@ -364,31 +360,37 @@ private fun dayPhaseIcon(dayPhase: DayPhase): ImageVector = when (dayPhase) {
     DayPhase.NIGHT -> Icons.Rounded.DarkMode
 }
 
-private val BADGE_SIZE = 56.dp
-private val ICON_SIZE = 26.dp
-private val ORBIT_SIZE = 64.dp
-private val SHIMMER_BLOCK_HEIGHT = 96.dp
-private const val STROKE_WIDTH_PX = 3f
+private val BadgeSize = 56.dp
+private val IconSize = 26.dp
+private val ShimmerBlockHeight = 96.dp
+private val BorderWidth = 1.dp
+private const val BORDER_ALPHA = 0.6f
+private const val HALO_ALPHA = 0.22f
+private const val MIN_GLOW = 0.25f
+private const val MAX_GLOW = 0.75f
+private const val ContentEntryScale = 0.98f
 private const val TILT_DEGREES = 7f
 private const val GLOW_DURATION_MILLIS = 2600
 private const val TILT_DURATION_MILLIS = 5200
-private const val BREATH_DURATION_MILLIS = 3400
 private const val SHIMMER_DURATION_MILLIS = 1200
+private const val WeightFill = 1f
 
-@Preview(name = "Dashboard — dark", showBackground = true)
+@Preview(name = "Dashboard — morning", showBackground = true)
 @Composable
-private fun DashboardScreenDarkPreview() {
+private fun DashboardScreenMorningPreview() {
     TiringBiringTheme {
         DashboardScreen(
             uiState = DashboardUiState.Ready(
                 displayName = "Mahim",
                 dayPhase = DayPhase.MORNING,
+                taskSummary = TaskSummary(total = 5, completed = 2),
             ),
+            onOpenTasks = {},
         )
     }
 }
 
-@Preview(name = "Dashboard — night", showBackground = true)
+@Preview(name = "Dashboard — empty night", showBackground = true)
 @Composable
 private fun DashboardScreenNightPreview() {
     TiringBiringTheme {
@@ -396,7 +398,9 @@ private fun DashboardScreenNightPreview() {
             uiState = DashboardUiState.Ready(
                 displayName = "",
                 dayPhase = DayPhase.NIGHT,
+                taskSummary = TaskSummary.Empty,
             ),
+            onOpenTasks = {},
         )
     }
 }
