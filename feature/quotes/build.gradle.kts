@@ -1,5 +1,8 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
+val COMPILE_SDK_MAJOR = 37
+val COMPILE_SDK_MINOR = 2
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
@@ -9,7 +12,11 @@ plugins {
 
 android {
     namespace = "com.mahimmazidul.tiringbiring.feature.quotes"
-    compileSdk = 37
+    compileSdk {
+        version = release(COMPILE_SDK_MAJOR) {
+            minorApiLevel = COMPILE_SDK_MINOR
+        }
+    }
 
     defaultConfig {
         minSdk = 26

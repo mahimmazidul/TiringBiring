@@ -1,6 +1,9 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 import java.util.Properties
 
+val COMPILE_SDK_MAJOR = 37
+val COMPILE_SDK_MINOR = 2
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -18,7 +21,11 @@ val keystoreProperties = Properties().apply {
 
 android {
     namespace = "com.mahimmazidul.tiringbiring"
-    compileSdk = 37
+    compileSdk {
+        version = release(COMPILE_SDK_MAJOR) {
+            minorApiLevel = COMPILE_SDK_MINOR
+        }
+    }
 
     defaultConfig {
         applicationId = "com.mahimmazidul.tiringbiring"
