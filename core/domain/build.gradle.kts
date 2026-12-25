@@ -1,33 +1,9 @@
-import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-
 plugins {
-    alias(libs.plugins.kotlin.jvm)
-}
-
-java {
-    sourceCompatibility = JavaVersion.VERSION_17
-    targetCompatibility = JavaVersion.VERSION_17
-}
-
-kotlin {
-    compilerOptions {
-        jvmTarget.set(JvmTarget.JVM_17)
-    }
+    alias(libs.plugins.tiringbiring.jvm.library)
 }
 
 dependencies {
     api(libs.kotlinx.coroutines.core)
     api(libs.kotlinx.datetime)
     implementation(libs.javax.inject)
-
-    testImplementation(libs.junit.jupiter)
-    testRuntimeOnly(libs.junit.platform.launcher)
-    testImplementation(libs.mockk)
-    testImplementation(libs.turbine)
-    testImplementation(libs.truth)
-    testImplementation(libs.kotlinx.coroutines.test)
-}
-
-tasks.withType<Test>().configureEach {
-    useJUnitPlatform()
 }
