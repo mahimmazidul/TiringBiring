@@ -9,7 +9,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
-import com.mahimmazidul.tiringbiring.navigation.TiringBiringNavHost
+import com.mahimmazidul.tiringbiring.navigation.AppScaffold
 import com.mahimmazidul.tiringbiring.presentation.RootViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
                 themeMode = rootUiState.themeMode,
                 useDynamicColor = rootUiState.useDynamicColor,
             ) {
-                TiringBiringNavHost()
+                AppScaffold()
             }
         }
     }

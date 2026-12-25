@@ -7,16 +7,18 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
 import com.mahimmazidul.tiringbiring.core.ui.theme.MotionDefaults
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardRoute
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksRoute
 
 @Composable
-fun TiringBiringNavHost(modifier: Modifier = Modifier) {
-    val navController = rememberNavController()
-
+fun TiringBiringNavHost(
+    navController: NavHostController,
+    modifier: Modifier = Modifier,
+) {
     NavHost(
         navController = navController,
         startDestination = AppDestinations.DASHBOARD,
@@ -34,6 +36,10 @@ fun TiringBiringNavHost(modifier: Modifier = Modifier) {
     ) {
         composable(route = AppDestinations.DASHBOARD) {
             DashboardRoute()
+        }
+
+        composable(route = AppDestinations.TASKS) {
+            TasksRoute()
         }
     }
 }
