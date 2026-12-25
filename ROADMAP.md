@@ -5,16 +5,17 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 ## Sprint 1 — Foundation (current)
 
 ### Step 1 — Project scaffold
-- [ ] Repo hygiene: LICENSE (GPL-3.0), .gitignore, README, CHANGELOG
-- [ ] Gradle version catalog `libs.versions.toml`
-- [ ] `settings.gradle.kts` with the 10 modules
-- [ ] Convention plugins in `build-logic`
-- [ ] `:core:domain` pure-Kotlin module
-- [ ] `:core:data` module with Room + DataStore + Hilt bindings
-- [ ] `:core:ui` theme system: color, typography, shape, motion tokens
-- [ ] `:app` Application class, MainActivity, NavHost, animated transitions
-- [ ] Hilt wiring end to end
-- [ ] CI: lint / detekt / unit test / assembleDebug on every push
+- [x] Repo hygiene: LICENSE (GPL-3.0), .gitignore, README, CHANGELOG
+- [x] Gradle version catalog `libs.versions.toml` (AGP 9.5.3, Gradle 9.6.0, Kotlin 2.5.0, KSP 2.3.16, compileSdk 37)
+- [x] `settings.gradle.kts` with the 10 modules
+- [ ] Convention plugins in `build-logic` — deferred until the first green CI run; build files are explicit for now
+- [x] `:core:domain` pure-Kotlin module (ClockProvider, DayPhaseResolver, settings models + tests)
+- [x] `:core:data` module with Room + DataStore + Hilt bindings (app_meta table, settings repository)
+- [x] `:core:ui` theme system: color, typography, shape, spacing, motion tokens
+- [x] `:app` Application class, MainActivity, NavHost, animated transitions
+- [x] Hilt wiring end to end
+- [x] CI: lint / detekt / unit test / assembleDebug on every push
+- [ ] First compile verification on a machine with the Android SDK — sandbox used for scaffolding has no SDK
 
 ### Step 2 — Core UI library
 - [ ] Design tokens: elevation, spacing, radii, motion durations
@@ -27,10 +28,11 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 ## Sprint 2 — Hero experience
 
 ### Step 3 — Dashboard shell
-- [ ] Static layout with real tokens
-- [ ] Staggered card entrance
-- [ ] Typewriter greeting
-- [ ] Animated donut
+- [x] Static layout with real tokens
+- [x] Staggered card entrance
+- [x] Typewriter greeting
+- [x] Animated day-phase badge and loading shimmer
+- [ ] Animated donut (needs task data from Step 4)
 - [ ] Quick-add speed-dial FAB
 
 ### Step 4 — Tasks module

@@ -11,10 +11,25 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   ROADMAP.md, QA.md, SETUP.md, README.md.
 - GPL-3.0 license text and a `LICENSES/` folder for dependency notices.
 - `.gitignore` covering keystores, `.env`, `token.txt`, and build output.
+- Gradle build system: version catalog, wrapper, detekt config, ten modules.
+- `:core:domain`: `ClockProvider`, `DayPhaseResolver`, settings models,
+  `ObserveUserSettingsUseCase`, with JUnit 5 unit tests.
+- `:core:data`: Room database (v1, `app_meta`), DataStore-backed
+  `UserSettingsRepository`, Hilt modules for database, DataStore, repositories
+  and the clock.
+- `:core:ui`: full custom token layer — colours, Nunito/Fraunces typography,
+  shapes, spacing, motion; dynamic-colour tinting; `TypewriterText`.
+- `:feature:dashboard`: animated shell with staggered entrance, typewriter
+  greeting, day-phase badge and loading shimmer.
+- `:app`: `TiringBiringApplication`, edge-to-edge `MainActivity`, animated
+  `NavHost`, animated adaptive launcher icon.
+- CI workflow: detekt, lint, unit tests, debug APK, instrumented tests on PRs.
 
 ### Notes
 - Architecture decisions for the module graph, Room v1 schema, and MVI contract
   are locked in ARCHITECTURE.md ahead of the first code commit.
+- Convention plugins in `build-logic` are deliberately deferred until the first
+  green CI run, to avoid stacking unverified build logic on unverified builds.
 
 ## [0.1.0] — not yet released
 
