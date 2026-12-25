@@ -1,5 +1,6 @@
 package com.mahimmazidul.tiringbiring.core.domain.model
 
+import com.mahimmazidul.tiringbiring.core.domain.time.FlowEngine
 import java.time.Duration
 
 data class FlowState(
