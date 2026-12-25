@@ -146,7 +146,7 @@ Done:          build-logic convention plugins verified green on CI; full :core:u
                navigation rail); :app shell with Tasks as a second destination;
                README design previews and module-graph diagram.
 Updated MDs:   ROADMAP.md, ARCHITECTURE.md, CHANGELOG.md, README.md
-Commits pushed: 43 on dev (last: docs(roadmap) session log)
+Commits pushed: 45 on dev (last: docs(roadmap) session log)
 Next session starts at: ROADMAP.md -> Step 3 (dashboard donut + speed-dial FAB),
                then Step 4 remainder: swipe containers, drag-reorder, task detail
                with SharedTransitionLayout.
