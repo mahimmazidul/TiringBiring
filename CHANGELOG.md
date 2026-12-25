@@ -25,6 +25,19 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `NavHost`, animated adaptive launcher icon.
 - CI workflow: detekt, lint, unit tests, debug APK, instrumented tests on PRs.
 
+### Changed
+- Build configuration extracted into `build-logic` convention plugins
+  (`tiringbiring.android.library`, `.library.compose`, `.android.hilt`,
+  `.android.application`, `.jvm.library`). Module build files dropped from
+  ~45 lines to 5-20; the SDK level, JDK target, test wiring and Compose stack
+  now live in exactly one place.
+
+### Added
+- `:core:ui` component library: `pressScale` interaction modifier, `TiringButton`
+  and `TiringTextButton`, path-animated `AnimatedCheckbox` with haptics,
+  `GlassCard`, `ShimmerBox`, `ParticleBurst`, `StaggeredEntrance` and
+  `SmoothBottomBar` with a spring-driven sliding indicator.
+
 ### Fixed
 - Build now passes on CI end to end: AGP 9 built-in Kotlin migration, minor
   SDK level 37.2, Kotlin pinned to 2.4.21 for Hilt metadata compatibility,

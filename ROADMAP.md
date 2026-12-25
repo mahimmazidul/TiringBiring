@@ -8,7 +8,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] Repo hygiene: LICENSE (GPL-3.0), .gitignore, README, CHANGELOG
 - [x] Gradle version catalog `libs.versions.toml` (AGP 9.5.3, Gradle 9.6.0, Kotlin 2.5.0, KSP 2.3.16, compileSdk 37)
 - [x] `settings.gradle.kts` with the 10 modules
-- [ ] Convention plugins in `build-logic` — now unblocked (CI is green); next infra task, will absorb the repeated compileSdk/namespace/dependency blocks
+- [x] Convention plugins in `build-logic` (android.library, library.compose, hilt, application, jvm) — module build files are now 5-20 lines each
 - [x] `:core:domain` pure-Kotlin module (ClockProvider, DayPhaseResolver, settings models + tests)
 - [x] `:core:data` module with Room + DataStore + Hilt bindings (app_meta table, settings repository)
 - [x] `:core:ui` theme system: color, typography, shape, spacing, motion tokens
@@ -18,12 +18,17 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] Compile verification: CI green on dev (detekt, lint, unit tests, assembleDebug, APK artifact)
 
 ### Step 2 — Core UI library
-- [ ] Design tokens: elevation, spacing, radii, motion durations
-- [ ] `AnimatedVisibility` presets (staggered item entrance)
-- [ ] `PressScaleButton`, custom `AnimatedCheckbox`, `GradientSurface`
-- [ ] `GlassCard`, `ShimmerBox`, `ParticleBurst`
-- [ ] `SmoothBottomBar` with sliding indicator
+- [x] Design tokens: elevation, spacing, radii, motion durations
+- [x] `AnimatedVisibility` presets (staggered item entrance)
+- [x] `pressScale` modifier, `TiringButton`, `TiringTextButton`, custom `AnimatedCheckbox`
+- [x] `GlassCard`, `ShimmerBox`, `ParticleBurst`
+- [x] `SmoothBottomBar` with sliding indicator
 - [ ] `AnimatedEmptyState` shell (Lottie slot)
+- [ ] Lottie JSON assets (completion burst, quote reveal, empty states, timer pulse)
+- [ ] Swipe-to-complete / swipe-to-delete gesture containers
+- [ ] Drag-to-reorder container with spring physics
+- [ ] Pull-to-refresh with custom illustration
+- [ ] Component screenshot tests (Paparazzi)
 
 ## Sprint 2 — Hero experience
 
