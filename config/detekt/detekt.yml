@@ -1,0 +1,48 @@
+build:
+  maxIssues: 0
+  weights:
+    complexity: 2
+    style: 1
+
+complexity:
+  LongMethod:
+    active: true
+    threshold: 60
+  LongParameterList:
+    active: true
+    functionThreshold: 8
+    constructorThreshold: 10
+    ignoreAnnotated: ["Composable"]
+  TooManyFunctions:
+    active: true
+    thresholdInFiles: 20
+    thresholdInClasses: 15
+    ignoreAnnotatedFunctions: ["Composable"]
+
+naming:
+  FunctionNaming:
+    active: true
+    ignoreAnnotated: ["Composable"]
+  TopLevelPropertyNaming:
+    constantPattern: "[A-Z][_A-Z0-9]*"
+
+style:
+  MagicNumber:
+    active: true
+    ignoreAnnotated: ["Composable", "Preview"]
+    ignorePropertyDeclaration: false
+  MaxLineLength:
+    active: true
+    maxLineLength: 120
+  UnusedPrivateMember:
+    active: true
+    ignoreAnnotated: ["Preview"]
+  ReturnCount:
+    active: true
+    max: 4
+  ForbiddenComment:
+    active: true
+    comments: ["FIXME:", "STOPSHIP:"]
+
+formatting:
+  active: false
