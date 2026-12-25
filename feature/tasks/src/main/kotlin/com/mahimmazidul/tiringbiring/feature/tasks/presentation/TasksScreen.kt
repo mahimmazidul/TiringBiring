@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,7 +21,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
@@ -28,13 +31,23 @@ import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedEmptyState
@@ -48,8 +61,9 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddTaskSheet
-import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.TaskRow
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.SwipeableTaskRow
 import java.time.Instant
+import kotlin.math.roundToInt
 
 @Composable
 fun TasksScreen(
@@ -132,21 +146,86 @@ private fun TaskList(
     tasks: List<Task>,
     onIntent: (TasksIntent) -> Unit,
 ) {
+    val listState = rememberLazyListState()
+    val haptics = LocalHapticFeedback.current
+    var draggedIndex by remember { mutableStateOf<Int?>(null) }
+    var dragOffset by remember { mutableFloatStateOf(FloatZero) }
+
     LazyColumn(
+        state = listState,
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm),
         contentPadding = PaddingValues(bottom = ListBottomPadding),
     ) {
         itemsIndexed(items = tasks, key = { _, task -> task.id }) { index, task ->
-            StaggeredEntrance(index = index, modifier = Modifier.animateItem()) {
-                TaskRow(
+            val isDragging = draggedIndex == index
+
+            StaggeredEntrance(
+                index = index,
+                modifier = Modifier
+                    .animateItem()
+                    .zIndex(if (isDragging) DraggingElevation else 0f)
+                    .graphicsLayer {
+                        translationY = if (isDragging) dragOffset else FloatZero
+                        val scale = if (isDragging) DraggingScale else 1f
+                        scaleX = scale
+                        scaleY = scale
+                        alpha = if (isDragging) DraggingAlpha else 1f
+                    }
+                    .pointerInput(index, tasks.size) {
+                        detectDragGesturesAfterLongPress(
+                            onDragStart = {
+                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                draggedIndex = index
+                                dragOffset = FloatZero
+                            },
+                            onDrag = { change, dragAmount ->
+                                change.consume()
+                                dragOffset += dragAmount.y
+                            },
+                            onDragEnd = {
+                                val from = draggedIndex
+                                draggedIndex = null
+                                if (from != null) {
+                                    dropTarget(listState, from, dragOffset, tasks.lastIndex)?.let { target ->
+                                        onIntent(TasksIntent.Move(fromIndex = from, toIndex = target))
+                                    }
+                                }
+                                dragOffset = FloatZero
+                            },
+                            onDragCancel = {
+                                draggedIndex = null
+                                dragOffset = FloatZero
+                            },
+                        )
+                    },
+            ) {
+                SwipeableTaskRow(
                     task = task,
-                    onToggle = { onIntent(TasksIntent.ToggleCompletion(task.id)) },
+                    onComplete = { onIntent(TasksIntent.ToggleCompletion(task.id)) },
                     onDelete = { onIntent(TasksIntent.Delete(task.id)) },
                 )
             }
         }
     }
+}
+
+private fun dropTarget(
+    listState: LazyListState,
+    fromIndex: Int,
+    dragOffset: Float,
+    lastIndex: Int,
+): Int? {
+    val itemHeight = listState.layoutInfo.visibleItemsInfo
+        .firstOrNull { info -> info.index == fromIndex }
+        ?.size
+        ?.toFloat()
+        ?: return null
+    if (itemHeight <= FloatZero) return null
+
+    val shift = (dragOffset / itemHeight).roundToInt()
+    val target = (fromIndex + shift).coerceIn(0, lastIndex)
+    return target.takeIf { it != fromIndex }
 }
 
 @Composable

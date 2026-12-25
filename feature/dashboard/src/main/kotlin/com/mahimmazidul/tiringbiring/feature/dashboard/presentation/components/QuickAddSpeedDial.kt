@@ -61,7 +61,7 @@ fun QuickAddSpeedDial(
     var expanded by rememberSaveable { mutableStateOf(false) }
 
     val iconRotation by animateFloatAsState(
-        targetValue = if (expanded) RotatedDegrees else 0f,
+        targetValue = if (expanded) ROTATED_DEGREES else 0f,
         animationSpec = TiringSprings.snappy(),
         label = "speedDialRotation",
     )
@@ -77,8 +77,8 @@ fun QuickAddSpeedDial(
             AnimatedVisibility(
                 visible = expanded,
                 enter = fadeIn(TiringTween.enter()) +
-                    scaleIn(initialScale = ScaleFrom, animationSpec = TiringSprings.bouncy()),
-                exit = fadeOut(TiringTween.exit()) + scaleOut(targetScale = ScaleFrom),
+                    scaleIn(initialScale = SCALE_FROM, animationSpec = TiringSprings.bouncy()),
+                exit = fadeOut(TiringTween.exit()) + scaleOut(targetScale = SCALE_FROM),
             ) {
                 ActionChip(
                     action = action,
@@ -146,8 +146,8 @@ private fun ActionChip(
 }
 
 private val ActionIconSize = 18.dp
-private const val RotatedDegrees = 45f
-private const val ScaleFrom = 0.8f
+private const val ROTATED_DEGREES = 45f
+private const val SCALE_FROM = 0.8f
 
 @Preview(name = "Quick add speed dial", showBackground = true)
 @Composable

@@ -15,6 +15,8 @@ sealed interface TasksIntent {
         val dueAt: Instant?,
     ) : TasksIntent
 
+    data class Move(val fromIndex: Int, val toIndex: Int) : TasksIntent
+
     data object OpenEditor : TasksIntent
 
     data object DismissEditor : TasksIntent

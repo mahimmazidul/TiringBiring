@@ -6,6 +6,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.DeleteTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveOpenTasksUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ReorderTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.RestoreTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleTaskCompletionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -24,6 +25,7 @@ class TasksViewModel @Inject constructor(
     private val toggleCompletion: ToggleTaskCompletionUseCase,
     private val deleteTasks: DeleteTasksUseCase,
     private val restoreTasks: RestoreTasksUseCase,
+    private val reorderTasks: ReorderTasksUseCase,
 ) : ViewModel() {
 
     private val editorVisible = MutableStateFlow(false)
@@ -51,6 +53,7 @@ class TasksViewModel @Inject constructor(
             is TasksIntent.ToggleCompletion -> toggle(intent.taskId)
             is TasksIntent.Delete -> delete(intent.taskId)
             is TasksIntent.Create -> create(intent)
+            is TasksIntent.Move -> move(intent)
             TasksIntent.OpenEditor -> editorVisible.value = true
             TasksIntent.DismissEditor -> editorVisible.value = false
             TasksIntent.UndoDelete -> undo()
@@ -76,6 +79,11 @@ class TasksViewModel @Inject constructor(
                 dueAt = intent.dueAt,
             ).onSuccess { editorVisible.value = false }
         }
+    }
+
+    private fun move(intent: TasksIntent.Move) {
+        val visible = uiState.value.tasks
+        viewModelScope.launch { reorderTasks(visible, intent.fromIndex, intent.toIndex) }
     }
 
     private fun undo() {

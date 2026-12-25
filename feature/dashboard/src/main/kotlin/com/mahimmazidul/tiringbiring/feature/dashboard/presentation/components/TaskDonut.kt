@@ -77,9 +77,9 @@ private fun DonutArcs(progress: Float) {
         val arcSize = Size(diameter, diameter)
 
         drawArc(
-            color = colors.outline.copy(alpha = TrackAlpha),
-            startAngle = StartAngle,
-            sweepAngle = FullSweep,
+            color = colors.outline.copy(alpha = TRACK_ALPHA),
+            startAngle = START_ANGLE,
+            sweepAngle = FULL_SWEEP,
             useCenter = false,
             topLeft = topLeft,
             size = arcSize,
@@ -89,8 +89,8 @@ private fun DonutArcs(progress: Float) {
         if (progress > 0f) {
             drawArc(
                 color = colors.amber,
-                startAngle = StartAngle,
-                sweepAngle = FullSweep * progress,
+                startAngle = START_ANGLE,
+                sweepAngle = FULL_SWEEP * progress,
                 useCenter = false,
                 topLeft = topLeft,
                 size = arcSize,
@@ -102,9 +102,9 @@ private fun DonutArcs(progress: Float) {
 
 private val DonutSize = 104.dp
 private val StrokeWidth = 9.dp
-private const val StartAngle = -90f
-private const val FullSweep = 360f
-private const val TrackAlpha = 0.35f
+private const val START_ANGLE = -90f
+private const val FULL_SWEEP = 360f
+private const val TRACK_ALPHA = 0.35f
 private const val HALF_DIVISOR = 2f
 
 @Preview(name = "Task donut — partly done", showBackground = true)

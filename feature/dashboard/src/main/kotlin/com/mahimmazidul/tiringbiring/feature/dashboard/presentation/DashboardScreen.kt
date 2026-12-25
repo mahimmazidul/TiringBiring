@@ -95,7 +95,7 @@ fun DashboardScreen(
         AnimatedContent(
             targetState = uiState,
             transitionSpec = {
-                (fadeIn(TiringTween.enter()) + scaleIn(initialScale = ContentEntryScale)) togetherWith
+                (fadeIn(TiringTween.enter()) + scaleIn(initialScale = CONTENT_ENTRY_SCALE)) togetherWith
                     fadeOut(TiringTween.exit())
             },
             label = "dashboardState",
@@ -138,7 +138,7 @@ private fun DashboardContent(state: DashboardUiState.Ready) {
             TaskCard(summary = state.taskSummary)
         }
 
-        Spacer(modifier = Modifier.weight(WeightFill))
+        Spacer(modifier = Modifier.weight(WEIGHT_FILL))
     }
 }
 
@@ -159,7 +159,7 @@ private fun DashboardHeader(
 
         Spacer(modifier = Modifier.width(spacing.md))
 
-        Column(modifier = Modifier.weight(WeightFill)) {
+        Column(modifier = Modifier.weight(WEIGHT_FILL)) {
             TypewriterText(
                 text = greetingFor(displayName = displayName, dayPhase = dayPhase),
                 style = typography.headlineMedium,
@@ -255,7 +255,7 @@ private fun TaskCard(
             Spacer(modifier = Modifier.width(spacing.lg))
 
             Column(
-                modifier = Modifier.weight(WeightFill),
+                modifier = Modifier.weight(WEIGHT_FILL),
                 verticalArrangement = Arrangement.spacedBy(spacing.xs),
             ) {
                 Text(
@@ -368,12 +368,12 @@ private const val BORDER_ALPHA = 0.6f
 private const val HALO_ALPHA = 0.22f
 private const val MIN_GLOW = 0.25f
 private const val MAX_GLOW = 0.75f
-private const val ContentEntryScale = 0.98f
+private const val CONTENT_ENTRY_SCALE = 0.98f
 private const val TILT_DEGREES = 7f
 private const val GLOW_DURATION_MILLIS = 2600
 private const val TILT_DURATION_MILLIS = 5200
 private const val SHIMMER_DURATION_MILLIS = 1200
-private const val WeightFill = 1f
+private const val WEIGHT_FILL = 1f
 
 @Preview(name = "Dashboard — morning", showBackground = true)
 @Composable
