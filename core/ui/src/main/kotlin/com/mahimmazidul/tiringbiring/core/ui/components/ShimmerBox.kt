@@ -51,7 +51,7 @@ fun ShimmerBox(
 
                 drawRect(
                     brush = Brush.linearGradient(
-                        colors = listOf(Color.Transparent, colors.amber.copy(alpha = SHEEN_ALPHA), Color.Transparent),
+                        colors = listOf(Color.Transparent, colors.accent.copy(alpha = SHEEN_ALPHA), Color.Transparent),
                         start = Offset(startX, Offset.Zero.y),
                         end = Offset(startX + sweepWidth, size.height),
                     ),

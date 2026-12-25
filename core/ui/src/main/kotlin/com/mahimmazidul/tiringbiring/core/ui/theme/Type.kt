@@ -10,22 +10,22 @@ import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.unit.sp
 import com.mahimmazidul.tiringbiring.core.ui.R
 
-val NunitoFamily = FontFamily(
-    Font(R.font.nunito_variable, FontWeight.Light),
-    Font(R.font.nunito_variable, FontWeight.Normal),
-    Font(R.font.nunito_variable, FontWeight.Medium),
-    Font(R.font.nunito_variable, FontWeight.SemiBold),
-    Font(R.font.nunito_variable, FontWeight.Bold),
-    Font(R.font.nunito_variable, FontWeight.ExtraBold),
-    Font(R.font.nunito_italic_variable, FontWeight.Normal, FontStyle.Italic),
-    Font(R.font.nunito_italic_variable, FontWeight.SemiBold, FontStyle.Italic),
+val JakartaFamily = FontFamily(
+    Font(R.font.plus_jakarta_sans_variable, FontWeight.Light),
+    Font(R.font.plus_jakarta_sans_variable, FontWeight.Normal),
+    Font(R.font.plus_jakarta_sans_variable, FontWeight.Medium),
+    Font(R.font.plus_jakarta_sans_variable, FontWeight.SemiBold),
+    Font(R.font.plus_jakarta_sans_variable, FontWeight.Bold),
+    Font(R.font.plus_jakarta_sans_variable, FontWeight.ExtraBold),
 )
 
-val FrauncesFamily = FontFamily(
-    Font(R.font.fraunces_variable, FontWeight.Normal),
-    Font(R.font.fraunces_variable, FontWeight.Medium),
-    Font(R.font.fraunces_variable, FontWeight.SemiBold),
-    Font(R.font.fraunces_variable, FontWeight.Bold),
+val LoraFamily = FontFamily(
+    Font(R.font.lora_variable, FontWeight.Normal),
+    Font(R.font.lora_variable, FontWeight.Medium),
+    Font(R.font.lora_variable, FontWeight.SemiBold),
+    Font(R.font.lora_variable, FontWeight.Bold),
+    Font(R.font.lora_italic_variable, FontWeight.Normal, FontStyle.Italic),
+    Font(R.font.lora_italic_variable, FontWeight.Medium, FontStyle.Italic),
 )
 
 private val TrimmedLineHeight = LineHeightStyle(
@@ -36,93 +36,93 @@ private val TrimmedLineHeight = LineHeightStyle(
 private fun TextStyle.trimmed(): TextStyle = copy(lineHeightStyle = TrimmedLineHeight)
 
 val DisplayLarge = TextStyle(
-    fontFamily = FrauncesFamily,
+    fontFamily = LoraFamily,
     fontWeight = FontWeight.SemiBold,
     fontSize = 48.sp,
     lineHeight = 54.sp,
-    letterSpacing = (-0.5).sp,
+    letterSpacing = (-1).sp,
 )
 
 val DisplayMedium = TextStyle(
-    fontFamily = FrauncesFamily,
+    fontFamily = LoraFamily,
     fontWeight = FontWeight.SemiBold,
     fontSize = 38.sp,
     lineHeight = 44.sp,
-    letterSpacing = (-0.25).sp,
+    letterSpacing = (-0.8).sp,
 )
 
 val DisplaySmall = TextStyle(
-    fontFamily = FrauncesFamily,
+    fontFamily = LoraFamily,
     fontWeight = FontWeight.Medium,
     fontSize = 30.sp,
     lineHeight = 38.sp,
 )
 
 val HeadlineLarge = TextStyle(
-    fontFamily = FrauncesFamily,
+    fontFamily = LoraFamily,
     fontWeight = FontWeight.Medium,
     fontSize = 28.sp,
     lineHeight = 36.sp,
 )
 
 val HeadlineMedium = TextStyle(
-    fontFamily = FrauncesFamily,
+    fontFamily = LoraFamily,
     fontWeight = FontWeight.Medium,
     fontSize = 24.sp,
     lineHeight = 32.sp,
 )
 
 val HeadlineSmall = TextStyle(
-    fontFamily = FrauncesFamily,
+    fontFamily = LoraFamily,
     fontWeight = FontWeight.Medium,
     fontSize = 21.sp,
     lineHeight = 28.sp,
 )
 
 val TitleLarge = TextStyle(
-    fontFamily = NunitoFamily,
+    fontFamily = JakartaFamily,
     fontWeight = FontWeight.Bold,
     fontSize = 20.sp,
     lineHeight = 26.sp,
 )
 
 val TitleMedium = TextStyle(
-    fontFamily = NunitoFamily,
+    fontFamily = JakartaFamily,
     fontWeight = FontWeight.SemiBold,
     fontSize = 17.sp,
     lineHeight = 24.sp,
 )
 
 val TitleSmall = TextStyle(
-    fontFamily = NunitoFamily,
+    fontFamily = JakartaFamily,
     fontWeight = FontWeight.SemiBold,
     fontSize = 15.sp,
     lineHeight = 21.sp,
 )
 
 val BodyLarge = TextStyle(
-    fontFamily = NunitoFamily,
+    fontFamily = JakartaFamily,
     fontWeight = FontWeight.Normal,
     fontSize = 16.sp,
     lineHeight = 24.sp,
 )
 
 val BodyMedium = TextStyle(
-    fontFamily = NunitoFamily,
+    fontFamily = JakartaFamily,
     fontWeight = FontWeight.Normal,
     fontSize = 14.sp,
     lineHeight = 21.sp,
 )
 
 val BodySmall = TextStyle(
-    fontFamily = NunitoFamily,
+    fontFamily = JakartaFamily,
     fontWeight = FontWeight.Normal,
     fontSize = 13.sp,
     lineHeight = 19.sp,
 )
 
 val LabelLarge = TextStyle(
-    fontFamily = NunitoFamily,
+    fontFamily = JakartaFamily,
     fontWeight = FontWeight.Bold,
     fontSize = 14.sp,
     letterSpacing = 0.4.sp,
@@ -130,7 +130,7 @@ val LabelLarge = TextStyle(
 )
 
 val LabelMedium = TextStyle(
-    fontFamily = NunitoFamily,
+    fontFamily = JakartaFamily,
     fontWeight = FontWeight.SemiBold,
     fontSize = 12.sp,
     letterSpacing = 0.5.sp,
@@ -138,7 +138,7 @@ val LabelMedium = TextStyle(
 )
 
 val LabelSmall = TextStyle(
-    fontFamily = NunitoFamily,
+    fontFamily = JakartaFamily,
     fontWeight = FontWeight.SemiBold,
     fontSize = 11.sp,
     letterSpacing = 0.6.sp,
@@ -146,7 +146,7 @@ val LabelSmall = TextStyle(
 )
 
 val QuoteText = TextStyle(
-    fontFamily = FrauncesFamily,
+    fontFamily = LoraFamily,
     fontStyle = FontStyle.Italic,
     fontWeight = FontWeight.Normal,
     fontSize = 24.sp,

@@ -88,7 +88,7 @@ private fun DonutArcs(progress: Float) {
 
         if (progress > 0f) {
             drawArc(
-                color = colors.amber,
+                color = colors.accent,
                 startAngle = START_ANGLE,
                 sweepAngle = FULL_SWEEP * progress,
                 useCenter = false,

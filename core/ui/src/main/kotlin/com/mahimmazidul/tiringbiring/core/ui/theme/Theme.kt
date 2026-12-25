@@ -87,10 +87,10 @@ private fun TiringColors.tintedWith(scheme: ColorScheme): TiringColors = copy(
     surface = scheme.surface,
     surfaceElevated = scheme.surfaceContainer,
     outline = scheme.outline,
-    amber = scheme.primary,
-    amberDeep = scheme.primaryContainer,
+    accent = scheme.primary,
+    accentDeep = scheme.primaryContainer,
     onAmber = scheme.onPrimary,
-    ember = scheme.error,
+    danger = scheme.error,
     gradientStart = scheme.surfaceContainerLow,
     gradientEnd = scheme.background,
 )

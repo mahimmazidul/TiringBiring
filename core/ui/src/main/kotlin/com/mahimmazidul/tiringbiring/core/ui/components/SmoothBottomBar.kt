@@ -53,7 +53,7 @@ fun SmoothBottomBar(
             .fillMaxWidth()
             .padding(horizontal = spacing.screenGutter)
             .clip(barShape)
-            .background(colors.surface)
+            .background(colors.sidebar)
             .padding(spacing.xs),
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
@@ -71,7 +71,7 @@ fun SmoothBottomBar(
                     .width(slotWidth)
                     .height(BAR_HEIGHT)
                     .clip(barShape)
-                    .background(colors.amber.copy(alpha = INDICATOR_ALPHA)),
+                    .background(colors.accent.copy(alpha = INDICATOR_ALPHA)),
             )
 
             Row(
@@ -103,7 +103,7 @@ private fun BottomBarTab(
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
     val interactionSource = remember { MutableInteractionSource() }
-    val contentColor = if (selected) colors.amber else colors.mist
+    val contentColor = if (selected) colors.accent else colors.mist
 
     Column(
         modifier = modifier

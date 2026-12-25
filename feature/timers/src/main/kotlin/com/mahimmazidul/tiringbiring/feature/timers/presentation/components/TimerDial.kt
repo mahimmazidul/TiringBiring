@@ -68,7 +68,7 @@ fun TimerDial(
 
             if (sweep > MIN_VISIBLE_SWEEP) {
                 drawArc(
-                    color = colors.amber,
+                    color = colors.accent,
                     startAngle = START_ANGLE,
                     sweepAngle = FULL_SWEEP * sweep,
                     useCenter = false,
@@ -115,7 +115,7 @@ private fun DialGlow(isRunning: Boolean) {
     Canvas(modifier = Modifier.fillMaxSize()) {
         val center = Offset(size.width / HALF_DIVISOR, size.height / HALF_DIVISOR)
         drawCircle(
-            color = colors.amber.copy(alpha = GLOW_ALPHA * breath),
+            color = colors.accent.copy(alpha = GLOW_ALPHA * breath),
             radius = size.minDimension / HALF_DIVISOR * GLOW_RADIUS_RATIO,
             center = center,
         )

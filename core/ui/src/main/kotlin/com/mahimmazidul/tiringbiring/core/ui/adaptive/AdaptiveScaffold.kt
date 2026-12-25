@@ -130,7 +130,7 @@ private fun SideRail(
         modifier = Modifier
             .fillMaxHeight()
             .width(RailWidth)
-            .background(colors.background)
+            .background(colors.sidebar)
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(vertical = spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -157,14 +157,14 @@ private fun RailItem(
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
     val interactionSource = remember { MutableInteractionSource() }
-    val contentColor = if (selected) colors.amber else colors.mist
+    val contentColor = if (selected) colors.accent else colors.mist
 
     Column(
         modifier = Modifier
             .width(RailItemWidth)
             .heightIn(min = spacing.minTouchTarget)
             .clip(RoundedCornerShape(Radii.md))
-            .background(if (selected) colors.amber.copy(alpha = SELECTED_ALPHA) else colors.surface.copy(alpha = 0f))
+            .background(if (selected) colors.accent.copy(alpha = SELECTED_ALPHA) else colors.surface.copy(alpha = 0f))
             .selectable(
                 selected = selected,
                 role = Role.Tab,

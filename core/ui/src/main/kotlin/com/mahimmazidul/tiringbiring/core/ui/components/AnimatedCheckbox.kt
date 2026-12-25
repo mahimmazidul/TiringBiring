@@ -64,11 +64,11 @@ fun AnimatedCheckbox(
             ),
     ) {
         drawRing(color = colors.outline, progress = EMPTY_PROGRESS)
-        drawRing(color = colors.amber, progress = progress)
+        drawRing(color = colors.accent, progress = progress)
         if (progress > EMPTY_PROGRESS) {
             drawProgressPath(
                 path = tickPath(size.minDimension),
-                color = colors.amber,
+                color = colors.accent,
                 style = Stroke(width = strokeWidth(), cap = StrokeCap.Round),
                 alpha = progress,
                 progress = progress,

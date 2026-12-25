@@ -84,7 +84,7 @@ fun QuickAddSpeedDial(
 
         FloatingActionButton(
             onClick = { expanded = !expanded },
-            containerColor = colors.amber,
+            containerColor = colors.accent,
             contentColor = colors.onAmber,
             modifier = Modifier.semantics {
                 contentDescription = if (expanded) closeLabel else openLabel
@@ -125,7 +125,7 @@ private fun ActionChip(
         Icon(
             imageVector = action.icon,
             contentDescription = null,
-            tint = colors.amber,
+            tint = colors.accent,
             modifier = Modifier.size(ActionIconSize),
         )
 

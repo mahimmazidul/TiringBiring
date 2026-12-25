@@ -336,7 +336,7 @@ private fun AddTaskFab(
     FloatingActionButton(
         onClick = onClick,
         modifier = modifier,
-        containerColor = TiringTheme.colors.amber,
+        containerColor = TiringTheme.colors.accent,
         contentColor = TiringTheme.colors.onAmber,
     ) {
         Icon(

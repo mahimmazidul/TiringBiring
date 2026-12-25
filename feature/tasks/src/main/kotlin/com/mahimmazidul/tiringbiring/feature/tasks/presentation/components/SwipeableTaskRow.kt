@@ -88,7 +88,7 @@ private fun SwipeWash(
                 if (isCompleting) {
                     colors.sage.copy(alpha = WASH_ALPHA)
                 } else {
-                    colors.ember.copy(alpha = WASH_ALPHA)
+                    colors.danger.copy(alpha = WASH_ALPHA)
                 },
             )
             .padding(horizontal = spacing.lg),
@@ -97,7 +97,7 @@ private fun SwipeWash(
         Icon(
             imageVector = if (isCompleting) Icons.Rounded.Check else Icons.Rounded.Delete,
             contentDescription = null,
-            tint = if (isCompleting) colors.sage else colors.ember,
+            tint = if (isCompleting) colors.sage else colors.danger,
             modifier = Modifier.size(WashIconSize),
         )
     }

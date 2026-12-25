@@ -176,7 +176,7 @@ private fun DetailMeta(task: Task) {
                 if (task.isCompleted) R.string.task_detail_status_done else R.string.task_detail_status_open,
             ),
             style = TiringTheme.typography.labelMedium,
-            color = if (task.isCompleted) colors.sage else colors.amber,
+            color = if (task.isCompleted) colors.sage else colors.accent,
         )
     }
 }
@@ -229,7 +229,7 @@ private fun DetailActions(
             Icon(
                 imageVector = Icons.Rounded.DeleteOutline,
                 contentDescription = stringResource(R.string.task_detail_delete),
-                tint = colors.ember,
+                tint = colors.danger,
                 modifier = Modifier.size(DeleteIconSize),
             )
         }

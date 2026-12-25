@@ -214,7 +214,7 @@ private fun DayPhaseBadge(
                 .size(BadgeSize)
                 .graphicsLayer { alpha = glow }
                 .clip(CircleShape)
-                .background(colors.amber.copy(alpha = HALO_ALPHA)),
+                .background(colors.accent.copy(alpha = HALO_ALPHA)),
         )
 
         Box(
@@ -229,7 +229,7 @@ private fun DayPhaseBadge(
             Icon(
                 imageVector = dayPhaseIcon(dayPhase),
                 contentDescription = null,
-                tint = colors.amber,
+                tint = colors.accent,
                 modifier = Modifier.size(IconSize),
             )
         }

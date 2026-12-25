@@ -9,8 +9,8 @@ import com.mahimmazidul.tiringbiring.feature.tasks.R
 
 @Composable
 internal fun priorityColor(priority: Priority): Color = when (priority) {
-    Priority.P1 -> TiringTheme.colors.ember
-    Priority.P2 -> TiringTheme.colors.amber
+    Priority.P1 -> TiringTheme.colors.danger
+    Priority.P2 -> TiringTheme.colors.accent
     Priority.P3 -> TiringTheme.colors.sage
     Priority.P4 -> TiringTheme.colors.mist
 }

@@ -5,11 +5,11 @@ import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
 object Radii {
-    val xs = 8.dp
-    val sm = 14.dp
-    val md = 20.dp
-    val lg = 28.dp
-    val xl = 36.dp
+    val xs = 6.dp
+    val sm = 7.dp
+    val md = 11.dp
+    val lg = 13.dp
+    val xl = 16.dp
     val pill = 999.dp
 }
 

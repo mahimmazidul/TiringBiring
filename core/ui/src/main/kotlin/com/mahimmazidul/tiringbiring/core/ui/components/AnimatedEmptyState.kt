@@ -82,20 +82,20 @@ private fun BreathingRings(modifier: Modifier = Modifier) {
         val maxRadius = size.minDimension / HALF_DIVISOR
 
         drawCircle(
-            color = colors.amber.copy(alpha = HALO_ALPHA * breath),
+            color = colors.accent.copy(alpha = HALO_ALPHA * breath),
             radius = maxRadius,
             center = center,
         )
 
         drawCircle(
-            color = colors.amber.copy(alpha = RING_ALPHA),
+            color = colors.accent.copy(alpha = RING_ALPHA),
             radius = maxRadius * RING_RADIUS_RATIO,
             center = center,
             style = Stroke(width = RingStrokeWidth.toPx()),
         )
 
         drawCircle(
-            color = colors.amber,
+            color = colors.accent,
             radius = maxRadius * CORE_RADIUS_RATIO * breath,
             center = center,
         )

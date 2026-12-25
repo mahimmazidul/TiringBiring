@@ -45,7 +45,7 @@ fun TiringButton(
         enabled = enabled,
         shape = RoundedCornerShape(Radii.pill),
         colors = ButtonDefaults.buttonColors(
-            containerColor = colors.amber,
+            containerColor = colors.accent,
             contentColor = colors.onAmber,
             disabledContainerColor = colors.surfaceElevated,
             disabledContentColor = colors.mist,
@@ -74,7 +74,7 @@ fun TiringTextButton(
             .pressScale(interactionSource)
             .semantics { role = Role.Button },
         enabled = enabled,
-        colors = ButtonDefaults.textButtonColors(contentColor = colors.amber),
+        colors = ButtonDefaults.textButtonColors(contentColor = colors.accent),
         interactionSource = interactionSource,
         content = content,
     )

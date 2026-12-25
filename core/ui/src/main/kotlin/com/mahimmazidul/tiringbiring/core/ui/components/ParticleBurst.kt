@@ -26,7 +26,7 @@ fun ParticleBurst(
     particleCount: Int = DEFAULT_PARTICLE_COUNT,
     color: Color? = null,
 ) {
-    val accent = color ?: TiringTheme.colors.amber
+    val accent = color ?: TiringTheme.colors.accent
     val progress = remember(trigger) { Animatable(MIN_PROGRESS) }
 
     LaunchedEffect(trigger) {
