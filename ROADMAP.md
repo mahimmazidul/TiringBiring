@@ -188,6 +188,6 @@ Done:          Kotlin kept, Kindred design adopted. Moss palette in light and da
                port spec captured in docs/DESIGN-KINDRED.md.
 Updated MDs:   ROADMAP.md, CHANGELOG.md, README.md, docs/DESIGN-KINDRED.md
 Commits pushed: kindred palette + type, six destinations
-Next session starts at: ROADMAP.md -> Sorry, next is Step 5 tail: timers flow mode and
-               notification controls, then People schema and screens.
+Next session starts at: ROADMAP.md -> Step 5 tail: flow mode and notification
+               controls, then the People schema and screens.
 ```
