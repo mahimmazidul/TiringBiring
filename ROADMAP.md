@@ -88,11 +88,12 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 ## Sprint 4 — People & reminders
 
 ### Step 7 — People diary
-- [ ] Entities + DAOs
+- [x] Entities + DAOs (`people`, `person_moments`, `MIGRATION_2_3`)
+- [x] Birthday engine (`BirthdayEngine`, leap-day fallback, age turning)
+- [x] "Haven't talked in a while" list (`CareEngine`, cadence-based, ranked)
 - [ ] Person card grid with shared element
-- [ ] Profile with facts, timeline, reminders
-- [ ] Birthday/anniversary engine
-- [ ] "Haven't talked in a while" list
+- [ ] Person detail: facts, timeline, moments form
+- [ ] Anniversaries (only birthdays are modelled so far)
 
 ### Step 8 — Reminders & missed engine
 - [ ] Smart input parser + tests

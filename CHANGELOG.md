@@ -7,6 +7,14 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- People schema (Room v3, `MIGRATION_2_3`): `people` and `person_moments` tables, DAOs,
+  mappers, `PersonRepository` / `PersonMomentRepository` and their Hilt bindings.
+- `BirthdayEngine`: next occurrence, days away and the age being turned, with February 29th
+  resolving to the last day of February in common years.
+- `CareEngine`: the "haven't talked in a while" logic — a per-person contact cadence, how many
+  days overdue, and a ranked list of who to reach out to.
+- People use cases: observe people, observe who to reach out to, upcoming birthdays, upsert
+  from a `PersonDraft`, mark contacted, add a moment, delete.
 - Timers slice: pure `PomodoroEngine` with unit tests, a MVI `TimersViewModel` driving a
   250 ms tick, and `TimerSession` history recorded for both finished and skipped phases.
 - Flow mode with a break budget: `FlowEngine` accrues one break minute per five focused

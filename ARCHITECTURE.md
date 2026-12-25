@@ -65,7 +65,7 @@ data class UiEffect(...)   // one-shot: navigation, snackbar, share
 - Reducers are pure functions so they can be unit tested without coroutines.
 - No `LiveData`. No `MutableState` in ViewModels.
 
-## 4. Room schema (v1)
+## 4. Room schema (v3)
 
 Database name `tiringbiring.db`. Exported schema committed to `/schemas/`.
 
@@ -102,22 +102,43 @@ Simple tables; `task_tags` is a composite-PK join.
 `sessions_before_long_break`, `auto_start_next`, `sound`, `vibration`,
 `created_at`.
 
-### timer_sessions
-`id`, `profile_id` (nullable), `task_id` (nullable), `mode` (POMODORO | FLOW),
-`started_at`, `ended_at`, `planned_seconds`, `elapsed_seconds`,
-`completed` (bool), `interruptions`.
+### timer_sessions (v2)
+Shipped in `MIGRATION_1_2`: `id` TEXT PK, `phase` TEXT
+(`FOCUS | SHORT_BREAK | LONG_BREAK`), `started_at`, `ended_at`,
+`planned_millis`, `actual_millis`, `was_completed` (bool). Index: `ended_at`.
+Still deferred: `profile_id`, `task_id`, `mode`, `interruptions`.
 
-### people
-`id`, `name`, `nickname`, `photo_uri`, `relationship`, `birthday` (nullable
-`LocalDate` as ISO TEXT), `birthday_reminder` (bool), `notes`, `contact_cadence_days`,
-`last_contacted_at`, `created_at`, `updated_at`.
+### people (v3)
 
-`person_facts`: `id`, `person_id` FK CASCADE, `label`, `value`, `sort_order`.
-Extendable key-value, seeded labels for favFlower / favColor / favFood /
-favMusic / petName plus user-defined.
+Shipped in `MIGRATION_2_3`:
 
-`interactions`: `id`, `person_id` FK CASCADE, `occurred_at`, `type`
-(CALL | MEETING | MESSAGE | GIFT | OTHER), `notes`.
+| column | type | notes |
+|---|---|---|
+| id | TEXT PK | UUID |
+| name | TEXT NOT NULL | |
+| relationship | TEXT | free text ("sister", "old flatmate") |
+| birthday_month / birthday_day | INTEGER | nullable pair; a birthday has no year |
+| birth_year | INTEGER | nullable; enables "turns 33" |
+| last_contacted_at | INTEGER | epoch millis, nullable |
+| contact_cadence_days | INTEGER | nullable; null means "not tracked" |
+| accent | TEXT NOT NULL | `PersonAccent` name, the card colour |
+| notes | TEXT | |
+| is_archived | INTEGER NOT NULL | archived people stay out of every list |
+| created_at / updated_at | INTEGER NOT NULL | |
+
+Indices: `(birthday_month, birthday_day)`, `is_archived`.
+
+The birthday is stored as two integers, not an ISO `DATE`: a birthday is a
+yearless `MonthDay`, and Room has no converter for it. February 29th resolves to
+the last day of February in common years inside `BirthdayEngine`.
+
+`person_moments` (the doc's `interactions`, renamed): `id` TEXT PK,
+`person_id` TEXT FK -> `people.id` ON DELETE CASCADE, `kind` TEXT
+(`NOTE | CALL | MEET | GIFT | LETTER`), `occurred_at` INTEGER, `note` TEXT.
+Indices: `person_id`, `occurred_at`.
+
+Still deferred to their own migrations: `person_facts` (key-value favourites),
+`person_reminders`, `nickname`, `photo_uri`.
 
 `person_reminders`: `id`, `person_id` FK CASCADE, `label`, `remind_at`,
 `recurring_yearly` (bool), `notify_days_before` (int).
