@@ -1,6 +1,7 @@
 package com.mahimmazidul.tiringbiring.core.data.notification
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import androidx.core.app.NotificationCompat
@@ -18,6 +19,9 @@ class TimerNotifierImpl @Inject constructor(
     @ApplicationContext private val context: Context,
 ) : TimerNotifier {
 
+    // The runtime guard below mirrors the platform permission check, which lint
+    // cannot see through on its own.
+    @SuppressLint("MissingPermission")
     override fun onPhaseFinished(phase: PomodoroPhase, completedFocusSessions: Int) {
         if (!canPostNotifications()) return
 
