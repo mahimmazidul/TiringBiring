@@ -43,6 +43,3 @@ style:
   ForbiddenComment:
     active: true
     comments: ["FIXME:", "STOPSHIP:"]
-
-formatting:
-  active: false
