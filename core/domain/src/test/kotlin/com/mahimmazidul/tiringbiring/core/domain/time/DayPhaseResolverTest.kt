@@ -38,11 +38,17 @@ class DayPhaseResolverTest {
         val instant = Instant.parse("2026-12-25T04:30:00Z")
         val provider = SystemClockProvider(Clock.fixed(instant, ZoneId.of("Asia/Dhaka")))
 
-        assertThat(provider.today()).isEqualTo(LocalDate.of(2026, 12, 25))
-        assertThat(provider.localTime()).isEqualTo(LocalTime.of(10, 30))
+        assertThat(provider.today())
+            .isEqualTo(LocalDate.of(EXPECTED_YEAR, EXPECTED_MONTH, EXPECTED_DAY))
+        assertThat(provider.localTime())
+            .isEqualTo(LocalTime.of(EXPECTED_LOCAL_HOUR, TRANSITION_MINUTE))
     }
 
     private companion object {
         const val TRANSITION_MINUTE = 30
+        const val EXPECTED_YEAR = 2026
+        const val EXPECTED_MONTH = 12
+        const val EXPECTED_DAY = 25
+        const val EXPECTED_LOCAL_HOUR = 10
     }
 }
