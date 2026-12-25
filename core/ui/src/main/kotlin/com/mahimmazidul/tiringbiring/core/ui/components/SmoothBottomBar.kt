@@ -85,6 +85,7 @@ fun SmoothBottomBar(
                         item = item,
                         selected = index == selectedIndex,
                         onClick = { onSelect(index) },
+                        modifier = Modifier.weight(ONE_WEIGHT),
                     )
                 }
             }
@@ -97,6 +98,7 @@ private fun BottomBarTab(
     item: BottomBarItem,
     selected: Boolean,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
@@ -104,8 +106,7 @@ private fun BottomBarTab(
     val contentColor = if (selected) colors.amber else colors.mist
 
     Column(
-        modifier = Modifier
-            .weight(ONE_WEIGHT)
+        modifier = modifier
             .heightIn(min = spacing.minTouchTarget)
             .selectable(
                 selected = selected,

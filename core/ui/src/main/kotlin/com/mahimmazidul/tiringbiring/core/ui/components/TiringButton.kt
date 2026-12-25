@@ -16,11 +16,15 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
-private val FilledContentPadding = PaddingValues(horizontal = HORIZONTAL_PADDING, vertical = VERTICAL_PADDING)
+private val HorizontalPadding = 24.dp
+private val VerticalPadding = 14.dp
+
+private val FilledContentPadding = PaddingValues(horizontal = HorizontalPadding, vertical = VerticalPadding)
 
 @Composable
 fun TiringButton(
@@ -86,5 +90,3 @@ private fun TiringButtonPreview() {
     }
 }
 
-private const val HORIZONTAL_PADDING = 24
-private const val VERTICAL_PADDING = 14
