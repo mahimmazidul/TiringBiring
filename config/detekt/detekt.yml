@@ -23,6 +23,9 @@ naming:
   FunctionNaming:
     active: true
     ignoreAnnotated: ["Composable"]
+  MatchingDeclarationName:
+    active: true
+    excludes: ["**/theme/**"]
   TopLevelPropertyNaming:
     constantPattern: "[A-Z][_A-Z0-9]*"
 
@@ -31,6 +34,7 @@ style:
     active: true
     ignoreAnnotated: ["Composable", "Preview"]
     ignorePropertyDeclaration: false
+    excludes: ["**/theme/**"]
   MaxLineLength:
     active: true
     maxLineLength: 120
