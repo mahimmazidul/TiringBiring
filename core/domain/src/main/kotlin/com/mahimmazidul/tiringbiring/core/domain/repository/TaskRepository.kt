@@ -14,6 +14,8 @@ interface TaskRepository {
 
     suspend fun upsert(task: Task)
 
+    suspend fun upsertAll(tasks: List<Task>)
+
     suspend fun setCompleted(taskId: String, completedAt: Instant?)
 
     suspend fun delete(tasks: List<Task>)

@@ -8,6 +8,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun TasksRoute(
+    onOpenTask: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: TasksViewModel = hiltViewModel(),
 ) {
@@ -16,6 +17,7 @@ fun TasksRoute(
     TasksScreen(
         uiState = uiState,
         onIntent = viewModel::onIntent,
+        onOpenTask = onOpenTask,
         modifier = modifier,
     )
 }

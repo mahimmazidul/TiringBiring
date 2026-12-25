@@ -13,6 +13,9 @@ import androidx.navigation.compose.rememberNavController
 import com.mahimmazidul.tiringbiring.R
 import com.mahimmazidul.tiringbiring.core.ui.adaptive.AdaptiveScaffold
 import com.mahimmazidul.tiringbiring.core.ui.components.BottomBarItem
+import com.mahimmazidul.tiringbiring.core.ui.transition.SharedTransitionShell
+
+private const val TASKS_DESTINATION_INDEX = 1
 
 @Composable
 fun AppScaffold(
@@ -27,7 +30,10 @@ fun AppScaffold(
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-    val selectedIndex = topLevelDestinations.indexOf(currentRoute).coerceAtLeast(0)
+    val selectedIndex = topLevelDestinations
+        .indexOf(currentRoute)
+        .takeIf { index -> index >= 0 }
+        ?: TASKS_DESTINATION_INDEX
 
     AdaptiveScaffold(
         items = items,
@@ -44,6 +50,8 @@ fun AppScaffold(
         },
         modifier = modifier,
     ) {
-        TiringBiringNavHost(navController = navController)
+        SharedTransitionShell {
+            TiringBiringNavHost(navController = navController)
+        }
     }
 }

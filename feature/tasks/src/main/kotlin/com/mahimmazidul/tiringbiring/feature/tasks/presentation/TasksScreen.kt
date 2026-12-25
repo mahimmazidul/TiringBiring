@@ -69,6 +69,7 @@ import kotlin.math.roundToInt
 fun TasksScreen(
     uiState: TasksUiState,
     onIntent: (TasksIntent) -> Unit,
+    onOpenTask: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -92,7 +93,11 @@ fun TasksScreen(
             when {
                 uiState.isLoading -> TasksLoading()
                 uiState.isEmpty -> TasksEmpty(onAdd = { onIntent(TasksIntent.OpenEditor) })
-                else -> TaskList(tasks = uiState.tasks, onIntent = onIntent)
+                else -> TaskList(
+                    tasks = uiState.tasks,
+                    onIntent = onIntent,
+                    onOpenTask = onOpenTask,
+                )
             }
         }
 
@@ -145,6 +150,7 @@ private fun TasksHeader(openCount: Int) {
 private fun TaskList(
     tasks: List<Task>,
     onIntent: (TasksIntent) -> Unit,
+    onOpenTask: (String) -> Unit,
 ) {
     val listState = rememberLazyListState()
     val haptics = LocalHapticFeedback.current
@@ -201,6 +207,7 @@ private fun TaskList(
                     task = task,
                     onComplete = { onIntent(TasksIntent.ToggleCompletion(task.id)) },
                     onDelete = { onIntent(TasksIntent.Delete(task.id)) },
+                    onOpen = { onOpenTask(task.id) },
                 )
             }
         }
@@ -369,6 +376,7 @@ private fun TasksScreenPreview() {
                 ),
             ),
             onIntent = {},
+            onOpenTask = {},
         )
     }
 }
@@ -380,6 +388,7 @@ private fun TasksScreenEmptyPreview() {
         TasksScreen(
             uiState = TasksUiState(isLoading = false),
             onIntent = {},
+            onOpenTask = {},
         )
     }
 }

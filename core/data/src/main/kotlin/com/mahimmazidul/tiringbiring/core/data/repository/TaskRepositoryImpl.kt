@@ -28,6 +28,9 @@ class TaskRepositoryImpl @Inject constructor(
 
     override suspend fun upsert(task: Task) = taskDao.upsert(task.toEntity())
 
+    override suspend fun upsertAll(tasks: List<Task>) =
+        taskDao.upsertAll(tasks.map(Task::toEntity))
+
     override suspend fun setCompleted(taskId: String, completedAt: Instant?) {
         taskDao.setCompleted(
             taskId = taskId,

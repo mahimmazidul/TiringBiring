@@ -26,4 +26,14 @@
     <string name="tasks_deleted_one">Task deleted</string>
     <string name="tasks_undo">Undo</string>
     <string name="tasks_loading">Gathering your tasks</string>
+
+    <string name="task_detail_back">Back</string>
+    <string name="task_detail_status_open">Open</string>
+    <string name="task_detail_status_done">Done</string>
+    <string name="task_detail_no_description">No notes on this one yet.</string>
+    <string name="task_detail_created">Created %1$s</string>
+    <string name="task_detail_due">Due %1$s</string>
+    <string name="task_detail_complete">Mark complete</string>
+    <string name="task_detail_reopen">Reopen</string>
+    <string name="task_detail_delete">Delete task</string>
 </resources>

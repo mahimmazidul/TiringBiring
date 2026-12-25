@@ -1,6 +1,7 @@
 package com.mahimmazidul.tiringbiring.feature.tasks.presentation.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,7 +28,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
@@ -36,7 +36,9 @@ import com.mahimmazidul.tiringbiring.core.ui.components.ParticleBurst
 import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
+import com.mahimmazidul.tiringbiring.core.ui.transition.sharedElementBounds
 import com.mahimmazidul.tiringbiring.feature.tasks.R
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.taskTitleKey
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -47,6 +49,7 @@ fun TaskRow(
     task: Task,
     onToggle: () -> Unit,
     onDelete: () -> Unit,
+    onOpen: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -58,6 +61,7 @@ fun TaskRow(
             .fillMaxWidth()
             .clip(RoundedCornerShape(Radii.md))
             .background(colors.surface)
+            .clickable(onClick = onOpen)
             .padding(horizontal = spacing.md, vertical = spacing.sm),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -85,6 +89,7 @@ fun TaskRow(
                 color = colors.ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.sharedElementBounds(taskTitleKey(task.id)),
             )
 
             TaskMeta(task = task)
@@ -132,24 +137,6 @@ private fun TaskMeta(task: Task) {
     }
 }
 
-@Composable
-private fun priorityColor(priority: Priority) = when (priority) {
-    Priority.P1 -> TiringTheme.colors.ember
-    Priority.P2 -> TiringTheme.colors.amber
-    Priority.P3 -> TiringTheme.colors.sage
-    Priority.P4 -> TiringTheme.colors.mist
-}
-
-@Composable
-private fun priorityLabel(priority: Priority): String = stringResource(
-    when (priority) {
-        Priority.P1 -> R.string.tasks_priority_p1
-        Priority.P2 -> R.string.tasks_priority_p2
-        Priority.P3 -> R.string.tasks_priority_p3
-        Priority.P4 -> R.string.tasks_priority_p4
-    },
-)
-
 private object DueFormatter {
     private val pattern = DateTimeFormatter.ofPattern("d MMM · HH:mm", Locale.getDefault())
 
@@ -157,7 +144,7 @@ private object DueFormatter {
 }
 
 private val BurstSize = 96.dp
-private val PriorityDotSize: Dp = 7.dp
+private val PriorityDotSize = 7.dp
 private const val WEIGHT_FILL = 1f
 
 @Preview(name = "Task row", showBackground = true)
@@ -175,6 +162,7 @@ private fun TaskRowPreview() {
             ),
             onToggle = {},
             onDelete = {},
+            onOpen = {},
         )
     }
 }

@@ -6,13 +6,19 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import com.mahimmazidul.tiringbiring.core.ui.theme.MotionDefaults
+import com.mahimmazidul.tiringbiring.core.ui.transition.LocalNavAnimatedVisibilityScope
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardRoute
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksRoute
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailArgs
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailRoute
 
 @Composable
 fun TiringBiringNavHost(
@@ -35,15 +41,34 @@ fun TiringBiringNavHost(
         },
     ) {
         composable(route = AppDestinations.DASHBOARD) {
-            DashboardRoute(
-                onOpenTasks = {
-                    navController.navigate(AppDestinations.TASKS) { launchSingleTop = true }
-                },
-            )
+            CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                DashboardRoute(
+                    onOpenTasks = {
+                        navController.navigate(AppDestinations.TASKS) { launchSingleTop = true }
+                    },
+                )
+            }
         }
 
         composable(route = AppDestinations.TASKS) {
-            TasksRoute()
+            CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                TasksRoute(
+                    onOpenTask = { taskId ->
+                        navController.navigate(TaskDetailArgs.route(taskId))
+                    },
+                )
+            }
+        }
+
+        composable(
+            route = TaskDetailArgs.ROUTE,
+            arguments = listOf(
+                navArgument(TaskDetailArgs.TASK_ID) { type = NavType.StringType },
+            ),
+        ) {
+            CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                TaskDetailRoute(onBack = { navController.popBackStack() })
+            }
         }
     }
 }
