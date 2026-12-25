@@ -149,7 +149,7 @@ private fun TaskList(
     val listState = rememberLazyListState()
     val haptics = LocalHapticFeedback.current
     var draggedIndex by remember { mutableStateOf<Int?>(null) }
-    var dragOffset by remember { mutableFloatStateOf(FloatZero) }
+    var dragOffset by remember { mutableFloatStateOf(FLOAT_ZERO) }
 
     LazyColumn(
         state = listState,
@@ -164,41 +164,38 @@ private fun TaskList(
                 index = index,
                 modifier = Modifier
                     .animateItem()
-                    .zIndex(if (isDragging) DraggingElevation else 0f)
+                    .zIndex(if (isDragging) DRAGGING_ELEVATION else 0f)
                     .graphicsLayer {
-                        translationY = if (isDragging) dragOffset else FloatZero
-                        val scale = if (isDragging) DraggingScale else 1f
+                        translationY = if (isDragging) dragOffset else FLOAT_ZERO
+                        val scale = if (isDragging) DRAGGING_SCALE else 1f
                         scaleX = scale
                         scaleY = scale
-                        alpha = if (isDragging) DraggingAlpha else 1f
+                        alpha = if (isDragging) DRAGGING_ALPHA else 1f
                     }
-                    .pointerInput(index, tasks.size) {
-                        detectDragGesturesAfterLongPress(
-                            onDragStart = {
-                                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                                draggedIndex = index
-                                dragOffset = FloatZero
-                            },
-                            onDrag = { change, dragAmount ->
-                                change.consume()
-                                dragOffset += dragAmount.y
-                            },
-                            onDragEnd = {
-                                val from = draggedIndex
-                                draggedIndex = null
-                                if (from != null) {
-                                    dropTarget(listState, from, dragOffset, tasks.lastIndex)?.let { target ->
-                                        onIntent(TasksIntent.Move(fromIndex = from, toIndex = target))
-                                    }
+                    .dragToReorder(
+                        index = index,
+                        itemCount = tasks.size,
+                        onDragStart = {
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            draggedIndex = index
+                            dragOffset = FLOAT_ZERO
+                        },
+                        onDrag = { delta -> dragOffset += delta },
+                        onDragEnd = {
+                            val from = draggedIndex
+                            draggedIndex = null
+                            if (from != null) {
+                                dropTarget(listState, from, dragOffset, tasks.lastIndex)?.let { target ->
+                                    onIntent(TasksIntent.Move(fromIndex = from, toIndex = target))
                                 }
-                                dragOffset = FloatZero
-                            },
-                            onDragCancel = {
-                                draggedIndex = null
-                                dragOffset = FloatZero
-                            },
-                        )
-                    },
+                            }
+                            dragOffset = FLOAT_ZERO
+                        },
+                        onDragCancel = {
+                            draggedIndex = null
+                            dragOffset = FLOAT_ZERO
+                        },
+                    ),
             ) {
                 SwipeableTaskRow(
                     task = task,
@@ -208,6 +205,25 @@ private fun TaskList(
             }
         }
     }
+}
+
+private fun Modifier.dragToReorder(
+    index: Int,
+    itemCount: Int,
+    onDragStart: () -> Unit,
+    onDrag: (Float) -> Unit,
+    onDragEnd: () -> Unit,
+    onDragCancel: () -> Unit,
+): Modifier = pointerInput(index, itemCount) {
+    detectDragGesturesAfterLongPress(
+        onDragStart = { onDragStart() },
+        onDrag = { change, dragAmount ->
+            change.consume()
+            onDrag(dragAmount.y)
+        },
+        onDragEnd = { onDragEnd() },
+        onDragCancel = { onDragCancel() },
+    )
 }
 
 private fun dropTarget(
@@ -221,7 +237,7 @@ private fun dropTarget(
         ?.size
         ?.toFloat()
         ?: return null
-    if (itemHeight <= FloatZero) return null
+    if (itemHeight <= FLOAT_ZERO) return null
 
     val shift = (dragOffset / itemHeight).roundToInt()
     val target = (fromIndex + shift).coerceIn(0, lastIndex)
@@ -321,6 +337,10 @@ private val ListBottomPadding = 96.dp
 private val LoadingRowHeight = 56.dp
 private const val LOADING_ROW_COUNT = 4
 private const val WEIGHT_FILL = 1f
+private const val FLOAT_ZERO = 0f
+private const val DRAGGING_SCALE = 1.02f
+private const val DRAGGING_ALPHA = 0.92f
+private const val DRAGGING_ELEVATION = 1f
 
 @Preview(name = "Tasks — populated", showBackground = true)
 @Composable
