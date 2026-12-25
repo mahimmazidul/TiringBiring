@@ -23,19 +23,19 @@ class PomodoroEngineTest {
 
     @Test
     fun `a focus block takes a long break only on the configured interval`() {
-        assertThat(PomodoroEngine.nextPhase(PomodoroPhase.FOCUS, completedFocusSessions = 1, config = config))
+        assertThat(PomodoroEngine.nextPhase(PomodoroPhase.FOCUS, completedFocusSessions = 1, config))
             .isEqualTo(PomodoroPhase.SHORT_BREAK)
-        assertThat(PomodoroEngine.nextPhase(PomodoroPhase.FOCUS, completedFocusSessions = 3, config = config))
+        assertThat(PomodoroEngine.nextPhase(PomodoroPhase.FOCUS, completedFocusSessions = 3, config))
             .isEqualTo(PomodoroPhase.SHORT_BREAK)
-        assertThat(PomodoroEngine.nextPhase(PomodoroPhase.FOCUS, completedFocusSessions = INTERVAL, config = config))
+        assertThat(PomodoroEngine.nextPhase(PomodoroPhase.FOCUS, completedFocusSessions = INTERVAL, config))
             .isEqualTo(PomodoroPhase.LONG_BREAK)
     }
 
     @Test
     fun `both break kinds lead back to focus`() {
-        assertThat(PomodoroEngine.nextPhase(PomodoroPhase.SHORT_BREAK, completedFocusSessions = 1, config = config))
+        assertThat(PomodoroEngine.nextPhase(PomodoroPhase.SHORT_BREAK, completedFocusSessions = 1, config))
             .isEqualTo(PomodoroPhase.FOCUS)
-        assertThat(PomodoroEngine.nextPhase(PomodoroPhase.LONG_BREAK, completedFocusSessions = INTERVAL, config = config))
+        assertThat(PomodoroEngine.nextPhase(PomodoroPhase.LONG_BREAK, completedFocusSessions = INTERVAL, config))
             .isEqualTo(PomodoroPhase.FOCUS)
     }
 
