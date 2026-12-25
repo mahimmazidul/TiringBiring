@@ -3,7 +3,10 @@ package com.mahimmazidul.tiringbiring.core.data.local
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-val MIGRATION_1_2 = object : Migration(1, 2) {
+private const val SCHEMA_V2 = 2
+private const val SCHEMA_V3 = 3
+
+val MIGRATION_1_2 = object : Migration(1, SCHEMA_V2) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL(
             "CREATE TABLE IF NOT EXISTS `timer_sessions` (" +
@@ -23,7 +26,7 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
     }
 }
 
-val MIGRATION_2_3 = object : Migration(2, 3) {
+val MIGRATION_2_3 = object : Migration(SCHEMA_V2, SCHEMA_V3) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL(
             "CREATE TABLE IF NOT EXISTS `people` (" +
