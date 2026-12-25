@@ -1,0 +1,24 @@
+package com.mahimmazidul.tiringbiring.core.domain.repository
+
+import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import java.time.Instant
+import kotlinx.coroutines.flow.Flow
+
+interface TaskRepository {
+
+    fun observeTasks(): Flow<List<Task>>
+
+    fun observeTask(taskId: String): Flow<Task?>
+
+    suspend fun findTask(taskId: String): Task?
+
+    suspend fun upsert(task: Task)
+
+    suspend fun setCompleted(taskId: String, completedAt: Instant?)
+
+    suspend fun delete(tasks: List<Task>)
+
+    suspend fun updateSortIndex(taskId: String, sortIndex: Double)
+
+    suspend fun countTasks(): Int
+}
