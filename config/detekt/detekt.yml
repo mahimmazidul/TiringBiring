@@ -33,6 +33,7 @@ style:
   MagicNumber:
     active: true
     ignoreAnnotated: ["Composable", "Preview"]
+    ignoreEnums: true
     ignorePropertyDeclaration: false
     excludes: ["**/theme/**"]
   MaxLineLength:

@@ -73,7 +73,7 @@ private fun CompactLayout(
     content: @Composable (PaddingValues) -> Unit,
 ) {
     Column(modifier = modifier.fillMaxSize()) {
-        Box(modifier = Modifier.weight(WeightFill)) {
+        Box(modifier = Modifier.weight(WEIGHT_FILL)) {
             content(PaddingValues.Zero)
         }
 
@@ -100,7 +100,7 @@ private fun WideLayout(
         SideRail(items = items, selectedIndex = selectedIndex, onSelect = onSelect, bottomInset = bottomInset)
 
         Box(
-            modifier = Modifier.weight(WeightFill),
+            modifier = Modifier.weight(WEIGHT_FILL),
             contentAlignment = Alignment.TopCenter,
         ) {
             Box(modifier = Modifier.widthIn(max = contentMaxWidth(widthClass))) {
@@ -192,4 +192,4 @@ private val ExpandedContentMaxWidth = 960.dp
 private val MediumContentMaxWidth = 720.dp
 private val CompactContentMaxWidth = 560.dp
 private const val SELECTED_ALPHA = 0.16f
-private const val WeightFill = 1f
+private const val WEIGHT_FILL = 1f

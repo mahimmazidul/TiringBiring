@@ -78,7 +78,7 @@ fun TaskRow(
 
         Spacer(modifier = Modifier.width(spacing.md))
 
-        Column(modifier = Modifier.weight(WeightFill)) {
+        Column(modifier = Modifier.weight(WEIGHT_FILL)) {
             Text(
                 text = task.title,
                 style = TiringTheme.typography.titleSmall,
@@ -158,7 +158,7 @@ private object DueFormatter {
 
 private val BurstSize = 96.dp
 private val PriorityDotSize: Dp = 7.dp
-private const val WeightFill = 1f
+private const val WEIGHT_FILL = 1f
 
 @Preview(name = "Task row", showBackground = true)
 @Composable

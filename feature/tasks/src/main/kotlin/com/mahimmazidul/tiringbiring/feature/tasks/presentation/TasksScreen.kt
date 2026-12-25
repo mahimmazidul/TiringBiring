@@ -169,7 +169,7 @@ private fun TasksLoading() {
             color = TiringTheme.colors.mist,
         )
 
-        repeat(LoadingRowCount) {
+        repeat(LOADING_ROW_COUNT) {
             ShimmerBox(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -224,7 +224,7 @@ private fun UndoBar(
                 text = stringResource(R.string.tasks_deleted_one),
                 style = TiringTheme.typography.bodyMedium,
                 color = colors.ink,
-                modifier = Modifier.weight(WeightFill),
+                modifier = Modifier.weight(WEIGHT_FILL),
             )
 
             TiringTextButton(onClick = onUndo) {
@@ -236,8 +236,8 @@ private fun UndoBar(
 
 private val ListBottomPadding = 96.dp
 private val LoadingRowHeight = 56.dp
-private const val LoadingRowCount = 4
-private const val WeightFill = 1f
+private const val LOADING_ROW_COUNT = 4
+private const val WEIGHT_FILL = 1f
 
 @Preview(name = "Tasks — populated", showBackground = true)
 @Composable
