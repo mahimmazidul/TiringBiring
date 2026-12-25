@@ -153,9 +153,7 @@ private fun TaskList(
     onOpenTask: (String) -> Unit,
 ) {
     val listState = rememberLazyListState()
-    val haptics = LocalHapticFeedback.current
-    var draggedIndex by remember { mutableStateOf<Int?>(null) }
-    var dragOffset by remember { mutableFloatStateOf(FLOAT_ZERO) }
+    val drag = rememberTaskDrag()
 
     LazyColumn(
         state = listState,
@@ -164,55 +162,93 @@ private fun TaskList(
         contentPadding = PaddingValues(bottom = ListBottomPadding),
     ) {
         itemsIndexed(items = tasks, key = { _, task -> task.id }) { index, task ->
-            val isDragging = draggedIndex == index
-
-            StaggeredEntrance(
+            TaskListItem(
                 index = index,
-                modifier = Modifier
-                    .animateItem()
-                    .zIndex(if (isDragging) DRAGGING_ELEVATION else 0f)
-                    .graphicsLayer {
-                        translationY = if (isDragging) dragOffset else FLOAT_ZERO
-                        val scale = if (isDragging) DRAGGING_SCALE else 1f
-                        scaleX = scale
-                        scaleY = scale
-                        alpha = if (isDragging) DRAGGING_ALPHA else 1f
-                    }
-                    .dragToReorder(
-                        index = index,
-                        itemCount = tasks.size,
-                        onDragStart = {
-                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                            draggedIndex = index
-                            dragOffset = FLOAT_ZERO
-                        },
-                        onDrag = { delta -> dragOffset += delta },
-                        onDragEnd = {
-                            val from = draggedIndex
-                            draggedIndex = null
-                            if (from != null) {
-                                dropTarget(listState, from, dragOffset, tasks.lastIndex)?.let { target ->
-                                    onIntent(TasksIntent.Move(fromIndex = from, toIndex = target))
-                                }
-                            }
-                            dragOffset = FLOAT_ZERO
-                        },
-                        onDragCancel = {
-                            draggedIndex = null
-                            dragOffset = FLOAT_ZERO
-                        },
-                    ),
-            ) {
-                SwipeableTaskRow(
-                    task = task,
-                    onComplete = { onIntent(TasksIntent.ToggleCompletion(task.id)) },
-                    onDelete = { onIntent(TasksIntent.Delete(task.id)) },
-                    onOpen = { onOpenTask(task.id) },
-                )
-            }
+                task = task,
+                tasks = tasks,
+                listState = listState,
+                drag = drag,
+                onIntent = onIntent,
+                onOpenTask = onOpenTask,
+            )
         }
     }
 }
+
+@Composable
+private fun TaskListItem(
+    index: Int,
+    task: Task,
+    tasks: List<Task>,
+    listState: LazyListState,
+    drag: TaskDrag,
+    onIntent: (TasksIntent) -> Unit,
+    onOpenTask: (String) -> Unit,
+) {
+    val haptics = LocalHapticFeedback.current
+    val isDragging = drag.index == index
+
+    StaggeredEntrance(
+        index = index,
+        modifier = Modifier
+            .animateItem()
+            .zIndex(if (isDragging) DRAGGING_ELEVATION else FLOAT_ZERO)
+            .graphicsLayer {
+                translationY = if (isDragging) drag.offset else FLOAT_ZERO
+                val scale = if (isDragging) DRAGGING_SCALE else 1f
+                scaleX = scale
+                scaleY = scale
+                alpha = if (isDragging) DRAGGING_ALPHA else 1f
+            }
+            .dragToReorder(
+                index = index,
+                itemCount = tasks.size,
+                onDragStart = {
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    drag.start(index)
+                },
+                onDrag = drag::addOffset,
+                onDragEnd = {
+                    val from = drag.index
+                    val target = from?.let { index -> dropTarget(listState, index, drag.offset, tasks.lastIndex) }
+                    drag.clear()
+                    if (from != null && target != null) {
+                        onIntent(TasksIntent.Move(fromIndex = from, toIndex = target))
+                    }
+                },
+                onDragCancel = drag::clear,
+            ),
+    ) {
+        SwipeableTaskRow(
+            task = task,
+            onComplete = { onIntent(TasksIntent.ToggleCompletion(task.id)) },
+            onDelete = { onIntent(TasksIntent.Delete(task.id)) },
+            onOpen = { onOpenTask(task.id) },
+        )
+    }
+}
+
+private class TaskDrag {
+    var index by mutableStateOf<Int?>(null)
+    var offset by mutableFloatStateOf(FLOAT_ZERO)
+
+    fun start(at: Int) {
+        index = at
+        offset = FLOAT_ZERO
+    }
+
+    fun addOffset(delta: Float) {
+        offset += delta
+    }
+
+    fun clear() {
+        index = null
+        offset = FLOAT_ZERO
+    }
+}
+
+@Composable
+private fun rememberTaskDrag(): TaskDrag = remember { TaskDrag() }
 
 private fun Modifier.dragToReorder(
     index: Int,
