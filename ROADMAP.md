@@ -6,7 +6,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 
 ### Step 1 — Project scaffold
 - [x] Repo hygiene: LICENSE (GPL-3.0), .gitignore, README, CHANGELOG
-- [x] Gradle version catalog `libs.versions.toml` (AGP 9.5.3, Gradle 9.6.0, Kotlin 2.5.0, KSP 2.3.16, compileSdk 37)
+- [x] Gradle version catalog `libs.versions.toml` (AGP 9.5.3, Gradle 9.6.0, Kotlin 2.4.21, KSP 2.3.16, compileSdk 37)
 - [x] `settings.gradle.kts` with the 10 modules
 - [x] Convention plugins in `build-logic` (android.library, library.compose, hilt, application, jvm) — module build files are now 5-20 lines each
 - [x] `:core:domain` pure-Kotlin module (ClockProvider, DayPhaseResolver, settings models + tests)
@@ -23,7 +23,8 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] `pressScale` modifier, `TiringButton`, `TiringTextButton`, custom `AnimatedCheckbox`
 - [x] `GlassCard`, `ShimmerBox`, `ParticleBurst`
 - [x] `SmoothBottomBar` with sliding indicator
-- [ ] `AnimatedEmptyState` shell (Lottie slot)
+- [x] `AnimatedEmptyState` with breathing-ring illustration (Lottie slot still open)
+- [x] Responsive layer: `rememberWindowWidthClass()`, `AdaptiveScaffold` with bottom bar on compact and navigation rail on medium/expanded widths
 - [ ] Lottie JSON assets (completion burst, quote reveal, empty states, timer pulse)
 - [ ] Swipe-to-complete / swipe-to-delete gesture containers
 - [ ] Drag-to-reorder container with spring physics
@@ -41,15 +42,17 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [ ] Quick-add speed-dial FAB
 
 ### Step 4 — Tasks module
-- [ ] Room entities, DAOs, migrations
-- [ ] Repository + use cases (create, complete, reorder, recur)
-- [ ] Task list, detail, editor
-- [ ] Drag-reorder with spring physics
-- [ ] Swipe complete / delete with undo
-- [ ] Missed tab
-- [ ] Filters and projects
+- [x] Room entity, DAO, mappers and repository (`tasks` table, v1, 4 indices)
+- [x] Domain use cases: observe open tasks, observe summary, create, toggle completion, delete, restore
+- [~] Task list and editor — list, priority picker, create sheet and empty state shipped; detail screen pending
+- [x] Delete with undo bar (batch list already flows through `DeleteTasksUseCase` / `RestoreTasksUseCase`)
+- [ ] Swipe complete / delete gesture containers
+- [ ] Drag-reorder with spring physics (`sort_index` column already in place)
+- [ ] Missed tab and missed-task worker
+- [ ] Filters, projects, tags
 - [ ] Streaks
 - [ ] Shared element list -> detail
+- [ ] Task detail route and `SharedTransitionLayout` flight
 
 ## Sprint 3 — Timers & quotes
 
@@ -128,3 +131,23 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [ ] Wear OS timer companion
 - [ ] Encrypted JSON export with passphrase
 - [ ] Photo attachments on people and interactions
+
+## Session Log
+
+```
+## Session Summary
+Done:          build-logic convention plugins verified green on CI; full :core:ui
+               component library (pressScale, buttons, AnimatedCheckbox, GlassCard,
+               ShimmerBox, ParticleBurst, StaggeredEntrance, SmoothBottomBar,
+               AnimatedEmptyState); tasks slice end to end — domain model, repository
+               contract, six use cases, Room entity/DAO/mappers/repository on a v1
+               database, MVI task list with editor sheet, undo bar and completion
+               burst; adaptive layer (window size classes, AdaptiveScaffold with
+               navigation rail); :app shell with Tasks as a second destination;
+               README design previews and module-graph diagram.
+Updated MDs:   ROADMAP.md, ARCHITECTURE.md, CHANGELOG.md, README.md
+Commits pushed: 43 on dev (last: docs(roadmap) session log)
+Next session starts at: ROADMAP.md -> Step 3 (dashboard donut + speed-dial FAB),
+               then Step 4 remainder: swipe containers, drag-reorder, task detail
+               with SharedTransitionLayout.
+```

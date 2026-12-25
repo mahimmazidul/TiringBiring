@@ -24,6 +24,25 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - `:app`: `TiringBiringApplication`, edge-to-edge `MainActivity`, animated
   `NavHost`, animated adaptive launcher icon.
 - CI workflow: detekt, lint, unit tests, debug APK, instrumented tests on PRs.
+- `:core:domain` tasks slice: `Task`, `Priority`, `TaskSummary`,
+  `TaskRepository` contract and six use cases (observe open, observe summary,
+  create, toggle completion, delete, restore).
+- `:core:data` tasks slice: `TaskEntity`, `TaskDao` (Flow observes, `@Upsert`,
+  batch delete, sort-index updates), mappers, `TaskRepositoryImpl`; the database
+  is now v1 with `tasks` + `app_meta`.
+- `:core:ui`: `AnimatedEmptyState` with a breathing-ring illustration, and an
+  adaptive layer — `rememberWindowWidthClass()` plus `AdaptiveScaffold` that
+  swaps the bottom bar for a navigation rail and caps content width on tablets.
+- `:feature:tasks`: MVI task list (route/screen split) with priority-ordered
+  rows, custom animated checkbox, particle burst on completion, delete with an
+  animated undo bar, bottom-sheet editor with a priority picker, shimmer
+  loading, and animated empty state.
+- `:app`: responsive shell (`AppScaffold`) hosting the `NavHost`, with Tasks as
+  a second top-level destination and sliding indicator that tracks the stack.
+- `docs/images`: SVG design previews and a module-graph diagram referenced from
+  the README; generated from the shipped design tokens, not device screenshots.
+- First unit tests for the tasks slice (`CreateTaskUseCaseTest`, JUnit 5 + MockK
+  + Truth).
 
 ### Changed
 - Build configuration extracted into `build-logic` convention plugins

@@ -83,10 +83,15 @@ Database name `tiringbiring.db`. Exported schema committed to `/schemas/`.
 | streak_count | INTEGER NOT NULL | default 0 |
 | streak_last_date | TEXT | ISO-8601 local date |
 | completed_at | INTEGER | null = open |
-| sort_order | INTEGER NOT NULL | manual ordering, fractional index |
+| is_completed | INTEGER NOT NULL | denormalised flag so `WHERE is_completed = 0` is index-only |
+| sort_index | REAL NOT NULL | fractional index for spring drag-reorder |
 | created_at / updated_at | INTEGER NOT NULL | |
 
-Indices: `due_at`, `completed_at`, `project_id`, `parent_task_id`.
+Indices: `due_at`, `is_completed`, `project_id`, `parent_task_id`.
+
+Shipped in v1: every column above. Deferred to their own steps and added by
+explicit migration (never destructive): `recurrence_rule`, `streak_last_date`,
+`focus_session_id`, and the `projects` / `tags` / `task_tags` tables.
 `tags` via `task_tags` join (task_id, tag_id). `focus_session_id` nullable FK.
 
 ### projects, tags, task_tags
@@ -170,6 +175,15 @@ Each feature exposes a `*Navigation.kt` file with only its destination builders
 and `navigateTo*` extension functions — features never reference each other's
 screens directly.
 
+### Adaptive layout
+
+`rememberWindowWidthClass()` in `:core:ui` maps `LocalConfiguration.screenWidthDp`
+onto `COMPACT` (<600dp), `MEDIUM` (600-839dp) and `EXPANDED` (>=840dp).
+`AdaptiveScaffold` renders `SmoothBottomBar` on compact widths and a navigation
+rail plus a width-capped content column on medium and expanded widths, so phone
+and tablet share one destination list and one `NavHost`. Features stay
+layout-agnostic: they fill the space they are given.
+
 ## 8. Toolchain (verified green on CI, 2026-12-25)
 
 | Item | Pinned | Why |
@@ -200,6 +214,10 @@ screens directly.
    modules whose tests arrive in later steps need it disabled at the root.
 
 ## 9. Decisions log
+
+- **Fractional `sort_index` (REAL) over integer reindexing.** A drag between two
+  neighbours writes one row instead of rewriting the whole list; the index is
+  only renormalised when the gap between neighbours falls under epsilon.
 
 | # | Decision | Rationale |
 |---|---|---|
