@@ -1,0 +1,77 @@
+package com.mahimmazidul.tiringbiring.navigation
+
+import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.NavHostController
+import androidx.navigation.NavType
+import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
+import com.mahimmazidul.tiringbiring.core.ui.transition.LocalNavAnimatedVisibilityScope
+import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardRoute
+import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleRoute
+import com.mahimmazidul.tiringbiring.feature.quotes.presentation.QuotesRoute
+import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersRoute
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksRoute
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailArgs
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailRoute
+import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersRoute
+
+internal fun NavGraphBuilder.primaryDestinations(navController: NavHostController) {
+    composable(AppDestinations.DASHBOARD) {
+        AnimatedDestination(scope = this) {
+            DashboardRoute(
+                onOpenTasks = {
+                    navController.navigate(AppDestinations.TASKS) { launchSingleTop = true }
+                },
+            )
+        }
+    }
+
+    composable(AppDestinations.TASKS) {
+        AnimatedDestination(scope = this) {
+            TasksRoute(
+                onOpenTask = { taskId -> navController.navigate(TaskDetailArgs.route(taskId)) },
+            )
+        }
+    }
+
+    composable(AppDestinations.TIMERS) {
+        AnimatedDestination(scope = this) { TimersRoute() }
+    }
+
+    composable(AppDestinations.PEOPLE) {
+        AnimatedDestination(scope = this) { PeopleRoute() }
+    }
+
+    composable(AppDestinations.QUOTES) {
+        AnimatedDestination(scope = this) { QuotesRoute() }
+    }
+
+    composable(AppDestinations.REMINDERS) {
+        AnimatedDestination(scope = this) { RemindersRoute() }
+    }
+}
+
+internal fun NavGraphBuilder.taskDetailDestination(navController: NavHostController) {
+    composable(
+        route = TaskDetailArgs.ROUTE,
+        arguments = listOf(navArgument(TaskDetailArgs.TASK_ID) { type = NavType.StringType }),
+    ) {
+        AnimatedDestination(scope = this) {
+            TaskDetailRoute(onBack = { navController.popBackStack() })
+        }
+    }
+}
+
+@Composable
+private fun AnimatedDestination(
+    scope: AnimatedVisibilityScope,
+    content: @Composable () -> Unit,
+) {
+    CompositionLocalProvider(
+        LocalNavAnimatedVisibilityScope provides scope,
+        content = content,
+    )
+}
