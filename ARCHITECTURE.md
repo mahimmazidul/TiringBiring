@@ -170,7 +170,36 @@ Each feature exposes a `*Navigation.kt` file with only its destination builders
 and `navigateTo*` extension functions — features never reference each other's
 screens directly.
 
-## 8. Decisions log
+## 8. Toolchain (verified green on CI, 2026-12-25)
+
+| Item | Pinned | Why |
+|---|---|---|
+| Gradle | 9.6.0 | AGP 9.5's documented default and tested pair |
+| AGP | 9.5.3 | Latest stable; max supported API level is 37 |
+| Kotlin (KGP) | 2.4.21 | Hilt 2.61's shaded metadata reader rejects Kotlin 2.5 metadata (max supported 2.4.0) |
+| KSP | 2.3.16 | Decoupled versioning, requires KGP >= 2.2.10 |
+| compileSdk | 37.2 | Current AndroidX AAR metadata (Coil 3.7, Compose 1.13) requires 37.1+ |
+| targetSdk | 37 | Latest stable runtime behaviour |
+| minSdk | 26 | java.time available without desugaring |
+| Compose BOM | 2026.12.00 | Latest stable train |
+| JDK target | 17 | Set on both compileJava and compileKotlin to avoid JVM target validation failure |
+
+### AGP 9 facts that bite
+
+1. **Built-in Kotlin.** AGP 9 compiles Kotlin itself. Applying
+   `org.jetbrains.kotlin.android` fails the build outright. Remove it from every
+   module and from the version catalog. `kotlin { compilerOptions { } }` still
+   works because AGP registers the extension.
+2. **Minor SDK levels.** `compileSdk = 37` alone means 37.0. Current AndroidX
+   AARs demand 37.1+, so use the block form:
+   `compileSdk { version = release(37) { minorApiLevel = 2 } }`.
+3. **KGP alignment.** Declaring any Kotlin Gradle plugin
+   (`plugin.compose`, `plugin.jvm`, `plugin.serialization`) at 2.4.21 in the
+   root `plugins` block aligns AGP's built-in KGP to that version.
+4. **Gradle 9 test discovery.** `failOnNoDiscoveredTests` defaults to true;
+   modules whose tests arrive in later steps need it disabled at the root.
+
+## 9. Decisions log
 
 | # | Decision | Rationale |
 |---|---|---|
@@ -180,3 +209,6 @@ screens directly.
 | 4 | Bundled quotes into Room | Makes search/favourites SQL, not JSON scans |
 | 5 | ClockProvider injected | Deterministic time in tests |
 | 6 | Feature-local use cases stay in feature | Only cross-feature contracts go in `:core:domain` |
+| 7 | java.time, not kotlinx-datetime | API 26 ships it; no desugaring, no extra dependency surface |
+| 8 | Fonts bundled as variable TTFs | Downloadable Google Fonts need Play Services, which F-Droid rules forbid |
+| 9 | Design tokens suppressed from detekt MagicNumber via path excludes | Hex literals in the palette are the tokens; the rule stays active everywhere else |

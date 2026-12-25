@@ -25,6 +25,13 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `NavHost`, animated adaptive launcher icon.
 - CI workflow: detekt, lint, unit tests, debug APK, instrumented tests on PRs.
 
+### Fixed
+- Build now passes on CI end to end: AGP 9 built-in Kotlin migration, minor
+  SDK level 37.2, Kotlin pinned to 2.4.21 for Hilt metadata compatibility,
+  JVM target alignment in `:core:domain`, `javax.inject` on the domain
+  classpath, detekt config scoped out of the token layer, API 27 attribute
+  removed from the launch theme.
+
 ### Notes
 - Architecture decisions for the module graph, Room v1 schema, and MVI contract
   are locked in ARCHITECTURE.md ahead of the first code commit.

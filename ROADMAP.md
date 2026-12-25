@@ -8,14 +8,14 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] Repo hygiene: LICENSE (GPL-3.0), .gitignore, README, CHANGELOG
 - [x] Gradle version catalog `libs.versions.toml` (AGP 9.5.3, Gradle 9.6.0, Kotlin 2.5.0, KSP 2.3.16, compileSdk 37)
 - [x] `settings.gradle.kts` with the 10 modules
-- [ ] Convention plugins in `build-logic` — deferred until the first green CI run; build files are explicit for now
+- [ ] Convention plugins in `build-logic` — now unblocked (CI is green); next infra task, will absorb the repeated compileSdk/namespace/dependency blocks
 - [x] `:core:domain` pure-Kotlin module (ClockProvider, DayPhaseResolver, settings models + tests)
 - [x] `:core:data` module with Room + DataStore + Hilt bindings (app_meta table, settings repository)
 - [x] `:core:ui` theme system: color, typography, shape, spacing, motion tokens
 - [x] `:app` Application class, MainActivity, NavHost, animated transitions
 - [x] Hilt wiring end to end
 - [x] CI: lint / detekt / unit test / assembleDebug on every push
-- [ ] First compile verification on a machine with the Android SDK — sandbox used for scaffolding has no SDK
+- [x] Compile verification: CI green on dev (detekt, lint, unit tests, assembleDebug, APK artifact)
 
 ### Step 2 — Core UI library
 - [ ] Design tokens: elevation, spacing, radii, motion durations
