@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="560" viewBox="0 0 880 560" fill="none" role="img" aria-label="TiringBiring module dependency graph">
+  <rect width="880" height="560" rx="20" fill="#0B1120"/>
+
+  <text x="32" y="48" fill="#F4EFE6" font-family="Inter, system-ui, sans-serif" font-size="15" font-weight="600">Module graph — dependencies point downward</text>
+
+  <rect x="330" y="72" width="220" height="52" rx="14" fill="#1B2740" stroke="#F2B544"/>
+  <text x="440" y="104" fill="#F2B544" font-family="ui-monospace, SFMono-Regular, monospace" font-size="14" text-anchor="middle">:app</text>
+
+  <line x1="440" y1="124" x2="440" y2="150" stroke="#2A3A57" stroke-width="1.5"/>
+  <line x1="96" y1="150" x2="784" y2="150" stroke="#2A3A57" stroke-width="1.5"/>
+
+  <rect x="32" y="176" width="128" height="48" rx="12" fill="#141E33" stroke="#2A3A57"/>
+  <text x="96" y="205" fill="#F4EFE6" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" text-anchor="middle">:feature:</text>
+  <text x="96" y="218" fill="#9AA8BF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" text-anchor="middle">dashboard</text>
+  <line x1="96" y1="150" x2="96" y2="176" stroke="#2A3A57" stroke-width="1.5"/>
+
+  <rect x="176" y="176" width="112" height="48" rx="12" fill="#141E33" stroke="#2A3A57"/>
+  <text x="232" y="205" fill="#F4EFE6" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" text-anchor="middle">:feature:</text>
+  <text x="232" y="218" fill="#9AA8BF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" text-anchor="middle">tasks</text>
+  <line x1="232" y1="150" x2="232" y2="176" stroke="#2A3A57" stroke-width="1.5"/>
+
+  <rect x="304" y="176" width="112" height="48" rx="12" fill="#141E33" stroke="#2A3A57"/>
+  <text x="360" y="205" fill="#F4EFE6" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" text-anchor="middle">:feature:</text>
+  <text x="360" y="218" fill="#9AA8BF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" text-anchor="middle">timers</text>
+  <line x1="360" y1="150" x2="360" y2="176" stroke="#2A3A57" stroke-width="1.5"/>
+
+  <rect x="432" y="176" width="112" height="48" rx="12" fill="#141E33" stroke="#2A3A57"/>
+  <text x="488" y="205" fill="#F4EFE6" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" text-anchor="middle">:feature:</text>
+  <text x="488" y="218" fill="#9AA8BF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" text-anchor="middle">people</text>
+  <line x1="488" y1="150" x2="488" y2="176" stroke="#2A3A57" stroke-width="1.5"/>
+
+  <rect x="560" y="176" width="112" height="48" rx="12" fill="#141E33" stroke="#2A3A57"/>
+  <text x="616" y="205" fill="#F4EFE6" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" text-anchor="middle">:feature:</text>
+  <text x="616" y="218" fill="#9AA8BF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" text-anchor="middle">quotes</text>
+  <line x1="616" y1="150" x2="616" y2="176" stroke="#2A3A57" stroke-width="1.5"/>
+
+  <rect x="688" y="176" width="112" height="48" rx="12" fill="#141E33" stroke="#2A3A57"/>
+  <text x="744" y="205" fill="#F4EFE6" font-family="ui-monospace, SFMono-Regular, monospace" font-size="11" text-anchor="middle">:feature:</text>
+  <text x="744" y="218" fill="#9AA8BF" font-family="ui-monospace, SFMono-Regular, monospace" font-size="10" text-anchor="middle">reminders</text>
+  <line x1="744" y1="150" x2="744" y2="176" stroke="#2A3A57" stroke-width="1.5"/>
+
+  <rect x="188" y="288" width="200" height="52" rx="14" fill="#1B2740" stroke="#2A3A57"/>
+  <text x="288" y="312" fill="#F4EFE6" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" text-anchor="middle">:core:ui</text>
+  <text x="288" y="328" fill="#9AA8BF" font-family="Inter, system-ui, sans-serif" font-size="10" text-anchor="middle">tokens · components · adaptive</text>
+
+  <rect x="452" y="288" width="200" height="52" rx="14" fill="#1B2740" stroke="#2A3A57"/>
+  <text x="552" y="312" fill="#F4EFE6" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" text-anchor="middle">:core:data</text>
+  <text x="552" y="328" fill="#9AA8BF" font-family="Inter, system-ui, sans-serif" font-size="10" text-anchor="middle">room · datastore · hilt</text>
+
+  <line x1="288" y1="240" x2="288" y2="288" stroke="#2A3A57" stroke-width="1.5"/>
+  <line x1="552" y1="240" x2="552" y2="288" stroke="#2A3A57" stroke-width="1.5"/>
+
+  <rect x="320" y="400" width="240" height="52" rx="14" fill="#243352" stroke="#F2B544"/>
+  <text x="440" y="424" fill="#F4EFE6" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13" text-anchor="middle">:core:domain</text>
+  <text x="440" y="440" fill="#9AA8BF" font-family="Inter, system-ui, sans-serif" font-size="10" text-anchor="middle">models · repositories · use cases</text>
+
+  <line x1="288" y1="340" x2="288" y2="426" stroke="#2A3A57" stroke-width="1.5"/>
+  <line x1="288" y1="426" x2="320" y2="426" stroke="#2A3A57" stroke-width="1.5"/>
+  <line x1="552" y1="340" x2="552" y2="426" stroke="#2A3A57" stroke-width="1.5"/>
+  <line x1="552" y1="426" x2="560" y2="426" stroke="#2A3A57" stroke-width="1.5"/>
+
+  <text x="32" y="508" fill="#9AA8BF" font-family="Inter, system-ui, sans-serif" font-size="11">No feature module depends on another. Cross-feature contracts live in :core:domain.</text>
+  <text x="32" y="530" fill="#9AA8BF" font-family="Inter, system-ui, sans-serif" font-size="11">Everything is local-first: no Firebase, no Play Services, F-Droid compatible.</text>
+</svg>
