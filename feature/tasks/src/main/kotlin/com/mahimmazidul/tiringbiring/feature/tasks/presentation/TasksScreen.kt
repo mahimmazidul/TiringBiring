@@ -152,24 +152,26 @@ private fun TaskList(
     onIntent: (TasksIntent) -> Unit,
     onOpenTask: (String) -> Unit,
 ) {
-    val listState = rememberLazyListState()
-    val drag = rememberTaskDrag()
+    val handle = TaskListHandle(
+        tasks = tasks,
+        listState = rememberLazyListState(),
+        drag = rememberTaskDrag(),
+        onIntent = onIntent,
+        onOpenTask = onOpenTask,
+    )
 
     LazyColumn(
-        state = listState,
+        state = handle.listState,
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm),
         contentPadding = PaddingValues(bottom = ListBottomPadding),
     ) {
-        itemsIndexed(items = tasks, key = { _, task -> task.id }) { index, task ->
+        itemsIndexed(items = handle.tasks, key = { _, task -> task.id }) { index, task ->
             TaskListItem(
+                handle = handle,
                 index = index,
                 task = task,
-                tasks = tasks,
-                listState = listState,
-                drag = drag,
-                onIntent = onIntent,
-                onOpenTask = onOpenTask,
+                modifier = Modifier.animateItem(),
             )
         }
     }
@@ -177,24 +179,20 @@ private fun TaskList(
 
 @Composable
 private fun TaskListItem(
+    handle: TaskListHandle,
     index: Int,
     task: Task,
-    tasks: List<Task>,
-    listState: LazyListState,
-    drag: TaskDrag,
-    onIntent: (TasksIntent) -> Unit,
-    onOpenTask: (String) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val haptics = LocalHapticFeedback.current
-    val isDragging = drag.index == index
+    val isDragging = handle.drag.index == index
 
     StaggeredEntrance(
         index = index,
-        modifier = Modifier
-            .animateItem()
+        modifier = modifier
             .zIndex(if (isDragging) DRAGGING_ELEVATION else FLOAT_ZERO)
             .graphicsLayer {
-                translationY = if (isDragging) drag.offset else FLOAT_ZERO
+                translationY = if (isDragging) handle.drag.offset else FLOAT_ZERO
                 val scale = if (isDragging) DRAGGING_SCALE else 1f
                 scaleX = scale
                 scaleY = scale
@@ -202,29 +200,38 @@ private fun TaskListItem(
             }
             .dragToReorder(
                 index = index,
-                itemCount = tasks.size,
+                itemCount = handle.tasks.size,
                 onDragStart = {
                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                    drag.start(index)
+                    handle.drag.start(index)
                 },
-                onDrag = drag::addOffset,
-                onDragEnd = {
-                    val from = drag.index
-                    val target = from?.let { index -> dropTarget(listState, index, drag.offset, tasks.lastIndex) }
-                    drag.clear()
-                    if (from != null && target != null) {
-                        onIntent(TasksIntent.Move(fromIndex = from, toIndex = target))
-                    }
-                },
-                onDragCancel = drag::clear,
+                onDrag = handle.drag::addOffset,
+                onDragEnd = { handle.finishDrag(index) },
+                onDragCancel = handle.drag::clear,
             ),
     ) {
         SwipeableTaskRow(
             task = task,
-            onComplete = { onIntent(TasksIntent.ToggleCompletion(task.id)) },
-            onDelete = { onIntent(TasksIntent.Delete(task.id)) },
-            onOpen = { onOpenTask(task.id) },
+            onComplete = { handle.onIntent(TasksIntent.ToggleCompletion(task.id)) },
+            onDelete = { handle.onIntent(TasksIntent.Delete(task.id)) },
+            onOpen = { handle.onOpenTask(task.id) },
         )
+    }
+}
+
+private class TaskListHandle(
+    val tasks: List<Task>,
+    val listState: LazyListState,
+    val drag: TaskDrag,
+    val onIntent: (TasksIntent) -> Unit,
+    val onOpenTask: (String) -> Unit,
+) {
+    fun finishDrag(index: Int) {
+        val target = dropTarget(listState, index, drag.offset, tasks.lastIndex)
+        drag.clear()
+        if (target != null) {
+            onIntent(TasksIntent.Move(fromIndex = index, toIndex = target))
+        }
     }
 }
 
