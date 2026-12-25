@@ -27,7 +27,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -37,11 +36,6 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringSprings
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
-
-data class BottomBarItem(
-    val label: String,
-    val icon: ImageVector,
-)
 
 @Composable
 fun SmoothBottomBar(
@@ -87,40 +81,55 @@ fun SmoothBottomBar(
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
                 items.forEachIndexed { index, item ->
-                    val selected = index == selectedIndex
-                    val interactionSource = remember { MutableInteractionSource() }
-
-                    Column(
-                        modifier = Modifier
-                            .weight(ONE_WEIGHT)
-                            .heightIn(min = spacing.minTouchTarget)
-                            .selectable(
-                                selected = selected,
-                                role = Role.Tab,
-                                interactionSource = interactionSource,
-                                indication = null,
-                                onClick = { onSelect(index) },
-                            )
-                            .pressScale(interactionSource)
-                            .semantics { contentDescription = item.label },
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center,
-                    ) {
-                        Icon(
-                            imageVector = item.icon,
-                            contentDescription = null,
-                            tint = if (selected) colors.amber else colors.mist,
-                        )
-
-                        Text(
-                            text = item.label,
-                            style = TiringTheme.typography.labelSmall,
-                            color = if (selected) colors.amber else colors.mist,
-                        )
-                    }
+                    BottomBarTab(
+                        item = item,
+                        selected = index == selectedIndex,
+                        onClick = { onSelect(index) },
+                    )
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun BottomBarTab(
+    item: BottomBarItem,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    val colors = TiringTheme.colors
+    val spacing = TiringTheme.spacing
+    val interactionSource = remember { MutableInteractionSource() }
+    val contentColor = if (selected) colors.amber else colors.mist
+
+    Column(
+        modifier = Modifier
+            .weight(ONE_WEIGHT)
+            .heightIn(min = spacing.minTouchTarget)
+            .selectable(
+                selected = selected,
+                role = Role.Tab,
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick,
+            )
+            .pressScale(interactionSource)
+            .semantics { contentDescription = item.label },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center,
+    ) {
+        Icon(
+            imageVector = item.icon,
+            contentDescription = null,
+            tint = contentColor,
+        )
+
+        Text(
+            text = item.label,
+            style = TiringTheme.typography.labelSmall,
+            color = contentColor,
+        )
     }
 }
 

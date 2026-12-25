@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,7 +38,7 @@ fun GlassCard(
             .background(colors.glassTint)
             .background(
                 Brush.verticalGradient(
-                    colors = listOf(SheenTop, Color.Transparent),
+                    colors = listOf(Color(SHEEN_TOP_ARGB), Color.Transparent),
                 ),
             )
             .border(width = BorderWidth, color = colors.outline.copy(alpha = BORDER_ALPHA), shape = shape),
@@ -47,7 +48,7 @@ fun GlassCard(
 }
 
 private val BorderWidth = 1.dp
-private val SheenTop = Color(0x14FFFFFF)
+private const val SHEEN_TOP_ARGB = 0x14FFFFFF
 private const val BORDER_ALPHA = 0.4f
 
 @Preview(name = "Glass card", showBackground = true)
@@ -55,7 +56,7 @@ private const val BORDER_ALPHA = 0.4f
 private fun GlassCardPreview() {
     TiringBiringTheme {
         GlassCard {
-            androidx.compose.material3.Text(text = "Frosted surface")
+            Text(text = "Frosted surface")
         }
     }
 }
