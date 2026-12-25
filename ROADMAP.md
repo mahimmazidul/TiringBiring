@@ -69,11 +69,12 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 ## Sprint 3 — Timers & quotes
 
 ### Step 5 — Timers
-- [ ] Pomodoro state machine + tests
-- [ ] Flow timer with break budget
+- [x] Pomodoro state machine + tests
+- [x] Flow timer with break budget (5 focus minutes earn 1 break minute, 15 minute ceiling)
 - [ ] Custom profiles
-- [ ] Session history
-- [ ] Timer notification with actions
+- [x] Session history (recorded per phase, completed vs skipped)
+- [x] Timer notifications on phase finish (channel, runtime permission prompt)
+- [ ] Timer notification actions (pause / skip from the shade)
 - [ ] Survives process death (persist running session)
 
 ### Step 6 — Quotes engine

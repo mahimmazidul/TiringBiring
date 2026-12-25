@@ -7,6 +7,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Timers slice: pure `PomodoroEngine` with unit tests, a MVI `TimersViewModel` driving a
+  250 ms tick, and `TimerSession` history recorded for both finished and skipped phases.
+- Flow mode with a break budget: `FlowEngine` accrues one break minute per five focused
+  minutes, caps the budget at fifteen minutes, and clamps `spendBreak` to what is earned.
+- Timer notifications: `TimerNotifier` domain contract, `TimerNotifierImpl` posting on a
+  dedicated `TIMERS` channel, `NotificationChannels.ensure` at startup, and a
+  `NotificationPermissionEffect` requesting `POST_NOTIFICATIONS` on Android 13+.
+- People, quotes and reminders destination stubs on `PageIntro`, so all six Kindred
+  destinations open from the bottom bar.
 - Repository documentation set: AGENTS.md, BUILD.md, ARCHITECTURE.md,
   ROADMAP.md, QA.md, SETUP.md, README.md.
 - GPL-3.0 license text and a `LICENSES/` folder for dependency notices.
@@ -101,6 +110,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   removed from the launch theme.
 
 ### Notes
+- Flow mode is a separate `TimerMode`, not a Pomodoro variant: it never auto-advances, the
+  user spends the earned break explicitly with `TakeBreak`.
 - Architecture decisions for the module graph, Room v1 schema, and MVI contract
   are locked in ARCHITECTURE.md ahead of the first code commit.
 - Convention plugins in `build-logic` are deliberately deferred until the first
