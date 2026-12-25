@@ -3,14 +3,24 @@ package com.mahimmazidul.tiringbiring.core.data.local
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import com.mahimmazidul.tiringbiring.core.data.local.dao.AppMetaDao
+import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonDao
+import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonMomentDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.TaskDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.TimerSessionDao
 import com.mahimmazidul.tiringbiring.core.data.local.entity.AppMetaEntity
+import com.mahimmazidul.tiringbiring.core.data.local.entity.PersonEntity
+import com.mahimmazidul.tiringbiring.core.data.local.entity.PersonMomentEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TimerSessionEntity
 
 @Database(
-    entities = [AppMetaEntity::class, TaskEntity::class, TimerSessionEntity::class],
+    entities = [
+        AppMetaEntity::class,
+        TaskEntity::class,
+        TimerSessionEntity::class,
+        PersonEntity::class,
+        PersonMomentEntity::class,
+    ],
     version = TiringBiringDatabase.VERSION,
     exportSchema = true,
 )
@@ -22,8 +32,12 @@ abstract class TiringBiringDatabase : RoomDatabase() {
 
     abstract fun timerSessionDao(): TimerSessionDao
 
+    abstract fun personDao(): PersonDao
+
+    abstract fun personMomentDao(): PersonMomentDao
+
     companion object {
         const val NAME = "tiringbiring.db"
-        const val VERSION = 2
+        const val VERSION = 3
     }
 }

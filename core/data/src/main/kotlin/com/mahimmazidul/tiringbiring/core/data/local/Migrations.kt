@@ -22,3 +22,51 @@ val MIGRATION_1_2 = object : Migration(1, 2) {
         )
     }
 }
+
+val MIGRATION_2_3 = object : Migration(2, 3) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `people` (" +
+                "`id` TEXT NOT NULL, " +
+                "`name` TEXT NOT NULL, " +
+                "`relationship` TEXT, " +
+                "`birthday_month` INTEGER, " +
+                "`birthday_day` INTEGER, " +
+                "`birth_year` INTEGER, " +
+                "`last_contacted_at` INTEGER, " +
+                "`contact_cadence_days` INTEGER, " +
+                "`accent` TEXT NOT NULL, " +
+                "`notes` TEXT, " +
+                "`is_archived` INTEGER NOT NULL, " +
+                "`created_at` INTEGER NOT NULL, " +
+                "`updated_at` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`))",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_people_birthday_month_birthday_day` " +
+                "ON `people` (`birthday_month`, `birthday_day`)",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_people_is_archived` ON `people` (`is_archived`)",
+        )
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `person_moments` (" +
+                "`id` TEXT NOT NULL, " +
+                "`person_id` TEXT NOT NULL, " +
+                "`kind` TEXT NOT NULL, " +
+                "`occurred_at` INTEGER NOT NULL, " +
+                "`note` TEXT, " +
+                "PRIMARY KEY(`id`), " +
+                "FOREIGN KEY(`person_id`) REFERENCES `people`(`id`) " +
+                "ON UPDATE NO ACTION ON DELETE CASCADE )",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_person_moments_person_id` " +
+                "ON `person_moments` (`person_id`)",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_person_moments_occurred_at` " +
+                "ON `person_moments` (`occurred_at`)",
+        )
+    }
+}
