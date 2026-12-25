@@ -1,0 +1,282 @@
+package com.mahimmazidul.tiringbiring.feature.tasks.presentation
+
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.mahimmazidul.tiringbiring.core.domain.model.Priority
+import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedEmptyState
+import com.mahimmazidul.tiringbiring.core.ui.components.ShimmerBox
+import com.mahimmazidul.tiringbiring.core.ui.components.StaggeredEntrance
+import com.mahimmazidul.tiringbiring.core.ui.components.TiringButton
+import com.mahimmazidul.tiringbiring.core.ui.components.TiringTextButton
+import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
+import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
+import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
+import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
+import com.mahimmazidul.tiringbiring.feature.tasks.R
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddTaskSheet
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.TaskRow
+import java.time.Instant
+
+@Composable
+fun TasksScreen(
+    uiState: TasksUiState,
+    onIntent: (TasksIntent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = TiringTheme.colors
+    val spacing = TiringTheme.spacing
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(Brush.verticalGradient(listOf(colors.gradientStart, colors.gradientEnd))),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = spacing.screenGutter),
+        ) {
+            Spacer(modifier = Modifier.height(spacing.lg))
+            TasksHeader(openCount = uiState.tasks.size)
+            Spacer(modifier = Modifier.height(spacing.md))
+
+            when {
+                uiState.isLoading -> TasksLoading()
+                uiState.isEmpty -> TasksEmpty(onAdd = { onIntent(TasksIntent.OpenEditor) })
+                else -> TaskList(tasks = uiState.tasks, onIntent = onIntent)
+            }
+        }
+
+        AddTaskFab(
+            onClick = { onIntent(TasksIntent.OpenEditor) },
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(spacing.screenGutter),
+        )
+
+        UndoBar(
+            visible = uiState.pendingUndo.isNotEmpty(),
+            onUndo = { onIntent(TasksIntent.UndoDelete) },
+            modifier = Modifier.align(Alignment.BottomCenter),
+        )
+    }
+
+    if (uiState.isEditorVisible) {
+        AddTaskSheet(
+            onDismiss = { onIntent(TasksIntent.DismissEditor) },
+            onCreate = { title, priority ->
+                onIntent(TasksIntent.Create(title = title, priority = priority, dueAt = null))
+            },
+        )
+    }
+}
+
+@Composable
+private fun TasksHeader(openCount: Int) {
+    Column {
+        Text(
+            text = stringResource(R.string.tasks_title),
+            style = TiringTheme.typography.displaySmall,
+            color = TiringTheme.colors.ink,
+        )
+
+        Text(
+            text = if (openCount == 0) {
+                stringResource(R.string.tasks_subtitle_empty)
+            } else {
+                stringResource(R.string.tasks_subtitle, openCount)
+            },
+            style = TiringTheme.typography.bodyMedium,
+            color = TiringTheme.colors.mist,
+        )
+    }
+}
+
+@Composable
+private fun TaskList(
+    tasks: List<Task>,
+    onIntent: (TasksIntent) -> Unit,
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm),
+        contentPadding = PaddingValues(bottom = ListBottomPadding),
+    ) {
+        itemsIndexed(items = tasks, key = { _, task -> task.id }) { index, task ->
+            StaggeredEntrance(index = index, modifier = Modifier.animateItem()) {
+                TaskRow(
+                    task = task,
+                    onToggle = { onIntent(TasksIntent.ToggleCompletion(task.id)) },
+                    onDelete = { onIntent(TasksIntent.Delete(task.id)) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TasksEmpty(onAdd: () -> Unit) {
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+        AnimatedEmptyState(
+            title = stringResource(R.string.tasks_empty_title),
+            body = stringResource(R.string.tasks_empty_body),
+            action = {
+                TiringButton(onClick = onAdd) {
+                    Text(text = stringResource(R.string.tasks_add))
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun TasksLoading() {
+    Column(verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm)) {
+        Text(
+            text = stringResource(R.string.tasks_loading),
+            style = TiringTheme.typography.bodyMedium,
+            color = TiringTheme.colors.mist,
+        )
+
+        repeat(LoadingRowCount) {
+            ShimmerBox(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(LoadingRowHeight),
+            )
+        }
+    }
+}
+
+@Composable
+private fun AddTaskFab(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    FloatingActionButton(
+        onClick = onClick,
+        modifier = modifier,
+        containerColor = TiringTheme.colors.amber,
+        contentColor = TiringTheme.colors.onAmber,
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Add,
+            contentDescription = stringResource(R.string.tasks_add),
+        )
+    }
+}
+
+@Composable
+private fun UndoBar(
+    visible: Boolean,
+    onUndo: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = TiringTheme.colors
+    val spacing = TiringTheme.spacing
+
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier.padding(spacing.md),
+        enter = fadeIn(TiringTween.enter()) + slideInVertically(TiringTween.enter()) { height -> height },
+        exit = fadeOut(TiringTween.exit()) + slideOutVertically(TiringTween.exit()) { height -> height },
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(Radii.pill))
+                .background(colors.surfaceElevated)
+                .padding(horizontal = spacing.lg, vertical = spacing.sm),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.tasks_deleted_one),
+                style = TiringTheme.typography.bodyMedium,
+                color = colors.ink,
+                modifier = Modifier.weight(WeightFill),
+            )
+
+            TiringTextButton(onClick = onUndo) {
+                Text(text = stringResource(R.string.tasks_undo))
+            }
+        }
+    }
+}
+
+private val ListBottomPadding = 96.dp
+private val LoadingRowHeight = 56.dp
+private const val LoadingRowCount = 4
+private const val WeightFill = 1f
+
+@Preview(name = "Tasks — populated", showBackground = true)
+@Composable
+private fun TasksScreenPreview() {
+    val now = Instant.now()
+    TiringBiringTheme {
+        TasksScreen(
+            uiState = TasksUiState(
+                isLoading = false,
+                tasks = listOf(
+                    Task(
+                        id = "1",
+                        title = "Call the dentist about the crown",
+                        priority = Priority.P1,
+                        dueAt = now,
+                        createdAt = now,
+                        updatedAt = now,
+                    ),
+                    Task(
+                        id = "2",
+                        title = "Draft the F-Droid listing copy",
+                        priority = Priority.P3,
+                        createdAt = now,
+                        updatedAt = now,
+                    ),
+                ),
+            ),
+            onIntent = {},
+        )
+    }
+}
+
+@Preview(name = "Tasks — empty", showBackground = true)
+@Composable
+private fun TasksScreenEmptyPreview() {
+    TiringBiringTheme {
+        TasksScreen(
+            uiState = TasksUiState(isLoading = false),
+            onIntent = {},
+        )
+    }
+}
