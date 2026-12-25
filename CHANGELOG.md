@@ -75,6 +75,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `SmoothBottomBar` with a spring-driven sliding indicator.
 
 ### Fixed
+- CI ran `testDebugUnitTest`, which does not exist on the pure-Kotlin
+  `:core:domain` module — every domain test was silently skipped. The workflow
+  now runs `:core:domain:test testDebugUnitTest`, and the suite (day phase,
+  create task, reorder) executes on every push.
 - Build now passes on CI end to end: AGP 9 built-in Kotlin migration, minor
   SDK level 37.2, Kotlin pinned to 2.4.21 for Hilt metadata compatibility,
   JVM target alignment in `:core:domain`, `javax.inject` on the domain
