@@ -52,9 +52,24 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   paths; long-press drag-reorder with haptic lift, `zIndex` elevation and a
   fractional `sort_index` write through `ReorderTasksUseCase`.
 - `ReorderTasksUseCase` tests covering midpoint drops, moves to the top,
-  no-op moves and out-of-range indices.
+  no-op moves and out-of-range indices, plus index renormalisation when neighbours converge.
+- `:feature:timers`: Pomodoro state machine (`PomodoroEngine`, pure and tested), `TimerSession`
+  storage with a real `1 → 2` Room migration, MVI focus screen with a breathing dial, phase
+  controls and session history.
+- `:core:ui`: `PageIntro`, `sharedElementBounds` shared-transition helper, `AnimatedEmptyState`.
+- People, Quotes and Reminders routes with honest "in progress" panels describing what lands next.
+- `docs/DESIGN-KINDRED.md`: the stack-neutral port spec extracted from the uploaded web edition.
 
 ### Changed
+- **Design language replaced with the Kindred moss palette.** Navy/amber is gone: `background`,
+  `surface`, `surfaceElevated`, `sidebar`, `outline`, `ink`, `mist`, `accent`, `accentDeep`,
+  `sage`, `lavender`, `danger` and `ringTrack` now carry the uploaded web edition's values in both
+  light and dark. Plus Jakarta Sans and Lora ship as bundled variable fonts in place of Nunito and
+  Fraunces; radii tightened from 8/14/20/28dp to 6/7/11/13dp to match the reference's hairlines.
+- Tokens were renamed to match their meaning while the codebase is small: `amber` → `accent`,
+  `amberDeep` → `accentDeep`, `ember` → `danger`. Nothing else in the code moved.
+- The adaptive shell and bottom bar now paint the `sidebar` role, and the six Kindred destinations
+  (Overview, Tasks, Focus, People, Quotes, Reminders) are reachable from one list.
 - Task ordering is now manual: `ObserveOpenTasksUseCase` sorts by `sort_index`
   only, with priority shown as a dot instead of driving the sort order. Without
   this, dragging a row inside a priority-sorted list could not take effect.

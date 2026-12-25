@@ -14,7 +14,7 @@ A personal life companion for Android. Tasks, focus timers, the people you care 
 </p>
 
 <p align="center">
-  <sub><b>Design previews.</b> Vector renderings built from the app's real design tokens — the exact navy/amber palette, radii and type scale the code ships with. They are not device screenshots; screenshot tests land with Paparazzi in the QA step.</sub>
+  <sub><b>Design previews.</b> Vector renderings built from the app's real design tokens — the moss palette, Lora display type and 7/11/13dp radii the code ships with, ported from the Kindred web edition. They are not device screenshots; screenshot tests land with Paparazzi in the QA step. Full port spec: <a href="docs/DESIGN-KINDRED.md">docs/DESIGN-KINDRED.md</a>.</sub>
 </p>
 
 ## Why
@@ -34,15 +34,15 @@ Ten Gradle modules, MVI + clean layers, dependency direction enforced by the mod
 | Area | State |
 |---|---|
 | Build system | ✅ Gradle 9.6, AGP 9.5.3, Kotlin 2.4.21, KSP, version catalog, convention plugins in `build-logic` |
-| Design system | ✅ Navy + amber palettes, light/dark/dynamic colour, Nunito + Fraunces bundled, spacing/shape/motion tokens |
+| Design system | ✅ Kindred moss palette (light/dark/dynamic), Plus Jakarta Sans + Lora bundled, 7/11/13dp radii, spacing/motion tokens |
 | Component library | ✅ `pressScale`, `TiringButton`, `AnimatedCheckbox`, `GlassCard`, `ShimmerBox`, `ParticleBurst`, `StaggeredEntrance`, `SmoothBottomBar`, `AnimatedEmptyState` |
 | Responsive layout | ✅ Window-size classes, bottom bar on phones, navigation rail + capped content width on tablets |
-| Dashboard | 🟡 Greeting, day-phase badge, quote card shell, staggered entrance — donut and speed-dial pending |
-| Tasks | 🟡 Create / complete / delete with undo, priorities, priority-sorted list, particle burst — tags, projects, subtasks, recurrence pending |
-| Timers | ⬜ Not started |
-| People diary | ⬜ Not started |
-| Quotes engine | ⬜ Not started |
-| Reminders & missed engine | ⬜ Not started |
+| Dashboard | 🟡 Greeting, day-phase badge, live task donut, quick-add speed dial, staggered entrance — quote card and birthdays strip pending |
+| Tasks | 🟡 Create / complete / delete with undo, swipe gestures, drag-reorder, searchless list + shared-element detail — tags, projects, subtasks, recurrence pending |
+| Timers | 🟡 Pomodoro engine with tests, session history in Room, focus dial and controls — flow timer, profiles, notification controls pending |
+| People diary | ⬜ Route and empty state in place; schema and screens next |
+| Quotes engine | ⬜ Route and empty state in place; 464-quote import next |
+| Reminders & missed engine | ⬜ Route and empty state in place; alarms and sweep next |
 | Onboarding & settings | ⬜ Not started |
 | Widgets (Glance) | ⬜ Not started |
 
@@ -59,7 +59,7 @@ Full plan in [ROADMAP.md](ROADMAP.md).
 
 ## Tech
 
-Kotlin · Jetpack Compose · MVI + clean architecture · Hilt · Room · DataStore · Coroutines/Flow · WorkManager + AlarmManager · Glance widgets.
+Kotlin · Jetpack Compose · MVI + clean architecture · Hilt · Room (schema v2) · DataStore · Coroutines/Flow · WorkManager + AlarmManager · Glance widgets.
 
 No Google Play Services dependency. No Firebase, no analytics, no trackers — F-Droid compatible by construction.
 

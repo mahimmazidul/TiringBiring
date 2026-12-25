@@ -17,6 +17,17 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] CI: lint / detekt / unit test / assembleDebug on every push
 - [x] Compile verification: CI green on dev (detekt, lint, unit tests, assembleDebug, APK artifact)
 
+### Step 2a — Kindred design port
+- [x] Moss palette (dark + light) with sidebar, lavender and ring-track roles
+- [x] Plus Jakarta Sans + Lora variable fonts replacing Nunito + Fraunces
+- [x] Kindred radii scale (7 / 11 / 13 / 16dp) and hairline-first surfaces
+- [x] Token names renamed to what they mean: `accent`, `accentDeep`, `danger`
+- [x] `PageIntro` component (eyebrow, display title, muted description, action slot)
+- [x] Six destinations wired: Overview, Tasks, Focus, People, Quotes, Reminders
+- [ ] Sidebar "garden" quote block and footer status
+- [ ] Page padding 36dp on expanded widths
+- [ ] Light-mode preview render for the README
+
 ### Step 2 — Core UI library
 - [x] Design tokens: elevation, spacing, radii, motion durations
 - [x] `AnimatedVisibility` presets (staggered item entrance)
@@ -166,4 +177,17 @@ Commits pushed: dashboard donut + speed dial, swipe and drag-reorder, quick
                action split, drag constants extraction
 Next session starts at: ROADMAP.md -> Step 4 tail (task detail route with
                SharedTransitionLayout, index renormalisation), then Step 5 timers.
+```
+
+```
+## Session Summary (kindred design port)
+Done:          Kotlin kept, Kindred design adopted. Moss palette in light and dark,
+               Plus Jakarta Sans + Lora bundled, Kindred radii, tokens renamed to
+               accent/accentDeep/danger, sidebar surface role, PageIntro component,
+               six destinations wired with People/Quotes/Reminders stubs, design
+               port spec captured in docs/DESIGN-KINDRED.md.
+Updated MDs:   ROADMAP.md, CHANGELOG.md, README.md, docs/DESIGN-KINDRED.md
+Commits pushed: kindred palette + type, six destinations
+Next session starts at: ROADMAP.md -> Sorry, next is Step 5 tail: timers flow mode and
+               notification controls, then People schema and screens.
 ```
