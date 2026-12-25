@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dashboard_greeting_dawn">Good early morning</string>
+    <string name="dashboard_greeting_morning">Good morning</string>
+    <string name="dashboard_greeting_afternoon">Good afternoon</string>
+    <string name="dashboard_greeting_evening">Good evening</string>
+    <string name="dashboard_greeting_night">Still up</string>
+    <string name="dashboard_greeting_with_name">%1$s, %2$s</string>
+
+    <string name="dashboard_empty_title">A blank page</string>
+    <string name="dashboard_empty_body">Nothing is planned for today yet. Add a task, or simply breathe.</string>
+
+    <string name="dashboard_phase_dawn">Dawn</string>
+    <string name="dashboard_phase_morning">Morning</string>
+    <string name="dashboard_phase_afternoon">Afternoon</string>
+    <string name="dashboard_phase_evening">Evening</string>
+    <string name="dashboard_phase_night">Night</string>
+
+    <string name="dashboard_loading">Waking up your day</string>
+</resources>
