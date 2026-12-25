@@ -1,7 +1,6 @@
 package com.mahimmazidul.tiringbiring.feature.dashboard.presentation
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -11,7 +10,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
-import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -41,11 +39,7 @@ import androidx.compose.material.icons.rounded.WbTwilight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -60,16 +54,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhase
+import com.mahimmazidul.tiringbiring.core.ui.components.StaggeredEntrance
 import com.mahimmazidul.tiringbiring.core.ui.components.TypewriterText
-import com.mahimmazidul.tiringbiring.core.ui.theme.MotionDefaults
 import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringEasing
-import com.mahimmazidul.tiringbiring.core.ui.theme.TiringSprings
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.dashboard.R
-import kotlinx.coroutines.delay
 
 @Composable
 fun DashboardScreen(
@@ -334,27 +326,6 @@ private fun DashboardLoading() {
                 .clip(RoundedCornerShape(Radii.md))
                 .background(colors.surface.copy(alpha = shimmer)),
         )
-    }
-}
-
-@Composable
-private fun StaggeredEntrance(
-    index: Int,
-    content: @Composable () -> Unit,
-) {
-    var visible by remember { mutableStateOf(false) }
-
-    LaunchedEffect(Unit) {
-        delay(index * MotionDefaults.STAGGER_STEP)
-        visible = true
-    }
-
-    AnimatedVisibility(
-        visible = visible,
-        enter = fadeIn(TiringTween.enter()) +
-            slideInVertically(TiringSprings.gentle()) { fullHeight -> fullHeight / 3 },
-    ) {
-        content()
     }
 }
 
