@@ -2,9 +2,11 @@ package com.mahimmazidul.tiringbiring.core.data.di
 
 import android.content.Context
 import androidx.room.Room
+import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_1_2
 import com.mahimmazidul.tiringbiring.core.data.local.TiringBiringDatabase
 import com.mahimmazidul.tiringbiring.core.data.local.dao.AppMetaDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.TaskDao
+import com.mahimmazidul.tiringbiring.core.data.local.dao.TimerSessionDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -24,11 +26,14 @@ object DatabaseModule {
         context,
         TiringBiringDatabase::class.java,
         TiringBiringDatabase.NAME,
-    ).build()
+    ).addMigrations(MIGRATION_1_2).build()
 
     @Provides
     fun provideAppMetaDao(database: TiringBiringDatabase): AppMetaDao = database.appMetaDao()
 
     @Provides
     fun provideTaskDao(database: TiringBiringDatabase): TaskDao = database.taskDao()
+
+    @Provides
+    fun provideTimerSessionDao(database: TiringBiringDatabase): TimerSessionDao = database.timerSessionDao()
 }

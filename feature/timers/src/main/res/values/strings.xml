@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timers_title">Focus</string>
+    <string name="timers_subtitle">One block at a time. Breaks are part of the work.</string>
+
+    <string name="timers_phase_focus">Focus</string>
+    <string name="timers_phase_break">Break</string>
+    <string name="timers_phase_short_break">Short break</string>
+    <string name="timers_phase_long_break">Long break</string>
+
+    <string name="timers_start">Start</string>
+    <string name="timers_resume">Resume</string>
+    <string name="timers_pause">Pause</string>
+    <string name="timers_skip">Skip</string>
+    <string name="timers_reset">Reset</string>
+
+    <string name="timers_session_length">%1$d min</string>
+    <string name="timers_history_title">Recent blocks</string>
+    <string name="timers_history_empty">No blocks yet. The first one starts whenever you do.</string>
+
+    <plurals name="timers_completed_blocks">
+        <item quantity="one">%1$d focus block completed</item>
+        <item quantity="other">%1$d focus blocks completed</item>
+    </plurals>
+</resources>

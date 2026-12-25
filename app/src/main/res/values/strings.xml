@@ -3,4 +3,5 @@
     <string name="app_name">TiringBiring</string>
     <string name="nav_today">Today</string>
     <string name="nav_tasks">Tasks</string>
+    <string name="nav_focus">Focus</string>
 </resources>

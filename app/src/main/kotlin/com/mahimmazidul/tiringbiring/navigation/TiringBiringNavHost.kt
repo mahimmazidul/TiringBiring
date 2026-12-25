@@ -17,6 +17,7 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.MotionDefaults
 import com.mahimmazidul.tiringbiring.core.ui.transition.LocalNavAnimatedVisibilityScope
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardRoute
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksRoute
+import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersRoute
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailArgs
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailRoute
 
@@ -57,6 +58,12 @@ fun TiringBiringNavHost(
                         navController.navigate(TaskDetailArgs.route(taskId))
                     },
                 )
+            }
+        }
+
+        composable(route = AppDestinations.TIMERS) {
+            CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                TimersRoute()
             }
         }
 

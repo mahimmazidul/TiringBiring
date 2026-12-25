@@ -2,6 +2,7 @@ package com.mahimmazidul.tiringbiring.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -15,31 +16,26 @@ import com.mahimmazidul.tiringbiring.core.ui.adaptive.AdaptiveScaffold
 import com.mahimmazidul.tiringbiring.core.ui.components.BottomBarItem
 import com.mahimmazidul.tiringbiring.core.ui.transition.SharedTransitionShell
 
-private const val TASKS_DESTINATION_INDEX = 1
-
 @Composable
 fun AppScaffold(
     modifier: Modifier = Modifier,
     navController: NavHostController = rememberNavController(),
 ) {
-    val topLevelDestinations = listOf(AppDestinations.DASHBOARD, AppDestinations.TASKS)
     val items = listOf(
         BottomBarItem(label = stringResource(R.string.nav_today), icon = Icons.Rounded.WbSunny),
         BottomBarItem(label = stringResource(R.string.nav_tasks), icon = Icons.Rounded.CheckCircle),
+        BottomBarItem(label = stringResource(R.string.nav_focus), icon = Icons.Rounded.Timer),
     )
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-    val selectedIndex = topLevelDestinations
-        .indexOf(currentRoute)
-        .takeIf { index -> index >= 0 }
-        ?: TASKS_DESTINATION_INDEX
+    val selectedIndex = AppDestinations.indexOf(currentRoute)
 
     AdaptiveScaffold(
         items = items,
         selectedIndex = selectedIndex,
         onSelect = { index ->
-            val route = topLevelDestinations[index]
+            val route = AppDestinations.topLevel[index]
             if (route != currentRoute) {
                 navController.navigate(route) {
                     popUpTo(navController.graph.startDestinationId) { saveState = true }
