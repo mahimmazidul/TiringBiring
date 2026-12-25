@@ -91,7 +91,7 @@ private fun BreathingRings(modifier: Modifier = Modifier) {
             color = colors.amber.copy(alpha = RING_ALPHA),
             radius = maxRadius * RING_RADIUS_RATIO,
             center = center,
-            style = Stroke(width = RingStrokeWidth),
+            style = Stroke(width = RingStrokeWidth.toPx()),
         )
 
         drawCircle(
