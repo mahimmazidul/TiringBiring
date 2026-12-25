@@ -10,6 +10,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.navigation.AppScaffold
+import com.mahimmazidul.tiringbiring.notification.NotificationPermissionEffect
 import com.mahimmazidul.tiringbiring.presentation.RootViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -29,6 +30,7 @@ class MainActivity : ComponentActivity() {
                 themeMode = rootUiState.themeMode,
                 useDynamicColor = rootUiState.useDynamicColor,
             ) {
+                NotificationPermissionEffect()
                 AppScaffold()
             }
         }

@@ -14,6 +14,13 @@
     <string name="timers_skip">Skip</string>
     <string name="timers_reset">Reset</string>
 
+    <string name="timers_mode_pomodoro">Pomodoro</string>
+    <string name="timers_mode_flow">Flow</string>
+    <string name="timers_flow_hint">Flow counts up. Five minutes of flow earns a minute of break.</string>
+    <string name="timers_flow_budget">Break earned · %1$s</string>
+    <string name="timers_flow_break">On a break · %1$s</string>
+    <string name="timers_take_break">Take a break</string>
+
     <string name="timers_session_length">%1$d min</string>
     <string name="timers_history_title">Recent blocks</string>
     <string name="timers_history_empty">No blocks yet. The first one starts whenever you do.</string>

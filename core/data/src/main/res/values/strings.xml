@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="channel_tasks_name">Tasks</string>
+    <string name="channel_tasks_description">Due dates, missed tasks and completion nudges.</string>
+
+    <string name="channel_timers_name">Timers</string>
+    <string name="channel_timers_description">Focus blocks and breaks as they start and finish.</string>
+
+    <string name="channel_people_name">People</string>
+    <string name="channel_people_description">Birthdays, anniversaries and people you have not talked to in a while.</string>
+
+    <string name="channel_quotes_name">Quotes</string>
+    <string name="channel_quotes_description">Your daily thought, once a day.</string>
+
+    <string name="channel_system_name">System</string>
+    <string name="channel_system_description">Updates about TiringBiring itself.</string>
+
+    <string name="timer_notification_focus_title">Focus block finished</string>
+    <string name="timer_notification_break_title">Break finished</string>
+    <string name="timer_notification_body">Tap to open the focus room.</string>
+</resources>
