@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="quotes_eyebrow">A little inspiration</string>
+    <string name="quotes_title">Something worth keeping</string>
+    <string name="quotes_description">A daily thought, a library to wander, and favourites that stay.</string>
+    <string name="quotes_status">In progress</string>
+    <string name="quotes_next_step">Next up: the 464-quote library imported into the local database, a midnight rotation, category filters, favourites, and share-as-image.</string>
+</resources>

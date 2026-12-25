@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="people_eyebrow">My people</string>
+    <string name="people_title">The ones you keep close</string>
+    <string name="people_description">Birthdays, small facts, and the last time you actually talked.</string>
+    <string name="people_status">In progress</string>
+    <string name="people_next_step">Next up: person cards, relationship filters, facts, and a dated interaction timeline. The schema lands with the people module.</string>
+</resources>

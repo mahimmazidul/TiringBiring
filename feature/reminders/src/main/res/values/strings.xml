@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reminders_eyebrow">Reminders</string>
+    <string name="reminders_title">Nothing slips quietly</string>
+    <string name="reminders_description">Type it the way you would say it. Snooze it the way you would want to.</string>
+    <string name="reminders_status">In progress</string>
+    <string name="reminders_next_step">Next up: natural-language input, exact alarms that survive reboot and Doze, a grouped missed sweep, and snooze options.</string>
+</resources>

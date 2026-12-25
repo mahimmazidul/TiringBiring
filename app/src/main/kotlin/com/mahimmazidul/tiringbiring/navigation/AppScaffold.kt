@@ -2,7 +2,10 @@ package com.mahimmazidul.tiringbiring.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.FormatQuote
 import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,6 +28,12 @@ fun AppScaffold(
         BottomBarItem(label = stringResource(R.string.nav_today), icon = Icons.Rounded.WbSunny),
         BottomBarItem(label = stringResource(R.string.nav_tasks), icon = Icons.Rounded.CheckCircle),
         BottomBarItem(label = stringResource(R.string.nav_focus), icon = Icons.Rounded.Timer),
+        BottomBarItem(label = stringResource(R.string.nav_people), icon = Icons.Rounded.People),
+        BottomBarItem(label = stringResource(R.string.nav_quotes), icon = Icons.Rounded.FormatQuote),
+        BottomBarItem(
+            label = stringResource(R.string.nav_reminders),
+            icon = Icons.Rounded.NotificationsActive,
+        ),
     )
 
     val backStackEntry by navController.currentBackStackEntryAsState()

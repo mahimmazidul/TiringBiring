@@ -17,6 +17,9 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.MotionDefaults
 import com.mahimmazidul.tiringbiring.core.ui.transition.LocalNavAnimatedVisibilityScope
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardRoute
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksRoute
+import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleRoute
+import com.mahimmazidul.tiringbiring.feature.quotes.presentation.QuotesRoute
+import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersRoute
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersRoute
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailArgs
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailRoute
@@ -64,6 +67,24 @@ fun TiringBiringNavHost(
         composable(route = AppDestinations.TIMERS) {
             CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
                 TimersRoute()
+            }
+        }
+
+        composable(route = AppDestinations.PEOPLE) {
+            CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                PeopleRoute()
+            }
+        }
+
+        composable(route = AppDestinations.QUOTES) {
+            CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                QuotesRoute()
+            }
+        }
+
+        composable(route = AppDestinations.REMINDERS) {
+            CompositionLocalProvider(LocalNavAnimatedVisibilityScope provides this) {
+                RemindersRoute()
             }
         }
 
