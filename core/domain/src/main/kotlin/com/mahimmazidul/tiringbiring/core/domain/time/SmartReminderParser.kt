@@ -53,7 +53,6 @@ object SmartReminderParser {
         val remindAt = resolveInstant(
             date = date,
             time = time,
-            repeat = repeat,
             now = now,
             skipRollover = target != null,
         )
@@ -69,7 +68,6 @@ object SmartReminderParser {
     private fun resolveInstant(
         date: LocalDate,
         time: LocalTime?,
-        repeat: ReminderRepeat,
         now: ZonedDateTime,
         skipRollover: Boolean,
     ): java.time.Instant {

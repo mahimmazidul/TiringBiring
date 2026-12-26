@@ -14,11 +14,17 @@ enum class ReminderRepeat {
 
     val isRepeating: Boolean get() = this != NONE
 
-    /** The next firing strictly after [instant], or null when the reminder does not repeat. */
+    /** The next firing after [instant], or null when the reminder does not repeat. */
     fun nextAfter(instant: Instant, zone: ZoneId): Instant? = when (this) {
         NONE -> null
-        DAILY -> instant.plus(1, ChronoUnit.DAYS)
-        WEEKLY -> instant.plus(7, ChronoUnit.DAYS)
-        MONTHLY -> instant.atZone(zone).plusMonths(1).toInstant()
+        DAILY -> instant.plus(DAYS_PER_STEP, ChronoUnit.DAYS)
+        WEEKLY -> instant.plus(DAYS_PER_WEEK, ChronoUnit.DAYS)
+        MONTHLY -> instant.atZone(zone).plusMonths(MONTHS_PER_STEP).toInstant()
+    }
+
+    private companion object {
+        const val DAYS_PER_STEP = 1L
+        const val DAYS_PER_WEEK = 7L
+        const val MONTHS_PER_STEP = 1L
     }
 }
