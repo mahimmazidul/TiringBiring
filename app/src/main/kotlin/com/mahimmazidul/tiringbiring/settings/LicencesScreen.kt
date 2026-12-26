@@ -94,29 +94,32 @@ fun LicencesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 }
             }
 
-            items(items = entries) { entry ->
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .border(Edges.hairline, colors.line, TiringTheme.shapes.medium)
-                        .padding(horizontal = 14.dp, vertical = 11.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text(
-                        text = entry.name,
-                        style = type.subtitle,
-                        color = colors.ink,
-                        modifier = Modifier.weight(WEIGHT_FILL),
-                    )
-                    Text(
-                        text = entry.licence,
-                        style = type.mono,
-                        color = colors.faint,
-                    )
-                }
-            }
+            items(items = entries) { entry -> LicenceRow(entry = entry) }
         }
+    }
+}
+
+/** One dependency: what it is on the left, its licence in mono on the right. */
+@Composable
+private fun LicenceRow(entry: LicenceEntry) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(Edges.hairline, colors.line, TiringTheme.shapes.medium)
+            .padding(horizontal = 14.dp, vertical = 11.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            text = entry.name,
+            style = type.subtitle,
+            color = colors.ink,
+            modifier = Modifier.weight(WEIGHT_FILL),
+        )
+        Text(text = entry.licence, style = type.mono, color = colors.faint)
     }
 }
 

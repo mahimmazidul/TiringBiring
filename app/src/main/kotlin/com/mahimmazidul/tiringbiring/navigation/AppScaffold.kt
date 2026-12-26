@@ -38,39 +38,7 @@ fun AppScaffold(
         }
     }
 
-    val colors = TiringTheme.colors
-    val items = listOf(
-        BottomBarItem(
-            label = stringResource(R.string.nav_today),
-            icon = Icons.Rounded.WbSunny,
-            color = colors.tomato,
-        ),
-        BottomBarItem(
-            label = stringResource(R.string.nav_tasks),
-            icon = Icons.Rounded.CheckCircle,
-            color = colors.tomato,
-        ),
-        BottomBarItem(
-            label = stringResource(R.string.nav_focus),
-            icon = Icons.Rounded.Timer,
-            color = colors.sun,
-        ),
-        BottomBarItem(
-            label = stringResource(R.string.nav_people),
-            icon = Icons.Rounded.People,
-            color = colors.rose,
-        ),
-        BottomBarItem(
-            label = stringResource(R.string.nav_quotes),
-            icon = Icons.Rounded.FormatQuote,
-            color = colors.lake,
-        ),
-        BottomBarItem(
-            label = stringResource(R.string.nav_reminders),
-            icon = Icons.Rounded.NotificationsActive,
-            color = colors.leaf,
-        ),
-    )
+    val items = navItems()
 
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
@@ -115,6 +83,44 @@ fun AppScaffold(
             }
         }
     }
+}
+
+/** The six sections, each wearing its own accent on the nav pill. */
+@Composable
+private fun navItems(): List<BottomBarItem> {
+    val colors = TiringTheme.colors
+    return listOf(
+        BottomBarItem(
+            label = stringResource(R.string.nav_today),
+            icon = Icons.Rounded.WbSunny,
+            color = colors.tomato,
+        ),
+        BottomBarItem(
+            label = stringResource(R.string.nav_tasks),
+            icon = Icons.Rounded.CheckCircle,
+            color = colors.tomato,
+        ),
+        BottomBarItem(
+            label = stringResource(R.string.nav_focus),
+            icon = Icons.Rounded.Timer,
+            color = colors.sun,
+        ),
+        BottomBarItem(
+            label = stringResource(R.string.nav_people),
+            icon = Icons.Rounded.People,
+            color = colors.rose,
+        ),
+        BottomBarItem(
+            label = stringResource(R.string.nav_quotes),
+            icon = Icons.Rounded.FormatQuote,
+            color = colors.lake,
+        ),
+        BottomBarItem(
+            label = stringResource(R.string.nav_reminders),
+            icon = Icons.Rounded.NotificationsActive,
+            color = colors.leaf,
+        ),
+    )
 }
 
 /** Route to accent: the two task-ish screens share the tomato, the rest own one each. */

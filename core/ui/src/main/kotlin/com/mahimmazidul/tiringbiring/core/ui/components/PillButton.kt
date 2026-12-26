@@ -8,7 +8,6 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
@@ -17,9 +16,8 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.ProvideTextStyle
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -33,11 +31,13 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.PillShape
 import com.mahimmazidul.tiringbiring.core.ui.theme.Shadows
+import com.mahimmazidul.tiringbiring.core.ui.theme.TiringColors
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
 enum class PillStyle {
@@ -63,6 +63,10 @@ enum class PillSize(internal val height: Dp, internal val horizontal: Dp) {
     Large(52.dp, 28.dp),
 }
 
+/**
+ * The button from the design: a pill with a 1.5dp edge and a hard shadow that grows on hover and
+ * collapses on press. Nothing blurs, nothing ripples.
+ */
 @Composable
 fun PillButton(
     onClick: () -> Unit,
@@ -73,59 +77,40 @@ fun PillButton(
     content: @Composable RowScope.() -> Unit,
 ) {
     val colors = TiringTheme.colors
+    val skin = pillSkin(style, colors)
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val lift by animateDpAsState(
-        targetValue = if (pressed) 1.dp else Shadows.button,
+        targetValue = if (pressed) PRESSED_LIFT else Shadows.button,
         label = "pillShadow",
     )
-
-    val fill = when (style) {
-        PillStyle.Primary -> colors.ink
-        PillStyle.Accent -> colors.accent
-        PillStyle.Outline -> Color.Transparent
-        PillStyle.Ghost -> Color.Transparent
-        PillStyle.Danger -> Color.Transparent
-    }
-    val textColor = when (style) {
-        PillStyle.Primary -> colors.paper
-        PillStyle.Accent -> colors.onAccent
-        PillStyle.Outline -> colors.ink
-        PillStyle.Ghost -> colors.soft
-        PillStyle.Danger -> colors.danger
-    }
-    val borderColor = when (style) {
-        PillStyle.Primary -> colors.ink
-        PillStyle.Accent -> colors.ink
-        PillStyle.Outline -> colors.line
-        PillStyle.Ghost -> Color.Transparent
-        PillStyle.Danger -> Color.Transparent
-    }
-    val shadows = style == PillStyle.Accent
 
     Box(
         modifier = modifier
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .drawBehind {
-                if (shadows) {
+                if (skin.hardShadow) {
                     val offset = lift.toPx()
                     drawRoundRect(
                         color = colors.ink,
                         topLeft = Offset(offset, offset),
-                        size = Size(size.width - offset, size.height - offset),
-                        cornerRadius = CornerRadius(size.height, size.height),
+                        size = Size(this.size.width - offset, this.size.height - offset),
+                        cornerRadius = CornerRadius(this.size.height / 2f, this.size.height / 2f),
                     )
                 }
             },
     ) {
         Row(
             modifier = Modifier
-                .offset(x = if (shadows) (-lift + Shadows.button) / 2 else 0.dp)
-                .padding(end = if (shadows) lift else 0.dp, bottom = if (shadows) lift else 0.dp)
+                .offset(x = if (skin.hardShadow) (-lift + Shadows.button) / 2 else 0.dp)
+                .padding(
+                    end = if (skin.hardShadow) lift else 0.dp,
+                    bottom = if (skin.hardShadow) lift else 0.dp,
+                )
                 .heightIn(min = size.height)
                 .defaultMinSize(minHeight = size.height)
-                .background(fill, PillShape)
-                .border(Edges.hairline, borderColor, PillShape)
+                .background(skin.fill, PillShape)
+                .border(Edges.hairline, skin.border, PillShape)
                 .clickable(
                     enabled = enabled,
                     role = Role.Button,
@@ -133,65 +118,52 @@ fun PillButton(
                     indication = null,
                     onClick = onClick,
                 )
-                .padding(horizontal = size.horizontal, vertical = 6.dp),
+                .padding(horizontal = size.horizontal, vertical = VERTICAL_PADDING),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(7.dp),
         ) {
             CompositionLocalProvider(
-                LocalContentColor provides textColor,
-                LocalTextStyle provides badgeStyle(),
+                LocalContentColor provides skin.text,
+                LocalTextStyle provides labelStyle(),
             ) {
-                ProvideTextStyle(value = buttonTextStyle(size), content = content)
+                ProvideTextStyle(value = buttonTextStyle(size)) { content() }
             }
         }
     }
 }
 
+/** Fill, edge, text and whether the pill carries the offset shadow — one place per style. */
+private data class PillSkin(
+    val fill: Color,
+    val border: Color,
+    val text: Color,
+    val hardShadow: Boolean,
+)
+
 @Composable
-private fun buttonTextStyle(size: PillSize) = when (size) {
+private fun pillSkin(style: PillStyle, colors: TiringColors): PillSkin = when (style) {
+    PillStyle.Primary -> PillSkin(colors.ink, colors.ink, colors.paper, hardShadow = true)
+    PillStyle.Accent -> PillSkin(colors.accent, colors.ink, colors.onAccent, hardShadow = true)
+    PillStyle.Outline -> PillSkin(Color.Transparent, colors.line, colors.ink, hardShadow = false)
+    PillStyle.Ghost -> PillSkin(Color.Transparent, Color.Transparent, colors.soft, hardShadow = false)
+    PillStyle.Danger -> PillSkin(Color.Transparent, Color.Transparent, colors.danger, hardShadow = false)
+}
+
+@Composable
+private fun buttonTextStyle(size: PillSize): TextStyle = when (size) {
     PillSize.Small -> TiringTheme.typography.bodySmall
     PillSize.Medium -> TiringTheme.typography.labelLarge
     PillSize.Large -> TiringTheme.typography.titleMedium
 }
 
 @Composable
-private fun badgeStyle() = TiringTheme.typography.labelLarge
-
-/** The old name, kept so every existing call site reads as before. */
-@Composable
-fun TiringButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
-    content: @Composable RowScope.() -> Unit,
-) {
-    PillButton(onClick = onClick, modifier = modifier, enabled = enabled, content = content)
-}
-
-@Composable
-fun TiringTextButton(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-    enabled: Boolean = true,
-    interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
-    content: @Composable RowScope.() -> Unit,
-) {
-    val colors = TiringTheme.colors
-    TextButton(
-        onClick = onClick,
-        modifier = modifier.heightIn(min = TiringTheme.spacing.minTouchTarget),
-        enabled = enabled,
-        interactionSource = interactionSource,
-        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
-    ) {
-        CompositionLocalProvider(LocalContentColor provides colors.accent, content = content)
-    }
-}
+private fun labelStyle(): TextStyle = TiringTheme.typography.labelLarge
 
 @Composable
 fun PillLabel(text: String, modifier: Modifier = Modifier) {
     Text(text = text, modifier = modifier, style = TiringTheme.typography.labelLarge)
 }
 
+private val VERTICAL_PADDING = 6.dp
+private val PRESSED_LIFT = 1.dp
 private const val DISABLED_ALPHA = 0.45f

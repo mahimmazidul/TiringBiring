@@ -33,7 +33,10 @@ fun TiringBiringTheme(
     val motionReduced = reduceMotion || animationsOff
 
     val base = if (darkTheme) TiringDarkColors else TiringLightColors
-    val colors = base.forSection(section)
+    val dynamicAccent = if (useDynamicColor) rememberDynamicAccent(context) else null
+    val colors = base.forSection(section).let { sectioned ->
+        if (dynamicAccent == null) sectioned else sectioned.copy(accent = dynamicAccent, accentDeep = dynamicAccent)
+    }
 
     CompositionLocalProvider(
         LocalTiringColors provides colors,
@@ -59,6 +62,19 @@ fun TiringSectionTheme(section: TiringSection, content: @Composable () -> Unit) 
         LocalTiringColors provides current.forSection(section),
         content = content,
     )
+}
+
+/**
+ * The palette is deliberately closed, so following the system palette is opt-in: when the switch
+ * is on, the accent is borrowed from the platform and everything else stays paper and ink.
+ */
+@Composable
+private fun rememberDynamicAccent(context: Context): Color? = remember(context) {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        runCatching { Color(context.getColor(android.R.color.system_accent1_400)) }.getOrNull()
+    } else {
+        null
+    }
 }
 
 /** Honours the platform "remove animations" accessibility setting, which reports a scale of 0. */
@@ -101,9 +117,4 @@ object TiringTheme {
         @Composable
         @ReadOnlyComposable
         get() = MaterialTheme.typography
-
-    /** The colour an accent needs behind it to stay readable, per accent. */
-    @Composable
-    @ReadOnlyComposable
-    fun on(accent: Color): Color = TiringTheme.colors.onAccent
 }

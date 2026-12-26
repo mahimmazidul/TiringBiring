@@ -50,7 +50,7 @@ data class TiringColors(
 )
 
 private object Paper {
-    val Paper = Color(0xFFF1ECE0)
+    val Base = Color(0xFFF1ECE0)
     val Card = Color(0xFFFBF8F1)
     val Sunk = Color(0xFFE8E2D2)
     val Ink = Color(0xFF1C1A15)
@@ -98,7 +98,7 @@ enum class TiringSection {
 }
 
 private fun base(isDark: Boolean): TiringColors {
-    val paper = if (isDark) Night.Paper else Paper.Paper
+    val paper = if (isDark) Night.Paper else Paper.Base
     val card = if (isDark) Night.Card else Paper.Card
     val sunk = if (isDark) Night.Sunk else Paper.Sunk
     val ink = if (isDark) Night.Ink else Paper.Ink

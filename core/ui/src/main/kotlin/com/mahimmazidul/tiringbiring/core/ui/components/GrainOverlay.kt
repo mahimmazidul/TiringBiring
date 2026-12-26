@@ -1,7 +1,6 @@
 package com.mahimmazidul.tiringbiring.core.ui.components
 
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.matchParentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache

@@ -1,3 +1,5 @@
+@file:Suppress("MagicNumber")
+
 package com.mahimmazidul.tiringbiring.core.ui.components
 
 import androidx.compose.foundation.background

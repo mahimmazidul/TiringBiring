@@ -168,7 +168,6 @@ private fun WideLayout(
                 )
             }
             Box(modifier = Modifier.weight(WEIGHT_FILL))
-            trailing?.invoke()
             if (onSearch != null) {
                 RailTextAction(text = "Search", onClick = onSearch)
             }

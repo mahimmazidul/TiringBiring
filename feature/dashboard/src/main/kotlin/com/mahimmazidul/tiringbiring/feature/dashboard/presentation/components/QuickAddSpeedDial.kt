@@ -50,7 +50,6 @@ fun QuickAddSpeedDial(
     actions: List<QuickAction>,
     modifier: Modifier = Modifier,
 ) {
-    val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
     var expanded by rememberSaveable { mutableStateOf(false) }
 
@@ -84,37 +83,49 @@ fun QuickAddSpeedDial(
             }
         }
 
+        SpeedDialButton(
+            iconRotation = iconRotation,
+            label = if (expanded) closeLabel else openLabel,
+            onClick = { expanded = !expanded },
+        )
+    }
+}
+
+@Composable
+private fun SpeedDialButton(
+    iconRotation: Float,
+    label: String,
+    onClick: () -> Unit,
+) {
+    val colors = TiringTheme.colors
+
+    Box(
+        modifier = Modifier.pressScale(interactionSource = remember { MutableInteractionSource() }),
+    ) {
+        // The hard edge sits under the button rather than blurring out of it.
         Box(
             modifier = Modifier
-                .pressScale(interactionSource = remember { MutableInteractionSource() })
-                .semantics {
-                    contentDescription = if (expanded) closeLabel else openLabel
-                },
+                .padding(start = HARD_SHADOW, top = HARD_SHADOW)
+                .size(FAB_SIZE)
+                .clip(CircleShape)
+                .background(colors.ink),
+        )
+        Box(
+            modifier = Modifier
+                .size(FAB_SIZE)
+                .clip(CircleShape)
+                .background(colors.accent)
+                .border(Edges.strong, colors.ink, CircleShape)
+                .semantics { contentDescription = label }
+                .clickable(onClick = onClick),
+            contentAlignment = Alignment.Center,
         ) {
-            // The hard edge sits under the button rather than blurring out of it.
-            Box(
-                modifier = Modifier
-                    .padding(start = HARD_SHADOW, top = HARD_SHADOW)
-                    .size(FAB_SIZE)
-                    .clip(CircleShape)
-                    .background(colors.ink),
+            Icon(
+                imageVector = Icons.Rounded.Add,
+                contentDescription = null,
+                tint = colors.onAccent,
+                modifier = Modifier.graphicsLayer { rotationZ = iconRotation },
             )
-            Box(
-                modifier = Modifier
-                    .size(FAB_SIZE)
-                    .clip(CircleShape)
-                    .background(colors.accent)
-                    .border(Edges.strong, colors.ink, CircleShape)
-                    .clickable(onClick = { expanded = !expanded }),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Add,
-                    contentDescription = null,
-                    tint = colors.onAccent,
-                    modifier = Modifier.graphicsLayer { rotationZ = iconRotation },
-                )
-            }
         }
     }
 }
