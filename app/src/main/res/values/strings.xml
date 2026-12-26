@@ -36,4 +36,7 @@
     <string name="onboarding_next">Next</string>
     <string name="onboarding_back">Back</string>
     <string name="onboarding_finish">Open the app</string>
+    <string name="widget_today_title">Today</string>
+    <string name="widget_today_empty">Nothing planned. Add one thing, or leave the page blank.</string>
+    <string name="widget_today_description">What is left on today\'s list, on the home screen.</string>
 </resources>

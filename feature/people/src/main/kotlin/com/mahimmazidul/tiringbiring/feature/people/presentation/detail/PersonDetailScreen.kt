@@ -90,6 +90,7 @@ fun PersonDetailScreen(
                 uiState = uiState,
                 person = person,
                 onMarkContacted = onMarkContacted,
+                onRemindMe = onRemindMe,
                 onOpenComposer = onOpenComposer,
                 onCloseComposer = onCloseComposer,
                 onKindChanged = onKindChanged,

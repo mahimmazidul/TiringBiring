@@ -31,6 +31,18 @@
             </intent-filter>
         </activity>
 
+        <receiver
+            android:name=".widget.TodayTasksWidgetReceiver"
+            android:exported="false"
+            android:label="@string/widget_today_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/today_tasks_widget_info" />
+        </receiver>
+
         <!-- Quote cards are written to the cache and handed out one file at a time. -->
         <provider
             android:name="androidx.core.content.FileProvider"
