@@ -4,6 +4,10 @@ All notable changes to TiringBiring are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+Nothing yet.
+
 ## [0.8.0] — 2026-12-26
 
 ### Added
@@ -35,10 +39,6 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Room entities are `@Serializable` and every DAO exposes `listAll`/`upsertAll`, so
   the backup file and the tables can never drift apart.
 - The dashboard header carries a settings gear next to the greeting.
-
-## [Unreleased]
-
-Nothing yet.
 
 ## [0.2.0 – 0.6.0] — released
 
