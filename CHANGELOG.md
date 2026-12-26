@@ -7,6 +7,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Person detail: `people/detail/{personId}` with a shared-element name transition from the
+  grid card, contact recency and overdue chips, a "Talked just now" action, archive, the next
+  birthday, and a moments timeline (note / call / met up / gift / letter) with a composer and
+  per-entry delete.
 - People screen: a two-column card grid with initial monograms, contact recency and a
   late-contact border, a ranked reach-out strip with a one-tap "talked just now", upcoming
   birthdays inside a 30-day window, and a bottom-sheet editor for name, relationship,

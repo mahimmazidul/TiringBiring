@@ -92,8 +92,9 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] Birthday engine (`BirthdayEngine`, leap-day fallback, age turning)
 - [x] "Haven't talked in a while" list (`CareEngine`, cadence-based, ranked)
 - [x] Person card grid, reach-out strip, birthdays and the add/edit sheet
-- [ ] Shared element from a card into the person detail
-- [ ] Person detail: facts, timeline, moments form
+- [x] Shared element from a card into the person detail
+- [x] Person detail: birthday panel, moments timeline and the moment composer
+- [ ] Facts (key-value favourites) and person reminders
 - [ ] Anniversaries (only birthdays are modelled so far)
 
 ### Step 8 — Reminders & missed engine
@@ -232,5 +233,19 @@ Updated MDs:   ROADMAP.md, CHANGELOG.md, BUILD.md, README.md
 Commits pushed: people grid + editor, release pipeline, detekt and compile fixes
 Next session starts at: ROADMAP.md -> Step 7 tail: person detail with a shared
                element and the moments timeline, then Step 6 quotes.
+```
+
+```
+## Session Summary (step 7 tail)
+Done:          Person detail route at people/detail/{personId}: shared element on the
+               name from the grid card into the header, big monogram, contact recency
+               and overdue chips, "Talked just now", archive, the next birthday panel,
+               and a moments timeline with a composer (note / call / met up / gift /
+               letter) and per-entry delete. Tapping a card opens detail, long-press
+               edits. People tab now claims the people/ route prefix for the bottom bar.
+Updated MDs:   ROADMAP.md, CHANGELOG.md
+Commits pushed: person detail + timeline, detekt method-limit splits
+Next session starts at: ROADMAP.md -> Step 6 quotes engine (asset, Room seed,
+               daily rotation, swipe card), then Step 8 reminders.
 ```
 
