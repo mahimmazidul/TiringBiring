@@ -91,7 +91,8 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] Entities + DAOs (`people`, `person_moments`, `MIGRATION_2_3`)
 - [x] Birthday engine (`BirthdayEngine`, leap-day fallback, age turning)
 - [x] "Haven't talked in a while" list (`CareEngine`, cadence-based, ranked)
-- [ ] Person card grid with shared element
+- [x] Person card grid, reach-out strip, birthdays and the add/edit sheet
+- [ ] Shared element from a card into the person detail
 - [ ] Person detail: facts, timeline, moments form
 - [ ] Anniversaries (only birthdays are modelled so far)
 
@@ -215,5 +216,21 @@ Commits pushed: flow mode + notifications (3 fixes), people schema, repository
                split for detekt, docs
 Next session starts at: ROADMAP.md -> Step 7 tail: person card grid with a
                shared element, person detail with moments, then Step 6 quotes.
+```
+
+```
+## Session Summary (people UI + signed per-CPU releases)
+Done:          People screen landed: card grid with monograms and late-contact borders,
+               a ranked reach-out strip with "talked just now", upcoming birthdays,
+               and a bottom-sheet editor (name, relationship, MM/DD birthday, cadence
+               chips, card colour). Release engineering: release signing read from
+               env or keystore.properties, ABI splits for armeabi-v7a / arm64-v8a /
+               x86_64 plus universal, versionCode from the commit count, release.yml
+               that verifies with apksigner and publishes a GitHub release. Key
+               generated, four secrets stored on the repo; v0.2.0 published.
+Updated MDs:   ROADMAP.md, CHANGELOG.md, BUILD.md, README.md
+Commits pushed: people grid + editor, release pipeline, detekt and compile fixes
+Next session starts at: ROADMAP.md -> Step 7 tail: person detail with a shared
+               element and the moments timeline, then Step 6 quotes.
 ```
 

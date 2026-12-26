@@ -7,6 +7,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- People screen: a two-column card grid with initial monograms, contact recency and a
+  late-contact border, a ranked reach-out strip with a one-tap "talked just now", upcoming
+  birthdays inside a 30-day window, and a bottom-sheet editor for name, relationship,
+  birthday, contact cadence and card colour.
+- `PeopleViewModel`: combines people, reach-out and birthday flows with the editor state and
+  keeps `CareEngine` decisions out of the composables.
 - Release pipeline: ABI splits (one signed APK per CPU plus a universal APK), a stable
   release signing key sourced from repository secrets, `versionCode` derived from the commit
   count, and `.github/workflows/release.yml` publishing verified APKs with checksums.
