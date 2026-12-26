@@ -89,6 +89,8 @@ screenshots/        Paparazzi gallery that renders the real screens
 ```
 
 Details in [ARCHITECTURE.md](ARCHITECTURE.md). Plan and current state in [ROADMAP.md](ROADMAP.md).
+The store listing — summary, category, licence, anti-features, draft F-Droid recipe — is in
+[docs/FDROID.md](docs/FDROID.md).
 
 ## Licence
 

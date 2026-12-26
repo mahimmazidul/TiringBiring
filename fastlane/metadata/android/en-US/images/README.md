@@ -1,5 +1,10 @@
-# Screenshots
+# Images
 
-F-Droid expects `phoneScreenshots/1.png` … in this folder. The Paparazzi snapshots under
-`core/ui/src/test` cover the theme, not the product, so store screenshots are still to be
-captured on a device. Nothing here ships in the APK.
+`phoneScreenshots/1.png` … `6.png` are the six shipping screens, rendered from the real
+composables by `:screenshots` (`./gradlew :screenshots:recordPaparazziDebug
+-Ppaparazzi.test.record=true`) and copied here and into `docs/screenshots/`. They are 461 × 1000,
+which is the Pixel 5 framebuffer Paparazzi draws into.
+
+If a screen changes, re-record and copy the new files; do not hand-edit them.
+
+Nothing in this folder ships inside the APK.

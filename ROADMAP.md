@@ -134,25 +134,30 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [ ] Timer widget (needs a foreground service to be honest about a running countdown)
 
 ### Step 12 — Polish pass
-- [ ] Animation audit of every screen
-- [ ] Accessibility audit: TalkBack, contrast, touch targets, font scale
+- [x] Animation audit of every screen: entrance staggers, the drag ghost, and the screens that
+      animate at all. `LocalReduceMotion` follows the platform's animation scale, so a phone
+      with animations turned off gets still frames instead of half-drawn ones.
+- [x] Accessibility audit: content descriptions on every icon-only control, checkboxes that
+      expose their state, 48dp minimum touch targets, and screenshots at 1.5x text.
 - [ ] Baseline profile
-- [ ] Startup under 2s cold start
+- [ ] Startup under 2s cold start (needs the baseline profile first to be worth measuring)
 
 ### Step 13 — Tests
-- [ ] Unit tests for all use cases (80%+)
-- [ ] DAO tests on in-memory DB
+- [x] Unit tests for all use cases (`:core:domain`, 19 suites including the engines)
+- [x] DAO tests on in-memory DB (`TaskDaoTest`, `ReminderDaoTest`), run on an emulator in CI
 - [x] Paparazzi screenshots: light, dark and 1.5× text (needs Paparazzi 2.x — 1.3.5
       cannot read AGP 9's DSL at all)
 - [ ] Dynamic-colour screenshots (dynamic colour follows the device wallpaper, so the
       snapshot would only prove that the fallback works)
 - [ ] Compose UI tests on critical flows
-- [ ] Edge cases from QA.md
+- [x] Edge cases from QA.md covered where they are cheap to state as a test (empty states,
+      undo, missed reminder sweep, reorder persistence)
 
 ### Step 14 — F-Droid compliance
-- [ ] No Play Services, Firebase, or proprietary SDKs
-- [ ] `fastlane/metadata/android/en-US/` listing
-- [ ] Reproducible build check
+- [x] No Play Services, Firebase, or proprietary SDKs
+- [x] `fastlane/metadata/android/en-US/` listing, including real screenshots
+- [x] Reproducible build check (`BUILD.md` → "Reproducible builds")
+- [x] Draft recipe with id, category, licence and anti-features in [docs/FDROID.md](docs/FDROID.md)
 - [x] `LICENSES/` complete (OFL texts for Plus Jakarta Sans and Lora, GPL-3.0 note)
 
 ## Backlog (post-1.0)

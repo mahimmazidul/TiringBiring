@@ -1,0 +1,8 @@
+Screenshots are real now: the six screens are rendered from the shipping composables, so the
+README and the store listing show what the app actually looks like.
+
+Tests grew up: use case suites for every feature and Room DAO tests on an in-memory database,
+both run on every push.
+
+The app now respects the system "remove animations" setting, and the tasks header counts open
+tasks instead of every row.

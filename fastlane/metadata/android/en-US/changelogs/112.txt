@@ -1,3 +1,0 @@
-Settings, backup and onboarding: theme, dynamic colour, daily quote time, contact cadence, and
-a JSON export/import that merges by id. A home screen widget for today's tasks, quote sharing
-as an image, persisted focus profiles, and a "remind me to reach out" action on people.

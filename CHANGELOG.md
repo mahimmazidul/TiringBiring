@@ -8,6 +8,28 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [0.9.0] — 2026-12-26
+
+### Added
+- Screenshot gallery module: the six shipping screens are rendered from the real composables by
+  Paparazzi and published as PNGs, in `docs/screenshots/` and in the F-Droid listing.
+- Use case tests for tasks, people, quotes, reminders and timers, plus Room DAO tests on an
+  in-memory database, and a CI job that runs the DAO tests on an emulator.
+- `docs/FDROID.md`: the draft F-Droid recipe — id, category, licence, anti-features, build
+  block — and where each piece of store text lives.
+
+### Changed
+- The theme follows the system "remove animations" setting: decorative motion is skipped and
+  the dashboard greeting prints in one go instead of typing.
+- The tasks header counts open tasks, not every row the list holds.
+- The README is app information now (what it does, how to install, build and test) instead of a
+  status table, and the hand-drawn SVG mockups are gone.
+- Store listing rewritten in the same plain voice, with a summary under 80 characters.
+
+### Fixed
+- Room: the ordering assertion moved to the query that actually declares ordering.
+- Quote use case tests asserted an author and a favourite the fixtures never had.
+
 ## [0.8.0] — 2026-12-26
 
 ### Added
