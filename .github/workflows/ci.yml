@@ -58,14 +58,18 @@ jobs:
       - name: Record screenshots
         if: always()
         continue-on-error: true
-        run: ./gradlew :screenshots:recordPaparazziDebug --stacktrace
+        run: >-
+          ./gradlew :screenshots:recordPaparazziDebug --rerun-tasks
+          -Ppaparazzi.test.record=true --stacktrace
 
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: screenshots
-          path: "screenshots/src/test/snapshots/images/**"
+          path: |
+            screenshots/src/test/snapshots/**
+            screenshots/build/reports/paparazzi/**
           retention-days: 14
           if-no-files-found: ignore
 
