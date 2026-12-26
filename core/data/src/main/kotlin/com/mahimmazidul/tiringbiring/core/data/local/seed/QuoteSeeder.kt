@@ -32,7 +32,7 @@ class QuoteSeeder @Inject constructor(
             if (seeded) return
 
             if (quoteDao.count() == 0) {
-                quoteDao.upsertAll(readAsset().map(QuoteSeed::toEntity))
+                quoteDao.upsertAll(readAsset().map { it.toEntity() })
             }
 
             seeded = true
