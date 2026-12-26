@@ -65,65 +65,77 @@ fun PersonEditorSheet(
                 color = colors.ink,
             )
 
-            OutlinedTextField(
-                value = editor.name,
-                onValueChange = { onIntent(PeopleIntent.NameChanged(it)) },
-                label = { Text(text = stringResource(R.string.people_field_name)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            EditorFields(editor = editor, onIntent = onIntent)
 
-            OutlinedTextField(
-                value = editor.relationship,
-                onValueChange = { onIntent(PeopleIntent.RelationshipChanged(it)) },
-                label = { Text(text = stringResource(R.string.people_field_relationship)) },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            OutlinedTextField(
-                value = editor.birthdayText,
-                onValueChange = { onIntent(PeopleIntent.BirthdayChanged(it)) },
-                label = { Text(text = stringResource(R.string.people_field_birthday)) },
-                supportingText = { Text(text = stringResource(R.string.people_field_birthday_hint)) },
-                isError = editor.isBirthdayUnreadable(),
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-
-            Text(
-                text = stringResource(R.string.people_field_cadence),
-                style = TiringTheme.typography.labelMedium,
-                color = colors.mist,
-            )
-
+            SectionLabel(text = stringResource(R.string.people_field_cadence))
             CadenceRow(selected = editor.cadenceDays, onIntent = onIntent)
 
-            Text(
-                text = stringResource(R.string.people_field_accent),
-                style = TiringTheme.typography.labelMedium,
-                color = colors.mist,
-            )
-
+            SectionLabel(text = stringResource(R.string.people_field_accent))
             AccentRow(selected = editor.accent, onIntent = onIntent)
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(spacing.sm),
-            ) {
-                TiringButton(
-                    onClick = { onIntent(PeopleIntent.Save) },
-                    enabled = editor.canSave,
-                ) {
-                    Text(text = stringResource(R.string.people_save))
-                }
-
-                TiringTextButton(onClick = { onIntent(PeopleIntent.CloseEditor) }) {
-                    Text(text = stringResource(R.string.people_cancel))
-                }
-            }
+            EditorActions(canSave = editor.canSave, onIntent = onIntent)
         }
     }
+}
+
+@Composable
+private fun EditorFields(
+    editor: PersonEditor,
+    onIntent: (PeopleIntent) -> Unit,
+) {
+    OutlinedTextField(
+        value = editor.name,
+        onValueChange = { onIntent(PeopleIntent.NameChanged(it)) },
+        label = { Text(text = stringResource(R.string.people_field_name)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+
+    OutlinedTextField(
+        value = editor.relationship,
+        onValueChange = { onIntent(PeopleIntent.RelationshipChanged(it)) },
+        label = { Text(text = stringResource(R.string.people_field_relationship)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+
+    OutlinedTextField(
+        value = editor.birthdayText,
+        onValueChange = { onIntent(PeopleIntent.BirthdayChanged(it)) },
+        label = { Text(text = stringResource(R.string.people_field_birthday)) },
+        supportingText = { Text(text = stringResource(R.string.people_field_birthday_hint)) },
+        isError = editor.isBirthdayUnreadable(),
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+@Composable
+private fun EditorActions(
+    canSave: Boolean,
+    onIntent: (PeopleIntent) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm),
+    ) {
+        TiringButton(onClick = { onIntent(PeopleIntent.Save) }, enabled = canSave) {
+            Text(text = stringResource(R.string.people_save))
+        }
+
+        TiringTextButton(onClick = { onIntent(PeopleIntent.CloseEditor) }) {
+            Text(text = stringResource(R.string.people_cancel))
+        }
+    }
+}
+
+@Composable
+private fun SectionLabel(text: String) {
+    Text(
+        text = text,
+        style = TiringTheme.typography.labelMedium,
+        color = TiringTheme.colors.mist,
+    )
 }
 
 @Composable
