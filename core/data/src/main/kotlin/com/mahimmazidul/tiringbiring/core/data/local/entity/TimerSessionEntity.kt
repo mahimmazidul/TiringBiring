@@ -4,11 +4,13 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
 @Entity(
     tableName = TimerSessionEntity.TABLE_NAME,
     indices = [Index(value = ["ended_at"])],
 )
+@Serializable
 data class TimerSessionEntity(
     @PrimaryKey
     @ColumnInfo(name = "id")

@@ -22,6 +22,9 @@ interface QuoteDao {
     )
     suspend fun search(query: String): List<QuoteEntity>
 
+    @Query("SELECT * FROM quotes")
+    suspend fun listAll(): List<QuoteEntity>
+
     @Upsert
     suspend fun upsertAll(entities: List<QuoteEntity>)
 

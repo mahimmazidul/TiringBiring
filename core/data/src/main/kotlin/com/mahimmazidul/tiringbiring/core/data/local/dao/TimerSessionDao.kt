@@ -15,6 +15,12 @@ interface TimerSessionDao {
     @Query("SELECT * FROM timer_sessions WHERE ended_at >= :sinceMillis ORDER BY ended_at DESC")
     fun observeSince(sinceMillis: Long): Flow<List<TimerSessionEntity>>
 
+        @Query("SELECT * FROM timer_sessions")
+    suspend fun listAll(): List<TimerSessionEntity>
+
+    @Upsert
+    suspend fun upsertAll(entities: List<TimerSessionEntity>)
+
     @Upsert
     suspend fun upsert(entity: TimerSessionEntity)
 }

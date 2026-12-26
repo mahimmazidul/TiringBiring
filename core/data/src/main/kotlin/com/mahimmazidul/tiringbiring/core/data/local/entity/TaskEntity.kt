@@ -4,6 +4,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
 @Entity(
     tableName = TaskEntity.TABLE_NAME,
@@ -14,6 +15,7 @@ import androidx.room.PrimaryKey
         Index(value = ["project_id"]),
     ],
 )
+@Serializable
 data class TaskEntity(
     @PrimaryKey
     @ColumnInfo(name = "id")

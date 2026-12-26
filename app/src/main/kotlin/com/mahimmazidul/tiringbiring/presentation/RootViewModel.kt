@@ -20,6 +20,7 @@ class RootViewModel @Inject constructor(
             RootUiState(
                 themeMode = settings.themeMode,
                 useDynamicColor = settings.useDynamicColor,
+                onboardingCompleted = settings.onboardingCompleted,
             )
         }
         .stateIn(

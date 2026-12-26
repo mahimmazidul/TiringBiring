@@ -8,6 +8,9 @@ object AppDestinations {
     const val QUOTES = "quotes"
     const val REMINDERS = "reminders"
 
+    const val SETTINGS = "settings"
+    const val LICENCES = "licences"
+
     val topLevel = listOf(DASHBOARD, TASKS, TIMERS, PEOPLE, QUOTES, REMINDERS)
 
     fun indexOf(route: String?): Int = when {

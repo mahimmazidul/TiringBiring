@@ -18,6 +18,9 @@ interface TaskDao {
     @Query("SELECT * FROM tasks WHERE id = :taskId")
     suspend fun findById(taskId: String): TaskEntity?
 
+    @Query("SELECT * FROM tasks")
+    suspend fun listAll(): List<TaskEntity>
+
     @Upsert
     suspend fun upsert(entity: TaskEntity)
 

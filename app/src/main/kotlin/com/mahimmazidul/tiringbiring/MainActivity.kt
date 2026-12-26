@@ -14,6 +14,7 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.navigation.AppDestinations
 import com.mahimmazidul.tiringbiring.navigation.AppScaffold
 import com.mahimmazidul.tiringbiring.notification.NotificationPermissionEffect
+import com.mahimmazidul.tiringbiring.onboarding.OnboardingRoute
 import com.mahimmazidul.tiringbiring.presentation.RootViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -34,7 +35,12 @@ class MainActivity : ComponentActivity() {
                 useDynamicColor = rootUiState.useDynamicColor,
             ) {
                 NotificationPermissionEffect()
-                AppScaffold(initialDestination = destination(intent))
+
+                if (rootUiState.onboardingCompleted) {
+                    AppScaffold(initialDestination = destination(intent))
+                } else {
+                    OnboardingRoute()
+                }
             }
         }
     }

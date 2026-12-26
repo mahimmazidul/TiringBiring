@@ -5,6 +5,7 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
 @Entity(
     tableName = PersonMomentEntity.TABLE_NAME,
@@ -18,6 +19,7 @@ import androidx.room.PrimaryKey
     ],
     indices = [Index(value = ["person_id"]), Index(value = ["occurred_at"])],
 )
+@Serializable
 data class PersonMomentEntity(
     @PrimaryKey
     @ColumnInfo(name = "id")

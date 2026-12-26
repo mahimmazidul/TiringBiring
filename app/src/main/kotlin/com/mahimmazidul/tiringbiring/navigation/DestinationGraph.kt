@@ -19,6 +19,8 @@ import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksRoute
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailArgs
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailRoute
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersRoute
+import com.mahimmazidul.tiringbiring.settings.LicencesScreen
+import com.mahimmazidul.tiringbiring.settings.SettingsRoute
 
 internal fun NavGraphBuilder.primaryDestinations(navController: NavHostController) {
     composable(AppDestinations.DASHBOARD) {
@@ -26,6 +28,9 @@ internal fun NavGraphBuilder.primaryDestinations(navController: NavHostControlle
             DashboardRoute(
                 onOpenTasks = {
                     navController.navigate(AppDestinations.TASKS) { launchSingleTop = true }
+                },
+                onOpenSettings = {
+                    navController.navigate(AppDestinations.SETTINGS) { launchSingleTop = true }
                 },
             )
         }
@@ -78,6 +83,23 @@ internal fun NavGraphBuilder.personDetailDestination(navController: NavHostContr
     ) {
         AnimatedDestination(scope = this) {
             PersonDetailRoute(onBack = { navController.popBackStack() })
+        }
+    }
+}
+
+internal fun NavGraphBuilder.settingsDestinations(navController: NavHostController) {
+    composable(AppDestinations.SETTINGS) {
+        AnimatedDestination(scope = this) {
+            SettingsRoute(
+                onBack = { navController.popBackStack() },
+                onOpenLicences = { navController.navigate(AppDestinations.LICENCES) },
+            )
+        }
+    }
+
+    composable(AppDestinations.LICENCES) {
+        AnimatedDestination(scope = this) {
+            LicencesScreen(onBack = { navController.popBackStack() })
         }
     }
 }

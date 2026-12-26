@@ -33,10 +33,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.LightMode
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.NightsStay
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material.icons.rounded.WbTwilight
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -72,6 +74,7 @@ import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.T
 fun DashboardScreen(
     uiState: DashboardUiState,
     onOpenTasks: () -> Unit,
+    onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -100,7 +103,7 @@ fun DashboardScreen(
         ) { state ->
             when (state) {
                 DashboardUiState.Loading -> DashboardLoading()
-                is DashboardUiState.Ready -> DashboardContent(state)
+                is DashboardUiState.Ready -> DashboardContent(state = state, onOpenSettings = onOpenSettings)
             }
         }
 
@@ -114,7 +117,7 @@ fun DashboardScreen(
 }
 
 @Composable
-private fun DashboardContent(state: DashboardUiState.Ready) {
+private fun DashboardContent(state: DashboardUiState.Ready, onOpenSettings: () -> Unit) {
     val spacing = TiringTheme.spacing
 
     Column(
@@ -129,6 +132,7 @@ private fun DashboardContent(state: DashboardUiState.Ready) {
             DashboardHeader(
                 displayName = state.displayName,
                 dayPhase = state.dayPhase,
+                onOpenSettings = onOpenSettings,
             )
         }
 
@@ -144,6 +148,7 @@ private fun DashboardContent(state: DashboardUiState.Ready) {
 private fun DashboardHeader(
     displayName: String,
     dayPhase: DayPhase,
+    onOpenSettings: () -> Unit,
 ) {
     val spacing = TiringTheme.spacing
     val typography = TiringTheme.typography
@@ -168,6 +173,14 @@ private fun DashboardHeader(
                 text = stringResource(dayPhaseLabel(dayPhase)),
                 style = typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
                 color = colors.mist,
+            )
+        }
+
+        IconButton(onClick = onOpenSettings) {
+            Icon(
+                imageVector = Icons.Rounded.Settings,
+                contentDescription = stringResource(R.string.dashboard_settings),
+                tint = colors.mist,
             )
         }
     }
@@ -384,6 +397,7 @@ private fun DashboardScreenMorningPreview() {
                 taskSummary = TaskSummary(total = 5, completed = 2),
             ),
             onOpenTasks = {},
+            onOpenSettings = {},
         )
     }
 }
@@ -399,6 +413,7 @@ private fun DashboardScreenNightPreview() {
                 taskSummary = TaskSummary.Empty,
             ),
             onOpenTasks = {},
+            onOpenSettings = {},
         )
     }
 }

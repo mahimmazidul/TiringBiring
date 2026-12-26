@@ -7,4 +7,31 @@
     <string name="nav_people">People</string>
     <string name="nav_quotes">Quotes</string>
     <string name="nav_reminders">Reminders</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_back">Back</string>
+    <string name="settings_name">What should the app call you?</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_dynamic_colour">Follow the system palette</string>
+    <string name="settings_quote_time">Daily quote at %1$02d:%2$02d</string>
+    <string name="settings_cadence">Reach out to people every %1$d days</string>
+    <string name="settings_backup">Backup</string>
+    <string name="settings_export">Export</string>
+    <string name="settings_import">Import</string>
+    <string name="settings_backup_hint">Export writes a single JSON file you choose the location of. Import merges by id, so running it twice changes nothing.</string>
+    <string name="settings_licences">Licences</string>
+    <string name="settings_licences_body">TiringBiring is GPL-3.0. Bundled fonts and libraries keep their own licences; full texts ship in the repository under LICENSES/.</string>
+    <string name="settings_open">Settings</string>
+
+    <string name="onboarding_welcome_title">A quieter day, kept together</string>
+    <string name="onboarding_welcome_body">Tasks, focus blocks, the people you keep close, and a line worth reading. Nothing here nags you.</string>
+    <string name="onboarding_name">Your name (optional)</string>
+    <string name="onboarding_permission_title">Let it speak, or don\'t</string>
+    <string name="onboarding_permission_body">Notifications carry finished focus blocks, due reminders and the daily sweep of missed tasks. Denying this changes nothing else.</string>
+    <string name="onboarding_permission_action">Allow notifications</string>
+    <string name="onboarding_purpose_title">Start with one thing</string>
+    <string name="onboarding_purpose_body">Add a task, write a reminder the way you would say it, or let the daily quote sit there. The rest can wait.</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_back">Back</string>
+    <string name="onboarding_finish">Open the app</string>
 </resources>

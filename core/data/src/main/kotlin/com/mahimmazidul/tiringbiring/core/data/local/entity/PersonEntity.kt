@@ -4,11 +4,13 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
 @Entity(
     tableName = PersonEntity.TABLE_NAME,
     indices = [Index(value = ["birthday_month", "birthday_day"]), Index(value = ["is_archived"])],
 )
+@Serializable
 data class PersonEntity(
     @PrimaryKey
     @ColumnInfo(name = "id")

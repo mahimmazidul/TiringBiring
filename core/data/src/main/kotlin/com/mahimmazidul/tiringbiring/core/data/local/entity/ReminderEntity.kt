@@ -4,11 +4,13 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
 @Entity(
     tableName = ReminderEntity.TABLE_NAME,
     indices = [Index(value = ["remind_at"]), Index(value = ["is_completed"])],
 )
+@Serializable
 data class ReminderEntity(
     @PrimaryKey
     @ColumnInfo(name = "id")

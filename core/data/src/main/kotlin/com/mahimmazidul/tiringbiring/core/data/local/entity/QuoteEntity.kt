@@ -4,11 +4,13 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import kotlinx.serialization.Serializable
 
 @Entity(
     tableName = QuoteEntity.TABLE_NAME,
     indices = [Index(value = ["is_favourite"]), Index(value = ["is_daily_rotation"])],
 )
+@Serializable
 data class QuoteEntity(
     @PrimaryKey
     @ColumnInfo(name = "id")

@@ -1,12 +1,14 @@
 package com.mahimmazidul.tiringbiring.core.data.di
 
 import com.mahimmazidul.tiringbiring.core.data.preferences.UserSettingsRepository
+import com.mahimmazidul.tiringbiring.core.data.backup.BackupRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.PersonMomentRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.PersonRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.QuoteRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.ReminderRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.TaskRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.TimerRepositoryImpl
+import com.mahimmazidul.tiringbiring.core.domain.backup.BackupRepository
 import com.mahimmazidul.tiringbiring.core.domain.preferences.SettingsRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.PersonMomentRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.PersonRepository
@@ -27,6 +29,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindSettingsRepository(impl: UserSettingsRepository): SettingsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindBackupRepository(impl: BackupRepositoryImpl): BackupRepository
 
     @Binds
     @Singleton

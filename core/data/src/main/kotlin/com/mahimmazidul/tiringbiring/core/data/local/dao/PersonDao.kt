@@ -18,6 +18,12 @@ interface PersonDao {
     @Query("SELECT * FROM people WHERE id = :personId")
     suspend fun findById(personId: String): PersonEntity?
 
+        @Query("SELECT * FROM people")
+    suspend fun listAll(): List<PersonEntity>
+
+    @Upsert
+    suspend fun upsertAll(entities: List<PersonEntity>)
+
     @Upsert
     suspend fun upsert(entity: PersonEntity)
 

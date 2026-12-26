@@ -21,6 +21,9 @@ interface ReminderDao {
     @Query("SELECT * FROM reminders WHERE id = :reminderId")
     suspend fun findById(reminderId: String): ReminderEntity?
 
+        @Upsert
+    suspend fun upsertAll(entities: List<ReminderEntity>)
+
     @Upsert
     suspend fun upsert(entity: ReminderEntity)
 
