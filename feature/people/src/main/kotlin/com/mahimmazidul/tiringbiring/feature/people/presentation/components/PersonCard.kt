@@ -9,7 +9,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,14 +28,18 @@ import com.mahimmazidul.tiringbiring.core.ui.components.TiringTextButton
 import com.mahimmazidul.tiringbiring.core.ui.components.pressScale
 import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
+import com.mahimmazidul.tiringbiring.core.ui.transition.sharedElementBounds
 import com.mahimmazidul.tiringbiring.feature.people.R
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PersonCardUi
 import com.mahimmazidul.tiringbiring.feature.people.presentation.SinceContact
+import com.mahimmazidul.tiringbiring.feature.people.presentation.personNameKey
 
 @Composable
+@OptIn(ExperimentalFoundationApi::class)
 fun PersonCard(
     card: PersonCardUi,
     onClick: () -> Unit,
+    onLongClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -47,7 +52,12 @@ fun PersonCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(Radii.lg))
-            .clickable(interactionSource = interactionSource, indication = null, onClick = onClick)
+            .combinedClickable(
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick,
+                onLongClick = onLongClick,
+            )
             .pressScale(interactionSource = interactionSource)
             .clip(RoundedCornerShape(Radii.lg))
             .background(colors.surface)
@@ -68,6 +78,7 @@ fun PersonCard(
                 text = card.person.name,
                 style = TiringTheme.typography.titleSmall,
                 color = colors.ink,
+                modifier = Modifier.sharedElementBounds(personNameKey(card.person.id)),
             )
         }
 

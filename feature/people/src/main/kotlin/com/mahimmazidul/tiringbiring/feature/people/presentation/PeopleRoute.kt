@@ -8,6 +8,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun PeopleRoute(
+    onOpenPerson: (String) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: PeopleViewModel = hiltViewModel(),
 ) {
@@ -16,6 +17,7 @@ fun PeopleRoute(
     PeopleScreen(
         uiState = uiState,
         onIntent = viewModel::onIntent,
+        onOpenPerson = onOpenPerson,
         modifier = modifier,
     )
 }

@@ -11,6 +11,8 @@ import androidx.navigation.navArgument
 import com.mahimmazidul.tiringbiring.core.ui.transition.LocalNavAnimatedVisibilityScope
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardRoute
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleRoute
+import com.mahimmazidul.tiringbiring.feature.people.presentation.detail.PersonDetailArgs
+import com.mahimmazidul.tiringbiring.feature.people.presentation.detail.PersonDetailRoute
 import com.mahimmazidul.tiringbiring.feature.quotes.presentation.QuotesRoute
 import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersRoute
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksRoute
@@ -42,7 +44,11 @@ internal fun NavGraphBuilder.primaryDestinations(navController: NavHostControlle
     }
 
     composable(AppDestinations.PEOPLE) {
-        AnimatedDestination(scope = this) { PeopleRoute() }
+        AnimatedDestination(scope = this) {
+            PeopleRoute(
+                onOpenPerson = { personId -> navController.navigate(PersonDetailArgs.route(personId)) },
+            )
+        }
     }
 
     composable(AppDestinations.QUOTES) {
@@ -61,6 +67,17 @@ internal fun NavGraphBuilder.taskDetailDestination(navController: NavHostControl
     ) {
         AnimatedDestination(scope = this) {
             TaskDetailRoute(onBack = { navController.popBackStack() })
+        }
+    }
+}
+
+internal fun NavGraphBuilder.personDetailDestination(navController: NavHostController) {
+    composable(
+        route = PersonDetailArgs.ROUTE,
+        arguments = listOf(navArgument(PersonDetailArgs.PERSON_ID) { type = NavType.StringType }),
+    ) {
+        AnimatedDestination(scope = this) {
+            PersonDetailRoute(onBack = { navController.popBackStack() })
         }
     }
 }

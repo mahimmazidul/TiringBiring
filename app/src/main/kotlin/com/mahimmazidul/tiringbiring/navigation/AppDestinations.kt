@@ -15,7 +15,7 @@ object AppDestinations {
         route == DASHBOARD -> DASHBOARD_INDEX
         route == TASKS || route.startsWith("$TASKS/") -> TASKS_INDEX
         route == TIMERS || route.startsWith("$TIMERS/") -> TIMERS_INDEX
-        route == PEOPLE -> PEOPLE_INDEX
+        route == PEOPLE || route.startsWith("$PEOPLE/") -> PEOPLE_INDEX
         route == QUOTES -> QUOTES_INDEX
         route == REMINDERS -> REMINDERS_INDEX
         else -> DASHBOARD_INDEX

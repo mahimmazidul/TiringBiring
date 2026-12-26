@@ -43,6 +43,7 @@ import java.time.MonthDay
 fun PeopleScreen(
     uiState: PeopleUiState,
     onIntent: (PeopleIntent) -> Unit,
+    onOpenPerson: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -73,7 +74,7 @@ fun PeopleScreen(
         when {
             uiState.isLoading -> Unit
             uiState.isEmpty -> EmptyPeople(onIntent = onIntent)
-            else -> PeopleContent(uiState = uiState, onIntent = onIntent)
+            else -> PeopleContent(uiState = uiState, onIntent = onIntent, onOpenPerson = onOpenPerson)
         }
     }
 
@@ -101,6 +102,7 @@ private fun EmptyPeople(onIntent: (PeopleIntent) -> Unit) {
 private fun PeopleContent(
     uiState: PeopleUiState,
     onIntent: (PeopleIntent) -> Unit,
+    onOpenPerson: (String) -> Unit,
 ) {
     val spacing = TiringTheme.spacing
 
@@ -153,7 +155,8 @@ private fun PeopleContent(
             StaggeredEntrance(index = index) {
                 PersonCard(
                     card = card,
-                    onClick = { onIntent(PeopleIntent.EditPerson(card.person.id)) },
+                    onClick = { onOpenPerson(card.person.id) },
+                    onLongClick = { onIntent(PeopleIntent.EditPerson(card.person.id)) },
                 )
             }
         }
@@ -206,6 +209,7 @@ private fun PeopleScreenPreview() {
                 isLoading = false,
             ),
             onIntent = {},
+            onOpenPerson = {},
         )
     }
 }

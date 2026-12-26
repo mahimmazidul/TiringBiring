@@ -41,4 +41,22 @@
     <string name="people_field_accent">Card colour</string>
     <string name="people_save">Save</string>
     <string name="people_cancel">Cancel</string>
+
+    <string name="people_detail_back">Back</string>
+    <string name="people_detail_birthday">Birthday</string>
+    <string name="people_detail_timeline">Small moments</string>
+    <string name="people_detail_timeline_empty_title">Nothing written yet</string>
+    <string name="people_detail_timeline_empty_body">A call, a coffee, a book you lent them. Add the first moment and the timeline starts.</string>
+    <string name="people_detail_add_moment">Add a moment</string>
+    <string name="people_detail_new_moment">A moment worth keeping</string>
+    <string name="people_detail_moment_note">What happened?</string>
+    <string name="people_detail_remove_moment">Remove</string>
+    <string name="people_detail_missing_title">This person is gone</string>
+    <string name="people_detail_missing_body">The record was archived or deleted. Head back to the list.</string>
+
+    <string name="people_moment_note">Note</string>
+    <string name="people_moment_call">Call</string>
+    <string name="people_moment_meet">Met up</string>
+    <string name="people_moment_gift">Gift</string>
+    <string name="people_moment_letter">Letter</string>
 </resources>
