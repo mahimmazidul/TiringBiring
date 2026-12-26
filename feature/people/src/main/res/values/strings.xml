@@ -3,6 +3,42 @@
     <string name="people_eyebrow">My people</string>
     <string name="people_title">The ones you keep close</string>
     <string name="people_description">Birthdays, small facts, and the last time you actually talked.</string>
-    <string name="people_status">In progress</string>
-    <string name="people_next_step">Next up: person cards, relationship filters, facts, and a dated interaction timeline. The schema lands with the people module.</string>
+
+    <string name="people_add">Add someone</string>
+    <string name="people_section_reach_out">Reach out</string>
+    <string name="people_section_birthdays">Birthdays ahead</string>
+    <string name="people_section_everyone">Everyone</string>
+
+    <string name="people_empty_title">No one here yet</string>
+    <string name="people_empty_body">Add the people you actually want to keep up with. A birthday and a rhythm are enough to start.</string>
+
+    <string name="people_contacted_today">Talked today</string>
+    <string name="people_contacted_yesterday">Talked yesterday</string>
+    <string name="people_contacted_days">Talked %1$d days ago</string>
+    <string name="people_contacted_never">Not talked yet</string>
+
+    <string name="people_overdue">%1$d days late</string>
+    <string name="people_on_time">In rhythm</string>
+    <string name="people_mark_contacted">Talked just now</string>
+    <string name="people_archive">Archive</string>
+
+    <string name="people_birthday_today">Today</string>
+    <string name="people_birthday_in_days">in %1$d days</string>
+    <string name="people_birthday_turning">Turning %1$d</string>
+
+    <string name="people_editor_new">New person</string>
+    <string name="people_editor_edit">Edit person</string>
+    <string name="people_field_name">Name</string>
+    <string name="people_field_relationship">Who they are (optional)</string>
+    <string name="people_field_birthday">Birthday (MM/DD, optional)</string>
+    <string name="people_field_birthday_hint">Use a slash or a dash, for example 3/14</string>
+    <string name="people_field_cadence">Talk every</string>
+    <string name="people_cadence_weekly">A week</string>
+    <string name="people_cadence_fortnightly">Two weeks</string>
+    <string name="people_cadence_monthly">A month</string>
+    <string name="people_cadence_quarterly">Three months</string>
+    <string name="people_cadence_untracked">No rhythm</string>
+    <string name="people_field_accent">Card colour</string>
+    <string name="people_save">Save</string>
+    <string name="people_cancel">Cancel</string>
 </resources>
