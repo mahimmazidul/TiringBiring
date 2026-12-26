@@ -72,11 +72,13 @@ fun TimersScreen(
             description = stringResource(R.string.timers_subtitle),
         )
 
+        val modeLabels = TimerMode.entries.map { mode -> mode to stringResource(modeLabel(mode)) }.toMap()
+
         SegmentedPills(
             options = TimerMode.entries,
             selected = uiState.mode,
             onSelect = { mode -> onIntent(TimersIntent.SwitchMode(mode)) },
-            label = { mode -> stringResource(modeLabel(mode)) },
+            label = { mode -> modeLabels.getValue(mode) },
         )
 
         ProfilePicker(config = uiState.config, isFlow = uiState.isFlow, onIntent = onIntent)
