@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.tiringbiring.android.library.compose)
+    alias(libs.plugins.paparazzi)
 }
 
 android {
@@ -13,4 +14,6 @@ dependencies {
     api(libs.coil.compose)
 
     implementation(libs.androidx.core.ktx)
+
+    testImplementation(libs.junit4)
 }
