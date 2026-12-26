@@ -3,6 +3,7 @@
 package com.mahimmazidul.tiringbiring.widget
 
 import android.content.Context
+import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.DpSize
@@ -46,8 +47,16 @@ class TodayTasksWidget : GlanceAppWidget() {
         val empty = context.getString(R.string.widget_today_empty)
         val refresh = context.getString(R.string.widget_today_refresh)
 
+        val launchIntent = Intent(context, MainActivity::class.java)
+
         provideContent {
-            WidgetBody(titles = titles, heading = heading, emptyText = empty, refreshLabel = refresh)
+            WidgetBody(
+                titles = titles,
+                heading = heading,
+                emptyText = empty,
+                refreshLabel = refresh,
+                launchIntent = launchIntent,
+            )
         }
     }
 
@@ -70,14 +79,20 @@ class TodayTasksWidget : GlanceAppWidget() {
 }
 
 @Composable
-private fun WidgetBody(titles: List<String>, heading: String, emptyText: String, refreshLabel: String) {
+private fun WidgetBody(
+    titles: List<String>,
+    heading: String,
+    emptyText: String,
+    refreshLabel: String,
+    launchIntent: Intent,
+) {
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
             .background(Background)
             .cornerRadius(SpotCorner)
             .padding(SpotPadding)
-            .clickable(actionStartActivity<MainActivity>()),
+            .clickable(actionStartActivity(launchIntent)),
     ) {
         Text(
             text = heading,
