@@ -52,7 +52,7 @@ class ScreenGalleryTest {
     @Test
     fun dashboard() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK) {
+            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
                 DashboardScreen(
                     uiState = DashboardUiState.Ready(
                         displayName = "Mahim",
@@ -77,7 +77,7 @@ class ScreenGalleryTest {
     @Test
     fun tasks() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK) {
+            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
                 TasksScreen(
                     uiState = TasksUiState(isLoading = false, tasks = TASKS),
                     onIntent = {},
@@ -90,7 +90,7 @@ class ScreenGalleryTest {
     @Test
     fun timers() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK) {
+            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
                 TimersScreen(
                     uiState = TimersUiState(
                         phase = PomodoroPhase.FOCUS,
@@ -120,7 +120,7 @@ class ScreenGalleryTest {
     @Test
     fun people() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK) {
+            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
                 PeopleScreen(
                     uiState = PeopleUiState(
                         isLoading = false,
@@ -149,7 +149,7 @@ class ScreenGalleryTest {
     @Test
     fun quotes() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK) {
+            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
                 QuotesScreen(
                     uiState = QuotesUiState(
                         isLoading = false,
@@ -173,7 +173,7 @@ class ScreenGalleryTest {
     @Test
     fun reminders() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK) {
+            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
                 RemindersScreen(
                     uiState = RemindersUiState(
                         isLoading = false,

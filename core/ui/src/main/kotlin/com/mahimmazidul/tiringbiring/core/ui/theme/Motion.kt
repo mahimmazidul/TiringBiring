@@ -20,6 +20,13 @@ data class TiringMotion(
 
 val LocalTiringMotion = staticCompositionLocalOf { TiringMotion() }
 
+/**
+ * True when decorative motion should be skipped: the platform animation scale is off, or the
+ * caller asked for still frames. Entrance animations read this so a user who disabled
+ * animations in system settings is not shown a fade they asked not to see.
+ */
+val LocalReduceMotion = staticCompositionLocalOf { false }
+
 object TiringEasing {
     val standard = CubicBezierEasing(0.2f, 0f, 0f, 1f)
     val emphasized = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)

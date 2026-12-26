@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import com.mahimmazidul.tiringbiring.core.ui.theme.LocalReduceMotion
 import com.mahimmazidul.tiringbiring.core.ui.theme.MotionDefaults
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringSprings
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
@@ -18,7 +19,7 @@ import kotlinx.coroutines.delay
 fun StaggeredEntrance(
     index: Int,
     modifier: androidx.compose.ui.Modifier = androidx.compose.ui.Modifier,
-    enabled: Boolean = true,
+    enabled: Boolean = !LocalReduceMotion.current,
     staggerStepMillis: Long = MotionDefaults.STAGGER_STEP,
     content: @Composable () -> Unit,
 ) {

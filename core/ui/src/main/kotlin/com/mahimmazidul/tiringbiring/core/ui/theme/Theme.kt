@@ -1,6 +1,8 @@
 package com.mahimmazidul.tiringbiring.core.ui.theme
 
+import android.content.Context
 import android.os.Build
+import android.provider.Settings
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -18,6 +20,7 @@ import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
 fun TiringBiringTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     useDynamicColor: Boolean = false,
+    reduceMotion: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val darkTheme = when (themeMode) {
@@ -27,6 +30,8 @@ fun TiringBiringTheme(
     }
     val context = LocalContext.current
     val dynamicAvailable = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+    val animationsOff = remember(context) { systemAnimationsAreOff(context) }
+    val motionReduced = reduceMotion || animationsOff
 
     val scheme = when {
         useDynamicColor && dynamicAvailable ->
@@ -47,6 +52,7 @@ fun TiringBiringTheme(
         LocalTiringColors provides colors,
         LocalTiringSpacing provides TiringSpacing(),
         LocalTiringMotion provides TiringMotion(),
+        LocalReduceMotion provides motionReduced,
     ) {
         MaterialTheme(
             colorScheme = scheme,
@@ -79,6 +85,15 @@ object TiringTheme {
         @ReadOnlyComposable
         get() = MaterialTheme.typography
 }
+
+/** Honours the platform "remove animations" accessibility setting, which reports a scale of 0. */
+private fun systemAnimationsAreOff(context: Context): Boolean = runCatching {
+    Settings.Global.getFloat(
+        context.contentResolver,
+        Settings.Global.ANIMATOR_DURATION_SCALE,
+        1f,
+    ) == 0f
+}.getOrDefault(false)
 
 private fun TiringColors.tintedWith(scheme: ColorScheme): TiringColors = copy(
     ink = scheme.onBackground,
