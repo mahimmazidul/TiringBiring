@@ -249,3 +249,31 @@ About screen with OSS licenses.
 12. Polish pass: audit every screen for animation completeness
 13. Tests
 14. F-Droid build compliance check
+
+---
+
+## 10. SIGNING & RELEASES
+
+One key signs every release, for the life of the app. Android only installs an APK *over* an
+existing install when both share the same applicationId, a versionCode that does not go
+backwards, and the same signing certificate — otherwise it insists on an uninstall.
+
+- Key: `signing/release.jks` (RSA 4096, 30 years, alias `tiringbiring`), gitignored.
+  Generate one with `scripts/create-signing-key.sh`; it also sets the CI secrets.
+- Secrets: `SIGNING_KEYSTORE_BASE64`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`,
+  `SIGNING_KEY_PASSWORD`. The Gradle build reads the same names from the environment, or from
+  `keystore.properties` for a local `./gradlew assembleRelease`.
+- Never rotate the key. Losing it means every user has to uninstall once; leaking it means
+  someone else can sign updates.
+- Per-CPU APKs: `armeabi-v7a`, `arm64-v8a`, `x86_64`, plus a universal fallback. All four carry
+  the same versionCode and signature; a device installs only the split it needs.
+- versionCode is the commit count (`-PversionCode`), so it strictly increases; versionName comes
+  from the tag (`v0.2.0` -> `0.2.0`) or the catalog default.
+- Debug builds keep the `.debug` applicationId suffix, so a debug build and a release build can
+  sit side by side without either one overwriting the other.
+- `.github/workflows/release.yml` runs on a `v*` tag (or manual dispatch): builds the four APKs,
+  verifies each certificate with `apksigner`, writes `SHA256SUMS.txt`, uploads artifacts and
+  publishes the GitHub release.
+- F-Droid rebuilds from source with its own key; that is expected and unrelated to these
+  releases.
+

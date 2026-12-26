@@ -110,7 +110,14 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 
 ## Sprint 5 — Ship
 
-### Step 10 — Onboarding + settings
+### Step 10 — Signed release pipeline
+- [x] Release signing from env/`keystore.properties`, key held in repo secrets
+- [x] Per-CPU APK splits (`armeabi-v7a`, `arm64-v8a`, `x86_64`) plus a universal APK
+- [x] versionCode from the commit count so updates install in place
+- [x] `release.yml`: tag or dispatch, apksigner verification, SHA256SUMS, GitHub release
+- [ ] Play Store bundle (`.aab`) if the app ever ships there
+
+### Step 10b — Onboarding + settings
 - [ ] 3-screen Lottie onboarding
 - [ ] Settings screen with all toggles
 - [ ] JSON export / import

@@ -63,6 +63,16 @@ Kotlin · Jetpack Compose · MVI + clean architecture · Hilt · Room (schema v2
 
 No Google Play Services dependency. No Firebase, no analytics, no trackers — F-Droid compatible by construction.
 
+## Install
+
+Release APKs are attached to [Releases](https://github.com/mahimmazidul/TiringBiring/releases).
+Pick the file for your phone's CPU — `arm64-v8a` covers almost every phone made since 2016,
+`armeabi-v7a` is the 32-bit fallback, `x86_64` is for emulators and Intel devices, and
+`universal` works anywhere at roughly three times the size.
+
+Every release is signed with the same key and a higher versionCode, so a new APK installs over
+the old one and keeps your data. No uninstall, no reinstall.
+
 ## Build
 
 ```bash

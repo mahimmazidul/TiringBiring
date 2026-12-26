@@ -8,6 +8,8 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+val RELEASE_ABIS = listOf("armeabi-v7a", "arm64-v8a", "x86_64")
+
 val keystorePropertiesFile = rootProject.file("keystore.properties")
 val keystoreProperties = Properties().apply {
     if (keystorePropertiesFile.exists()) {
@@ -15,21 +17,57 @@ val keystoreProperties = Properties().apply {
     }
 }
 
+/**
+ * Signing material comes from the environment first (CI secrets), then `keystore.properties`
+ * for a local release build. The same key must sign every release: Android only installs an
+ * update in place when the signature matches, otherwise it demands an uninstall.
+ */
+fun signingValue(environmentVariable: String, propertyKey: String): String? =
+    System.getenv(environmentVariable)?.takeIf(String::isNotBlank)
+        ?: keystoreProperties.getProperty(propertyKey)?.takeIf(String::isNotBlank)
+
+val releaseStoreFile = signingValue("SIGNING_STORE_FILE", "storeFile")?.let { file(it) }
+val releaseStorePassword = signingValue("SIGNING_STORE_PASSWORD", "storePassword")
+val releaseKeyAlias = signingValue("SIGNING_KEY_ALIAS", "keyAlias")
+val releaseKeyPassword = signingValue("SIGNING_KEY_PASSWORD", "keyPassword")
+val hasReleaseSigning = releaseStoreFile?.exists() == true &&
+    releaseStorePassword != null && releaseKeyAlias != null && releaseKeyPassword != null
+
+val appVersionCode = (findProperty("versionCode") as String?)?.toIntOrNull()
+    ?: libs.versions.versionCode.get().toInt()
+val appVersionName = (findProperty("versionName") as String?) ?: libs.versions.versionName.get()
+
 android {
     namespace = "com.mahimmazidul.tiringbiring"
 
     defaultConfig {
         applicationId = "com.mahimmazidul.tiringbiring"
+        versionCode = appVersionCode
+        versionName = appVersionName
     }
 
     signingConfigs {
-        if (keystorePropertiesFile.exists()) {
+        if (hasReleaseSigning) {
             create("release") {
-                storeFile = file(keystoreProperties.getProperty("storeFile"))
-                storePassword = keystoreProperties.getProperty("storePassword")
-                keyAlias = keystoreProperties.getProperty("keyAlias")
-                keyPassword = keystoreProperties.getProperty("keyPassword")
+                storeFile = releaseStoreFile
+                storePassword = releaseStorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
             }
+        }
+    }
+
+    // One APK per CPU architecture plus a universal fallback, so a phone downloads ~1/3 of
+    // the universal size. Every split keeps the same versionCode, applicationId and key.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include(*RELEASE_ABIS.toTypedArray())
+            isUniversalApk = true
         }
     }
 
@@ -46,8 +84,14 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
-            if (keystorePropertiesFile.exists()) {
-                signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (hasReleaseSigning) {
+                signingConfigs.getByName("release")
+            } else {
+                logger.warn(
+                    "No release signing key found; signing the release build with the debug key. " +
+                        "Installs signed this way cannot be updated in place by a properly signed build.",
+                )
+                signingConfigs.getByName("debug")
             }
         }
     }

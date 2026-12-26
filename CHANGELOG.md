@@ -7,6 +7,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Release pipeline: ABI splits (one signed APK per CPU plus a universal APK), a stable
+  release signing key sourced from repository secrets, `versionCode` derived from the commit
+  count, and `.github/workflows/release.yml` publishing verified APKs with checksums.
+- `scripts/create-signing-key.sh` generates the release keystore and sets the four CI secrets.
 - People schema (Room v3, `MIGRATION_2_3`): `people` and `person_moments` tables, DAOs,
   mappers, `PersonRepository` / `PersonMomentRepository` and their Hilt bindings.
 - `BirthdayEngine`: next occurrence, days away and the age being turned, with February 29th
