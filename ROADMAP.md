@@ -129,8 +129,9 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [ ] Lottie animation on the onboarding pages (deferred: adds a 300 KB dependency)
 
 ### Step 11 — Glance widgets
-- [ ] Today's tasks widget
-- [ ] Timer widget
+- [x] Today's tasks widget (`TodayTasksWidget`, tapping the card opens the app, tapping
+      "Refresh" reloads it in place, 30-minute system refresh as the floor)
+- [ ] Timer widget (needs a foreground service to be honest about a running countdown)
 
 ### Step 12 — Polish pass
 - [ ] Animation audit of every screen
@@ -141,7 +142,10 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 ### Step 13 — Tests
 - [ ] Unit tests for all use cases (80%+)
 - [ ] DAO tests on in-memory DB
-- [ ] Paparazzi screenshots: light / dark / dynamic, font scale 1.0 and 1.5
+- [x] Paparazzi screenshots: light, dark and 1.5× text (needs Paparazzi 2.x — 1.3.5
+      cannot read AGP 9's DSL at all)
+- [ ] Dynamic-colour screenshots (dynamic colour follows the device wallpaper, so the
+      snapshot would only prove that the fallback works)
 - [ ] Compose UI tests on critical flows
 - [ ] Edge cases from QA.md
 
@@ -281,9 +285,8 @@ Done:          Reminders end to end. SmartReminderParser understands "in 20 minu
                its screen via an intent extra read by MainActivity, cold or warm.
 Updated MDs:   ROADMAP.md, CHANGELOG.md
 Commits pushed: reminders stack, notification deep links, detekt fixes
-Next session starts at: ROADMAP.md -> Step 11 Glance widget and the batch-D polish
-               (dashboard quote card, share-as-image, person facts, timer profiles,
-               Paparazzi).
+Next session starts at: ROADMAP.md -> Step 12 polish pass (animation audit,
+               accessibility, baseline profile) and Step 14 packaging.
 ```
 
 ```
@@ -301,4 +304,26 @@ Decisions:     Onboarding gate lives in MainActivity off RootUiState.onboardingC
 CI:            green on run 51932349155 (commit e0dec62).
 Released:      v0.7.0.
 Next session starts at: ROADMAP.md -> Step 11 Glance widget, then batch D.
+```
+
+```
+## Session Summary
+Done:          Batch D. Today's-tasks Glance widget, the daily quote on the dashboard,
+               share-as-image for quotes (Canvas-rendered PNG through a FileProvider),
+               a "remind me to reach out" action on person detail, persisted pomodoro
+               profiles (three chips plus settings steppers), and Paparazzi snapshot
+               tests for light, dark and 1.5x text.
+Decisions:     Paparazzi 1.3.5 cannot configure under AGP 9 (it asks for BaseExtension);
+               2.0.0-alpha05.1 can, and it wants Gradle's HTML test reports off. Both
+               are recorded in core/ui/build.gradle.kts so the next person does not
+               rediscover it.
+               The widget reads the same ObserveOpenTasksUseCase as the Tasks screen
+               through a single Hilt entry point.
+               Quote sharing renders with plain Canvas, so the image does not depend on
+               the current theme, font scale or scroll position.
+CI:            green on run 51939961681 (commit 430f23b).
+Released:      v0.8.0.
+Remaining:     Step 12 (animation + accessibility audit, baseline profile, startup),
+               Step 13 (use-case and DAO tests, Compose UI tests), Step 14 (fastlane
+               metadata, reproducible build check).
 ```

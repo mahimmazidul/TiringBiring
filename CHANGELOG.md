@@ -26,6 +26,20 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [0.8.0] — 2026-12-26
+
+### Added
+- Home-screen widget with today's open tasks, built with Glance. Tapping the card opens the
+  app; tapping "Refresh" reloads it in place, and the system refreshes it every 30 minutes.
+- The dashboard carries today's quote under the task card and opens the library when tapped.
+- Quotes can be shared as an image: a 1080×1350 card drawn on a Canvas, so it is the same
+  picture on every device and in either theme.
+- Person detail can schedule a "reach out to …" reminder for tomorrow at 09:00, using the
+  same alarm pipeline as any other reminder.
+- Pomodoro profiles are persisted: 25/5, 50/10 and 90/20 chips on the timers screen, plus
+  focus and short-break steppers in settings. A saved profile survives a restart.
+- Paparazzi snapshot tests for the theme in light, dark and 1.5× text.
+
 ## [0.2.0 – 0.6.0] — released
 
 <!-- This block consolidates the milestones shipped between the foundation and the
