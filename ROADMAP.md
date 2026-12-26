@@ -98,17 +98,19 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [ ] Anniversaries (only birthdays are modelled so far)
 
 ### Step 8 — Reminders & missed engine
-- [ ] Smart input parser + tests
-- [ ] AlarmScheduler with reboot/timezone/app-update rescheduling
-- [ ] MissedTaskWorker
-- [ ] Grouped missed notification
-- [ ] Snooze actions
+- [x] Smart input parser + 9 tests (durations, day words, weekdays, clock times, repeats)
+- [x] AlarmScheduler with reboot/timezone/clock/app-update rescheduling, exact with an inexact fallback
+- [x] MissedTaskWorker on a daily unique periodic sweep
+- [x] Grouped missed notification (inbox style + summary)
+- [x] Snooze (10 min from now) and Done actions straight from the notification
+- [ ] Per-reminder notification toggles in settings
 
 ### Step 9 — Notification wiring
-- [ ] Channels per module
-- [ ] POST_NOTIFICATIONS flow
-- [ ] Deep links from notification to screen
-- [ ] Timer notification actions
+- [x] Channels per module (tasks, timers, people, quotes, reminders, system)
+- [x] POST_NOTIFICATIONS flow
+- [x] Deep links from notification to screen (cold and warm starts)
+- [~] Timer notification actions — "Open focus" now; true Pause / Skip needs a foreground
+      service so the timer outlives the ViewModel
 
 ## Sprint 5 — Ship
 
@@ -262,5 +264,23 @@ Updated MDs:   ROADMAP.md, CHANGELOG.md
 Commits pushed: quotes data + domain + feature, seed mapping fix
 Next session starts at: ROADMAP.md -> Step 8 reminders (parser, AlarmScheduler,
                MissedTaskWorker, snooze), then Step 9 notification wiring.
+```
+
+```
+## Session Summary (step 8 + step 9)
+Done:          Reminders end to end. SmartReminderParser understands "in 20 minutes",
+               "tomorrow at 6pm", "Monday 9:30am", "every day at 8pm", "noon" and
+               falls back to 09:00, with 9 unit tests. MissedTaskEngine (5 tests)
+               defines missed as open + due date behind today in the user's zone.
+               Room v5 reminders table, AlarmSchedulerImpl (exact with an inexact
+               fallback), ReminderReceiver, ReminderActionReceiver (snooze/done),
+               RescheduleReceiver for boot/time/timezone/app update, a daily
+               MissedTaskWorker behind an entry point, and a grouped inbox
+               notification. Notification wiring: every notification deep links to
+               its screen via an intent extra read by MainActivity, cold or warm.
+Updated MDs:   ROADMAP.md, CHANGELOG.md
+Commits pushed: reminders stack, notification deep links, detekt fixes
+Next session starts at: ROADMAP.md -> Step 10b (settings, export/import, licences),
+               then Step 11 Glance widget.
 ```
 

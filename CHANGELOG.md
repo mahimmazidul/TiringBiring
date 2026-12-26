@@ -7,6 +7,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Reminders: `SmartReminderParser` turns "call mum tomorrow at 6pm" into a title, an instant
+  and a repeat rule; exact alarms (`AlarmScheduler`) with an inexact fallback, snooze and done
+  actions on the notification, and a `RescheduleReceiver` that rebuilds the whole schedule after
+  boot, a timezone change, a clock change or an app update.
+- `MissedTaskEngine` plus a daily `MissedTaskWorker` that posts one grouped inbox notification
+  for tasks whose due date has passed.
+- Room v5 with a `reminders` table and `MIGRATION_4_5`.
+- Notification deep links: every notification now opens the app on the screen it is about, for
+  both cold and warm starts.
 - Quotes engine: 520 quotes bundled in `assets/quotes.json` (56 curated daily lines plus the
   library), seeded into Room v4 exactly once, a `DailyQuotePicker` that maps the calendar date
   to a stable quote, and a Quotes screen with the daily card, surprise-me, search across text
