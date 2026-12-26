@@ -61,7 +61,7 @@ object QuoteShareImage {
         ) + RULE_GAP.toInt()
 
         drawBlock(canvas = canvas, text = quote.author, paint = authorPaint(), startY = cursor)
-        drawBlock(canvas = canvas, text = FOOTER, paint = footerPaint(), startY = HEIGHT - MARGIN * 2)
+        drawBlock(canvas = canvas, text = FOOTER, paint = footerPaint(), startY = (HEIGHT - MARGIN * 2).toInt())
 
         val file = destination(context, quote)
         file.outputStream().use { stream -> bitmap.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, stream) }
