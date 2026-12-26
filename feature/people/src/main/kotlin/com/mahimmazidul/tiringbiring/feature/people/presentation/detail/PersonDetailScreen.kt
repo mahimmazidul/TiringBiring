@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -38,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Person
 import com.mahimmazidul.tiringbiring.core.domain.model.MomentKind
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonMoment
+import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
 import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedEmptyState
 import com.mahimmazidul.tiringbiring.core.ui.components.TiringButton
 import com.mahimmazidul.tiringbiring.core.ui.components.TiringTextButton
@@ -158,77 +160,120 @@ private fun DetailBody(
         verticalArrangement = Arrangement.spacedBy(spacing.md),
         contentPadding = PaddingValues(bottom = spacing.xxl),
     ) {
-        item {
-            PersonHeader(
-                person = person,
-                sinceContact = uiState.sinceContact,
-                overdueDays = uiState.overdueDays,
-                accent = accent,
-            )
-        }
+        headerItem(
+            person = person,
+            sinceContact = uiState.sinceContact,
+            overdueDays = uiState.overdueDays,
+            accent = accent,
+        )
+        actionsItem(onMarkContacted = onMarkContacted, onOpenComposer = onOpenComposer)
+        birthdayItem(uiState.nextBirthday)
+        composerItem(
+            composer = uiState.composer.takeIf(MomentComposer::isOpen),
+            onKindChanged = onKindChanged,
+            onNoteChanged = onNoteChanged,
+            onSave = onSaveMoment,
+            onClose = onCloseComposer,
+        )
+        timelineItem(momentCount = uiState.moments.size)
+        momentsItems(moments = uiState.moments, onDeleteMoment = onDeleteMoment)
+    }
+}
 
-        item {
-            ActionRow(onMarkContacted = onMarkContacted, onOpenComposer = onOpenComposer)
-        }
+private fun LazyListScope.headerItem(
+    person: Person,
+    sinceContact: SinceContact,
+    overdueDays: Long,
+    accent: Color,
+) {
+    item {
+        PersonHeader(
+            person = person,
+            sinceContact = sinceContact,
+            overdueDays = overdueDays,
+            accent = accent,
+        )
+    }
+}
 
-        uiState.nextBirthday?.let { birthday ->
-            item {
-                DetailPanel {
-                    Text(
-                        text = stringResource(R.string.people_detail_birthday),
-                        style = TiringTheme.typography.labelMedium,
-                        color = TiringTheme.colors.mist,
-                    )
-                    Text(
-                        text = birthday.date.format(birthdayFormat),
-                        style = TiringTheme.typography.titleSmall,
-                        color = TiringTheme.colors.ink,
-                    )
-                    Text(
-                        text = if (birthday.daysAway == TODAY_DAYS) {
-                            stringResource(R.string.people_birthday_today)
-                        } else {
-                            stringResource(R.string.people_birthday_in_days, birthday.daysAway)
-                        },
-                        style = TiringTheme.typography.labelSmall,
-                        color = TiringTheme.colors.sage,
-                    )
-                }
-            }
-        }
+private fun LazyListScope.actionsItem(
+    onMarkContacted: () -> Unit,
+    onOpenComposer: () -> Unit,
+) {
+    item { ActionRow(onMarkContacted = onMarkContacted, onOpenComposer = onOpenComposer) }
+}
 
-        if (uiState.composer.isOpen) {
-            item {
-                MomentComposerPanel(
-                    composer = uiState.composer,
-                    onKindChanged = onKindChanged,
-                    onNoteChanged = onNoteChanged,
-                    onSave = onSaveMoment,
-                    onClose = onCloseComposer,
-                )
-            }
-        }
+private fun LazyListScope.birthdayItem(birthday: UpcomingBirthday?) {
+    if (birthday == null) return
 
-        item {
+    item {
+        DetailPanel {
             Text(
-                text = stringResource(R.string.people_detail_timeline),
+                text = stringResource(R.string.people_detail_birthday),
                 style = TiringTheme.typography.labelMedium,
                 color = TiringTheme.colors.mist,
             )
+            Text(
+                text = birthday.date.format(birthdayFormat),
+                style = TiringTheme.typography.titleSmall,
+                color = TiringTheme.colors.ink,
+            )
+            Text(
+                text = if (birthday.daysAway == TODAY_DAYS) {
+                    stringResource(R.string.people_birthday_today)
+                } else {
+                    stringResource(R.string.people_birthday_in_days, birthday.daysAway)
+                },
+                style = TiringTheme.typography.labelSmall,
+                color = TiringTheme.colors.sage,
+            )
         }
+    }
+}
 
-        if (uiState.moments.isEmpty()) {
-            item {
-                AnimatedEmptyState(
-                    title = stringResource(R.string.people_detail_timeline_empty_title),
-                    body = stringResource(R.string.people_detail_timeline_empty_body),
-                )
-            }
-        }
+private fun LazyListScope.composerItem(
+    composer: MomentComposer?,
+    onKindChanged: (MomentKind) -> Unit,
+    onNoteChanged: (String) -> Unit,
+    onSave: () -> Unit,
+    onClose: () -> Unit,
+) {
+    if (composer == null) return
 
-        items(items = uiState.moments, key = PersonMoment::id) { moment ->
-            MomentRow(moment = moment, onDelete = { onDeleteMoment(moment.id) })
+    item {
+        MomentComposerPanel(
+            composer = composer,
+            onKindChanged = onKindChanged,
+            onNoteChanged = onNoteChanged,
+            onSave = onSave,
+            onClose = onClose,
+        )
+    }
+}
+
+private fun LazyListScope.timelineItem(momentCount: Int) {
+    item {
+        Text(
+            text = stringResource(R.string.people_detail_timeline),
+            style = TiringTheme.typography.labelMedium,
+            color = TiringTheme.colors.mist,
+        )
+
+        if (momentCount == 0) {
+            AnimatedEmptyState(
+                title = stringResource(R.string.people_detail_timeline_empty_title),
+                body = stringResource(R.string.people_detail_timeline_empty_body),
+            )
         }
+    }
+}
+
+private fun LazyListScope.momentsItems(
+    moments: List<PersonMoment>,
+    onDeleteMoment: (String) -> Unit,
+) {
+    items(items = moments, key = PersonMoment::id) { moment ->
+        MomentRow(moment = moment, onDelete = { onDeleteMoment(moment.id) })
     }
 }
 

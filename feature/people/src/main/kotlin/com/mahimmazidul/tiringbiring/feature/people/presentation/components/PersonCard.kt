@@ -59,7 +59,6 @@ fun PersonCard(
                 onLongClick = onLongClick,
             )
             .pressScale(interactionSource = interactionSource)
-            .clip(RoundedCornerShape(Radii.lg))
             .background(colors.surface)
             .border(
                 width = 1.dp,
@@ -69,44 +68,51 @@ fun PersonCard(
             .padding(spacing.md),
         verticalArrangement = Arrangement.spacedBy(spacing.sm),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(spacing.sm),
-        ) {
-            Monogram(name = card.person.name, accent = accent)
-            Text(
-                text = card.person.name,
-                style = TiringTheme.typography.titleSmall,
-                color = colors.ink,
-                modifier = Modifier.sharedElementBounds(personNameKey(card.person.id)),
-            )
-        }
+        PersonCardBody(card = card, accent = accent)
+    }
+}
 
-        val relationship = card.person.relationship
-        if (!relationship.isNullOrBlank()) {
-            Text(
-                text = relationship,
-                style = TiringTheme.typography.labelSmall,
-                color = colors.mist,
-            )
-        }
+@Composable
+private fun PersonCardBody(card: PersonCardUi, accent: Color) {
+    val colors = TiringTheme.colors
+    val spacing = TiringTheme.spacing
 
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(spacing.sm),
+    ) {
+        Monogram(name = card.person.name, accent = accent)
         Text(
-            text = sinceContactLabel(card.sinceContact),
-            style = TiringTheme.typography.labelMedium,
-            color = accent,
-        )
-
-        Text(
-            text = if (card.overdueDays > 0) {
-                stringResource(R.string.people_overdue, card.overdueDays)
-            } else {
-                stringResource(R.string.people_on_time)
-            },
-            style = TiringTheme.typography.labelSmall,
-            color = if (card.overdueDays > 0) colors.danger else colors.mist,
+            text = card.person.name,
+            style = TiringTheme.typography.titleSmall,
+            color = colors.ink,
+            modifier = Modifier.sharedElementBounds(personNameKey(card.person.id)),
         )
     }
+
+    card.person.relationship?.takeIf(String::isNotBlank)?.let { relationship ->
+        Text(
+            text = relationship,
+            style = TiringTheme.typography.labelSmall,
+            color = colors.mist,
+        )
+    }
+
+    Text(
+        text = sinceContactLabel(card.sinceContact),
+        style = TiringTheme.typography.labelMedium,
+        color = accent,
+    )
+
+    Text(
+        text = if (card.overdueDays > 0) {
+            stringResource(R.string.people_overdue, card.overdueDays)
+        } else {
+            stringResource(R.string.people_on_time)
+        },
+        style = TiringTheme.typography.labelSmall,
+        color = if (card.overdueDays > 0) colors.danger else colors.mist,
+    )
 }
 
 @Composable
