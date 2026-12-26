@@ -7,6 +7,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- Quotes engine: 520 quotes bundled in `assets/quotes.json` (56 curated daily lines plus the
+  library), seeded into Room v4 exactly once, a `DailyQuotePicker` that maps the calendar date
+  to a stable quote, and a Quotes screen with the daily card, surprise-me, search across text
+  and author, and favourites.
 - Person detail: `people/detail/{personId}` with a shared-element name transition from the
   grid card, contact recency and overdue chips, a "Talked just now" action, archive, the next
   birthday, and a moments timeline (note / call / met up / gift / letter) with a composer and

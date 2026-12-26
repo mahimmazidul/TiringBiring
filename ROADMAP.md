@@ -78,11 +78,11 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [ ] Survives process death (persist running session)
 
 ### Step 6 — Quotes engine
-- [ ] `quotes.json` with 500+ entries
-- [ ] Import to Room on first run
-- [ ] Daily rotation via DataStore
+- [x] `quotes.json` with 520 entries (56 curated daily + 464 library, ported from the web edition)
+- [x] Import to Room on first run (`QuoteSeeder`, idempotent, keeps favourites)
+- [x] Daily rotation as a pure function of the calendar date (`DailyQuotePicker`)
+- [x] Library, search over text/author/category, favourites
 - [ ] Swipe card on dashboard
-- [ ] Library, search, favourites
 - [ ] Share-as-image
 
 ## Sprint 4 — People & reminders
@@ -247,5 +247,20 @@ Updated MDs:   ROADMAP.md, CHANGELOG.md
 Commits pushed: person detail + timeline, detekt method-limit splits
 Next session starts at: ROADMAP.md -> Step 6 quotes engine (asset, Room seed,
                daily rotation, swipe card), then Step 8 reminders.
+```
+
+```
+## Session Summary (step 6 quotes)
+Done:          Quotes engine end to end: 520 quotes ported from the uploaded web app
+               into assets/quotes.json, Room v4 with quotes + MIGRATION_3_4, a
+               mutex-guarded seeder that fills the table once and never clobbers a
+               favourite, DailyQuotePicker (epoch day, floorMod, curated pool of 56
+               preferred over the library) with 8 unit tests, and a Quotes screen
+               with the daily card, a "Surprise me" spotlight, search, a favourites
+               filter and per-quote keeping.
+Updated MDs:   ROADMAP.md, CHANGELOG.md
+Commits pushed: quotes data + domain + feature, seed mapping fix
+Next session starts at: ROADMAP.md -> Step 8 reminders (parser, AlarmScheduler,
+               MissedTaskWorker, snooze), then Step 9 notification wiring.
 ```
 
