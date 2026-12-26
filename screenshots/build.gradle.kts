@@ -14,7 +14,10 @@ tasks.withType<Test>().configureEach {
     // The gallery only runs when it records: verifying rendered pixels on a CI runner is a
     // flakiness generator, and the images it writes are for humans, not assertions.
     if (!name.startsWith("recordPaparazzi")) {
-        filter { excludeTestsMatching("*ScreenGalleryTest*") }
+        filter {
+            excludeTestsMatching("*ScreenGalleryTest*")
+            isFailOnNoMatchingTests = false
+        }
     }
 }
 
