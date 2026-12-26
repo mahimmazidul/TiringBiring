@@ -6,12 +6,14 @@ import com.mahimmazidul.tiringbiring.core.data.local.dao.AppMetaDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonMomentDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.QuoteDao
+import com.mahimmazidul.tiringbiring.core.data.local.dao.ReminderDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.TaskDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.TimerSessionDao
 import com.mahimmazidul.tiringbiring.core.data.local.entity.AppMetaEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.PersonEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.PersonMomentEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.QuoteEntity
+import com.mahimmazidul.tiringbiring.core.data.local.entity.ReminderEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TimerSessionEntity
 
@@ -23,6 +25,7 @@ import com.mahimmazidul.tiringbiring.core.data.local.entity.TimerSessionEntity
         PersonEntity::class,
         PersonMomentEntity::class,
         QuoteEntity::class,
+        ReminderEntity::class,
     ],
     version = TiringBiringDatabase.VERSION,
     exportSchema = true,
@@ -41,8 +44,10 @@ abstract class TiringBiringDatabase : RoomDatabase() {
 
     abstract fun quoteDao(): QuoteDao
 
+    abstract fun reminderDao(): ReminderDao
+
     companion object {
         const val NAME = "tiringbiring.db"
-        const val VERSION = 4
+        const val VERSION = 5
     }
 }

@@ -6,6 +6,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 private const val SCHEMA_V2 = 2
 private const val SCHEMA_V3 = 3
 private const val SCHEMA_V4 = 4
+private const val SCHEMA_V5 = 5
 
 val MIGRATION_1_2 = object : Migration(1, SCHEMA_V2) {
     override fun migrate(db: SupportSQLiteDatabase) {
@@ -93,6 +94,30 @@ val MIGRATION_3_4 = object : Migration(SCHEMA_V3, SCHEMA_V4) {
         db.execSQL(
             "CREATE INDEX IF NOT EXISTS `index_quotes_is_daily_rotation` " +
                 "ON `quotes` (`is_daily_rotation`)",
+        )
+    }
+}
+
+val MIGRATION_4_5 = object : Migration(SCHEMA_V4, SCHEMA_V5) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `reminders` (" +
+                "`id` TEXT NOT NULL, " +
+                "`title` TEXT NOT NULL, " +
+                "`remind_at` INTEGER NOT NULL, " +
+                "`repeat_rule` TEXT NOT NULL, " +
+                "`task_id` TEXT, " +
+                "`is_completed` INTEGER NOT NULL, " +
+                "`created_at` INTEGER NOT NULL, " +
+                "`updated_at` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`))",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_reminders_remind_at` ON `reminders` (`remind_at`)",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_reminders_is_completed` " +
+                "ON `reminders` (`is_completed`)",
         )
     }
 }

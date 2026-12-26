@@ -11,6 +11,7 @@ object NotificationChannels {
     const val TIMERS = "CHANNEL_TIMERS"
     const val PEOPLE = "CHANNEL_PEOPLE"
     const val QUOTES = "CHANNEL_QUOTES"
+    const val REMINDERS = "CHANNEL_REMINDERS"
     const val SYSTEM = "CHANNEL_SYSTEM"
 
     fun ensure(context: Context) {
@@ -26,6 +27,12 @@ object NotificationChannels {
                     nameRes = R.string.channel_quotes_name,
                     descriptionRes = R.string.channel_quotes_description,
                     importance = NotificationManagerCompat.IMPORTANCE_LOW,
+                ),
+                channel(
+                    context = context,
+                    id = REMINDERS,
+                    nameRes = R.string.channel_reminders_name,
+                    descriptionRes = R.string.channel_reminders_description,
                 ),
                 channel(context, SYSTEM, R.string.channel_system_name, R.string.channel_system_description),
             ),

@@ -1,5 +1,6 @@
 package com.mahimmazidul.tiringbiring
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -8,7 +9,9 @@ import androidx.compose.runtime.getValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mahimmazidul.tiringbiring.core.data.notification.NotificationDestinations
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
+import com.mahimmazidul.tiringbiring.navigation.AppDestinations
 import com.mahimmazidul.tiringbiring.navigation.AppScaffold
 import com.mahimmazidul.tiringbiring.notification.NotificationPermissionEffect
 import com.mahimmazidul.tiringbiring.presentation.RootViewModel
@@ -31,8 +34,13 @@ class MainActivity : ComponentActivity() {
                 useDynamicColor = rootUiState.useDynamicColor,
             ) {
                 NotificationPermissionEffect()
-                AppScaffold()
+                AppScaffold(initialDestination = destination(intent))
             }
         }
     }
+
+    /** A tapped notification can wake a cold or a warm activity; both land on their screen. */
+    private fun destination(source: Intent?): String? =
+        source?.getStringExtra(NotificationDestinations.EXTRA_DESTINATION)
+            ?.takeIf(AppDestinations.topLevel::contains)
 }

@@ -18,4 +18,17 @@
     <string name="timer_notification_focus_title">Focus block finished</string>
     <string name="timer_notification_break_title">Break finished</string>
     <string name="timer_notification_body">Tap to open the focus room.</string>
+    <string name="timer_action_open">Open focus</string>
+
+    <string name="channel_reminders_name">Reminders</string>
+    <string name="channel_reminders_description">A nudge at the time you asked for, and the daily sweep of missed tasks.</string>
+
+    <string name="reminder_notification_body">Tap to open your reminders.</string>
+    <string name="reminder_action_snooze">Snooze 10 min</string>
+    <string name="reminder_action_done">Done</string>
+
+    <string name="missed_task_title">Missed tasks</string>
+    <string name="missed_task_body">%1$d slipped past their due date</string>
+    <string name="missed_task_line">· %1$s</string>
+    <string name="missed_task_more">and %1$d more</string>
 </resources>

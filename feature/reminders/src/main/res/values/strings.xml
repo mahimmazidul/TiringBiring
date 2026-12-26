@@ -3,6 +3,19 @@
     <string name="reminders_eyebrow">Reminders</string>
     <string name="reminders_title">Nothing slips quietly</string>
     <string name="reminders_description">Type it the way you would say it. Snooze it the way you would want to.</string>
-    <string name="reminders_status">In progress</string>
-    <string name="reminders_next_step">Next up: natural-language input, exact alarms that survive reboot and Doze, a grouped missed sweep, and snooze options.</string>
+
+    <string name="reminders_input_label">Say it plainly</string>
+    <string name="reminders_input_hint">call mum tomorrow at 6pm</string>
+    <string name="reminders_input_help">Try “in 20 minutes”, “tomorrow at 9”, “every day at 8pm”, or “Monday 9:30am”.</string>
+    <string name="reminders_input_understood">Understood</string>
+
+    <string name="reminders_save">Add reminder</string>
+    <string name="reminders_upcoming">Coming up</string>
+    <string name="reminders_missed">Missed · %1$d</string>
+    <string name="reminders_snooze">Snooze</string>
+    <string name="reminders_done">Done</string>
+    <string name="reminders_delete">Delete</string>
+
+    <string name="reminders_empty_title">Nothing scheduled</string>
+    <string name="reminders_empty_body">Write a line above and it becomes a reminder with an exact alarm behind it.</string>
 </resources>

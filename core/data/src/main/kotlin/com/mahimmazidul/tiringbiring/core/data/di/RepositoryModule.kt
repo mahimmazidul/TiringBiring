@@ -4,12 +4,14 @@ import com.mahimmazidul.tiringbiring.core.data.preferences.UserSettingsRepositor
 import com.mahimmazidul.tiringbiring.core.data.repository.PersonMomentRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.PersonRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.QuoteRepositoryImpl
+import com.mahimmazidul.tiringbiring.core.data.repository.ReminderRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.TaskRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.TimerRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.domain.preferences.SettingsRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.PersonMomentRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.PersonRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.QuoteRepository
+import com.mahimmazidul.tiringbiring.core.domain.repository.ReminderRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TaskRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TimerRepository
 import dagger.Binds
@@ -45,4 +47,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindQuoteRepository(impl: QuoteRepositoryImpl): QuoteRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindReminderRepository(impl: ReminderRepositoryImpl): ReminderRepository
 }

@@ -41,6 +41,12 @@ class TimerNotifierImpl @Inject constructor(
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setNumber(completedFocusSessions)
+            .setContentIntent(NotificationIntents.openApp(context, NotificationDestinations.TIMERS))
+            .addAction(
+                R.drawable.ic_notification,
+                context.getString(R.string.timer_action_open),
+                NotificationIntents.openApp(context, NotificationDestinations.TIMERS),
+            )
             .build()
 
         NotificationManagerCompat.from(context).notify(phaseNotificationId(phase), notification)

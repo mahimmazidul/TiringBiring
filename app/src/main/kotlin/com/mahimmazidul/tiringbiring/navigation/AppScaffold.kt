@@ -8,6 +8,7 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -22,8 +23,15 @@ import com.mahimmazidul.tiringbiring.core.ui.transition.SharedTransitionShell
 @Composable
 fun AppScaffold(
     modifier: Modifier = Modifier,
+    initialDestination: String? = null,
     navController: NavHostController = rememberNavController(),
 ) {
+    LaunchedEffect(initialDestination) {
+        if (initialDestination != null && initialDestination != navController.currentDestination?.route) {
+            navController.navigate(initialDestination) { launchSingleTop = true }
+        }
+    }
+
     val items = listOf(
         BottomBarItem(label = stringResource(R.string.nav_today), icon = Icons.Rounded.WbSunny),
         BottomBarItem(label = stringResource(R.string.nav_tasks), icon = Icons.Rounded.CheckCircle),
