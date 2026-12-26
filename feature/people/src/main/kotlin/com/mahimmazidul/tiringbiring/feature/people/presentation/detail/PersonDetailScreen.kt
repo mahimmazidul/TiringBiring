@@ -58,6 +58,7 @@ fun PersonDetailScreen(
     uiState: PersonDetailUiState,
     onBack: () -> Unit,
     onMarkContacted: () -> Unit,
+    onRemindMe: () -> Unit,
     onOpenComposer: () -> Unit,
     onCloseComposer: () -> Unit,
     onKindChanged: (MomentKind) -> Unit,
@@ -145,6 +146,7 @@ private fun DetailBody(
     uiState: PersonDetailUiState,
     person: Person,
     onMarkContacted: () -> Unit,
+    onRemindMe: () -> Unit,
     onOpenComposer: () -> Unit,
     onCloseComposer: () -> Unit,
     onKindChanged: (MomentKind) -> Unit,
@@ -166,7 +168,12 @@ private fun DetailBody(
             overdueDays = uiState.overdueDays,
             accent = accent,
         )
-        actionsItem(onMarkContacted = onMarkContacted, onOpenComposer = onOpenComposer)
+        actionsItem(
+            onMarkContacted = onMarkContacted,
+            onRemindMe = onRemindMe,
+            reminderScheduled = uiState.reminderScheduled,
+            onOpenComposer = onOpenComposer,
+        )
         birthdayItem(uiState.nextBirthday)
         composerItem(
             composer = uiState.composer.takeIf(MomentComposer::isOpen),
@@ -198,9 +205,18 @@ private fun LazyListScope.headerItem(
 
 private fun LazyListScope.actionsItem(
     onMarkContacted: () -> Unit,
+    onRemindMe: () -> Unit,
+    reminderScheduled: Boolean,
     onOpenComposer: () -> Unit,
 ) {
-    item { ActionRow(onMarkContacted = onMarkContacted, onOpenComposer = onOpenComposer) }
+    item {
+        ActionRow(
+            onMarkContacted = onMarkContacted,
+            onRemindMe = onRemindMe,
+            reminderScheduled = reminderScheduled,
+            onOpenComposer = onOpenComposer,
+        )
+    }
 }
 
 private fun LazyListScope.birthdayItem(birthday: UpcomingBirthday?) {
@@ -340,15 +356,35 @@ private fun PersonHeader(
 @Composable
 private fun ActionRow(
     onMarkContacted: () -> Unit,
+    onRemindMe: () -> Unit,
+    reminderScheduled: Boolean,
     onOpenComposer: () -> Unit,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm)) {
-        TiringButton(onClick = onMarkContacted) {
-            Text(text = stringResource(R.string.people_mark_contacted))
+    val spacing = TiringTheme.spacing
+
+    Column(verticalArrangement = Arrangement.spacedBy(spacing.xs)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing.sm)) {
+            TiringButton(onClick = onMarkContacted) {
+                Text(text = stringResource(R.string.people_mark_contacted))
+            }
+
+            TiringTextButton(onClick = onOpenComposer) {
+                Text(text = stringResource(R.string.people_detail_add_moment))
+            }
         }
 
-        TiringTextButton(onClick = onOpenComposer) {
-            Text(text = stringResource(R.string.people_detail_add_moment))
+        Row(horizontalArrangement = Arrangement.spacedBy(spacing.sm)) {
+            TiringTextButton(onClick = onRemindMe) {
+                Text(
+                    text = stringResource(
+                        if (reminderScheduled) {
+                            R.string.people_detail_reminder_set
+                        } else {
+                            R.string.people_detail_remind_me
+                        },
+                    ),
+                )
+            }
         }
     }
 }

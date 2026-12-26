@@ -1,5 +1,6 @@
 package com.mahimmazidul.tiringbiring.core.domain.preferences
 
+import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroConfig
 import kotlinx.coroutines.flow.Flow
 
 interface SettingsRepository {
@@ -16,4 +17,6 @@ interface SettingsRepository {
     suspend fun setDailyQuoteTime(hour: Int, minute: Int)
 
     suspend fun setContactCadenceDays(days: Int)
+
+    suspend fun setTimerProfile(config: PomodoroConfig)
 }

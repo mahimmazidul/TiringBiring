@@ -59,4 +59,6 @@
     <string name="people_moment_meet">Met up</string>
     <string name="people_moment_gift">Gift</string>
     <string name="people_moment_letter">Letter</string>
+    <string name="people_detail_remind_me">Remind me to reach out</string>
+    <string name="people_detail_reminder_set">Reminder set for tomorrow, 9:00</string>
 </resources>

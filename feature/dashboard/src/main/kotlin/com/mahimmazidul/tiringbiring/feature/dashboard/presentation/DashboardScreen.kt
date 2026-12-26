@@ -12,6 +12,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,6 +56,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mahimmazidul.tiringbiring.core.domain.model.Quote
 import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhase
 import com.mahimmazidul.tiringbiring.core.ui.components.GlassCard
@@ -75,6 +77,7 @@ fun DashboardScreen(
     uiState: DashboardUiState,
     onOpenTasks: () -> Unit,
     onOpenSettings: () -> Unit,
+    onOpenQuotes: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -103,7 +106,11 @@ fun DashboardScreen(
         ) { state ->
             when (state) {
                 DashboardUiState.Loading -> DashboardLoading()
-                is DashboardUiState.Ready -> DashboardContent(state = state, onOpenSettings = onOpenSettings)
+                is DashboardUiState.Ready -> DashboardContent(
+                    state = state,
+                    onOpenSettings = onOpenSettings,
+                    onOpenQuotes = onOpenQuotes,
+                )
             }
         }
 
@@ -117,7 +124,11 @@ fun DashboardScreen(
 }
 
 @Composable
-private fun DashboardContent(state: DashboardUiState.Ready, onOpenSettings: () -> Unit) {
+private fun DashboardContent(
+    state: DashboardUiState.Ready,
+    onOpenSettings: () -> Unit,
+    onOpenQuotes: () -> Unit,
+) {
     val spacing = TiringTheme.spacing
 
     Column(
@@ -138,6 +149,12 @@ private fun DashboardContent(state: DashboardUiState.Ready, onOpenSettings: () -
 
         StaggeredEntrance(index = 1) {
             TaskCard(summary = state.taskSummary)
+        }
+
+        state.dailyQuote?.let { quote ->
+            StaggeredEntrance(index = 2) {
+                DailyQuoteCard(quote = quote, onOpenQuotes = onOpenQuotes)
+            }
         }
 
         Spacer(modifier = Modifier.weight(WEIGHT_FILL))
@@ -246,6 +263,45 @@ private fun DayPhaseBadge(
                 modifier = Modifier.size(IconSize),
             )
         }
+    }
+}
+
+/**
+ * The same line the Quotes screen calls today's, kept on the dashboard because a quote only
+ * works if you trip over it. Tapping it goes to the library.
+ */
+@Composable
+private fun DailyQuoteCard(quote: Quote, onOpenQuotes: () -> Unit) {
+    val colors = TiringTheme.colors
+    val spacing = TiringTheme.spacing
+    val typography = TiringTheme.typography
+
+    GlassCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpenQuotes),
+    ) {
+        Text(
+            text = stringResource(R.string.dashboard_quote_eyebrow),
+            style = typography.labelSmall,
+            color = colors.sage,
+        )
+
+        Spacer(modifier = Modifier.height(spacing.sm))
+
+        Text(
+            text = quote.text,
+            style = typography.titleMedium,
+            color = colors.ink,
+        )
+
+        Spacer(modifier = Modifier.height(spacing.xs))
+
+        Text(
+            text = quote.author,
+            style = typography.labelMedium,
+            color = colors.mist,
+        )
     }
 }
 
@@ -398,6 +454,7 @@ private fun DashboardScreenMorningPreview() {
             ),
             onOpenTasks = {},
             onOpenSettings = {},
+            onOpenQuotes = {},
         )
     }
 }
@@ -414,6 +471,7 @@ private fun DashboardScreenNightPreview() {
             ),
             onOpenTasks = {},
             onOpenSettings = {},
+            onOpenQuotes = {},
         )
     }
 }

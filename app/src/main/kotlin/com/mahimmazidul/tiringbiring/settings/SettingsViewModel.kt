@@ -3,6 +3,7 @@ package com.mahimmazidul.tiringbiring.settings
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mahimmazidul.tiringbiring.core.domain.backup.BackupRepository
+import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroConfig
 import com.mahimmazidul.tiringbiring.core.domain.model.BackupSummary
 import com.mahimmazidul.tiringbiring.core.domain.preferences.SettingsRepository
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
@@ -34,6 +35,8 @@ class SettingsViewModel @Inject constructor(
             quoteHour = settings.dailyQuoteHour,
             quoteMinute = settings.dailyQuoteMinute,
             contactCadenceDays = settings.peopleContactCadenceDays,
+            focusMinutes = settings.focusMinutes,
+            shortBreakMinutes = settings.shortBreakMinutes,
             message = currentMessage,
             isLoading = false,
         )
@@ -53,6 +56,8 @@ class SettingsViewModel @Inject constructor(
             is SettingsIntent.QuoteMinuteChanged ->
                 update { settingsRepository.setDailyQuoteTime(uiState.value.quoteHour, intent.minute) }
             is SettingsIntent.ContactCadenceChanged -> update { setContactCadenceDays(intent.days) }
+            is SettingsIntent.FocusMinutesChanged -> update { setFocusMinutes(intent.minutes) }
+            is SettingsIntent.ShortBreakMinutesChanged -> update { setShortBreakMinutes(intent.minutes) }
             is SettingsIntent.ExportRequested -> export(intent.uri)
             is SettingsIntent.ImportRequested -> importBackup(intent.uri)
             SettingsIntent.MessageShown -> message.value = null
@@ -102,6 +107,20 @@ class SettingsViewModel @Inject constructor(
     private suspend fun setContactCadenceDays(days: Int) {
         settingsRepository.setContactCadenceDays(days)
     }
+
+    private suspend fun setFocusMinutes(minutes: Int) {
+        settingsRepository.setTimerProfile(currentProfile().copy(focusMinutes = minutes))
+    }
+
+    private suspend fun setShortBreakMinutes(minutes: Int) {
+        settingsRepository.setTimerProfile(currentProfile().copy(shortBreakMinutes = minutes))
+    }
+
+    private fun currentProfile(): PomodoroConfig = PomodoroConfig(
+        focusMinutes = uiState.value.focusMinutes,
+        shortBreakMinutes = uiState.value.shortBreakMinutes,
+        longBreakMinutes = PomodoroConfig.DEFAULT_LONG_BREAK_MINUTES,
+    )
 
     private companion object {
         const val STOP_TIMEOUT_MILLIS = 5_000L

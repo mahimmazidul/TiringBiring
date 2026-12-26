@@ -21,6 +21,7 @@ data class PersonDetailUiState(
     val nextBirthday: UpcomingBirthday? = null,
     val moments: List<PersonMoment> = emptyList(),
     val composer: MomentComposer = MomentComposer(),
+    val reminderScheduled: Boolean = false,
 ) {
     val daysSinceContact: Long? get() = (sinceContact as? SinceContact.DaysAgo)?.days
 

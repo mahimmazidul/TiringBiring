@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhaseResolver
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveDailyQuoteUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTaskSummaryUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUserSettingsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -17,17 +18,20 @@ import kotlinx.coroutines.flow.stateIn
 class DashboardViewModel @Inject constructor(
     observeUserSettings: ObserveUserSettingsUseCase,
     observeTaskSummary: ObserveTaskSummaryUseCase,
+    observeDailyQuote: ObserveDailyQuoteUseCase,
     clockProvider: ClockProvider,
 ) : ViewModel() {
 
     val uiState: StateFlow<DashboardUiState> = combine(
         observeUserSettings(),
         observeTaskSummary(),
-    ) { settings, summary ->
+        observeDailyQuote(),
+    ) { settings, summary, quote ->
         DashboardUiState.Ready(
             displayName = settings.displayName,
             dayPhase = DayPhaseResolver.resolve(clockProvider.localTime()),
             taskSummary = summary,
+            dailyQuote = quote,
         )
     }.stateIn(
         scope = viewModelScope,

@@ -16,13 +16,15 @@ fun PersonDetailRoute(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     LaunchedEffect(viewModel) {
-        viewModel.eventFlow.collect { onBack() }
+        // Scheduling a reminder keeps the user here; only an archive closes the screen.
+        viewModel.eventFlow.collect { event -> if (event is PersonDetailEvent.Archived) onBack() }
     }
 
     PersonDetailScreen(
         uiState = uiState,
         onBack = onBack,
         onMarkContacted = viewModel::onMarkContacted,
+        onRemindMe = viewModel::onRemindMe,
         onOpenComposer = viewModel::onOpenComposer,
         onCloseComposer = viewModel::onCloseComposer,
         onKindChanged = viewModel::onMomentKindChanged,

@@ -34,6 +34,7 @@ import com.mahimmazidul.tiringbiring.feature.quotes.R
 fun QuotesScreen(
     uiState: QuotesUiState,
     onIntent: (QuotesIntent) -> Unit,
+    onShare: (Quote) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -56,7 +57,7 @@ fun QuotesScreen(
 
         Spacer(modifier = Modifier.height(spacing.md))
 
-        DailyCard(quote = uiState.daily, onIntent = onIntent)
+        DailyCard(quote = uiState.daily, onIntent = onIntent, onShare = onShare)
 
         Spacer(modifier = Modifier.height(spacing.md))
 
@@ -115,7 +116,7 @@ private fun LibraryControls(uiState: QuotesUiState, onIntent: (QuotesIntent) -> 
 }
 
 @Composable
-private fun DailyCard(quote: Quote?, onIntent: (QuotesIntent) -> Unit) {
+private fun DailyCard(quote: Quote?, onIntent: (QuotesIntent) -> Unit, onShare: (Quote) -> Unit) {
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
 
@@ -140,11 +141,17 @@ private fun DailyCard(quote: Quote?, onIntent: (QuotesIntent) -> Unit) {
 
         Spacer(modifier = Modifier.height(spacing.xs))
 
-        quote?.let {
-            FavouriteToggle(
-                isFavourite = it.isFavourite,
-                onClick = { onIntent(QuotesIntent.ToggleFavourite(it.id, !it.isFavourite)) },
-            )
+        quote?.let { current ->
+            Row(horizontalArrangement = Arrangement.spacedBy(spacing.sm)) {
+                FavouriteToggle(
+                    isFavourite = current.isFavourite,
+                    onClick = { onIntent(QuotesIntent.ToggleFavourite(current.id, !current.isFavourite)) },
+                )
+
+                TiringTextButton(onClick = { onShare(current) }) {
+                    Text(text = stringResource(R.string.quotes_share))
+                }
+            }
         }
     }
 }

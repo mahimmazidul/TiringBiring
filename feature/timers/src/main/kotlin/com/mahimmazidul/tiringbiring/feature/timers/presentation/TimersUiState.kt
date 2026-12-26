@@ -55,4 +55,5 @@ sealed interface TimersIntent {
     data object Reset : TimersIntent
     data object TakeBreak : TimersIntent
     data class SwitchMode(val mode: TimerMode) : TimersIntent
+    data class ApplyProfile(val config: PomodoroConfig) : TimersIntent
 }

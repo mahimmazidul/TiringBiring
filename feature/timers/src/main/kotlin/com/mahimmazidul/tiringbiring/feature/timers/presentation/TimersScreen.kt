@@ -69,6 +69,10 @@ fun TimersScreen(
 
         ModePicker(mode = uiState.mode, onIntent = onIntent)
 
+        Spacer(modifier = Modifier.height(spacing.sm))
+
+        ProfilePicker(config = uiState.config, onIntent = onIntent)
+
         Spacer(modifier = Modifier.height(spacing.lg))
 
         Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -123,6 +127,38 @@ private fun ModePicker(
             onClick = { onIntent(TimersIntent.SwitchMode(TimerMode.FLOW)) },
             label = { Text(text = stringResource(R.string.timers_mode_flow)) },
         )
+    }
+}
+
+/**
+ * Three shapes cover most days. Anything else is dialled in on the settings screen, and the
+ * saved profile comes back here as the selected chip.
+ */
+@Composable
+private fun ProfilePicker(config: PomodoroConfig, onIntent: (TimersIntent) -> Unit) {
+    val profiles = listOf(
+        PomodoroConfig(focusMinutes = 25, shortBreakMinutes = 5),
+        PomodoroConfig(focusMinutes = 50, shortBreakMinutes = 10),
+        PomodoroConfig(focusMinutes = 90, shortBreakMinutes = 20),
+    )
+
+    Row(horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm)) {
+        profiles.forEach { profile ->
+            FilterChip(
+                selected = config.focusMinutes == profile.focusMinutes &&
+                    config.shortBreakMinutes == profile.shortBreakMinutes,
+                onClick = { onIntent(TimersIntent.ApplyProfile(profile)) },
+                label = {
+                    Text(
+                        text = stringResource(
+                            R.string.timers_profile_chip,
+                            profile.focusMinutes,
+                            profile.shortBreakMinutes,
+                        ),
+                    )
+                },
+            )
+        }
     }
 }
 

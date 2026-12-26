@@ -8,9 +8,11 @@ import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroPhase
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroState
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerMode
 import com.mahimmazidul.tiringbiring.core.domain.notification.TimerNotifier
+import com.mahimmazidul.tiringbiring.core.domain.preferences.SettingsRepository
 import com.mahimmazidul.tiringbiring.core.domain.time.FlowEngine
 import com.mahimmazidul.tiringbiring.core.domain.time.PomodoroEngine
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTimerHistoryUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUserSettingsUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.RecordTimerSessionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Duration
@@ -29,49 +31,78 @@ import kotlinx.coroutines.launch
 class TimersViewModel @Inject constructor(
     private val recordSession: RecordTimerSessionUseCase,
     private val timerNotifier: TimerNotifier,
+    private val settingsRepository: SettingsRepository,
     observeHistory: ObserveTimerHistoryUseCase,
+    observeUserSettings: ObserveUserSettingsUseCase,
 ) : ViewModel() {
 
-    private val config = PomodoroConfig.Default
+    private val config = MutableStateFlow(PomodoroConfig.Default)
     private val mode = MutableStateFlow(TimerMode.POMODORO)
-    private val pomodoro = MutableStateFlow(PomodoroState.start(config))
+    private val pomodoro = MutableStateFlow(PomodoroState.start(PomodoroConfig.Default))
     private val flow = MutableStateFlow(FlowState.Idle)
     private val flowBreak = MutableStateFlow<Duration?>(null)
 
     private var ticker: Job? = null
     private var flowBreakSpent: Duration = Duration.ZERO
 
-    private val initialState = PomodoroState.start(config)
+    private val initialConfig = PomodoroConfig.Default
+
+    private val snapshot = combine(mode, pomodoro, flow, flowBreak) { currentMode, state, flowState, breakLeft ->
+        TimerSnapshot(currentMode, state, flowState, breakLeft)
+    }
 
     val uiState: StateFlow<TimersUiState> = combine(
-        mode,
-        pomodoro,
-        flow,
-        flowBreak,
+        snapshot,
+        config,
         observeHistory.recent(HISTORY_LIMIT),
-    ) { currentMode, pomodoroState, flowState, breakLeft, history ->
+    ) { current, currentConfig, history ->
         TimersUiState(
-            mode = currentMode,
-            phase = pomodoroState.phase,
-            remaining = pomodoroState.remaining,
-            total = PomodoroEngine.durationOf(pomodoroState.phase, config),
-            isRunning = if (currentMode == TimerMode.FLOW) flowState.isRunning else pomodoroState.isRunning,
-            completedFocusSessions = pomodoroState.completedFocusSessions,
-            flowElapsed = flowState.elapsed,
-            flowBudget = flowState.breakBudget,
-            flowBreakRemaining = breakLeft,
-            config = config,
+            mode = current.mode,
+            phase = current.pomodoro.phase,
+            remaining = current.pomodoro.remaining,
+            total = PomodoroEngine.durationOf(current.pomodoro.phase, currentConfig),
+            isRunning = if (current.mode == TimerMode.FLOW) current.flow.isRunning else current.pomodoro.isRunning,
+            completedFocusSessions = current.pomodoro.completedFocusSessions,
+            flowElapsed = current.flow.elapsed,
+            flowBudget = current.flow.breakBudget,
+            flowBreakRemaining = current.flowBreak,
+            config = currentConfig,
             history = history,
         )
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS),
         initialValue = TimersUiState(
-            remaining = initialState.remaining,
-            total = PomodoroEngine.durationOf(initialState.phase, config),
-            config = config,
+            remaining = PomodoroState.start(initialConfig).remaining,
+            total = PomodoroEngine.durationOf(PomodoroPhase.FOCUS, initialConfig),
+            config = initialConfig,
         ),
     )
+
+    init {
+        viewModelScope.launch {
+            observeUserSettings().collect { settings -> syncConfig(settings.pomodoroConfig) }
+        }
+    }
+
+    /** A saved profile only reshapes the dial while nothing is running; mid-session it waits. */
+    private fun syncConfig(next: PomodoroConfig) {
+        if (next == config.value) return
+        config.value = next
+        if (!pomodoro.value.isRunning && mode.value == TimerMode.POMODORO) {
+            pomodoro.value = PomodoroEngine.reset(next)
+        }
+    }
+
+    private fun applyProfile(next: PomodoroConfig) {
+        pause()
+        config.value = next
+        pomodoro.value = PomodoroEngine.reset(next)
+        flow.value = FlowEngine.reset()
+        flowBreak.value = null
+        flowBreakSpent = Duration.ZERO
+        viewModelScope.launch { settingsRepository.setTimerProfile(next) }
+    }
 
     fun onIntent(intent: TimersIntent) {
         when (intent) {
@@ -81,6 +112,7 @@ class TimersViewModel @Inject constructor(
             TimersIntent.Reset -> reset()
             TimersIntent.TakeBreak -> takeBreak()
             is TimersIntent.SwitchMode -> switchMode(intent.mode)
+            is TimersIntent.ApplyProfile -> applyProfile(intent.config)
         }
     }
 
@@ -104,7 +136,7 @@ class TimersViewModel @Inject constructor(
     private fun switchMode(next: TimerMode) {
         pause()
         mode.value = next
-        pomodoro.value = PomodoroEngine.reset(config)
+        pomodoro.value = PomodoroEngine.reset(config.value)
         flow.value = FlowEngine.reset()
         flowBreak.value = null
         flowBreakSpent = Duration.ZERO
@@ -159,10 +191,10 @@ class TimersViewModel @Inject constructor(
     }
 
     private suspend fun finishPhase(finished: PomodoroState) {
-        val planned = PomodoroEngine.durationOf(finished.phase, config)
+        val planned = PomodoroEngine.durationOf(finished.phase, config.value)
         recordSession(phase = finished.phase, planned = planned, actual = planned, wasCompleted = true)
         timerNotifier.onPhaseFinished(finished.phase, finished.completedFocusSessions + 1)
-        pomodoro.value = PomodoroEngine.advance(finished, config)
+        pomodoro.value = PomodoroEngine.advance(finished, config.value)
         ticker?.cancel()
     }
 
@@ -183,22 +215,29 @@ class TimersViewModel @Inject constructor(
         }
 
         val current = pomodoro.value
-        val planned = PomodoroEngine.durationOf(current.phase, config)
+        val planned = PomodoroEngine.durationOf(current.phase, config.value)
         val actual = planned.minus(current.remaining)
         viewModelScope.launch {
             recordSession(phase = current.phase, planned = planned, actual = actual, wasCompleted = false)
-            pomodoro.value = PomodoroEngine.advance(current, config)
+            pomodoro.value = PomodoroEngine.advance(current, config.value)
             ticker?.cancel()
         }
     }
 
     private fun reset() {
         ticker?.cancel()
-        pomodoro.value = PomodoroEngine.reset(config)
+        pomodoro.value = PomodoroEngine.reset(config.value)
         flow.value = FlowEngine.reset()
         flowBreak.value = null
         flowBreakSpent = Duration.ZERO
     }
+
+    private data class TimerSnapshot(
+        val mode: TimerMode,
+        val pomodoro: PomodoroState,
+        val flow: FlowState,
+        val flowBreak: Duration?,
+    )
 
     private companion object {
         const val STOP_TIMEOUT_MILLIS = 5_000L

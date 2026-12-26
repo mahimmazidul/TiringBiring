@@ -15,6 +15,8 @@
     <string name="settings_dynamic_colour">Follow the system palette</string>
     <string name="settings_quote_time">Daily quote at %1$02d:%2$02d</string>
     <string name="settings_cadence">Reach out to people every %1$d days</string>
+    <string name="settings_focus_minutes">Focus block · %1$d min</string>
+    <string name="settings_break_minutes">Short break · %1$d min</string>
     <string name="settings_backup">Backup</string>
     <string name="settings_export">Export</string>
     <string name="settings_import">Import</string>

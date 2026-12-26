@@ -29,4 +29,5 @@
         <item quantity="one">%1$d focus block completed</item>
         <item quantity="other">%1$d focus blocks completed</item>
     </plurals>
+    <string name="timers_profile_chip">%1$d / %2$d</string>
 </resources>

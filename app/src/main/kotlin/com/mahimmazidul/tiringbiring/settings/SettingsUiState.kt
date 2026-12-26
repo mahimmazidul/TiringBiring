@@ -9,6 +9,8 @@ data class SettingsUiState(
     val quoteHour: Int = 8,
     val quoteMinute: Int = 0,
     val contactCadenceDays: Int = 30,
+    val focusMinutes: Int = 25,
+    val shortBreakMinutes: Int = 5,
     val message: String? = null,
     val isLoading: Boolean = true,
 )
@@ -25,6 +27,10 @@ sealed interface SettingsIntent {
     data class QuoteMinuteChanged(val minute: Int) : SettingsIntent
 
     data class ContactCadenceChanged(val days: Int) : SettingsIntent
+
+    data class FocusMinutesChanged(val minutes: Int) : SettingsIntent
+
+    data class ShortBreakMinutesChanged(val minutes: Int) : SettingsIntent
 
     data class ExportRequested(val uri: String) : SettingsIntent
 

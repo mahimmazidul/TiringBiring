@@ -112,6 +112,8 @@ private fun SettingsList(
 
         item { CadenceSection(uiState = uiState, onIntent = onIntent) }
 
+        item { TimerSection(uiState = uiState, onIntent = onIntent) }
+
         item { BackupSection(onExport = onExport, onImport = onImport) }
 
         item {
@@ -205,6 +207,36 @@ private fun CadenceSection(uiState: SettingsUiState, onIntent: (SettingsIntent) 
 }
 
 @Composable
+private fun TimerSection(uiState: SettingsUiState, onIntent: (SettingsIntent) -> Unit) {
+    val focus = uiState.focusMinutes
+    val shortBreak = uiState.shortBreakMinutes
+
+    SectionLabel(text = stringResource(R.string.settings_focus_minutes, focus))
+
+    Row(horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm)) {
+        StepperButton(label = FOCUS_BACK_LABEL) {
+            onIntent(SettingsIntent.FocusMinutesChanged(focus - FOCUS_STEP))
+        }
+
+        StepperButton(label = FOCUS_FORWARD_LABEL) {
+            onIntent(SettingsIntent.FocusMinutesChanged(focus + FOCUS_STEP))
+        }
+    }
+
+    SectionLabel(text = stringResource(R.string.settings_break_minutes, shortBreak))
+
+    Row(horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm)) {
+        StepperButton(label = BREAK_BACK_LABEL) {
+            onIntent(SettingsIntent.ShortBreakMinutesChanged(shortBreak - BREAK_STEP))
+        }
+
+        StepperButton(label = BREAK_FORWARD_LABEL) {
+            onIntent(SettingsIntent.ShortBreakMinutesChanged(shortBreak + BREAK_STEP))
+        }
+    }
+}
+
+@Composable
 private fun BackupSection(onExport: () -> Unit, onImport: () -> Unit) {
     SectionLabel(text = stringResource(R.string.settings_backup))
 
@@ -260,3 +292,9 @@ private const val HOURS_PER_DAY = 24
 private const val MINUTES_PER_HOUR = 60
 private const val QUARTER = 15
 private const val WEEK_DAYS = 7
+private const val FOCUS_STEP = 5
+private const val BREAK_STEP = 1
+private const val FOCUS_BACK_LABEL = "-5m"
+private const val FOCUS_FORWARD_LABEL = "+5m"
+private const val BREAK_BACK_LABEL = "-1m"
+private const val BREAK_FORWARD_LABEL = "+1m"

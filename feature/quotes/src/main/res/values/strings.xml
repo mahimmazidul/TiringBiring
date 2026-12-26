@@ -11,4 +11,6 @@
     <string name="quotes_unfavourite">Kept</string>
     <string name="quotes_empty_title">Nothing matches</string>
     <string name="quotes_empty_body">Try another word, or clear the favourites filter to see the whole library.</string>
+    <string name="quotes_share">Share as image</string>
+    <string name="quotes_share_title">Share this line</string>
 </resources>
