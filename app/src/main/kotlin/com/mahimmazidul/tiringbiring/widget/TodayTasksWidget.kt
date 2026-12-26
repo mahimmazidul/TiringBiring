@@ -14,6 +14,7 @@ import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionRunCallback
+import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.provideContent
 import androidx.glance.background
@@ -26,6 +27,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
+import com.mahimmazidul.tiringbiring.MainActivity
 import com.mahimmazidul.tiringbiring.R
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.flow.first
@@ -42,9 +44,10 @@ class TodayTasksWidget : GlanceAppWidget() {
         val titles = loadTitles(context)
         val heading = context.getString(R.string.widget_today_title)
         val empty = context.getString(R.string.widget_today_empty)
+        val refresh = context.getString(R.string.widget_today_refresh)
 
         provideContent {
-            WidgetBody(titles = titles, heading = heading, emptyText = empty)
+            WidgetBody(titles = titles, heading = heading, emptyText = empty, refreshLabel = refresh)
         }
     }
 
@@ -67,14 +70,14 @@ class TodayTasksWidget : GlanceAppWidget() {
 }
 
 @Composable
-private fun WidgetBody(titles: List<String>, heading: String, emptyText: String) {
+private fun WidgetBody(titles: List<String>, heading: String, emptyText: String, refreshLabel: String) {
     Column(
         modifier = GlanceModifier
             .fillMaxSize()
             .background(Background)
             .cornerRadius(SpotCorner)
             .padding(SpotPadding)
-            .clickable(actionRunCallback<TodayTasksWidget>()),
+            .clickable(actionStartActivity<MainActivity>()),
     ) {
         Text(
             text = heading,
@@ -91,13 +94,21 @@ private fun WidgetBody(titles: List<String>, heading: String, emptyText: String)
                 Spacer(modifier = GlanceModifier.height(ItemSpacing))
             }
         }
+
+        Spacer(modifier = GlanceModifier.height(ItemSpacing))
+
+        Text(
+            text = refreshLabel,
+            modifier = GlanceModifier.clickable(actionRunCallback<RefreshTasksAction>()),
+            style = TextStyle(color = Amber, fontSize = 12.sp),
+        )
     }
 }
 
-private val Background = ColorProvider(day = Color(0xFF2F3B2F), night = Color(0xFF1A221A))
-private val Ink = ColorProvider(day = Color(0xFFF4EFE4), night = Color(0xFFF4EFE4))
-private val Mist = ColorProvider(day = Color(0xFFB9BFAE), night = Color(0xFFB9BFAE))
-private val Amber = ColorProvider(day = Color(0xFFE0A458), night = Color(0xFFE0A458))
+private val Background = ColorProvider(Color(0xFF1A221A))
+private val Ink = ColorProvider(Color(0xFFF4EFE4))
+private val Mist = ColorProvider(Color(0xFFB9BFAE))
+private val Amber = ColorProvider(Color(0xFFE0A458))
 private val SpotPadding = 16.dp
 private val SpotCorner = 24.dp
 private val ItemSpacing = 6.dp
