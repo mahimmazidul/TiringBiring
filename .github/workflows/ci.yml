@@ -58,13 +58,7 @@ jobs:
       - name: Record screenshots
         if: always()
         continue-on-error: true
-        run: |
-          ./gradlew :screenshots:recordPaparazziDebug --rerun-tasks --stacktrace
-          echo "--- png files ---"
-          find . -name "*.png" -newer settings.gradle.kts -not -path "*/build/intermediates/*" | head -40
-          echo "--- unit test results ---"
-          ls screenshots/build/test-results/testDebugUnitTest/ 2>/dev/null || echo "(none)"
-          head -40 screenshots/build/test-results/testDebugUnitTest/*.xml 2>/dev/null || true
+        run: ./gradlew :screenshots:recordPaparazziDebug --rerun-tasks --stacktrace
 
       - name: Upload screenshots
         if: always()

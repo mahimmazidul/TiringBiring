@@ -10,6 +10,12 @@ android {
 // Paparazzi 2 reads Gradle internals for HTML test reports; Gradle 9 moved them.
 tasks.withType<Test>().configureEach {
     reports.html.required = false
+
+    // The gallery only runs when it records: verifying rendered pixels on a CI runner is a
+    // flakiness generator, and the images it writes are for humans, not assertions.
+    if (!name.startsWith("recordPaparazzi")) {
+        filter { excludeTestsMatching("*ScreenGalleryTest*") }
+    }
 }
 
 dependencies {
@@ -24,4 +30,6 @@ dependencies {
     implementation(projects.feature.reminders)
 
     testImplementation(libs.junit4)
+    // Paparazzi's tests are JUnit 4; the rest of the project runs on the platform.
+    testRuntimeOnly(libs.junit.vintage.engine)
 }
