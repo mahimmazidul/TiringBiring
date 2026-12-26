@@ -9,7 +9,8 @@ lives in a local database and you can export it to a JSON file whenever you want
 ## Screenshots
 
 Taken by rendering the real screens on the JVM (Paparazzi, `:screenshots`), so they match the
-code that ships. Regenerate with `./gradlew :screenshots:recordPaparazziDebug`.
+code that ships. Regenerate with
+`./gradlew :screenshots:recordPaparazziDebug -Ppaparazzi.test.record=true`.
 
 | Today | Tasks | Focus |
 |---|---|---|
