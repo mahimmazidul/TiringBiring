@@ -132,7 +132,6 @@ jobs:
             sed -n 's/^Signer #1 certificate \(DN\|SHA-256 digest\): /  \1: /p' verify.txt
           done
 
-          cp -f ./*.apk dist/ 2>/dev/null || true
           ( cd dist && sha256sum ./*.apk > SHA256SUMS.txt )
           cut -c1-16 dist/SHA256SUMS.txt
           ls -la dist
