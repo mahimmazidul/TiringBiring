@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
+import com.mahimmazidul.tiringbiring.core.ui.theme.LocalReduceMotion
 import kotlinx.coroutines.delay
 
 @Composable
@@ -21,9 +22,16 @@ fun TypewriterText(
     charDelayMillis: Long = DEFAULT_CHAR_DELAY_MILLIS,
     onFinished: () -> Unit = {},
 ) {
-    var visibleCharacters by remember(text) { mutableIntStateOf(0) }
+    val reduceMotion = LocalReduceMotion.current
+    var visibleCharacters by remember(text, reduceMotion) {
+        mutableIntStateOf(if (reduceMotion) text.length else 0)
+    }
 
-    LaunchedEffect(text) {
+    LaunchedEffect(text, reduceMotion) {
+        if (reduceMotion) {
+            visibleCharacters = text.length
+            return@LaunchedEffect
+        }
         visibleCharacters = 0
         while (visibleCharacters < text.length) {
             delay(charDelayMillis)

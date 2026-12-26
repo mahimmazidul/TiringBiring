@@ -87,7 +87,7 @@ fun TasksScreen(
                 .padding(horizontal = spacing.screenGutter),
         ) {
             Spacer(modifier = Modifier.height(spacing.lg))
-            TasksHeader(openCount = uiState.tasks.size)
+            TasksHeader(openCount = uiState.tasks.count { task -> !task.isCompleted })
             Spacer(modifier = Modifier.height(spacing.md))
 
             when {
