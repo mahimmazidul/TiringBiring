@@ -7,17 +7,18 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,7 +37,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.ui.components.pressScale
-import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
+import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
+import com.mahimmazidul.tiringbiring.core.ui.theme.PillShape
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringSprings
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
@@ -82,19 +84,37 @@ fun QuickAddSpeedDial(
             }
         }
 
-        FloatingActionButton(
-            onClick = { expanded = !expanded },
-            containerColor = colors.accent,
-            contentColor = colors.onAmber,
-            modifier = Modifier.semantics {
-                contentDescription = if (expanded) closeLabel else openLabel
-            },
+        Box(
+            modifier = Modifier
+                .pressScale(interactionSource = remember { MutableInteractionSource() })
+                .semantics {
+                    contentDescription = if (expanded) closeLabel else openLabel
+                },
         ) {
-            Icon(
-                imageVector = Icons.Rounded.Add,
-                contentDescription = null,
-                modifier = Modifier.graphicsLayer { rotationZ = iconRotation },
+            // The hard edge sits under the button rather than blurring out of it.
+            Box(
+                modifier = Modifier
+                    .padding(start = HARD_SHADOW, top = HARD_SHADOW)
+                    .size(FAB_SIZE)
+                    .clip(CircleShape)
+                    .background(colors.ink),
             )
+            Box(
+                modifier = Modifier
+                    .size(FAB_SIZE)
+                    .clip(CircleShape)
+                    .background(colors.accent)
+                    .border(Edges.strong, colors.ink, CircleShape)
+                    .clickable(onClick = { expanded = !expanded }),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Add,
+                    contentDescription = null,
+                    tint = colors.onAccent,
+                    modifier = Modifier.graphicsLayer { rotationZ = iconRotation },
+                )
+            }
         }
     }
 }
@@ -111,16 +131,17 @@ private fun ActionChip(
     Row(
         modifier = Modifier
             .pressScale(interactionSource)
-            .clip(RoundedCornerShape(Radii.pill))
-            .background(colors.surfaceElevated)
+            .clip(PillShape)
+            .background(colors.card)
+            .border(Edges.hairline, colors.ink, PillShape)
             .clickable(
                 interactionSource = interactionSource,
                 indication = null,
                 onClick = onClick,
             )
-            .padding(horizontal = spacing.md, vertical = spacing.sm),
+            .padding(horizontal = 16.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Icon(
             imageVector = action.icon,
@@ -131,13 +152,15 @@ private fun ActionChip(
 
         Text(
             text = action.label,
-            style = TiringTheme.typography.labelLarge,
+            style = TiringTheme.type.subtitle,
             color = colors.ink,
         )
     }
 }
 
 private val ActionIconSize = 18.dp
+private val FAB_SIZE = 56.dp
+private val HARD_SHADOW = 4.dp
 private const val ROTATED_DEGREES = 45f
 private const val SCALE_FROM = 0.8f
 

@@ -6,6 +6,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,9 +14,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -24,10 +22,9 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -38,8 +35,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -50,12 +45,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
-import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedEmptyState
-import com.mahimmazidul.tiringbiring.core.ui.components.ShimmerBox
+import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
+import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
+import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
+import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
+import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
+import com.mahimmazidul.tiringbiring.core.ui.components.ProgressRing
 import com.mahimmazidul.tiringbiring.core.ui.components.StaggeredEntrance
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringButton
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringTextButton
-import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
+import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
@@ -78,17 +75,17 @@ fun TasksScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(colors.gradientStart, colors.gradientEnd)))
-            .windowInsetsPadding(WindowInsets.statusBars),
+            .background(colors.paper),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(horizontal = spacing.screenGutter),
         ) {
+            Spacer(modifier = Modifier.height(spacing.sm))
+
+            TasksHeader(tasks = uiState.tasks)
             Spacer(modifier = Modifier.height(spacing.lg))
-            TasksHeader(openCount = uiState.tasks.count { task -> !task.isCompleted })
-            Spacer(modifier = Modifier.height(spacing.md))
 
             when {
                 uiState.isLoading -> TasksLoading()
@@ -101,17 +98,29 @@ fun TasksScreen(
             }
         }
 
-        AddTaskFab(
+        PillButton(
             onClick = { onIntent(TasksIntent.OpenEditor) },
+            style = PillStyle.Accent,
+            size = PillSize.Large,
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .padding(spacing.screenGutter),
-        )
+                .padding(spacing.screenGutter)
+                .padding(bottom = Clearances.BAR),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Add,
+                contentDescription = null,
+                tint = colors.onAccent,
+            )
+            Text(text = stringResource(R.string.tasks_add))
+        }
 
         UndoBar(
             visible = uiState.pendingUndo.isNotEmpty(),
             onUndo = { onIntent(TasksIntent.UndoDelete) },
-            modifier = Modifier.align(Alignment.BottomCenter),
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = Clearances.UNDO),
         )
     }
 
@@ -125,24 +134,55 @@ fun TasksScreen(
     }
 }
 
+private object Clearances {
+    val BAR = 76.dp
+    val UNDO = 92.dp
+}
+
 @Composable
-private fun TasksHeader(openCount: Int) {
-    Column {
-        Text(
-            text = stringResource(R.string.tasks_title),
-            style = TiringTheme.typography.displaySmall,
-            color = TiringTheme.colors.ink,
+private fun TasksHeader(tasks: List<Task>) {
+    val done = tasks.count { it.isCompleted }
+    val open = tasks.size - done
+
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        PageIntro(
+            kicker = stringResource(R.string.tasks_kicker),
+            title = stringResource(R.string.tasks_heading),
+            accent = stringResource(R.string.tasks_heading_accent),
+            description = stringResource(R.string.tasks_heading_sub),
         )
 
-        Text(
-            text = if (openCount == 0) {
-                stringResource(R.string.tasks_subtitle_empty)
-            } else {
-                stringResource(R.string.tasks_subtitle, openCount)
-            },
-            style = TiringTheme.typography.bodyMedium,
-            color = TiringTheme.colors.mist,
-        )
+        PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(14.dp)) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                ProgressRing(
+                    progress = if (tasks.isEmpty()) 0f else done.toFloat() / tasks.size,
+                    size = 46.dp,
+                    stroke = 6.dp,
+                    color = TiringTheme.colors.tomato,
+                ) {
+                    Text(text = "$done", style = TiringTheme.type.mono, color = TiringTheme.colors.ink)
+                }
+                Column(modifier = Modifier.weight(WEIGHT_FILL)) {
+                    Text(
+                        text = stringResource(R.string.tasks_done_today, done),
+                        style = TiringTheme.type.subtitle,
+                        color = TiringTheme.colors.ink,
+                    )
+                    Text(
+                        text = if (open > 0) {
+                            stringResource(R.string.tasks_still_on_board, open)
+                        } else {
+                            stringResource(R.string.tasks_board_clear)
+                        },
+                        style = TiringTheme.type.meta,
+                        color = TiringTheme.colors.soft,
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -163,8 +203,8 @@ private fun TaskList(
     LazyColumn(
         state = handle.listState,
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm),
-        contentPadding = PaddingValues(bottom = ListBottomPadding),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        contentPadding = PaddingValues(bottom = LIST_BOTTOM_PADDING),
     ) {
         itemsIndexed(
             items = handle.tasks,
@@ -219,6 +259,91 @@ private fun TaskListItem(
             onDelete = { handle.onIntent(TasksIntent.Delete(task.id)) },
             onOpen = { handle.onOpenTask(task.id) },
         )
+    }
+}
+
+@Composable
+private fun TasksEmpty(onAdd: () -> Unit) {
+    val colors = TiringTheme.colors
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(Edges.hairline, colors.line, TiringTheme.shapes.large)
+            .padding(28.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Checklist,
+            contentDescription = null,
+            tint = colors.soft,
+        )
+        Text(
+            text = stringResource(R.string.tasks_empty_title),
+            style = TiringTheme.type.title,
+            color = colors.ink,
+        )
+        Text(
+            text = stringResource(R.string.tasks_empty_body),
+            style = TiringTheme.type.meta,
+            color = colors.soft,
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        PillButton(onClick = onAdd, style = PillStyle.Primary) {
+            Text(text = stringResource(R.string.tasks_add))
+        }
+    }
+}
+
+@Composable
+private fun TasksLoading() {
+    val colors = TiringTheme.colors
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        Text(
+            text = stringResource(R.string.tasks_loading),
+            style = TiringTheme.type.meta,
+            color = colors.faint,
+        )
+        repeat(SHIMMER_ROWS) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(64.dp)
+                    .background(colors.card, TiringTheme.shapes.medium),
+            )
+        }
+    }
+}
+
+@Composable
+private fun UndoBar(visible: Boolean, onUndo: () -> Unit, modifier: Modifier = Modifier) {
+    val colors = TiringTheme.colors
+
+    AnimatedVisibility(
+        visible = visible,
+        modifier = modifier,
+        enter = slideInVertically(TiringTween.enter()) { height -> height } + fadeIn(TiringTween.enter()),
+        exit = slideOutVertically(TiringTween.exit()) { height -> height } + fadeOut(TiringTween.exit()),
+    ) {
+        Row(
+            modifier = Modifier
+                .padding(horizontal = TiringTheme.spacing.screenGutter)
+                .fillMaxWidth()
+                .background(colors.ink, TiringTheme.shapes.small)
+                .padding(horizontal = 16.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                text = stringResource(R.string.tasks_deleted_one),
+                style = TiringTheme.type.meta,
+                color = colors.paper,
+            )
+            PillButton(onClick = onUndo, style = PillStyle.Ghost, size = PillSize.Small) {
+                Text(text = stringResource(R.string.tasks_undo), color = colors.paper)
+            }
+        }
     }
 }
 
@@ -297,109 +422,18 @@ private fun dropTarget(
     return target.takeIf { it != fromIndex }
 }
 
-@Composable
-private fun TasksEmpty(onAdd: () -> Unit) {
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        AnimatedEmptyState(
-            title = stringResource(R.string.tasks_empty_title),
-            body = stringResource(R.string.tasks_empty_body),
-            action = {
-                TiringButton(onClick = onAdd) {
-                    Text(text = stringResource(R.string.tasks_add))
-                }
-            },
-        )
-    }
-}
-
-@Composable
-private fun TasksLoading() {
-    Column(verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm)) {
-        Text(
-            text = stringResource(R.string.tasks_loading),
-            style = TiringTheme.typography.bodyMedium,
-            color = TiringTheme.colors.mist,
-        )
-
-        repeat(LOADING_ROW_COUNT) {
-            ShimmerBox(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(LoadingRowHeight),
-            )
-        }
-    }
-}
-
-@Composable
-private fun AddTaskFab(
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    FloatingActionButton(
-        onClick = onClick,
-        modifier = modifier,
-        containerColor = TiringTheme.colors.accent,
-        contentColor = TiringTheme.colors.onAmber,
-    ) {
-        Icon(
-            imageVector = Icons.Rounded.Add,
-            contentDescription = stringResource(R.string.tasks_add),
-        )
-    }
-}
-
-@Composable
-private fun UndoBar(
-    visible: Boolean,
-    onUndo: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = TiringTheme.colors
-    val spacing = TiringTheme.spacing
-
-    AnimatedVisibility(
-        visible = visible,
-        modifier = modifier.padding(spacing.md),
-        enter = fadeIn(TiringTween.enter()) + slideInVertically(TiringTween.enter()) { height -> height },
-        exit = fadeOut(TiringTween.exit()) + slideOutVertically(TiringTween.exit()) { height -> height },
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(Radii.pill))
-                .background(colors.surfaceElevated)
-                .padding(horizontal = spacing.lg, vertical = spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                text = stringResource(R.string.tasks_deleted_one),
-                style = TiringTheme.typography.bodyMedium,
-                color = colors.ink,
-                modifier = Modifier.weight(WEIGHT_FILL),
-            )
-
-            TiringTextButton(onClick = onUndo) {
-                Text(text = stringResource(R.string.tasks_undo))
-            }
-        }
-    }
-}
-
-private val ListBottomPadding = 96.dp
-private val LoadingRowHeight = 56.dp
-private const val LOADING_ROW_COUNT = 4
+private val LIST_BOTTOM_PADDING = 168.dp
+private val SHIMMER_ROWS = 4
 private const val WEIGHT_FILL = 1f
-private const val FLOAT_ZERO = 0f
+private const val DRAGGING_ELEVATION = 4f
 private const val DRAGGING_SCALE = 1.02f
-private const val DRAGGING_ALPHA = 0.92f
-private const val DRAGGING_ELEVATION = 1f
+private const val DRAGGING_ALPHA = 0.95f
+private const val FLOAT_ZERO = 0f
 
-@Preview(name = "Tasks — populated", showBackground = true)
+@Preview(name = "Tasks", showBackground = true)
 @Composable
 private fun TasksScreenPreview() {
-    val now = Instant.now()
-    TiringBiringTheme {
+    TiringBiringTheme(themeMode = com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode.LIGHT) {
         TasksScreen(
             uiState = TasksUiState(
                 isLoading = false,
@@ -408,31 +442,19 @@ private fun TasksScreenPreview() {
                         id = "1",
                         title = "Call the dentist about the crown",
                         priority = Priority.P1,
-                        dueAt = now,
-                        createdAt = now,
-                        updatedAt = now,
+                        dueAt = Instant.now(),
+                        createdAt = Instant.now(),
+                        updatedAt = Instant.now(),
                     ),
                     Task(
                         id = "2",
-                        title = "Draft the F-Droid listing copy",
-                        priority = Priority.P3,
-                        createdAt = now,
-                        updatedAt = now,
+                        title = "Draft the Q1 plan",
+                        priority = Priority.P2,
+                        createdAt = Instant.now(),
+                        updatedAt = Instant.now(),
                     ),
                 ),
             ),
-            onIntent = {},
-            onOpenTask = {},
-        )
-    }
-}
-
-@Preview(name = "Tasks — empty", showBackground = true)
-@Composable
-private fun TasksScreenEmptyPreview() {
-    TiringBiringTheme {
-        TasksScreen(
-            uiState = TasksUiState(isLoading = false),
             onIntent = {},
             onOpenTask = {},
         )

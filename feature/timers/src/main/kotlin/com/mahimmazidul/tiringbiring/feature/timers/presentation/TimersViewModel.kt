@@ -11,6 +11,8 @@ import com.mahimmazidul.tiringbiring.core.domain.notification.TimerNotifier
 import com.mahimmazidul.tiringbiring.core.domain.preferences.SettingsRepository
 import com.mahimmazidul.tiringbiring.core.domain.time.FlowEngine
 import com.mahimmazidul.tiringbiring.core.domain.time.PomodoroEngine
+import com.mahimmazidul.tiringbiring.core.domain.time.RunningTimer
+import com.mahimmazidul.tiringbiring.core.domain.time.RunningTimerState
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTimerHistoryUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUserSettingsUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.RecordTimerSessionUseCase
@@ -56,7 +58,7 @@ class TimersViewModel @Inject constructor(
         config,
         observeHistory.recent(HISTORY_LIMIT),
     ) { current, currentConfig, history ->
-        TimersUiState(
+        val state = TimersUiState(
             mode = current.mode,
             phase = current.pomodoro.phase,
             remaining = current.pomodoro.remaining,
@@ -69,6 +71,10 @@ class TimersViewModel @Inject constructor(
             config = currentConfig,
             history = history,
         )
+        // The shell draws the same session in a small pill, so it is published from here rather
+        // than ticked a second time somewhere else.
+        RunningTimer.publish(state.toRunningTimer())
+        state
     }.stateIn(
         scope = viewModelScope,
         started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS),
@@ -244,4 +250,12 @@ class TimersViewModel @Inject constructor(
         const val TICK_MILLIS = 250L
         const val HISTORY_LIMIT = 6
     }
+
+/** Only a session that is actually moving earns a pill in the shell. */
+private fun TimersUiState.toRunningTimer(): RunningTimerState? = when {
+    !isRunning -> null
+    isFlow -> RunningTimerState(remaining = flowBreakRemaining ?: Duration.ZERO, mode = mode, isRunning = true)
+    else -> RunningTimerState(remaining = remaining, mode = mode, isRunning = true)
+}
+
 }

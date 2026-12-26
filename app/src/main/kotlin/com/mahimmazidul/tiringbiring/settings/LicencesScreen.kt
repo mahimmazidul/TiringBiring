@@ -1,27 +1,33 @@
 package com.mahimmazidul.tiringbiring.settings
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.R
+import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
+import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
+import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
+import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
+import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
 private data class LicenceEntry(val name: String, val licence: String)
@@ -35,8 +41,9 @@ private val entries = listOf(
     LicenceEntry("WorkManager", "Apache-2.0"),
     LicenceEntry("DataStore", "Apache-2.0"),
     LicenceEntry("Kotlin, kotlinx.coroutines, kotlinx.serialization", "Apache-2.0"),
-    LicenceEntry("Plus Jakarta Sans", "SIL Open Font License 1.1"),
-    LicenceEntry("Lora", "SIL Open Font License 1.1"),
+    LicenceEntry("Bricolage Grotesque", "SIL Open Font License 1.1"),
+    LicenceEntry("Instrument Serif", "SIL Open Font License 1.1"),
+    LicenceEntry("JetBrains Mono", "SIL Open Font License 1.1"),
     LicenceEntry("Truth, JUnit 5, Turbine (tests only)", "Apache-2.0 / EPL-2.0"),
 )
 
@@ -44,56 +51,73 @@ private val entries = listOf(
 fun LicencesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
+    val type = TiringTheme.type
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.background)
-            .windowInsetsPadding(WindowInsets.statusBars)
+            .background(colors.paper)
+            .statusBarsPadding()
             .padding(horizontal = spacing.screenGutter),
     ) {
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = stringResource(R.string.settings_back),
-                    tint = colors.ink,
-                )
-            }
-
-            Text(
-                text = stringResource(R.string.settings_licences),
-                style = TiringTheme.typography.titleLarge,
-                color = colors.ink,
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp, bottom = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            IconAction(
+                icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                contentDescription = stringResource(R.string.settings_back),
+                onClick = onBack,
+                tint = colors.ink,
+                background = colors.card,
             )
+            Kicker(text = stringResource(R.string.settings_licences), dotColor = colors.accent)
         }
 
         LazyColumn(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(spacing.sm),
+            modifier = Modifier.weight(WEIGHT_FILL),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            contentPadding = PaddingValues(top = spacing.sm, bottom = spacing.xxl),
         ) {
             item {
-                Text(
-                    text = stringResource(R.string.settings_licences_body),
-                    style = TiringTheme.typography.bodyMedium,
-                    color = colors.mist,
-                )
+                PaperCard(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        text = stringResource(R.string.settings_licences_body),
+                        style = type.meta,
+                        color = colors.soft,
+                    )
+                    Spacer(modifier = Modifier.height(10.dp))
+                    PillChip(text = stringResource(R.string.settings_licences_count, entries.size))
+                }
             }
 
             items(items = entries) { entry ->
-                Column(modifier = Modifier.fillMaxWidth()) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .border(Edges.hairline, colors.line, TiringTheme.shapes.medium)
+                        .padding(horizontal = 14.dp, vertical = 11.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
                     Text(
                         text = entry.name,
-                        style = TiringTheme.typography.bodyMedium,
+                        style = type.subtitle,
                         color = colors.ink,
+                        modifier = Modifier.weight(WEIGHT_FILL),
                     )
                     Text(
                         text = entry.licence,
-                        style = TiringTheme.typography.labelSmall,
-                        color = colors.sage,
+                        style = type.mono,
+                        color = colors.faint,
                     )
                 }
             }
         }
     }
 }
+
+private const val WEIGHT_FILL = 1f

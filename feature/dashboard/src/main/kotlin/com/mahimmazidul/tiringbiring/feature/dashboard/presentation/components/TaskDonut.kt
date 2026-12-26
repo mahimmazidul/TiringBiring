@@ -50,14 +50,14 @@ fun TaskDonut(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 text = summary.remaining.toString(),
-                style = TiringTheme.typography.headlineMedium,
+                style = TiringTheme.type.monoClock,
                 color = colors.ink,
             )
 
             Text(
                 text = pluralStringResource(R.plurals.dashboard_donut_total, summary.total, summary.total),
-                style = TiringTheme.typography.labelSmall,
-                color = colors.mist,
+                style = TiringTheme.type.kicker,
+                color = colors.faint,
             )
         }
     }
@@ -77,7 +77,7 @@ private fun DonutArcs(progress: Float) {
         val arcSize = Size(diameter, diameter)
 
         drawArc(
-            color = colors.outline.copy(alpha = TRACK_ALPHA),
+            color = colors.line,
             startAngle = START_ANGLE,
             sweepAngle = FULL_SWEEP,
             useCenter = false,
@@ -100,11 +100,10 @@ private fun DonutArcs(progress: Float) {
     }
 }
 
-private val DonutSize = 104.dp
+private val DonutSize = 108.dp
 private val StrokeWidth = 9.dp
 private const val START_ANGLE = -90f
 private const val FULL_SWEEP = 360f
-private const val TRACK_ALPHA = 0.35f
 private const val HALF_DIVISOR = 2f
 
 @Preview(name = "Task donut — partly done", showBackground = true)

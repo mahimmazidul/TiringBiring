@@ -1,32 +1,34 @@
 package com.mahimmazidul.tiringbiring.feature.people.presentation.components
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonAccent
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringTextButton
-import com.mahimmazidul.tiringbiring.core.ui.components.pressScale
-import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
+import com.mahimmazidul.tiringbiring.core.ui.components.BlobAvatar
+import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
+import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
+import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
+import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
+import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
+import com.mahimmazidul.tiringbiring.core.ui.theme.Shadows
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.transition.sharedElementBounds
 import com.mahimmazidul.tiringbiring.feature.people.R
@@ -43,76 +45,95 @@ fun PersonCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
-    val spacing = TiringTheme.spacing
-    val accent = card.person.accent.toColor()
-
+    val type = TiringTheme.type
     val interactionSource = remember { MutableInteractionSource() }
+    val late = card.overdueDays > 0
 
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(Radii.lg))
+            .background(colors.card, TiringTheme.shapes.large)
+            .border(Edges.hairline, if (late) colors.ink else colors.line, TiringTheme.shapes.large)
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = null,
                 onClick = onClick,
                 onLongClick = onLongClick,
             )
-            .pressScale(interactionSource = interactionSource)
-            .background(colors.surface)
-            .border(
-                width = 1.dp,
-                color = if (card.overdueDays > 0) accent.copy(alpha = LATE_BORDER_ALPHA) else colors.outline,
-                shape = RoundedCornerShape(Radii.lg),
-            )
-            .padding(spacing.md),
-        verticalArrangement = Arrangement.spacedBy(spacing.sm),
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        PersonCardBody(card = card, accent = accent)
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            BlobAvatar(name = card.person.name, size = 38.dp)
+            Column(modifier = Modifier.weight(WEIGHT_FILL)) {
+                Text(
+                    text = card.person.name,
+                    style = type.title,
+                    color = colors.ink,
+                    maxLines = 1,
+                    modifier = Modifier.sharedElementBounds(personNameKey(card.person.id)),
+                )
+                card.person.relationship?.takeIf(String::isNotBlank)?.let { relationship ->
+                    Text(text = relationship, style = type.kicker, color = colors.faint)
+                }
+            }
+        }
+
+        Text(
+            text = sinceContactLabel(card.sinceContact),
+            style = type.serifSmall,
+            color = colors.soft,
+            maxLines = 2,
+        )
+
+        CadenceBar(daysSince = daysSince(card.sinceContact), cadenceDays = card.person.contactCadenceDays)
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            PillChip(
+                text = if (late) {
+                    stringResource(R.string.people_overdue, card.overdueDays)
+                } else {
+                    stringResource(R.string.people_on_time)
+                },
+                fill = if (late) colors.tomato.copy(alpha = LATE_ALPHA) else colors.leaf.copy(alpha = LATE_ALPHA),
+                textColor = colors.ink,
+            )
+            Text(
+                text = stringResource(R.string.people_cadence_short, card.person.contactCadenceDays),
+                style = type.kicker,
+                color = colors.faint,
+            )
+        }
     }
 }
 
+/** How much of the rhythm between two conversations has run out. */
 @Composable
-private fun PersonCardBody(card: PersonCardUi, accent: Color) {
+private fun CadenceBar(daysSince: Long, cadenceDays: Int) {
     val colors = TiringTheme.colors
-    val spacing = TiringTheme.spacing
+    val fraction = if (cadenceDays <= 0) 1f else (daysSince.toFloat() / cadenceDays).coerceIn(0f, 1f)
+    val fill = if (fraction >= 1f) colors.tomato else colors.leaf
 
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing.sm),
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(BAR_HEIGHT)
+            .background(colors.ink.copy(alpha = BAR_TRACK_ALPHA), CircleShape),
     ) {
-        Monogram(name = card.person.name, accent = accent)
-        Text(
-            text = card.person.name,
-            style = TiringTheme.typography.titleSmall,
-            color = colors.ink,
-            modifier = Modifier.sharedElementBounds(personNameKey(card.person.id)),
+        Box(
+            modifier = Modifier
+                .fillMaxWidth(fraction)
+                .height(BAR_HEIGHT)
+                .background(fill, CircleShape),
         )
     }
-
-    card.person.relationship?.takeIf(String::isNotBlank)?.let { relationship ->
-        Text(
-            text = relationship,
-            style = TiringTheme.typography.labelSmall,
-            color = colors.mist,
-        )
-    }
-
-    Text(
-        text = sinceContactLabel(card.sinceContact),
-        style = TiringTheme.typography.labelMedium,
-        color = accent,
-    )
-
-    Text(
-        text = if (card.overdueDays > 0) {
-            stringResource(R.string.people_overdue, card.overdueDays)
-        } else {
-            stringResource(R.string.people_on_time)
-        },
-        style = TiringTheme.typography.labelSmall,
-        color = if (card.overdueDays > 0) colors.danger else colors.mist,
-    )
 }
 
 @Composable
@@ -122,33 +143,29 @@ fun ReachOutRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
-    val spacing = TiringTheme.spacing
+    val type = TiringTheme.type
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(Radii.md))
-            .background(colors.surfaceElevated)
-            .padding(spacing.md),
+            .background(colors.card, TiringTheme.shapes.medium)
+            .border(Edges.hairline, colors.ink, TiringTheme.shapes.medium)
+            .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing.md),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Monogram(name = card.person.name, accent = card.person.accent.toColor())
+        BlobAvatar(name = card.person.name, size = 38.dp)
 
-        Column(modifier = Modifier.weight(FILL_WEIGHT)) {
-            Text(
-                text = card.person.name,
-                style = TiringTheme.typography.titleSmall,
-                color = colors.ink,
-            )
+        Column(modifier = Modifier.weight(WEIGHT_FILL)) {
+            Text(text = card.person.name, style = type.subtitle, color = colors.ink)
             Text(
                 text = stringResource(R.string.people_overdue, card.overdueDays),
-                style = TiringTheme.typography.labelSmall,
-                color = colors.danger,
+                style = type.kicker,
+                color = colors.tomato,
             )
         }
 
-        TiringTextButton(onClick = onMarkContacted) {
+        PillButton(onClick = onMarkContacted, style = PillStyle.Outline, size = PillSize.Small) {
             Text(text = stringResource(R.string.people_mark_contacted))
         }
     }
@@ -162,54 +179,31 @@ fun BirthdayRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
-    val spacing = TiringTheme.spacing
+    val type = TiringTheme.type
 
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        BlobAvatar(name = name, size = 30.dp, fill = colors.rose)
         Text(
             text = name,
-            style = TiringTheme.typography.bodyMedium,
+            style = type.subtitle,
             color = colors.ink,
+            modifier = Modifier.weight(WEIGHT_FILL),
         )
-
-        Row(horizontalArrangement = Arrangement.spacedBy(spacing.sm)) {
-            if (ageTurning != null) {
-                Text(
-                    text = stringResource(R.string.people_birthday_turning, ageTurning),
-                    style = TiringTheme.typography.labelSmall,
-                    color = colors.mist,
-                )
-            }
-
-            Text(
-                text = if (daysAway == TODAY) {
-                    stringResource(R.string.people_birthday_today)
-                } else {
-                    stringResource(R.string.people_birthday_in_days, daysAway)
-                },
-                style = TiringTheme.typography.labelMedium,
-                color = colors.sage,
-            )
+        if (ageTurning != null) {
+            PillChip(text = stringResource(R.string.people_birthday_turning, ageTurning))
         }
-    }
-}
-
-@Composable
-private fun Monogram(name: String, accent: Color) {
-    Box(
-        modifier = Modifier
-            .size(monogramSize)
-            .clip(CircleShape)
-            .background(accent.copy(alpha = MONOGRAM_ALPHA)),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = name.firstOrNull()?.uppercase().orEmpty(),
-            style = TiringTheme.typography.labelLarge,
-            color = accent,
+        PillChip(
+            text = if (daysAway == TODAY) {
+                stringResource(R.string.people_birthday_today)
+            } else {
+                stringResource(R.string.people_birthday_in_days, daysAway)
+            },
+            fill = colors.rose.copy(alpha = LATE_ALPHA),
+            textColor = colors.ink,
         )
     }
 }
@@ -222,16 +216,27 @@ private fun sinceContactLabel(since: SinceContact): String = when (since) {
     is SinceContact.DaysAgo -> stringResource(R.string.people_contacted_days, since.days)
 }
 
-@Composable
-fun PersonAccent.toColor(): Color = when (this) {
-    PersonAccent.SAGE -> TiringTheme.colors.sage
-    PersonAccent.LAVENDER -> TiringTheme.colors.lavender
-    PersonAccent.AMBER -> TiringTheme.colors.accent
-    PersonAccent.CLAY -> TiringTheme.colors.danger
+private fun daysSince(since: SinceContact): Long = when (since) {
+    SinceContact.Today -> 0L
+    SinceContact.Yesterday -> 1L
+    SinceContact.Never -> Long.MAX_VALUE / 2
+    is SinceContact.DaysAgo -> since.days
 }
 
-private val monogramSize = 32.dp
-private const val MONOGRAM_ALPHA = 0.22f
-private const val LATE_BORDER_ALPHA = 0.55f
-private const val FILL_WEIGHT = 1f
+/** Person accent colours map onto the five section accents so the palette stays closed. */
+@Composable
+fun PersonAccent.toColor(): Color = when (this) {
+    PersonAccent.SAGE -> TiringTheme.colors.leaf
+    PersonAccent.LAVENDER -> TiringTheme.colors.rose
+    PersonAccent.AMBER -> TiringTheme.colors.sun
+    PersonAccent.CLAY -> TiringTheme.colors.tomato
+}
+
+private val BAR_HEIGHT = 6.dp
+private const val BAR_TRACK_ALPHA = 0.1f
+private const val LATE_ALPHA = 0.28f
+private const val WEIGHT_FILL = 1f
 private const val TODAY = 0L
+
+@Suppress("unused")
+private val CardShadow = Shadows.card

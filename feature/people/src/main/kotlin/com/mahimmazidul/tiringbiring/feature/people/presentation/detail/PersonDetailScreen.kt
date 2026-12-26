@@ -2,48 +2,45 @@ package com.mahimmazidul.tiringbiring.feature.people.presentation.detail
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.mahimmazidul.tiringbiring.core.domain.model.Person
 import com.mahimmazidul.tiringbiring.core.domain.model.MomentKind
+import com.mahimmazidul.tiringbiring.core.domain.model.Person
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonMoment
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
 import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedEmptyState
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringButton
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringTextButton
-import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
+import com.mahimmazidul.tiringbiring.core.ui.components.BlobAvatar
+import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
+import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
+import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
+import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
+import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
+import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
+import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
+import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
+import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
+import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.transition.sharedElementBounds
 import com.mahimmazidul.tiringbiring.feature.people.R
@@ -75,8 +72,8 @@ fun PersonDetailScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.background)
-            .windowInsetsPadding(WindowInsets.statusBars)
+            .background(colors.paper)
+            .statusBarsPadding()
             .padding(horizontal = spacing.screenGutter),
     ) {
         DetailTopBar(
@@ -105,7 +102,7 @@ fun PersonDetailScreen(
                 title = stringResource(R.string.people_detail_missing_title),
                 body = stringResource(R.string.people_detail_missing_body),
                 action = {
-                    TiringButton(onClick = onBack) {
+                    PillButton(onClick = onBack, style = PillStyle.Outline, size = PillSize.Medium) {
                         Text(text = stringResource(R.string.people_detail_back))
                     }
                 },
@@ -120,23 +117,30 @@ private fun DetailTopBar(
     onBack: () -> Unit,
     onArchive: () -> Unit,
 ) {
+    val colors = TiringTheme.colors
+
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        IconButton(onClick = onBack) {
-            Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                contentDescription = stringResource(R.string.people_detail_back),
-                tint = TiringTheme.colors.ink,
-            )
-        }
+        IconAction(
+            icon = Icons.AutoMirrored.Rounded.ArrowBack,
+            contentDescription = stringResource(R.string.people_detail_back),
+            onClick = onBack,
+            tint = colors.ink,
+            background = colors.card,
+        )
+
+        Kicker(text = stringResource(R.string.people_detail_kicker), dotColor = colors.accent)
 
         Spacer(modifier = Modifier.weight(FILL_WEIGHT))
 
         if (showArchive) {
-            TiringTextButton(onClick = onArchive) {
-                Text(text = stringResource(R.string.people_archive))
+            PillButton(onClick = onArchive, style = PillStyle.Ghost, size = PillSize.Small) {
+                Text(text = stringResource(R.string.people_archive), color = colors.faint)
             }
         }
     }
@@ -160,8 +164,8 @@ private fun DetailBody(
 
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(spacing.md),
-        contentPadding = PaddingValues(bottom = spacing.xxl),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        contentPadding = PaddingValues(top = spacing.sm, bottom = spacing.xxl + spacing.xl),
     ) {
         headerItem(
             person = person,
@@ -224,25 +228,26 @@ private fun LazyListScope.birthdayItem(birthday: UpcomingBirthday?) {
     if (birthday == null) return
 
     item {
-        DetailPanel {
-            Text(
-                text = stringResource(R.string.people_detail_birthday),
-                style = TiringTheme.typography.labelMedium,
-                color = TiringTheme.colors.mist,
-            )
+        val colors = TiringTheme.colors
+        val type = TiringTheme.type
+
+        PaperCard(modifier = Modifier.fillMaxWidth(), fill = colors.rose.copy(alpha = BIRTHDAY_FILL)) {
+            Kicker(text = stringResource(R.string.people_detail_birthday), dotColor = colors.rose)
+            Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = birthday.date.format(birthdayFormat),
-                style = TiringTheme.typography.titleSmall,
-                color = TiringTheme.colors.ink,
+                style = type.serif,
+                color = colors.ink,
             )
+            Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = if (birthday.daysAway == TODAY_DAYS) {
                     stringResource(R.string.people_birthday_today)
                 } else {
                     stringResource(R.string.people_birthday_in_days, birthday.daysAway)
                 },
-                style = TiringTheme.typography.labelSmall,
-                color = TiringTheme.colors.sage,
+                style = type.kicker,
+                color = colors.ink,
             )
         }
     }
@@ -270,13 +275,14 @@ private fun LazyListScope.composerItem(
 
 private fun LazyListScope.timelineItem(momentCount: Int) {
     item {
-        Text(
+        Kicker(
             text = stringResource(R.string.people_detail_timeline),
-            style = TiringTheme.typography.labelMedium,
-            color = TiringTheme.colors.mist,
+            dotColor = TiringTheme.colors.accent,
+            modifier = Modifier.padding(top = 6.dp),
         )
 
         if (momentCount == 0) {
+            Spacer(modifier = Modifier.height(10.dp))
             AnimatedEmptyState(
                 title = stringResource(R.string.people_detail_timeline_empty_title),
                 body = stringResource(R.string.people_detail_timeline_empty_body),
@@ -302,53 +308,37 @@ private fun PersonHeader(
     accent: Color,
 ) {
     val colors = TiringTheme.colors
-    val spacing = TiringTheme.spacing
+    val type = TiringTheme.type
 
-    Column(verticalArrangement = Arrangement.spacedBy(spacing.sm)) {
-        Box(
-            modifier = Modifier
-                .size(avatarSize)
-                .clip(CircleShape)
-                .background(accent.copy(alpha = AVATAR_ALPHA)),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = person.name.firstOrNull()?.uppercase().orEmpty(),
-                style = TiringTheme.typography.titleLarge,
-                color = accent,
-            )
-        }
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        BlobAvatar(name = person.name, size = AVATAR_SIZE, fill = accent)
 
         Text(
             text = person.name,
-            style = TiringTheme.typography.displayMedium,
+            style = type.display,
             color = colors.ink,
             modifier = Modifier.sharedElementBounds(personNameKey(person.id)),
         )
 
         person.relationship?.takeIf(String::isNotBlank)?.let { relationship ->
-            Text(
-                text = relationship,
-                style = TiringTheme.typography.bodyMedium,
-                color = colors.mist,
-            )
+            Text(text = relationship, style = type.body, color = colors.soft)
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(spacing.sm)) {
-            Text(
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            PillChip(
                 text = sinceContactLabel(sinceContact),
-                style = TiringTheme.typography.labelMedium,
-                color = accent,
+                fill = accent.copy(alpha = CHIP_ALPHA),
+                textColor = colors.ink,
             )
 
-            Text(
+            PillChip(
                 text = if (overdueDays > 0) {
                     stringResource(R.string.people_overdue, overdueDays)
                 } else {
                     stringResource(R.string.people_on_time)
                 },
-                style = TiringTheme.typography.labelMedium,
-                color = if (overdueDays > 0) colors.danger else colors.mist,
+                fill = (if (overdueDays > 0) colors.tomato else colors.leaf).copy(alpha = CHIP_ALPHA),
+                textColor = colors.ink,
             )
         }
     }
@@ -361,31 +351,30 @@ private fun ActionRow(
     reminderScheduled: Boolean,
     onOpenComposer: () -> Unit,
 ) {
-    val spacing = TiringTheme.spacing
+    val colors = TiringTheme.colors
 
-    Column(verticalArrangement = Arrangement.spacedBy(spacing.xs)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(spacing.sm)) {
-            TiringButton(onClick = onMarkContacted) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PillButton(onClick = onMarkContacted, style = PillStyle.Accent, size = PillSize.Medium) {
                 Text(text = stringResource(R.string.people_mark_contacted))
             }
 
-            TiringTextButton(onClick = onOpenComposer) {
+            PillButton(onClick = onOpenComposer, style = PillStyle.Outline, size = PillSize.Medium) {
                 Text(text = stringResource(R.string.people_detail_add_moment))
             }
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(spacing.sm)) {
-            TiringTextButton(onClick = onRemindMe) {
-                Text(
-                    text = stringResource(
-                        if (reminderScheduled) {
-                            R.string.people_detail_reminder_set
-                        } else {
-                            R.string.people_detail_remind_me
-                        },
-                    ),
-                )
-            }
+        PillButton(onClick = onRemindMe, style = PillStyle.Ghost, size = PillSize.Small) {
+            Text(
+                text = stringResource(
+                    if (reminderScheduled) {
+                        R.string.people_detail_reminder_set
+                    } else {
+                        R.string.people_detail_remind_me
+                    },
+                ),
+                color = colors.soft,
+            )
         }
     }
 }
@@ -398,39 +387,47 @@ private fun MomentComposerPanel(
     onSave: () -> Unit,
     onClose: () -> Unit,
 ) {
-    val spacing = TiringTheme.spacing
+    val colors = TiringTheme.colors
 
-    DetailPanel {
-        Text(
-            text = stringResource(R.string.people_detail_new_moment),
-            style = TiringTheme.typography.titleSmall,
-            color = TiringTheme.colors.ink,
-        )
+    PaperCard(modifier = Modifier.fillMaxWidth()) {
+        Kicker(text = stringResource(R.string.people_detail_new_moment), dotColor = colors.accent)
 
-        Row(horizontalArrangement = Arrangement.spacedBy(spacing.xs)) {
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             MomentKind.entries.forEach { kind ->
-                KindChip(
-                    kind = kind,
-                    selected = kind == composer.kind,
+                ChoicePill(
+                    text = stringResource(kind.labelRes()),
+                    active = kind == composer.kind,
+                    fill = colors.rose,
                     onClick = { onKindChanged(kind) },
                 )
             }
         }
 
-        OutlinedTextField(
+        Spacer(modifier = Modifier.height(12.dp))
+
+        PaperTextField(
             value = composer.note,
             onValueChange = onNoteChanged,
-            label = { Text(text = stringResource(R.string.people_detail_moment_note)) },
-            modifier = Modifier.fillMaxWidth(),
+            label = stringResource(R.string.people_detail_moment_note),
+            singleLine = false,
         )
 
-        Row(horizontalArrangement = Arrangement.spacedBy(spacing.sm)) {
-            TiringButton(onClick = onSave, enabled = composer.canSave) {
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PillButton(
+                onClick = onSave,
+                style = PillStyle.Accent,
+                size = PillSize.Medium,
+                enabled = composer.canSave,
+            ) {
                 Text(text = stringResource(R.string.people_save))
             }
 
-            TiringTextButton(onClick = onClose) {
-                Text(text = stringResource(R.string.people_cancel))
+            PillButton(onClick = onClose, style = PillStyle.Ghost, size = PillSize.Medium) {
+                Text(text = stringResource(R.string.people_cancel), color = colors.soft)
             }
         }
     }
@@ -439,69 +436,41 @@ private fun MomentComposerPanel(
 @Composable
 private fun MomentRow(moment: PersonMoment, onDelete: () -> Unit) {
     val colors = TiringTheme.colors
-    val spacing = TiringTheme.spacing
+    val type = TiringTheme.type
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.card, TiringTheme.shapes.medium)
+            .border(Edges.hairline, colors.line, TiringTheme.shapes.medium)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(spacing.md),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Column(modifier = Modifier.weight(FILL_WEIGHT)) {
-            Text(
-                text = stringResource(moment.kind.labelRes()),
-                style = TiringTheme.typography.labelSmall,
-                color = colors.lavender,
-            )
-
-            moment.note?.let { note ->
+            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                PillChip(
+                    text = stringResource(moment.kind.labelRes()).uppercase(),
+                    fill = colors.rose.copy(alpha = CHIP_ALPHA),
+                    textColor = colors.ink,
+                )
                 Text(
-                    text = note,
-                    style = TiringTheme.typography.bodyMedium,
-                    color = colors.ink,
+                    text = moment.occurredAt.atZone(ZoneId.systemDefault()).format(momentFormat),
+                    style = type.mono,
+                    color = colors.faint,
                 )
             }
 
-            Text(
-                text = moment.occurredAt.atZone(ZoneId.systemDefault()).format(momentFormat),
-                style = TiringTheme.typography.labelSmall,
-                color = colors.mist,
-            )
+            moment.note?.let { note ->
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(text = note, style = type.body, color = colors.ink)
+            }
         }
 
-        TiringTextButton(onClick = onDelete) {
-            Text(text = stringResource(R.string.people_detail_remove_moment))
+        PillButton(onClick = onDelete, style = PillStyle.Ghost, size = PillSize.Small) {
+            Text(text = stringResource(R.string.people_detail_remove_moment), color = colors.faint)
         }
     }
-}
-
-@Composable
-private fun DetailPanel(content: @Composable ColumnScope.() -> Unit) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(Radii.lg))
-            .background(TiringTheme.colors.surface)
-            .border(width = 1.dp, color = TiringTheme.colors.outline, shape = RoundedCornerShape(Radii.lg))
-            .padding(TiringTheme.spacing.md),
-        verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm),
-        content = content,
-    )
-}
-
-@Composable
-private fun KindChip(kind: MomentKind, selected: Boolean, onClick: () -> Unit) {
-    val colors = TiringTheme.colors
-
-    Text(
-        text = stringResource(kind.labelRes()),
-        style = TiringTheme.typography.labelSmall,
-        color = if (selected) colors.background else colors.ink,
-        modifier = Modifier
-            .clip(RoundedCornerShape(Radii.pill))
-            .background(if (selected) colors.accent else colors.surfaceElevated)
-            .clickable(onClick = onClick)
-            .padding(horizontal = TiringTheme.spacing.md, vertical = TiringTheme.spacing.xs),
-    )
 }
 
 @Composable
@@ -520,9 +489,10 @@ private fun MomentKind.labelRes(): Int = when (this) {
     MomentKind.LETTER -> R.string.people_moment_letter
 }
 
-private val avatarSize = 72.dp
-private const val AVATAR_ALPHA = 0.22f
+private val AVATAR_SIZE = 68.dp
 private const val FILL_WEIGHT = 1f
 private const val TODAY_DAYS = 0L
+private const val CHIP_ALPHA = 0.28f
+private const val BIRTHDAY_FILL = 0.22f
 private val birthdayFormat = DateTimeFormatter.ofPattern("d MMMM")
 private val momentFormat = DateTimeFormatter.ofPattern("d MMM yyyy · HH:mm")

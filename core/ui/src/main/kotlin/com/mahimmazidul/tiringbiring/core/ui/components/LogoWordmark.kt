@@ -1,0 +1,115 @@
+package com.mahimmazidul.tiringbiring.core.ui.components
+
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
+
+/**
+ * The mark: a tomato rounded square with two closed eyes and a small mouth. When a timer is
+ * running the eyes open, which is the only place the logo does anything.
+ */
+@Composable
+fun LogoMark(
+    modifier: Modifier = Modifier,
+    size: Dp = 34.dp,
+    awake: Boolean = false,
+) {
+    val colors = TiringTheme.colors
+    Canvas(modifier = modifier.size(size)) {
+        val unit = this.size.minDimension / 40f
+        val edge = 2.5f * unit
+        drawRoundRect(
+            color = colors.tomato,
+            topLeft = Offset(2 * unit, 2 * unit),
+            size = Size(36 * unit, 36 * unit),
+            cornerRadius = CornerRadius(12 * unit, 12 * unit),
+        )
+        drawRoundRect(
+            color = colors.ink,
+            topLeft = Offset(2 * unit, 2 * unit),
+            size = Size(36 * unit, 36 * unit),
+            cornerRadius = CornerRadius(12 * unit, 12 * unit),
+            style = Stroke(width = edge),
+        )
+        if (awake) {
+            drawCircle(colors.ink, radius = 2.6f * unit, center = Offset(13.5f * unit, 17f * unit))
+            drawCircle(colors.ink, radius = 2.6f * unit, center = Offset(26.5f * unit, 17f * unit))
+        } else {
+            drawPath(eyePath(unit, 9.5f), colors.ink, style = Stroke(width = 2.6f * unit, cap = StrokeCap.Round))
+            drawPath(eyePath(unit, 22.5f), colors.ink, style = Stroke(width = 2.6f * unit, cap = StrokeCap.Round))
+        }
+        drawOval(
+            color = colors.ink,
+            topLeft = Offset(17f * unit, 25.5f * unit),
+            size = Size(6f * unit, if (awake) 4.4f * unit else 7.2f * unit),
+        )
+    }
+}
+
+private fun eyePath(unit: Float, startX: Float): Path = Path().apply {
+    moveTo(startX * unit, 17.5f * unit)
+    quadraticBezierTo(13.5f * unit, 21.1f * unit, 17.5f * unit, 17.5f * unit)
+}
+
+/** "Tiring" in the grotesque, "Biring" in the serif italic — the wordmark is always both. */
+@Composable
+fun Wordmark(
+    modifier: Modifier = Modifier,
+    fontSize: androidx.compose.ui.unit.TextUnit = 21.sp,
+) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+    Text(
+        text = buildAnnotatedString {
+            withStyle(SpanStyle(fontFamily = type.hero.fontFamily, fontWeight = type.hero.fontWeight)) {
+                append("Tiring")
+            }
+            withStyle(
+                SpanStyle(
+                    fontFamily = type.serif.fontFamily,
+                    fontStyle = type.serif.fontStyle,
+                ),
+            ) {
+                append("Biring")
+            }
+        },
+        modifier = modifier,
+        color = colors.ink,
+        fontSize = fontSize,
+        letterSpacing = (-0.6).sp,
+    )
+}
+
+@Composable
+fun LogoWordmark(
+    modifier: Modifier = Modifier,
+    markSize: Dp = 34.dp,
+    awake: Boolean = false,
+) {
+    Row(
+        modifier = modifier,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        LogoMark(size = markSize, awake = awake)
+        Wordmark()
+    }
+}

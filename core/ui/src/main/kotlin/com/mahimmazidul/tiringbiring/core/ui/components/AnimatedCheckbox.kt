@@ -10,8 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathMeasure
@@ -23,12 +21,14 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringEasing
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
+/**
+ * A drawn circle: accent ring that fills and a tick that draws itself. Hand-drawn on a Canvas
+ * rather than assembled from Material parts so the 2dp edge stays exactly 2dp at every size.
+ */
 @Composable
 fun AnimatedCheckbox(
     checked: Boolean,
@@ -36,6 +36,7 @@ fun AnimatedCheckbox(
     contentDescription: String,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    color: Color = TiringTheme.colors.accent,
 ) {
     val colors = TiringTheme.colors
     val haptics = LocalHapticFeedback.current
@@ -63,54 +64,38 @@ fun AnimatedCheckbox(
                 },
             ),
     ) {
-        drawRing(color = colors.outline, progress = EMPTY_PROGRESS)
-        drawRing(color = colors.accent, progress = progress)
+        drawCircle(
+            color = if (checked) color else colors.line,
+            radius = size.minDimension / 2f - edgePx(),
+            style = Stroke(width = edgePx()),
+        )
+        if (checked) {
+            drawCircle(color = color, radius = size.minDimension / 2f - edgePx())
+        }
         if (progress > EMPTY_PROGRESS) {
-            drawProgressPath(
+            drawTick(
                 path = tickPath(size.minDimension),
-                color = colors.accent,
-                style = Stroke(width = strokeWidth(), cap = StrokeCap.Round),
-                alpha = progress,
+                color = colors.onAccent,
+                width = size.minDimension * TICK_STROKE_RATIO,
                 progress = progress,
             )
         }
     }
 }
 
-private fun DrawScope.strokeWidth(): Float = size.minDimension * STROKE_RATIO
+private fun DrawScope.edgePx(): Float = size.minDimension * EDGE_RATIO
 
-private fun DrawScope.drawRing(color: Color, progress: Float) {
-    drawPath(
-        path = circlePath(size.minDimension),
-        color = color,
-        style = Stroke(width = strokeWidth()),
-        alpha = if (progress > EMPTY_PROGRESS) progress else RING_IDLE_ALPHA,
-    )
-}
-
-private fun DrawScope.drawProgressPath(
-    path: Path,
-    color: Color,
-    style: Stroke,
-    alpha: Float,
-    progress: Float,
-) {
+private fun DrawScope.drawTick(path: Path, color: Color, width: Float, progress: Float) {
+    val style = Stroke(width = width, cap = StrokeCap.Round)
     if (progress >= FULL_PROGRESS) {
-        drawPath(path = path, color = color, alpha = alpha, style = style)
+        drawPath(path = path, color = color, style = style)
         return
     }
-
     val measure = PathMeasure()
     measure.setPath(path, false)
     val partial = Path()
-    measure.getSegment(MIN_PROGRESS, measure.length * progress, partial, true)
-    drawPath(path = partial, color = color, alpha = alpha, style = style)
-}
-
-private fun circlePath(diameter: Float): Path {
-    val radius = diameter / HALF_DIVISOR * RING_INSET_RATIO
-    val center = Offset(diameter / HALF_DIVISOR, diameter / HALF_DIVISOR)
-    return Path().apply { addOval(Rect(center = center, radius = radius)) }
+    measure.getSegment(0f, measure.length * progress, partial, true)
+    drawPath(path = partial, color = color, style = style)
 }
 
 private fun tickPath(diameter: Float): Path {
@@ -122,31 +107,16 @@ private fun tickPath(diameter: Float): Path {
     }
 }
 
-private val CHECKBOX_SIZE = 28.dp
-private const val STROKE_RATIO = 0.09f
-private const val RING_INSET_RATIO = 0.86f
-private const val RING_IDLE_ALPHA = 1f
-private const val TICK_UNITS = 28f
-private const val TICK_START_X = 7.6f
-private const val TICK_START_Y = 14.2f
-private const val TICK_MID_X = 12.4f
-private const val TICK_MID_Y = 19.2f
-private const val TICK_END_X = 20.6f
-private const val TICK_END_Y = 9.4f
-private const val CHECK_DURATION_MILLIS = 280
-private const val MIN_PROGRESS = 0f
+private val CHECKBOX_SIZE = 26.dp
+private const val EDGE_RATIO = 0.077f
+private const val TICK_STROKE_RATIO = 0.1f
+private const val TICK_UNITS = 26f
+private const val TICK_START_X = 7.0f
+private const val TICK_START_Y = 13.5f
+private const val TICK_MID_X = 11.4f
+private const val TICK_MID_Y = 18.0f
+private const val TICK_END_X = 19.4f
+private const val TICK_END_Y = 8.6f
+private const val CHECK_DURATION_MILLIS = 260
 private const val EMPTY_PROGRESS = 0f
 private const val FULL_PROGRESS = 1f
-private const val HALF_DIVISOR = 2f
-
-@Preview(name = "Animated checkbox", showBackground = true)
-@Composable
-private fun AnimatedCheckboxPreview() {
-    TiringBiringTheme {
-        AnimatedCheckbox(
-            checked = true,
-            onCheckedChange = {},
-            contentDescription = "Mark task complete",
-        )
-    }
-}

@@ -1,33 +1,35 @@
 package com.mahimmazidul.tiringbiring.feature.people.presentation
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Person
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonAccent
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
-import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedEmptyState
+import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
+import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
+import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.components.StaggeredEntrance
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringButton
+import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.people.R
@@ -52,21 +54,18 @@ fun PeopleScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.background)
-            .windowInsetsPadding(WindowInsets.statusBars)
+            .background(colors.paper)
             .padding(horizontal = spacing.screenGutter),
     ) {
-        Spacer(modifier = Modifier.height(spacing.lg))
+        Spacer(modifier = Modifier.height(spacing.sm))
 
         PageIntro(
-            eyebrow = stringResource(R.string.people_eyebrow),
+            kicker = stringResource(R.string.people_eyebrow),
             title = stringResource(R.string.people_title),
+            accent = stringResource(R.string.people_title_accent),
             description = stringResource(R.string.people_description),
-            action = {
-                TiringButton(onClick = { onIntent(PeopleIntent.AddPerson) }) {
-                    Text(text = stringResource(R.string.people_add))
-                }
-            },
+            bar = stringResource(R.string.people_add),
+            onBar = { onIntent(PeopleIntent.AddPerson) },
         )
 
         Spacer(modifier = Modifier.height(spacing.md))
@@ -86,16 +85,30 @@ fun PeopleScreen(
 
 @Composable
 private fun EmptyPeople(onIntent: (PeopleIntent) -> Unit) {
-    AnimatedEmptyState(
-        title = stringResource(R.string.people_empty_title),
-        body = stringResource(R.string.people_empty_body),
-        modifier = Modifier.fillMaxWidth(),
-        action = {
-            TiringButton(onClick = { onIntent(PeopleIntent.AddPerson) }) {
-                Text(text = stringResource(R.string.people_add))
-            }
-        },
-    )
+    val colors = TiringTheme.colors
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(Edges.hairline, colors.line, TiringTheme.shapes.large)
+            .padding(28.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Text(
+            text = stringResource(R.string.people_empty_title),
+            style = TiringTheme.type.title,
+            color = colors.ink,
+        )
+        Text(
+            text = stringResource(R.string.people_empty_body),
+            style = TiringTheme.type.meta,
+            color = colors.soft,
+        )
+        PillButton(onClick = { onIntent(PeopleIntent.AddPerson) }, style = PillStyle.Primary) {
+            Text(text = stringResource(R.string.people_add))
+        }
+    }
 }
 
 @Composable
@@ -109,16 +122,20 @@ private fun PeopleContent(
     LazyVerticalGrid(
         columns = GridCells.Fixed(GRID_COLUMNS),
         modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(spacing.sm),
-        horizontalArrangement = Arrangement.spacedBy(spacing.sm),
-        contentPadding = PaddingValues(bottom = spacing.xxl),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        contentPadding = PaddingValues(bottom = spacing.xxl + spacing.xl),
     ) {
         if (uiState.hasReachOut) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Column(verticalArrangement = Arrangement.spacedBy(spacing.sm)) {
-                    SectionTitle(text = stringResource(R.string.people_section_reach_out))
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Kicker(
+                        text = stringResource(R.string.people_section_reach_out),
+                        dotColor = TiringTheme.colors.accent,
+                        modifier = Modifier.padding(top = 4.dp, bottom = 2.dp),
+                    )
 
-                    uiState.reachOut.forEach { card ->
+                    uiState.reachOut.take(REACH_OUT_LIMIT).forEach { card ->
                         ReachOutRow(
                             card = card,
                             onMarkContacted = { onIntent(PeopleIntent.MarkContacted(card.person.id)) },
@@ -130,10 +147,13 @@ private fun PeopleContent(
 
         if (uiState.birthdays.isNotEmpty()) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Column(verticalArrangement = Arrangement.spacedBy(spacing.sm)) {
-                    SectionTitle(text = stringResource(R.string.people_section_birthdays))
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Kicker(
+                        text = stringResource(R.string.people_section_birthdays),
+                        modifier = Modifier.padding(top = 10.dp, bottom = 2.dp),
+                    )
 
-                    uiState.birthdays.forEach { birthday ->
+                    uiState.birthdays.take(BIRTHDAY_LIMIT).forEach { birthday ->
                         BirthdayRow(
                             name = birthday.person.name,
                             daysAway = birthday.daysAway,
@@ -145,9 +165,9 @@ private fun PeopleContent(
         }
 
         item(span = { GridItemSpan(maxLineSpan) }) {
-            SectionTitle(
+            Kicker(
                 text = stringResource(R.string.people_section_everyone),
-                modifier = Modifier.padding(top = spacing.sm, bottom = spacing.xs),
+                modifier = Modifier.padding(top = 10.dp, bottom = 2.dp),
             )
         }
 
@@ -161,16 +181,6 @@ private fun PeopleContent(
             }
         }
     }
-}
-
-@Composable
-private fun SectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        style = TiringTheme.typography.labelMedium,
-        color = TiringTheme.colors.mist,
-        modifier = modifier.fillMaxWidth(),
-    )
 }
 
 @Preview(name = "People — filled", showBackground = true)
@@ -193,7 +203,7 @@ private fun PeopleScreenPreview() {
         overdueDays = 6,
     )
 
-    TiringBiringTheme {
+    TiringBiringTheme(themeMode = com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode.LIGHT) {
         PeopleScreen(
             uiState = PeopleUiState(
                 cards = listOf(card),
@@ -215,3 +225,5 @@ private fun PeopleScreenPreview() {
 }
 
 private const val GRID_COLUMNS = 2
+private const val REACH_OUT_LIMIT = 3
+private const val BIRTHDAY_LIMIT = 3

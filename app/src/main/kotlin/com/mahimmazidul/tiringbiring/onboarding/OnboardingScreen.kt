@@ -1,21 +1,19 @@
 package com.mahimmazidul.tiringbiring.onboarding
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -25,12 +23,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.mahimmazidul.tiringbiring.R
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringButton
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringTextButton
+import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
+import com.mahimmazidul.tiringbiring.core.ui.components.LogoMark
+import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
+import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
+import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
+import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
+import com.mahimmazidul.tiringbiring.core.ui.components.Wordmark
+import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
 /**
@@ -49,12 +53,20 @@ fun OnboardingScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(TiringTheme.colors.background)
-            .windowInsetsPadding(WindowInsets.statusBars)
+            .background(TiringTheme.colors.paper)
+            .statusBarsPadding()
             .padding(horizontal = TiringTheme.spacing.screenGutter),
         verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.lg),
     ) {
-        Spacer(modifier = Modifier.height(TiringTheme.spacing.xxl))
+        Spacer(modifier = Modifier.height(TiringTheme.spacing.xl))
+
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(9.dp),
+        ) {
+            LogoMark(size = 30.dp, awake = page == PAGE_PERMISSION)
+            Wordmark(fontSize = 20.sp)
+        }
 
         PageDots(page = page, count = PAGE_COUNT)
 
@@ -85,24 +97,24 @@ private fun OnboardingControls(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(bottom = TiringTheme.spacing.xxl),
-        horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm),
+            .padding(bottom = TiringTheme.spacing.xl),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (page > 0) {
-            TiringTextButton(onClick = onBack) {
-                Text(text = stringResource(R.string.onboarding_back))
+            PillButton(onClick = onBack, style = PillStyle.Ghost, size = PillSize.Medium) {
+                Text(text = stringResource(R.string.onboarding_back), color = TiringTheme.colors.soft)
             }
         }
 
         Spacer(modifier = Modifier.weight(WEIGHT_FILL))
 
         if (page < PAGE_COUNT - 1) {
-            TiringButton(onClick = onNext) {
+            PillButton(onClick = onNext, style = PillStyle.Accent, size = PillSize.Large) {
                 Text(text = stringResource(R.string.onboarding_next))
             }
         } else {
-            TiringButton(onClick = onFinish) {
+            PillButton(onClick = onFinish, style = PillStyle.Accent, size = PillSize.Large) {
                 Text(text = stringResource(R.string.onboarding_finish))
             }
         }
@@ -111,25 +123,32 @@ private fun OnboardingControls(
 
 @Composable
 private fun WelcomePage(name: String, onNameChanged: (String) -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.md)) {
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        PageKicker(text = stringResource(R.string.onboarding_welcome_kicker))
         PageTitle(text = stringResource(R.string.onboarding_welcome_title))
         PageBody(text = stringResource(R.string.onboarding_welcome_body))
-        OutlinedTextField(
+        Spacer(modifier = Modifier.height(6.dp))
+        PaperTextField(
             value = name,
             onValueChange = onNameChanged,
-            label = { Text(text = stringResource(R.string.onboarding_name)) },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth(),
+            label = stringResource(R.string.onboarding_name),
+            placeholder = stringResource(R.string.onboarding_name_hint),
         )
     }
 }
 
 @Composable
 private fun PermissionPage(onRequestNotifications: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.md)) {
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        PageKicker(text = stringResource(R.string.onboarding_permission_kicker))
         PageTitle(text = stringResource(R.string.onboarding_permission_title))
         PageBody(text = stringResource(R.string.onboarding_permission_body))
-        TiringTextButton(onClick = onRequestNotifications) {
+        Spacer(modifier = Modifier.height(6.dp))
+        PillButton(
+            onClick = onRequestNotifications,
+            style = PillStyle.Outline,
+            size = PillSize.Medium,
+        ) {
             Text(text = stringResource(R.string.onboarding_permission_action))
         }
     }
@@ -137,37 +156,51 @@ private fun PermissionPage(onRequestNotifications: () -> Unit) {
 
 @Composable
 private fun PurposePage() {
-    Column(verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.md)) {
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        PageKicker(text = stringResource(R.string.onboarding_purpose_kicker))
         PageTitle(text = stringResource(R.string.onboarding_purpose_title))
         PageBody(text = stringResource(R.string.onboarding_purpose_body))
     }
 }
 
 @Composable
+private fun PageKicker(text: String) {
+    Kicker(text = text, dotColor = TiringTheme.colors.accent)
+}
+
+@Composable
 private fun PageTitle(text: String) {
-    Text(text = text, style = TiringTheme.typography.displayMedium, color = TiringTheme.colors.ink)
+    Text(text = text, style = TiringTheme.type.display, color = TiringTheme.colors.ink)
 }
 
 @Composable
 private fun PageBody(text: String) {
-    Text(text = text, style = TiringTheme.typography.bodyMedium, color = TiringTheme.colors.mist)
+    Text(text = text, style = TiringTheme.type.body, color = TiringTheme.colors.soft)
 }
 
 @Composable
 private fun PageDots(page: Int, count: Int) {
-    Row(horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.xs)) {
+    val colors = TiringTheme.colors
+
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         repeat(count) { index ->
             Box(
                 modifier = Modifier
-                    .size(DotSize)
-                    .clip(CircleShape)
-                    .background(if (index == page) TiringTheme.colors.accent else TiringTheme.colors.ringTrack),
+                    .size(width = if (index == page) DOT_ACTIVE_WIDTH else DOT_SIZE, height = DOT_SIZE)
+                    .background(
+                        if (index == page) colors.accent else colors.line,
+                        CircleShape,
+                    )
+                    .then(
+                        if (index == page) Modifier.border(Edges.hairline, colors.ink, CircleShape) else Modifier,
+                    ),
             )
         }
     }
 }
 
-private val DotSize = 8.dp
+private val DOT_SIZE = 8.dp
+private val DOT_ACTIVE_WIDTH = 22.dp
 private const val WEIGHT_FILL = 1f
 private const val PAGE_COUNT = 3
 private const val PAGE_WELCOME = 0

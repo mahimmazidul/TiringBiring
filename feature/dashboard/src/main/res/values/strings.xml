@@ -40,4 +40,8 @@
     <string name="dashboard_settings">Settings</string>
     <string name="dashboard_quote_eyebrow">TODAY\'S LINE</string>
     <string name="dashboard_quote_open">Open the quote library</string>
+    <string name="dashboard_phase_kicker">The shape of today</string>
+    <string name="dashboard_open_tasks">Open tasks</string>
+    <string name="dashboard_summary_empty">Nothing pressing. Go outside, maybe.</string>
+    <string name="dashboard_summary_todo">%1$d to go · %2$d done</string>
 </resources>

@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="timers_title">Focus</string>
+    <string name="timers_kicker">Pomodoro · flow</string>
+    <string name="timers_heading">Focus,</string>
+    <string name="timers_heading_accent">right now.</string>
+    <string name="timers_running">running</string>
+    <string name="timers_paused">paused</string>
+    <string name="timers_ready">ready when you are</string>
     <string name="timers_subtitle">One block at a time. Breaks are part of the work.</string>
 
     <string name="timers_phase_focus">Focus</string>

@@ -1,22 +1,18 @@
 package com.mahimmazidul.tiringbiring.feature.timers.presentation
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.FilterChip
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -29,10 +25,17 @@ import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroConfig
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroPhase
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerMode
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerSession
-import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedEmptyState
+import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
+import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
+import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringButton
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringTextButton
+import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
+import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
+import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
+import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
+import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
+import com.mahimmazidul.tiringbiring.core.ui.components.SegmentedPills
+import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.timers.R
@@ -49,50 +52,35 @@ fun TimersScreen(
 ) {
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
+    val scroll = rememberScrollState()
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.background)
-            .windowInsetsPadding(WindowInsets.statusBars)
+            .background(colors.paper)
+            .verticalScroll(scroll)
             .padding(horizontal = spacing.screenGutter),
+        verticalArrangement = Arrangement.spacedBy(spacing.md),
     ) {
-        Spacer(modifier = Modifier.height(spacing.lg))
+        Spacer(modifier = Modifier.height(spacing.sm))
 
         PageIntro(
-            eyebrow = stringResource(R.string.timers_title),
-            title = stringResource(R.string.timers_phase_focus),
+            kicker = stringResource(R.string.timers_kicker),
+            title = stringResource(R.string.timers_heading),
+            accent = stringResource(R.string.timers_heading_accent),
             description = stringResource(R.string.timers_subtitle),
         )
 
-        Spacer(modifier = Modifier.height(spacing.md))
+        SegmentedPills(
+            options = TimerMode.entries,
+            selected = uiState.mode,
+            onSelect = { mode -> onIntent(TimersIntent.SwitchMode(mode)) },
+            label = { mode -> stringResource(modeLabel(mode)) },
+        )
 
-        ModePicker(mode = uiState.mode, onIntent = onIntent)
+        ProfilePicker(config = uiState.config, isFlow = uiState.isFlow, onIntent = onIntent)
 
-        Spacer(modifier = Modifier.height(spacing.sm))
-
-        ProfilePicker(config = uiState.config, onIntent = onIntent)
-
-        Spacer(modifier = Modifier.height(spacing.lg))
-
-        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-            TimerDial(
-                clock = formatClock(uiState.flowBreakRemaining ?: uiState.clock),
-                phaseLabel = dialLabel(uiState),
-                progress = uiState.progress,
-                isRunning = uiState.isRunning,
-            )
-        }
-
-        Spacer(modifier = Modifier.height(spacing.md))
-
-        BudgetLine(uiState = uiState)
-
-        Spacer(modifier = Modifier.height(spacing.md))
-
-        DialControls(uiState = uiState, onIntent = onIntent)
-
-        Spacer(modifier = Modifier.height(spacing.md))
+        DialCard(uiState = uiState, onIntent = onIntent)
 
         Text(
             text = pluralStringResource(
@@ -100,63 +88,115 @@ fun TimersScreen(
                 uiState.completedFocusSessions,
                 uiState.completedFocusSessions,
             ),
-            style = TiringTheme.typography.labelMedium,
-            color = colors.mist,
+            style = TiringTheme.type.meta,
+            color = colors.soft,
         )
 
-        Spacer(modifier = Modifier.height(spacing.lg))
-
         HistorySection(history = uiState.history)
+
+        Spacer(modifier = Modifier.height(BOTTOM_SPACE))
     }
 }
 
 @Composable
-private fun ModePicker(
-    mode: TimerMode,
-    onIntent: (TimersIntent) -> Unit,
-) {
-    Row(horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm)) {
-        FilterChip(
-            selected = mode == TimerMode.POMODORO,
-            onClick = { onIntent(TimersIntent.SwitchMode(TimerMode.POMODORO)) },
-            label = { Text(text = stringResource(R.string.timers_mode_pomodoro)) },
-        )
+private fun DialCard(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+    val clock = formatClock(uiState.flowBreakRemaining ?: uiState.clock)
 
-        FilterChip(
-            selected = mode == TimerMode.FLOW,
-            onClick = { onIntent(TimersIntent.SwitchMode(TimerMode.FLOW)) },
-            label = { Text(text = stringResource(R.string.timers_mode_flow)) },
-        )
+    PaperCard(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(18.dp),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Kicker(text = dialLabel(uiState), color = colors.accent)
+                PillChip(text = stringResource(modeLabel(uiState.mode)))
+            }
+
+            TimerDial(
+                clock = clock,
+                phaseLabel = phaseCaption(uiState),
+                progress = uiState.progress,
+                isRunning = uiState.isRunning,
+                roundsDone = uiState.completedFocusSessions,
+            )
+
+            BudgetLine(uiState = uiState)
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                PillButton(
+                    onClick = { onIntent(if (uiState.isRunning) TimersIntent.Pause else TimersIntent.Start) },
+                    style = PillStyle.Accent,
+                    size = PillSize.Large,
+                    modifier = Modifier.weight(WEIGHT_FILL),
+                ) {
+                    Text(
+                        text = stringResource(
+                            when {
+                                uiState.isRunning -> R.string.timers_pause
+                                uiState.progress > EMPTY_PROGRESS -> R.string.timers_resume
+                                else -> R.string.timers_start
+                            },
+                        ),
+                    )
+                }
+
+                if (uiState.canTakeBreak) {
+                    PillButton(onClick = { onIntent(TimersIntent.TakeBreak) }, style = PillStyle.Primary) {
+                        Text(text = stringResource(R.string.timers_take_break))
+                    }
+                }
+            }
+
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                PillButton(onClick = { onIntent(TimersIntent.Skip) }, style = PillStyle.Outline, size = PillSize.Small) {
+                    Text(text = stringResource(R.string.timers_skip))
+                }
+                PillButton(onClick = { onIntent(TimersIntent.Reset) }, style = PillStyle.Outline, size = PillSize.Small) {
+                    Text(text = stringResource(R.string.timers_reset))
+                }
+            }
+        }
     }
 }
 
 /**
  * Three shapes cover most days. Anything else is dialled in on the settings screen, and the
- * saved profile comes back here as the selected chip.
+ * saved profile comes back here as the selected chip. Flow has no profile to pick.
  */
 @Composable
-private fun ProfilePicker(config: PomodoroConfig, onIntent: (TimersIntent) -> Unit) {
+private fun ProfilePicker(config: PomodoroConfig, isFlow: Boolean, onIntent: (TimersIntent) -> Unit) {
     val profiles = listOf(
         PomodoroConfig(focusMinutes = 25, shortBreakMinutes = 5),
         PomodoroConfig(focusMinutes = 50, shortBreakMinutes = 10),
         PomodoroConfig(focusMinutes = 90, shortBreakMinutes = 20),
     )
 
-    Row(horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         profiles.forEach { profile ->
-            FilterChip(
-                selected = config.focusMinutes == profile.focusMinutes &&
+            ChoicePill(
+                text = stringResource(
+                    R.string.timers_profile_chip,
+                    profile.focusMinutes,
+                    profile.shortBreakMinutes,
+                ),
+                active = !isFlow &&
+                    config.focusMinutes == profile.focusMinutes &&
                     config.shortBreakMinutes == profile.shortBreakMinutes,
                 onClick = { onIntent(TimersIntent.ApplyProfile(profile)) },
-                label = {
-                    Text(
-                        text = stringResource(
-                            R.string.timers_profile_chip,
-                            profile.focusMinutes,
-                            profile.shortBreakMinutes,
-                        ),
-                    )
-                },
             )
         }
     }
@@ -178,78 +218,33 @@ private fun BudgetLine(uiState: TimersUiState) {
 
     Text(
         text = text,
-        style = TiringTheme.typography.labelMedium,
-        color = if (uiState.isFlow) colors.sage else colors.mist,
+        style = TiringTheme.type.meta,
+        color = if (uiState.isFlow) colors.leaf else colors.faint,
     )
 }
 
 @Composable
-private fun DialControls(
-    uiState: TimersUiState,
-    onIntent: (TimersIntent) -> Unit,
-) {
-    val spacing = TiringTheme.spacing
-
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(spacing.sm),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        TiringButton(
-            onClick = { onIntent(if (uiState.isRunning) TimersIntent.Pause else TimersIntent.Start) },
-        ) {
-            Text(
-                text = stringResource(
-                    when {
-                        uiState.isRunning -> R.string.timers_pause
-                        uiState.progress > EMPTY_PROGRESS -> R.string.timers_resume
-                        else -> R.string.timers_start
-                    },
-                ),
-            )
-        }
-
-        if (uiState.canTakeBreak) {
-            TiringButton(onClick = { onIntent(TimersIntent.TakeBreak) }) {
-                Text(text = stringResource(R.string.timers_take_break))
-            }
-        }
-
-        TiringTextButton(onClick = { onIntent(TimersIntent.Skip) }) {
-            Text(text = stringResource(R.string.timers_skip))
-        }
-
-        TiringTextButton(onClick = { onIntent(TimersIntent.Reset) }) {
-            Text(text = stringResource(R.string.timers_reset))
-        }
-    }
-}
-
-@Composable
 private fun HistorySection(history: List<TimerSession>) {
-    val spacing = TiringTheme.spacing
+    val colors = TiringTheme.colors
 
-    if (history.isEmpty()) {
-        AnimatedEmptyState(
-            title = stringResource(R.string.timers_history_title),
-            body = stringResource(R.string.timers_history_empty),
-        )
-        return
-    }
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Kicker(text = stringResource(R.string.timers_history_title))
 
-    Column(verticalArrangement = Arrangement.spacedBy(spacing.sm)) {
-        Text(
-            text = stringResource(R.string.timers_history_title),
-            style = TiringTheme.typography.titleSmall,
-            color = TiringTheme.colors.ink,
-        )
+        if (history.isEmpty()) {
+            Text(
+                text = stringResource(R.string.timers_history_empty),
+                style = TiringTheme.type.meta,
+                color = colors.faint,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(Edges.hairline, colors.line, TiringTheme.shapes.large)
+                    .padding(18.dp),
+            )
+            return@Column
+        }
 
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(spacing.sm),
-            contentPadding = PaddingValues(bottom = spacing.xl),
-        ) {
-            items(items = history, key = TimerSession::id) { session ->
+        PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+            history.take(HISTORY_LIMIT).forEach { session ->
                 SessionRow(session = session)
             }
         }
@@ -264,6 +259,13 @@ private fun dialLabel(uiState: TimersUiState): String = when {
 }
 
 @Composable
+private fun phaseCaption(uiState: TimersUiState): String = when {
+    uiState.isRunning -> stringResource(R.string.timers_running)
+    uiState.progress > EMPTY_PROGRESS -> stringResource(R.string.timers_paused)
+    else -> stringResource(R.string.timers_ready)
+}
+
+@Composable
 private fun phaseLabel(phase: PomodoroPhase): String = stringResource(
     when (phase) {
         PomodoroPhase.FOCUS -> R.string.timers_phase_focus
@@ -271,6 +273,11 @@ private fun phaseLabel(phase: PomodoroPhase): String = stringResource(
         PomodoroPhase.LONG_BREAK -> R.string.timers_phase_long_break
     },
 )
+
+private fun modeLabel(mode: TimerMode): Int = when (mode) {
+    TimerMode.POMODORO -> R.string.timers_mode_pomodoro
+    TimerMode.FLOW -> R.string.timers_mode_flow
+}
 
 private fun formatClock(duration: Duration): String {
     val totalSeconds = duration.seconds.coerceAtLeast(0)
@@ -284,19 +291,39 @@ private fun formatMinutes(duration: Duration): String = "${duration.toMinutes()}
 
 private const val SECONDS_PER_MINUTE = 60
 private const val EMPTY_PROGRESS = 0f
+private const val HISTORY_LIMIT = 6
+private const val WEIGHT_FILL = 1f
+private val BOTTOM_SPACE = 120.dp
+
+@Preview(name = "Timers — pomodoro", showBackground = true)
+@Composable
+private fun TimersScreenPomodoroPreview() {
+    TiringBiringTheme(themeMode = ThemeMode.LIGHT) {
+        TimersScreen(
+            uiState = TimersUiState(
+                phase = PomodoroPhase.FOCUS,
+                remaining = Duration.ofMinutes(18).plusSeconds(42),
+                total = Duration.ofMinutes(25),
+                isRunning = true,
+                completedFocusSessions = 2,
+            ),
+            onIntent = {},
+        )
+    }
+}
 
 @Preview(name = "Timers — flow", showBackground = true)
 @Composable
 private fun TimersScreenFlowPreview() {
     val now = Instant.now()
-    TiringBiringTheme {
+    TiringBiringTheme(themeMode = ThemeMode.DARK) {
         TimersScreen(
             uiState = TimersUiState(
                 mode = TimerMode.FLOW,
                 isRunning = true,
                 flowElapsed = Duration.ofMinutes(37),
                 flowBudget = Duration.ofMinutes(7),
-                completedFocusSessions = 2,
+                completedFocusSessions = 1,
                 config = PomodoroConfig.Default,
                 history = listOf(
                     TimerSession(
@@ -309,23 +336,6 @@ private fun TimersScreenFlowPreview() {
                         wasCompleted = true,
                     ),
                 ),
-            ),
-            onIntent = {},
-        )
-    }
-}
-
-@Preview(name = "Timers — pomodoro", showBackground = true)
-@Composable
-private fun TimersScreenPomodoroPreview() {
-    TiringBiringTheme {
-        TimersScreen(
-            uiState = TimersUiState(
-                phase = PomodoroPhase.FOCUS,
-                remaining = Duration.ofMinutes(18).plusSeconds(42),
-                total = Duration.ofMinutes(25),
-                isRunning = true,
-                completedFocusSessions = 1,
             ),
             onIntent = {},
         )

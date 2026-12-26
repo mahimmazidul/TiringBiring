@@ -9,9 +9,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.mahimmazidul.tiringbiring.core.ui.components.GlassCard
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringButton
+import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
+import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
+import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
+import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
+import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
 /** One page that touches the palette, the type scale and the glass surface at once. */
@@ -26,24 +29,26 @@ internal fun ScreenshotSample() {
         verticalArrangement = Arrangement.spacedBy(spacing.md),
     ) {
         PageIntro(
-            eyebrow = "Today",
-            title = "A quieter day, kept together",
+            kicker = "Today · systems over goals",
+            title = "A quieter day,",
+            accent = "kept together.",
             description = "Tasks, focus blocks and the people you keep close.",
         )
 
-        GlassCard {
-            Text(text = "Frosted surface", color = TiringTheme.colors.ink)
+        PaperCard {
+            Kicker(text = "Paper, not glass", dotColor = TiringTheme.colors.accent)
+            Text(text = "A card with a drawn edge.", color = TiringTheme.colors.ink)
         }
 
-        TiringButton(onClick = {}) {
+        PillButton(onClick = {}, style = PillStyle.Accent, size = PillSize.Medium) {
             Text(text = "Start focus session")
         }
 
         Text(
             text = "A line of body copy that has to survive a large font scale without clipping.",
             modifier = Modifier.width(BodyWidth),
-            color = TiringTheme.colors.mist,
-            style = TiringTheme.typography.bodyMedium,
+            color = TiringTheme.colors.soft,
+            style = TiringTheme.type.body,
         )
     }
 }

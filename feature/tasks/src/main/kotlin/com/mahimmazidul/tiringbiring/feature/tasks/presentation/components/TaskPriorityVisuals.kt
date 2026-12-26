@@ -7,12 +7,16 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 
+/**
+ * Priority is a colour ramp rather than a red-to-green judgement: quiet wants are faint, loud ones
+ * are tomato. The order matches the web reference exactly, so the two apps read the same way.
+ */
 @Composable
 internal fun priorityColor(priority: Priority): Color = when (priority) {
-    Priority.P1 -> TiringTheme.colors.danger
-    Priority.P2 -> TiringTheme.colors.accent
-    Priority.P3 -> TiringTheme.colors.sage
-    Priority.P4 -> TiringTheme.colors.mist
+    Priority.P1 -> TiringTheme.colors.tomato
+    Priority.P2 -> TiringTheme.colors.sun
+    Priority.P3 -> TiringTheme.colors.lake
+    Priority.P4 -> TiringTheme.colors.faint
 }
 
 @Composable

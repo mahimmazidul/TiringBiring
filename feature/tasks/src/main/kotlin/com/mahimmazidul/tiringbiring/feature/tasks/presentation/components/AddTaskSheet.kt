@@ -8,9 +8,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -23,8 +21,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringButton
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringTextButton
+import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
+import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
+import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
+import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
+import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
+import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 
@@ -45,55 +47,53 @@ fun AddTaskSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = colors.surface,
+        containerColor = colors.card,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = spacing.screenGutter)
                 .padding(bottom = spacing.xxl),
-            verticalArrangement = Arrangement.spacedBy(spacing.md),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
+            Kicker(text = stringResource(R.string.tasks_editor_kicker), dotColor = colors.accent)
+
             Text(
                 text = stringResource(R.string.tasks_editor_title),
-                style = TiringTheme.typography.headlineSmall,
+                style = TiringTheme.type.title,
                 color = colors.ink,
             )
 
-            OutlinedTextField(
+            PaperTextField(
                 value = title,
                 onValueChange = { title = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text(text = stringResource(R.string.tasks_editor_field_label)) },
-                placeholder = { Text(text = stringResource(R.string.tasks_editor_field_placeholder)) },
-                singleLine = true,
+                label = stringResource(R.string.tasks_editor_field_label),
+                placeholder = stringResource(R.string.tasks_editor_field_placeholder),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(
                     onDone = { if (canSubmit) onCreate(title, priority) },
                 ),
             )
 
-            Text(
-                text = stringResource(R.string.tasks_editor_priority),
-                style = TiringTheme.typography.labelMedium,
-                color = colors.mist,
-            )
+            Kicker(text = stringResource(R.string.tasks_editor_priority))
 
             PriorityPicker(selected = priority, onSelect = { priority = it })
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(spacing.sm),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                TiringTextButton(onClick = onDismiss) {
-                    Text(text = stringResource(R.string.tasks_editor_cancel))
-                }
-
-                TiringButton(
+                PillButton(
                     onClick = { onCreate(title, priority) },
+                    style = PillStyle.Accent,
+                    size = PillSize.Medium,
                     enabled = canSubmit,
                 ) {
                     Text(text = stringResource(R.string.tasks_editor_save))
+                }
+
+                PillButton(onClick = onDismiss, style = PillStyle.Ghost, size = PillSize.Medium) {
+                    Text(text = stringResource(R.string.tasks_editor_cancel), color = colors.soft)
                 }
             }
         }
@@ -105,23 +105,14 @@ private fun PriorityPicker(
     selected: Priority,
     onSelect: (Priority) -> Unit,
 ) {
-    Row(horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         Priority.entries.forEach { priority ->
-            FilterChip(
-                selected = priority == selected,
+            ChoicePill(
+                text = priorityLabel(priority),
+                active = priority == selected,
+                fill = priorityColor(priority),
                 onClick = { onSelect(priority) },
-                label = { Text(text = labelFor(priority)) },
             )
         }
     }
 }
-
-@Composable
-private fun labelFor(priority: Priority): String = stringResource(
-    when (priority) {
-        Priority.P1 -> R.string.tasks_priority_p1
-        Priority.P2 -> R.string.tasks_priority_p2
-        Priority.P3 -> R.string.tasks_priority_p3
-        Priority.P4 -> R.string.tasks_priority_p4
-    },
-)

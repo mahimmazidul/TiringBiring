@@ -4,7 +4,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,24 +11,25 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonAccent
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringButton
-import com.mahimmazidul.tiringbiring.core.ui.components.TiringTextButton
-import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
+import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
+import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
+import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
+import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
+import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
+import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
+import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.people.R
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleIntent
@@ -48,29 +48,36 @@ fun PersonEditorSheet(
     ModalBottomSheet(
         onDismissRequest = { onIntent(PeopleIntent.CloseEditor) },
         sheetState = sheetState,
-        containerColor = colors.surface,
+        containerColor = colors.card,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = spacing.screenGutter)
                 .padding(bottom = spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(spacing.md),
+            verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Text(
+            Kicker(
                 text = stringResource(
                     if (editor.isEditing) R.string.people_editor_edit else R.string.people_editor_new,
                 ),
-                style = TiringTheme.typography.titleMedium,
+                dotColor = colors.accent,
+            )
+
+            Text(
+                text = stringResource(R.string.people_editor_heading),
+                style = TiringTheme.type.title,
                 color = colors.ink,
             )
 
             EditorFields(editor = editor, onIntent = onIntent)
 
-            SectionLabel(text = stringResource(R.string.people_field_cadence))
+            Kicker(text = stringResource(R.string.people_field_cadence))
+
             CadenceRow(selected = editor.cadenceDays, onIntent = onIntent)
 
-            SectionLabel(text = stringResource(R.string.people_field_accent))
+            Kicker(text = stringResource(R.string.people_field_accent))
+
             AccentRow(selected = editor.accent, onIntent = onIntent)
 
             EditorActions(canSave = editor.canSave, onIntent = onIntent)
@@ -83,30 +90,25 @@ private fun EditorFields(
     editor: PersonEditor,
     onIntent: (PeopleIntent) -> Unit,
 ) {
-    OutlinedTextField(
+    PaperTextField(
         value = editor.name,
         onValueChange = { onIntent(PeopleIntent.NameChanged(it)) },
-        label = { Text(text = stringResource(R.string.people_field_name)) },
-        singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(R.string.people_field_name),
+        placeholder = stringResource(R.string.people_field_name_hint),
     )
 
-    OutlinedTextField(
+    PaperTextField(
         value = editor.relationship,
         onValueChange = { onIntent(PeopleIntent.RelationshipChanged(it)) },
-        label = { Text(text = stringResource(R.string.people_field_relationship)) },
-        singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
+        label = stringResource(R.string.people_field_relationship),
     )
 
-    OutlinedTextField(
+    PaperTextField(
         value = editor.birthdayText,
         onValueChange = { onIntent(PeopleIntent.BirthdayChanged(it)) },
-        label = { Text(text = stringResource(R.string.people_field_birthday)) },
-        supportingText = { Text(text = stringResource(R.string.people_field_birthday_hint)) },
+        label = stringResource(R.string.people_field_birthday),
+        helper = stringResource(R.string.people_field_birthday_hint),
         isError = editor.isBirthdayUnreadable(),
-        singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
     )
 }
 
@@ -117,25 +119,25 @@ private fun EditorActions(
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        TiringButton(onClick = { onIntent(PeopleIntent.Save) }, enabled = canSave) {
+        PillButton(
+            onClick = { onIntent(PeopleIntent.Save) },
+            style = PillStyle.Accent,
+            size = PillSize.Medium,
+            enabled = canSave,
+        ) {
             Text(text = stringResource(R.string.people_save))
         }
 
-        TiringTextButton(onClick = { onIntent(PeopleIntent.CloseEditor) }) {
-            Text(text = stringResource(R.string.people_cancel))
+        PillButton(
+            onClick = { onIntent(PeopleIntent.CloseEditor) },
+            style = PillStyle.Ghost,
+            size = PillSize.Medium,
+        ) {
+            Text(text = stringResource(R.string.people_cancel), color = TiringTheme.colors.soft)
         }
     }
-}
-
-@Composable
-private fun SectionLabel(text: String) {
-    Text(
-        text = text,
-        style = TiringTheme.typography.labelMedium,
-        color = TiringTheme.colors.mist,
-    )
 }
 
 @Composable
@@ -143,7 +145,6 @@ private fun CadenceRow(
     selected: Int?,
     onIntent: (PeopleIntent) -> Unit,
 ) {
-    val spacing = TiringTheme.spacing
     val options = listOf(
         CADENCE_WEEKLY to R.string.people_cadence_weekly,
         CADENCE_FORTNIGHTLY to R.string.people_cadence_fortnightly,
@@ -154,13 +155,14 @@ private fun CadenceRow(
 
     Row(
         modifier = Modifier.horizontalScroll(rememberScrollState()),
-        horizontalArrangement = Arrangement.spacedBy(spacing.xs),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         options.forEach { (days, label) ->
-            FilterChip(
-                selected = selected == days,
+            ChoicePill(
+                text = stringResource(label),
+                active = selected == days,
+                fill = TiringTheme.colors.rose,
                 onClick = { onIntent(PeopleIntent.CadenceChanged(days)) },
-                label = { Text(text = stringResource(label)) },
             )
         }
     }
@@ -171,31 +173,28 @@ private fun AccentRow(
     selected: PersonAccent,
     onIntent: (PeopleIntent) -> Unit,
 ) {
-    val spacing = TiringTheme.spacing
     val colors = TiringTheme.colors
 
-    Row(horizontalArrangement = Arrangement.spacedBy(spacing.sm)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         PersonAccent.entries.forEach { accent ->
             val color = accent.toColor()
             Box(
                 modifier = Modifier
-                    .size(swatchSize)
-                    .clip(RoundedCornerShape(Radii.sm))
-                    .background(color)
-                    .clickable { onIntent(PeopleIntent.AccentChanged(accent)) }
+                    .size(SWATCH_SIZE)
+                    .background(color, TiringTheme.shapes.small)
                     .border(
-                        width = if (accent == selected) swatchSelectedBorder else swatchBorder,
-                        color = if (accent == selected) colors.ink else colors.outline,
-                        shape = RoundedCornerShape(Radii.sm),
-                    ),
+                        width = if (accent == selected) Edges.strong else Edges.hairline,
+                        color = if (accent == selected) colors.ink else colors.line,
+                        shape = TiringTheme.shapes.small,
+                    )
+                    .clickable { onIntent(PeopleIntent.AccentChanged(accent)) },
                 contentAlignment = Alignment.Center,
             ) {
                 if (accent == selected) {
                     Box(
                         modifier = Modifier
-                            .size(swatchDotSize)
-                            .clip(CircleShape)
-                            .background(colors.background),
+                            .size(SWATCH_DOT)
+                            .background(colors.onAccent, CircleShape),
                     )
                 }
             }
@@ -203,10 +202,8 @@ private fun AccentRow(
     }
 }
 
-private val swatchSize = 36.dp
-private val swatchDotSize = 12.dp
-private val swatchBorder = 1.dp
-private val swatchSelectedBorder = 2.dp
+private val SWATCH_SIZE = 34.dp
+private val SWATCH_DOT = 10.dp
 
 private const val CADENCE_WEEKLY = 7
 private const val CADENCE_FORTNIGHTLY = 14

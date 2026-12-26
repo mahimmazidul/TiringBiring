@@ -4,11 +4,20 @@
     <string name="tasks_subtitle_empty">Nothing open. Enjoy the quiet.</string>
     <string name="tasks_subtitle">%1$d open</string>
 
+    <string name="tasks_kicker">Tasks · the whole list</string>
+    <string name="tasks_heading">Get it out of</string>
+    <string name="tasks_heading_accent">your head.</string>
+    <string name="tasks_heading_sub">Add it, drag it into order, tick it off. Nothing hides.</string>
+    <string name="tasks_done_today">%1$d done</string>
+    <string name="tasks_still_on_board">%1$d still on the board</string>
+    <string name="tasks_board_clear">Board is clear</string>
+
     <string name="tasks_empty_title">A clean slate</string>
     <string name="tasks_empty_body">Add the first thing you want to move forward today.</string>
     <string name="tasks_add">Add task</string>
 
-    <string name="tasks_editor_title">New task</string>
+    <string name="tasks_editor_kicker">Add something</string>
+    <string name="tasks_editor_title">What is on your mind?</string>
     <string name="tasks_editor_field_label">What needs doing?</string>
     <string name="tasks_editor_field_placeholder">Call the dentist</string>
     <string name="tasks_editor_priority">Priority</string>
@@ -28,6 +37,8 @@
     <string name="tasks_loading">Gathering your tasks</string>
 
     <string name="task_detail_back">Back</string>
+    <string name="task_detail_kicker">Task · open the details</string>
+    <string name="task_detail_notes">Notes</string>
     <string name="task_detail_status_open">Open</string>
     <string name="task_detail_status_done">Done</string>
     <string name="task_detail_no_description">No notes on this one yet.</string>

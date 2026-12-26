@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="people_eyebrow">My people</string>
-    <string name="people_title">The ones you keep close</string>
+    <string name="people_eyebrow">People · birthdays · rhythms</string>
+    <string name="people_title">The ones you</string>
+    <string name="people_title_accent">keep close.</string>
+    <string name="people_cadence_short">every %1$d days</string>
     <string name="people_description">Birthdays, small facts, and the last time you actually talked.</string>
 
     <string name="people_add">Add someone</string>
@@ -29,6 +31,8 @@
     <string name="people_editor_new">New person</string>
     <string name="people_editor_edit">Edit person</string>
     <string name="people_field_name">Name</string>
+    <string name="people_field_name_hint">Ayesha</string>
+    <string name="people_editor_heading">Who do you want to keep up with?</string>
     <string name="people_field_relationship">Who they are (optional)</string>
     <string name="people_field_birthday">Birthday (MM/DD, optional)</string>
     <string name="people_field_birthday_hint">Use a slash or a dash, for example 3/14</string>
@@ -43,6 +47,7 @@
     <string name="people_cancel">Cancel</string>
 
     <string name="people_detail_back">Back</string>
+    <string name="people_detail_kicker">One person · the whole thread</string>
     <string name="people_detail_birthday">Birthday</string>
     <string name="people_detail_timeline">Small moments</string>
     <string name="people_detail_timeline_empty_title">Nothing written yet</string>

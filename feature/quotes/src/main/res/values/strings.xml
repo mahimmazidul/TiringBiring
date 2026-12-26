@@ -2,6 +2,9 @@
 <resources>
     <string name="quotes_eyebrow">Quotes</string>
     <string name="quotes_title">One line for today</string>
+    <string name="quotes_kicker">Quotes · one a day</string>
+    <string name="quotes_heading">A small shot of</string>
+    <string name="quotes_heading_accent">perspective.</string>
     <string name="quotes_description">A small library to come back to. The daily line changes at midnight, the rest is yours to browse.</string>
     <string name="quotes_today">Today\'s line</string>
     <string name="quotes_search">Search quotes and authors</string>

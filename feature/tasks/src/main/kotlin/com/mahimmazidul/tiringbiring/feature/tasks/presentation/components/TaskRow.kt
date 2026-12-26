@@ -1,45 +1,41 @@
 package com.mahimmazidul.tiringbiring.feature.tasks.presentation.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedCheckbox
-import com.mahimmazidul.tiringbiring.core.ui.components.ParticleBurst
-import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
+import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
+import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
+import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
+import com.mahimmazidul.tiringbiring.core.ui.theme.RowShape
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.transition.sharedElementBounds
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.taskTitleKey
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -53,41 +49,36 @@ fun TaskRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
-    val spacing = TiringTheme.spacing
-    var burstTrigger by remember(task.id) { mutableIntStateOf(0) }
+    val type = TiringTheme.type
+    val done = task.isCompleted
 
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(Radii.md))
-            .background(colors.surface)
+            .background(if (done) colors.sunk else colors.card, RowShape)
+            .border(Edges.hairline, if (done) colors.line else colors.line, RowShape)
             .clickable(onClick = onOpen)
-            .padding(horizontal = spacing.md, vertical = spacing.sm),
+            .padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Box(contentAlignment = Alignment.Center) {
-            AnimatedCheckbox(
-                checked = false,
-                onCheckedChange = { checked ->
-                    if (checked) {
-                        burstTrigger += 1
-                        onToggle()
-                    }
-                },
-                contentDescription = stringResource(R.string.tasks_complete_description, task.title),
-            )
+        AnimatedCheckbox(
+            checked = done,
+            onCheckedChange = { onToggle() },
+            contentDescription = stringResource(R.string.tasks_complete_description, task.title),
+            color = priorityColor(task.priority),
+        )
 
-            ParticleBurst(trigger = burstTrigger, modifier = Modifier.size(BurstSize))
-        }
-
-        Spacer(modifier = Modifier.width(spacing.md))
-
-        Column(modifier = Modifier.weight(WEIGHT_FILL)) {
+        Column(
+            modifier = Modifier.weight(WEIGHT_FILL),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             Text(
                 text = task.title,
-                style = TiringTheme.typography.titleSmall,
-                color = colors.ink,
-                maxLines = 1,
+                style = type.subtitle,
+                color = if (done) colors.faint else colors.ink,
+                textDecoration = if (done) TextDecoration.LineThrough else null,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.sharedElementBounds(taskTitleKey(task.id)),
             )
@@ -95,62 +86,93 @@ fun TaskRow(
             TaskMeta(task = task)
         }
 
-        IconButton(onClick = onDelete) {
-            Icon(
-                imageVector = Icons.Rounded.Close,
-                contentDescription = stringResource(R.string.tasks_delete_description, task.title),
-                tint = colors.mist,
-            )
-        }
+        IconAction(
+            icon = Icons.Rounded.Close,
+            contentDescription = stringResource(R.string.tasks_delete_description, task.title),
+            onClick = onDelete,
+            tint = colors.faint,
+            size = 34.dp,
+        )
     }
 }
 
 @Composable
 private fun TaskMeta(task: Task) {
     val colors = TiringTheme.colors
-    val spacing = TiringTheme.spacing
+    val due = task.dueAt
 
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            modifier = Modifier
-                .size(PriorityDotSize)
-                .clip(CircleShape)
-                .background(priorityColor(task.priority)),
-        )
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        PriorityChip(priority = task.priority)
 
-        Spacer(modifier = Modifier.width(spacing.xs))
-
-        Text(
-            text = priorityLabel(task.priority),
-            style = TiringTheme.typography.labelSmall,
-            color = colors.mist,
-        )
-
-        task.dueAt?.let { dueAt ->
-            Text(
-                text = DueFormatter.format(dueAt),
-                style = TiringTheme.typography.labelSmall,
-                color = colors.mist,
-                modifier = Modifier.padding(start = spacing.sm),
+        due?.let { instant ->
+            val overdue = !task.isCompleted && instant.isBefore(Instant.now())
+            val today = isToday(instant)
+            val fill = when {
+                overdue -> colors.tomato.copy(alpha = OVERDUE_ALPHA)
+                today -> colors.sun.copy(alpha = TODAY_ALPHA)
+                else -> colors.ink.copy(alpha = CHIP_ALPHA)
+            }
+            PillChip(
+                text = DueFormatter.format(instant),
+                fill = fill,
+                textColor = if (overdue || today) colors.ink else colors.soft,
             )
+        }
+
+        if (task.streakCount > 0) {
+            PillChip(text = "${task.streakCount}× done", fill = colors.leaf.copy(alpha = TODAY_ALPHA))
         }
     }
 }
 
-private object DueFormatter {
-    private val pattern = DateTimeFormatter.ofPattern("d MMM · HH:mm", Locale.getDefault())
-
-    fun format(dueAt: Instant): String = pattern.format(dueAt.atZone(ZoneId.systemDefault()))
+@Composable
+private fun PriorityChip(priority: Priority) {
+    PillChip(
+        text = priorityLabel(priority),
+        textColor = TiringTheme.colors.soft,
+        leading = {
+            Box(
+                modifier = Modifier
+                    .size(PRIORITY_DOT)
+                    .background(priorityColor(priority), CircleShape),
+            )
+        },
+    )
 }
 
-private val BurstSize = 96.dp
-private val PriorityDotSize = 7.dp
+private fun isToday(instant: Instant): Boolean =
+    instant.atZone(ZoneId.systemDefault()).toLocalDate() == LocalDate.now()
+
+private object DueFormatter {
+    private val sameDay = DateTimeFormatter.ofPattern("HH:mm", Locale.getDefault())
+    private val otherDay = DateTimeFormatter.ofPattern("d MMM", Locale.getDefault())
+
+    fun format(dueAt: Instant): String {
+        val zoned = dueAt.atZone(ZoneId.systemDefault())
+        val today = LocalDate.now()
+        val day = zoned.toLocalDate()
+        return when (day) {
+            today -> zoned.format(sameDay)
+            today.plusDays(DAYS_TOMORROW) -> "Tomorrow"
+            else -> zoned.format(otherDay)
+        }
+    }
+}
+
+private val PRIORITY_DOT = 7.dp
 private const val WEIGHT_FILL = 1f
+private const val CHIP_ALPHA = 0.07f
+private const val OVERDUE_ALPHA = 0.24f
+private const val TODAY_ALPHA = 0.35f
+private const val DAYS_TOMORROW = 1L
 
 @Preview(name = "Task row", showBackground = true)
 @Composable
 private fun TaskRowPreview() {
-    TiringBiringTheme {
+    TiringBiringTheme(themeMode = com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode.LIGHT) {
         TaskRow(
             task = Task(
                 id = "preview",

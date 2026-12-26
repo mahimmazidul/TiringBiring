@@ -42,7 +42,7 @@ fun ShimmerBox(
     Box(
         modifier = modifier
             .clip(shape)
-            .background(colors.surface)
+            .background(colors.sunk)
             .drawWithContent {
                 drawContent()
 

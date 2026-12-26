@@ -10,49 +10,66 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.tooling.preview.Preview
-import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
+/**
+ * The top of every screen: a tracked kicker with the section's colour dot, a headline in the
+ * grotesque with one serif-italic word, and a line of plain speech underneath.
+ */
 @Composable
 fun PageIntro(
-    eyebrow: String,
+    kicker: String,
     title: String,
-    description: String,
     modifier: Modifier = Modifier,
+    accent: String? = null,
+    description: String? = null,
+    bar: String? = null,
+    onBar: (() -> Unit)? = null,
     action: (@Composable () -> Unit)? = null,
 ) {
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
-    val typography = TiringTheme.typography
+    val type = TiringTheme.type
 
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.Bottom,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(spacing.md),
     ) {
         Column(
             modifier = Modifier.weight(WEIGHT_FILL),
-            verticalArrangement = Arrangement.spacedBy(spacing.xs),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(
-                text = eyebrow.uppercase(),
-                style = typography.labelSmall,
-                color = colors.mist,
-            )
+            Kicker(text = kicker, dotColor = colors.accent)
 
             Text(
-                text = title,
-                style = typography.displaySmall,
+                text = buildAnnotatedString {
+                    append(title)
+                    if (accent != null) {
+                        append(" ")
+                        withStyle(SpanStyle(fontFamily = type.serif.fontFamily, fontStyle = type.serif.fontStyle)) {
+                            append(accent)
+                        }
+                    }
+                },
+                style = type.hero,
                 color = colors.ink,
                 modifier = Modifier.semantics { heading() },
             )
 
-            Text(
-                text = description,
-                style = typography.bodyMedium,
-                color = colors.mist,
-            )
+            if (description != null) {
+                Text(text = description, style = type.body, color = colors.soft)
+            }
+
+            if (bar != null && onBar != null) {
+                PillButton(onClick = onBar, style = PillStyle.Accent) {
+                    Text(text = bar)
+                }
+            }
         }
 
         action?.invoke()
@@ -60,16 +77,3 @@ fun PageIntro(
 }
 
 private const val WEIGHT_FILL = 1f
-
-@Preview(name = "Page intro", showBackground = true)
-@Composable
-private fun PageIntroPreview() {
-    TiringBiringTheme {
-        PageIntro(
-            eyebrow = "My people",
-            title = "The ones you keep close",
-            description = "Birthdays, small facts, and the last time you actually talked.",
-            modifier = Modifier.fillMaxWidth(),
-        )
-    }
-}
