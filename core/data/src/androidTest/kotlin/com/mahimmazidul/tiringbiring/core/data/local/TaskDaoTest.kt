@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskEntity
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Before
@@ -45,17 +46,20 @@ class TaskDaoTest {
     }
 
     @Test
-    fun observeAllReturnsTheManualOrder() = runTest {
+    fun observeAllOrdersBySortIndexAndPushesDoneToTheBottom() = runTest {
         val dao = database.taskDao()
         dao.upsertAll(
             listOf(
                 task(id = "c", sortIndex = 2.0),
                 task(id = "a", sortIndex = 0.0),
+                task(id = "done", sortIndex = 0.5, completed = true),
                 task(id = "b", sortIndex = 1.0),
             ),
         )
 
-        assertThat(dao.listAll().map { it.id }).containsExactly("a", "b", "c").inOrder()
+        assertThat(dao.observeAll().first().map { it.id })
+            .containsExactly("a", "b", "c", "done")
+            .inOrder()
     }
 
     @Test
@@ -79,7 +83,12 @@ class TaskDaoTest {
         assertThat(dao.listAll().map { it.id }).containsExactly("b")
     }
 
-    private fun task(id: String, title: String = "Task $id", sortIndex: Double = 0.0) = TaskEntity(
+    private fun task(
+        id: String,
+        title: String = "Task $id",
+        sortIndex: Double = 0.0,
+        completed: Boolean = false,
+    ) = TaskEntity(
         id = id,
         title = title,
         description = null,
@@ -87,8 +96,8 @@ class TaskDaoTest {
         priority = 4,
         projectId = null,
         parentTaskId = null,
-        isCompleted = false,
-        completedAt = null,
+        isCompleted = completed,
+        completedAt = if (completed) 1_000L else null,
         sortIndex = sortIndex,
         streakCount = 0,
         createdAt = 0L,
