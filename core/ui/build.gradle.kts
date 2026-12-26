@@ -7,6 +7,11 @@ android {
     namespace = "com.mahimmazidul.tiringbiring.core.ui"
 }
 
+// Paparazzi 2 reads Gradle internals for HTML test reports; Gradle 9 moved them.
+tasks.withType<Test>().configureEach {
+    reports.html.required = false
+}
+
 dependencies {
     api(projects.core.domain)
 
