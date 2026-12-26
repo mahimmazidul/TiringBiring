@@ -32,7 +32,7 @@ sealed interface SinceContact {
 
     data class DaysAgo(val days: Long) : SinceContact
 
-    data class Never : SinceContact
+    data object Never : SinceContact
 }
 
 /** The add/edit sheet. Null means the sheet is closed. */
