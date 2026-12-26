@@ -1,0 +1,34 @@
+TiringBiring is a small, offline place for the day you are actually having: the tasks that
+matter, a focus timer that does not gamify itself, the people you keep meaning to call, and
+one line worth reading.
+
+WHAT IT DOES
+
+Tasks — an ordered list you drag into shape. Priorities, due dates, and a "missed" sweep that
+admits when something slipped instead of quietly hiding it.
+
+Focus — a Pomodoro timer with three saved profiles (25/5, 50/10, 90/20) plus a flow mode for
+when a single block is not the shape of the work. Focus sessions are recorded, so the history
+is yours to look at.
+
+People — a quiet grid of the people you keep close: birthdays, contact cadence, and the
+"haven't talked in a while" list. Every person has a timeline of small moments.
+
+Quotes — a library of 520 lines with a daily card that changes at midnight, not every time you
+open the app. Share any line as an image.
+
+Reminders — type "call mum tomorrow at 6pm" and it becomes a reminder. Exact alarms where the
+system allows them, a snooze action on the notification, and repeats for daily, weekly and
+monthly.
+
+Today — a home screen that says good morning, shows what is left, and puts today's quote in
+front of you. Optional widget for the tasks.
+
+PRIVACY
+
+No accounts, no analytics, no network permission. Everything lives in a local database on your
+device. Export it to a JSON file whenever you like, and import it back.
+
+LICENCE
+
+Free software, GPL-3.0-or-later. Source is on GitHub.

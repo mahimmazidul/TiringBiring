@@ -5,7 +5,10 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -22,13 +25,23 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        installSplashScreen()
+        val splashScreen = installSplashScreen()
+        var contentReady by mutableStateOf(false)
+
+        // The theme comes from DataStore, so the first frame would otherwise flash the default
+        // palette before switching. Holding the splash until that read lands costs nothing.
+        splashScreen.setKeepOnScreenCondition { !contentReady }
+
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
 
         setContent {
             val rootViewModel: RootViewModel = hiltViewModel()
             val rootUiState by rootViewModel.uiState.collectAsStateWithLifecycle()
+
+            LaunchedEffect(rootUiState.isReady) {
+                if (rootUiState.isReady) contentReady = true
+            }
 
             TiringBiringTheme(
                 themeMode = rootUiState.themeMode,

@@ -8,6 +8,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
@@ -43,6 +45,7 @@ fun PageIntro(
                 text = title,
                 style = typography.displaySmall,
                 color = colors.ink,
+                modifier = Modifier.semantics { heading() },
             )
 
             Text(

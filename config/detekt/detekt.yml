@@ -35,7 +35,8 @@ style:
     ignoreAnnotated: ["Composable", "Preview"]
     ignoreEnums: true
     ignorePropertyDeclaration: false
-    excludes: ["**/theme/**"]
+    # Fixture data is numbers on purpose: a test that hides 2026 behind a constant is worse.
+    excludes: ["**/theme/**", "**/test/**", "**/androidTest/**"]
   MaxLineLength:
     active: true
     maxLineLength: 120

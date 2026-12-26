@@ -136,7 +136,7 @@ private fun ReminderList(
         if (uiState.hasMissed) {
             missedHeader(count = uiState.missed.size)
             items(items = uiState.missed, key = Task::id) { task ->
-                MissedTaskRow(task = task)
+                MissedTaskRow(task = task, modifier = Modifier.animateItem())
             }
         }
 
@@ -171,11 +171,11 @@ private fun LazyListScope.missedHeader(count: Int) {
 }
 
 @Composable
-private fun MissedTaskRow(task: Task) {
+private fun MissedTaskRow(task: Task, modifier: Modifier = Modifier) {
     val colors = TiringTheme.colors
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
@@ -193,12 +193,13 @@ private fun ReminderRow(
     onComplete: () -> Unit,
     onSnooze: () -> Unit,
     onDelete: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
 
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(spacing.sm),
     ) {

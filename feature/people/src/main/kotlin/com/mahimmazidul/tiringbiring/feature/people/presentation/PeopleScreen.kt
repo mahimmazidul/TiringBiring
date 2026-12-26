@@ -152,7 +152,7 @@ private fun PeopleContent(
         }
 
         itemsIndexed(items = uiState.cards, key = { _, card -> card.person.id }) { index, card ->
-            StaggeredEntrance(index = index) {
+            StaggeredEntrance(index = index, modifier = Modifier.animateItem()) {
                 PersonCard(
                     card = card,
                     onClick = { onOpenPerson(card.person.id) },

@@ -39,4 +39,5 @@
     </plurals>
     <string name="dashboard_settings">Settings</string>
     <string name="dashboard_quote_eyebrow">TODAY\'S LINE</string>
+    <string name="dashboard_quote_open">Open the quote library</string>
 </resources>

@@ -279,7 +279,10 @@ private fun DailyQuoteCard(quote: Quote, onOpenQuotes: () -> Unit) {
     GlassCard(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable(onClick = onOpenQuotes),
+            .clickable(
+                onClickLabel = stringResource(R.string.dashboard_quote_open),
+                onClick = onOpenQuotes,
+            ),
     ) {
         Text(
             text = stringResource(R.string.dashboard_quote_eyebrow),

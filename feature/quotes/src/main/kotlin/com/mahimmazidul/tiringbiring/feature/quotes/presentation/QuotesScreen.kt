@@ -80,7 +80,11 @@ fun QuotesScreen(
                 contentPadding = PaddingValues(bottom = spacing.xxl),
             ) {
                 items(items = uiState.library, key = Quote::id) { quote ->
-                    QuoteRow(quote = quote, onIntent = onIntent)
+                    QuoteRow(
+                        quote = quote,
+                        onIntent = onIntent,
+                        modifier = Modifier.animateItem(),
+                    )
                 }
             }
         }
@@ -187,11 +191,15 @@ private fun SpotlightCard(quote: Quote?, onIntent: (QuotesIntent) -> Unit) {
 }
 
 @Composable
-private fun QuoteRow(quote: Quote, onIntent: (QuotesIntent) -> Unit) {
+private fun QuoteRow(
+    quote: Quote,
+    onIntent: (QuotesIntent) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val colors = TiringTheme.colors
 
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .padding(vertical = TiringTheme.spacing.xs),
         verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.xs),

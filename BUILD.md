@@ -277,3 +277,40 @@ backwards, and the same signing certificate — otherwise it insists on an unins
 - F-Droid rebuilds from source with its own key; that is expected and unrelated to these
   releases.
 
+## Reproducible builds
+
+F-Droid rebuilds every release from source and compares the result, so the build has to be
+deterministic. What the project does about it:
+
+- **No timestamps in the APK.** Nothing writes `Build.TIME`; the only date-like values come
+  from the source tree.
+- **`versionCode` is the commit count** (`git rev-list --count HEAD`), so it is a function of
+  the tag, not of when the build ran.
+- **One signing key**, held in the maintainer's vault and in the repository secrets. F-Droid
+  signs with its own key when it rebuilds; the APK we publish uses ours, and the two are
+  compared by content, not signature.
+- **Room schemas are committed** under `core/data/schemas`, so the generated code does not
+  depend on the machine that built it.
+- **Gradle and the wrapper are pinned**; `--no-daemon --no-build-cache` is what the release
+  workflow uses.
+
+To check a local rebuild against a published artifact:
+
+```bash
+./gradlew clean :app:assembleRelease --no-daemon --no-build-cache
+unzip -l app/build/outputs/apk/release/app-arm64-v8a-release.apk | sort > /tmp/local.txt
+unzip -l tiringbiring-<version>-arm64-v8a.apk | sort > /tmp/published.txt
+diff /tmp/local.txt /tmp/published.txt
+```
+
+Two known differences remain and are documented rather than papered over: R8 emits class
+ordering that can depend on the JDK, and the APK signature block differs between rebuilders.
+Compare the compiled dex and resource table, not the whole zip.
+
+## Publishing (F-Droid)
+
+- `fastlane/metadata/android/en-US/` holds the title, descriptions and changelogs F-Droid
+  reads. Changelog files are named after the `versionCode`, which is the commit count.
+- No Play Services, no Firebase, no analytics SDK: the dependency list is AndroidX, Hilt,
+  Room, WorkManager, Glance, kotlinx and the two OFL fonts.
+- The licence is GPL-3.0-or-later and the full text ships in `LICENSE`.

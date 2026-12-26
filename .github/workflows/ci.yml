@@ -75,7 +75,8 @@ jobs:
 
   instrumented:
     name: Instrumented tests
-    if: github.event_name == 'pull_request'
+    # DAO tests need a real SQLite build, so the emulator runs on every push to dev too.
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

@@ -166,7 +166,10 @@ private fun TaskList(
         verticalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm),
         contentPadding = PaddingValues(bottom = ListBottomPadding),
     ) {
-        itemsIndexed(items = handle.tasks, key = { _, task -> task.id }) { index, task ->
+        itemsIndexed(
+            items = handle.tasks,
+            key = { _, task -> task.id },
+        ) { index, task ->
             TaskListItem(
                 handle = handle,
                 index = index,

@@ -21,6 +21,7 @@ class RootViewModel @Inject constructor(
                 themeMode = settings.themeMode,
                 useDynamicColor = settings.useDynamicColor,
                 onboardingCompleted = settings.onboardingCompleted,
+                isReady = true,
             )
         }
         .stateIn(
