@@ -126,7 +126,8 @@ class PeopleAndQuoteFlowUseCasesTest {
         val useCase = ObserveQuoteLibraryUseCase(quoteRepository)
 
         useCase("seneca").test {
-            assertThat(awaitItem().map(Quote::id)).containsExactly(2)
+            // Only quote 1 is attributed to Seneca; quote 2 is Marcus Aurelius.
+            assertThat(awaitItem().map(Quote::id)).containsExactly(1)
             cancelAndIgnoreRemainingEvents()
         }
 
@@ -194,7 +195,13 @@ class PeopleAndQuoteFlowUseCasesTest {
         val QUOTES = listOf(
             Quote(id = 1, text = "Begin again", author = "Seneca", category = "Stoic"),
             Quote(id = 2, text = "Waste no more time", author = "Marcus Aurelius", category = "Stoic"),
-            Quote(id = 3, text = "The morning decides", author = "Anonymous", category = "Morning"),
+            Quote(
+                id = 3,
+                text = "The morning decides",
+                author = "Anonymous",
+                category = "Morning",
+                isFavourite = true,
+            ),
         )
     }
 }

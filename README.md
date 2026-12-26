@@ -1,111 +1,102 @@
 # TiringBiring
 
-A personal life companion for Android. Tasks, focus timers, the people you care about, and a daily quote — all in one calm, animated place. Local-first. No account. No cloud. No trackers.
+An Android app for the day you are actually having: tasks, a focus timer, reminders, the people
+you keep meaning to call, and one quote that changes at midnight.
 
-[![CI](https://github.com/mahimmazidul/TiringBiring/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/mahimmazidul/TiringBiring/actions/workflows/ci.yml)
-[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](LICENSE)
-![minSdk](https://img.shields.io/badge/minSdk-26-3DDC84)
-![targetSdk](https://img.shields.io/badge/targetSdk-37-3DDC84)
+Works offline. No account, no sync server, no analytics, no network permission at all. Your data
+lives in a local database and you can export it to a JSON file whenever you want.
 
-<p align="center">
-  <img src="docs/images/dashboard-dark.svg" width="330" alt="Dashboard — animated greeting, quote card, sliding bottom bar" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="docs/images/tasks-dark.svg" width="330" alt="Tasks — custom checkboxes, priority dots, undo bar" />
-</p>
+## Screenshots
 
-<p align="center">
-  <sub><b>Design previews.</b> Vector renderings built from the app's real design tokens — the moss palette, Lora display type and 7/11/13dp radii the code ships with, ported from the Kindred web edition. They are not device screenshots; screenshot tests land with Paparazzi in the QA step. Full port spec: <a href="docs/DESIGN-KINDRED.md">docs/DESIGN-KINDRED.md</a>.</sub>
-</p>
+Taken by rendering the real screens on the JVM (Paparazzi, `:screenshots`), so they match the
+code that ships. Regenerate with `./gradlew :screenshots:recordPaparazziDebug`.
 
-## Why
+| Today | Tasks | Focus |
+|---|---|---|
+| ![Today](docs/screenshots/dashboard.png) | ![Tasks](docs/screenshots/tasks.png) | ![Focus](docs/screenshots/timers.png) |
 
-Most productivity apps are spreadsheets with a coat of paint. TiringBiring is built around a different idea: a companion that notices when you have been neglecting a friend, that remembers your mother's favourite flower when her birthday notification fires, and that gives you a timer that breathes with you instead of barking at you.
+| People | Quotes | Reminders |
+|---|---|---|
+| ![People](docs/screenshots/people.png) | ![Quotes](docs/screenshots/quotes.png) | ![Reminders](docs/screenshots/reminders.png) |
 
-## Architecture
+## What it does
 
-<p align="center">
-  <img src="docs/images/architecture.svg" width="820" alt="Module dependency graph" />
-</p>
+**Tasks.** One ordered list you drag into shape. Priorities P1–P4, due dates, undo after delete,
+and a "missed" sweep that tells you what slipped instead of hiding it.
 
-Ten Gradle modules, MVI + clean layers, dependency direction enforced by the module graph rather than by convention. Details in [ARCHITECTURE.md](ARCHITECTURE.md).
+**Focus.** A Pomodoro timer with three saved profiles (25/5, 50/10, 90/20) and a flow mode that
+counts up and pays out break time. Sessions go into the history.
 
-## Status
+**People.** A grid of the people you keep close: birthday, contact cadence, the last time you
+actually talked, and a timeline of small moments per person. "Remind me to reach out" schedules
+a real reminder.
 
-| Area | State |
-|---|---|
-| Build system | ✅ Gradle 9.6, AGP 9.5.3, Kotlin 2.4.21, KSP, version catalog, convention plugins in `build-logic` |
-| Design system | ✅ Kindred moss palette (light/dark/dynamic), Plus Jakarta Sans + Lora bundled, 7/11/13dp radii, spacing/motion tokens |
-| Component library | ✅ `pressScale`, `TiringButton`, `AnimatedCheckbox`, `GlassCard`, `ShimmerBox`, `ParticleBurst`, `StaggeredEntrance`, `SmoothBottomBar`, `AnimatedEmptyState` |
-| Responsive layout | ✅ Window-size classes, bottom bar on phones, navigation rail + capped content width on tablets |
-| Dashboard | 🟡 Greeting, day-phase badge, live task donut, quick-add speed dial, staggered entrance — quote card and birthdays strip pending |
-| Tasks | 🟡 Create / complete / delete with undo, swipe gestures, drag-reorder, searchless list + shared-element detail — tags, projects, subtasks, recurrence pending |
-| Timers | 🟡 Pomodoro engine with tests, session history in Room, focus dial and controls — flow timer, profiles, notification controls pending |
-| People diary | ⬜ Route and empty state in place; schema and screens next |
-| Quotes engine | ⬜ Route and empty state in place; 464-quote import next |
-| Reminders & missed engine | ⬜ Route and empty state in place; alarms and sweep next |
-| Onboarding & settings | ⬜ Not started |
-| Widgets (Glance) | ⬜ Not started |
+**Quotes.** 520 lines in a local database. The daily card is a function of the date, not of how
+often you open the app. Anything can be shared as a rendered image.
 
-Full plan in [ROADMAP.md](ROADMAP.md).
+**Reminders.** Type "call mum tomorrow at 6pm" and it becomes a reminder with a time and a
+repeat. Exact alarms where the system allows them, snooze from the notification, and a rebuild
+of the whole schedule after reboot, timezone change or app update.
 
-## Features (planned, in build order)
+**Settings and backup.** Theme, dynamic colour, daily quote hour, contact cadence, focus lengths.
+Export writes everything to a JSON document you pick; import merges by id.
 
-- **Tasks** — priorities P1–P4, tags, projects, infinitely nestable subtasks, recurring rules, habit streaks, drag-to-reorder, missed-task detection.
-- **Focus timers** — Pomodoro with configurable phases, a count-up flow timer that earns you break budget, custom study profiles, full session history.
-- **People diary** — a personal CRM that remembers birthdays, anniversaries, favourite things, and the last time you actually talked.
-- **Quotes** — 500+ curated quotes, a daily card you can swipe, share-as-image.
-- **Reminders** — type "remind me to call mom tomorrow at 7pm" and mean it. Exact alarms that survive reboot, Doze, and timezone changes.
-- **Dashboard** — the hero screen: greeting, quote, today's ring, birthdays strip, running timer, missed banner.
-
-## Tech
-
-Kotlin · Jetpack Compose · MVI + clean architecture · Hilt · Room (schema v2) · DataStore · Coroutines/Flow · WorkManager + AlarmManager · Glance widgets.
-
-No Google Play Services dependency. No Firebase, no analytics, no trackers — F-Droid compatible by construction.
+There is also a home-screen widget with today's open tasks.
 
 ## Install
 
-Release APKs are attached to [Releases](https://github.com/mahimmazidul/TiringBiring/releases).
-Pick the file for your phone's CPU — `arm64-v8a` covers almost every phone made since 2016,
-`armeabi-v7a` is the 32-bit fallback, `x86_64` is for emulators and Intel devices, and
-`universal` works anywhere at roughly three times the size.
+Grab the APK for your phone's CPU from [Releases](https://github.com/mahimmazidul/TiringBiring/releases):
 
-Every release is signed with the same key and a higher versionCode, so a new APK installs over
-the old one and keeps your data. No uninstall, no reinstall.
+- `arm64-v8a` — almost every phone made since 2016
+- `armeabi-v7a` — older 32-bit devices
+- `x86_64` — emulators and Intel tablets
+- `universal` — works anywhere, about a third larger
+
+Every release uses the same signing key and a higher versionCode, so a new APK installs over the
+old one and keeps your data.
 
 ## Build
 
 ```bash
 git clone https://github.com/mahimmazidul/TiringBiring.git
-cd TiringBiring && git switch dev
+cd TiringBiring
+git switch dev
 ./gradlew assembleDebug
 ```
 
-Every push runs detekt, Android lint, unit tests and a debug APK build on GitHub Actions. Full instructions, including signing and test commands: [SETUP.md](SETUP.md).
+Requires JDK 21 and the Android SDK (compileSdk 37). Every push to `dev` runs detekt, Android
+lint, the unit tests, the DAO tests on an emulator, and a debug build — see
+[.github/workflows/ci.yml](.github/workflows/ci.yml). Signing, release and reproducible-build
+notes are in [BUILD.md](BUILD.md).
 
-## Documentation
+## Tests
 
-| File | Purpose |
-|---|---|
-| [AGENTS.md](AGENTS.md) | Operating rules, roles, GitHub workflow (the law) |
-| [BUILD.md](BUILD.md) | Feature, UI, and animation specification |
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Module graph, Room schema, DI, contracts, toolchain facts |
-| [ROADMAP.md](ROADMAP.md) | Sprint plan and feature status |
-| [QA.md](QA.md) | Test cases, edge cases, manual checklist |
-| [SETUP.md](SETUP.md) | Local development setup |
-| [CHANGELOG.md](CHANGELOG.md) | Human-readable history |
+```bash
+./gradlew :core:domain:test            # engines and use cases, JUnit 5
+./gradlew testDebugUnitTest            # ViewModels, Paparazzi snapshots
+./gradlew connectedDebugAndroidTest    # Room DAOs, on a device or emulator
+```
 
-## Contributing
+## Layout
 
-Read AGENTS.md first. Work on `dev`, one logical change per commit, Conventional Commit messages, PR body with screenshots for any UI change and the QA checklist items you exercised. Bugs and features start as issues.
+```
+app/                navigation, settings, onboarding, widget
+core/domain/        models, engines, use cases, interfaces — no Android
+core/data/          Room, DataStore, alarms, notifications, repositories
+core/ui/            theme, motion, shared components
+feature/            dashboard, tasks, timers, people, quotes, reminders
+screenshots/        Paparazzi gallery that renders the real screens
+```
 
-## License
+Details in [ARCHITECTURE.md](ARCHITECTURE.md). Plan and current state in [ROADMAP.md](ROADMAP.md).
 
-GPL-3.0. See [LICENSE](LICENSE). Third-party license texts are collected in [LICENSES/](LICENSES/).
+## Licence
 
-TiringBiring re-implements ideas studied from
-[tasks/tasks](https://github.com/tasks/tasks) (GPL-3.0),
-[Goodtime](https://github.com/adrcotfas/Goodtime) (Apache-2.0), and the schema
-design of [Monica](https://github.com/monicahq/monica) (AGPL-3.0). Monica's code
-is **not** copied — AGPL-3.0 and GPL-3.0 are not compatible in the direction
-that would allow it. Attribution for every dependency is tracked as we add them.
+GPL-3.0-or-later. Full text in [LICENSE](LICENSE); bundled fonts and libraries keep their own
+licences, collected in [LICENSES/](LICENSES/) and listed inside the app under Settings →
+Licences.
+
+Ideas were studied from [tasks/tasks](https://github.com/tasks/tasks) (GPL-3.0),
+[Goodtime](https://github.com/adrcotfas/Goodtime) (Apache-2.0) and the schema design of
+[Monica](https://github.com/monicahq/monica) (AGPL-3.0). No Monica code is copied: AGPL-3.0 and
+GPL-3.0 cannot be combined in that direction.

@@ -1,0 +1,293 @@
+@file:Suppress("MagicNumber")
+
+package com.mahimmazidul.tiringbiring.screenshots
+
+import app.cash.paparazzi.DeviceConfig
+import app.cash.paparazzi.Paparazzi
+import com.mahimmazidul.tiringbiring.core.domain.model.Person
+import com.mahimmazidul.tiringbiring.core.domain.model.PersonAccent
+import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroConfig
+import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroPhase
+import com.mahimmazidul.tiringbiring.core.domain.model.Priority
+import com.mahimmazidul.tiringbiring.core.domain.model.Quote
+import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
+import com.mahimmazidul.tiringbiring.core.domain.model.ReminderRepeat
+import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
+import com.mahimmazidul.tiringbiring.core.domain.model.TimerSession
+import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
+import com.mahimmazidul.tiringbiring.core.domain.time.DayPhase
+import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
+import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardScreen
+import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardUiState
+import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleScreen
+import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleUiState
+import com.mahimmazidul.tiringbiring.feature.people.presentation.PersonCardUi
+import com.mahimmazidul.tiringbiring.feature.people.presentation.SinceContact
+import com.mahimmazidul.tiringbiring.feature.quotes.presentation.QuotesScreen
+import com.mahimmazidul.tiringbiring.feature.quotes.presentation.QuotesUiState
+import com.mahimmazidul.tiringbiring.feature.reminders.presentation.ReminderPreview
+import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersScreen
+import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersUiState
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksScreen
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksUiState
+import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersScreen
+import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersUiState
+import java.time.Duration
+import java.time.Instant
+import java.time.MonthDay
+import org.junit.Rule
+import org.junit.Test
+
+/**
+ * Renders the shipping screens — the real composables, the real strings, the real theme — to
+ * PNG files on the JVM. These are the images in `docs/screenshots/`, so the README cannot drift
+ * away from what the app actually looks like.
+ */
+class ScreenGalleryTest {
+
+    @get:Rule
+    val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5)
+
+    @Test
+    fun dashboard() {
+        paparazzi.snapshot {
+            TiringBiringTheme(themeMode = ThemeMode.DARK) {
+                DashboardScreen(
+                    uiState = DashboardUiState.Ready(
+                        displayName = "Mahim",
+                        dayPhase = DayPhase.MORNING,
+                        taskSummary = TaskSummary(total = 5, completed = 2),
+                        dailyQuote = Quote(
+                            id = 1,
+                            text = "You do not rise to the level of your goals. You fall to the " +
+                                "level of your systems.",
+                            author = "James Clear",
+                            category = "Systems",
+                        ),
+                    ),
+                    onOpenTasks = {},
+                    onOpenSettings = {},
+                    onOpenQuotes = {},
+                )
+            }
+        }
+    }
+
+    @Test
+    fun tasks() {
+        paparazzi.snapshot {
+            TiringBiringTheme(themeMode = ThemeMode.DARK) {
+                TasksScreen(
+                    uiState = TasksUiState(isLoading = false, tasks = TASKS),
+                    onIntent = {},
+                    onOpenTask = {},
+                )
+            }
+        }
+    }
+
+    @Test
+    fun timers() {
+        paparazzi.snapshot {
+            TiringBiringTheme(themeMode = ThemeMode.DARK) {
+                TimersScreen(
+                    uiState = TimersUiState(
+                        phase = PomodoroPhase.FOCUS,
+                        remaining = Duration.ofMinutes(18).plusSeconds(42),
+                        total = Duration.ofMinutes(25),
+                        isRunning = true,
+                        completedFocusSessions = 2,
+                        config = PomodoroConfig(focusMinutes = 25, shortBreakMinutes = 5),
+                        history = listOf(
+                            TimerSession(
+                                id = "s1",
+                                phase = PomodoroPhase.FOCUS,
+                                startedAt = NOW.minusSeconds(1500),
+                                endedAt = NOW,
+                                planned = Duration.ofMinutes(25),
+                                actual = Duration.ofMinutes(25),
+                                wasCompleted = true,
+                            ),
+                        ),
+                    ),
+                    onIntent = {},
+                )
+            }
+        }
+    }
+
+    @Test
+    fun people() {
+        paparazzi.snapshot {
+            TiringBiringTheme(themeMode = ThemeMode.DARK) {
+                PeopleScreen(
+                    uiState = PeopleUiState(
+                        isLoading = false,
+                        cards = PEOPLE.map { person ->
+                            PersonCardUi(
+                                person = person,
+                                sinceContact = SinceContact.DaysAgo(9),
+                                overdueDays = 0,
+                            )
+                        },
+                        reachOut = listOf(
+                            PersonCardUi(
+                                person = PEOPLE.first(),
+                                sinceContact = SinceContact.DaysAgo(41),
+                                overdueDays = 11,
+                            ),
+                        ),
+                    ),
+                    onIntent = {},
+                    onOpenPerson = {},
+                )
+            }
+        }
+    }
+
+    @Test
+    fun quotes() {
+        paparazzi.snapshot {
+            TiringBiringTheme(themeMode = ThemeMode.DARK) {
+                QuotesScreen(
+                    uiState = QuotesUiState(
+                        isLoading = false,
+                        daily = Quote(
+                            id = 7,
+                            text = "The days are long, but the years are short.",
+                            author = "Gretchen Rubin",
+                            category = "Time",
+                            isDailyRotation = true,
+                            isFavourite = true,
+                        ),
+                        library = LIBRARY,
+                    ),
+                    onIntent = {},
+                    onShare = {},
+                )
+            }
+        }
+    }
+
+    @Test
+    fun reminders() {
+        paparazzi.snapshot {
+            TiringBiringTheme(themeMode = ThemeMode.DARK) {
+                RemindersScreen(
+                    uiState = RemindersUiState(
+                        isLoading = false,
+                        input = "call mum tomorrow at 6pm",
+                        preview = ReminderPreview(
+                            title = "call mum",
+                            whenLabel = "Tomorrow · 18:00",
+                            repeatLabel = null,
+                            matchedTime = true,
+                        ),
+                        upcoming = listOf(
+                            Reminder(
+                                id = "r1",
+                                title = "call mum",
+                                remindAt = NOW.plusSeconds(64_800),
+                                repeat = ReminderRepeat.WEEKLY,
+                                createdAt = NOW,
+                                updatedAt = NOW,
+                            ),
+                            Reminder(
+                                id = "r2",
+                                title = "water the plants",
+                                remindAt = NOW.plusSeconds(172_800),
+                                createdAt = NOW,
+                                updatedAt = NOW,
+                            ),
+                        ),
+                        missed = listOf(
+                            Task(
+                                id = "m1",
+                                title = "Send the invoice",
+                                dueAt = NOW.minusSeconds(86_400),
+                                createdAt = NOW,
+                                updatedAt = NOW,
+                            ),
+                        ),
+                    ),
+                    onIntent = {},
+                )
+            }
+        }
+    }
+
+    private companion object {
+        val NOW: Instant = Instant.parse("2026-12-25T09:00:00Z")
+
+        val TASKS = listOf(
+            Task(
+                id = "t1",
+                title = "Call the dentist about the crown",
+                priority = Priority.P1,
+                dueAt = Instant.parse("2026-12-25T06:00:00Z"),
+                sortIndex = 0.0,
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+            Task(
+                id = "t2",
+                title = "Draft the Q1 plan",
+                priority = Priority.P2,
+                sortIndex = 1.0,
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+            Task(
+                id = "t3",
+                title = "Water the plants",
+                isCompleted = true,
+                completedAt = NOW,
+                sortIndex = 2.0,
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+        )
+
+        val PEOPLE = listOf(
+            person("p1", "Ayesha", "Sister", PersonAccent.LAVENDER),
+            person("p2", "Rafiq", "Old friend", PersonAccent.SAGE),
+            person("p3", "Nusrat", "Mentor", PersonAccent.AMBER),
+            person("p4", "Tanvir", "Cousin", PersonAccent.CLAY),
+        )
+
+        val LIBRARY = listOf(
+            Quote(
+                id = 8,
+                text = "Amateurs sit and wait for inspiration.",
+                author = "Chuck Close",
+                category = "Work",
+            ),
+            Quote(
+                id = 9,
+                text = "What you do every day matters more.",
+                author = "Gretchen Rubin",
+                category = "Habits",
+            ),
+            Quote(
+                id = 10,
+                text = "Write it down, then it is real.",
+                author = "Anonymous",
+                category = "Notes",
+            ),
+        )
+
+        fun person(id: String, name: String, relationship: String, accent: PersonAccent) = Person(
+            id = id,
+            name = name,
+            relationship = relationship,
+            birthday = MonthDay.of(3, 14),
+            birthYear = 1994,
+            lastContactedAt = NOW.minusSeconds(777_600),
+            contactCadenceDays = 30,
+            accent = accent,
+            createdAt = NOW,
+            updatedAt = NOW,
+        )
+    }
+}

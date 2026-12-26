@@ -1,34 +1,28 @@
-TiringBiring is a small, offline place for the day you are actually having: the tasks that
-matter, a focus timer that does not gamify itself, the people you keep meaning to call, and
-one line worth reading.
+TiringBiring keeps a day's worth of things in one place: the tasks you actually have to do, a
+focus timer, reminders you can write the way you would say them, the people you keep meaning to
+call, and one quote that changes at midnight.
 
-WHAT IT DOES
+It works entirely offline. There is no account, no sync server and no analytics; the app does
+not even request the internet permission. Everything is stored in a local database on the phone,
+and you can export all of it to a JSON file whenever you like and import it back.
 
-Tasks — an ordered list you drag into shape. Priorities, due dates, and a "missed" sweep that
-admits when something slipped instead of quietly hiding it.
+Tasks. One ordered list you drag into shape, with priorities, due dates, undo after delete, and
+a daily sweep that tells you what slipped.
 
-Focus — a Pomodoro timer with three saved profiles (25/5, 50/10, 90/20) plus a flow mode for
-when a single block is not the shape of the work. Focus sessions are recorded, so the history
-is yours to look at.
+Focus. A Pomodoro timer with three saved profiles — 25/5, 50/10 and 90/20 — plus a flow mode
+that counts up and pays out break time. Finished sessions go into a history you can look back on.
 
-People — a quiet grid of the people you keep close: birthdays, contact cadence, and the
-"haven't talked in a while" list. Every person has a timeline of small moments.
+People. A grid of the people you keep close: birthdays, how often you want to talk, when you
+last did, and a timeline of small moments for each of them. "Remind me to reach out" schedules a
+real reminder.
 
-Quotes — a library of 520 lines with a daily card that changes at midnight, not every time you
-open the app. Share any line as an image.
+Quotes. 520 lines stored locally. The daily card depends on the date, not on how often you open
+the app, and any line can be shared as an image.
 
-Reminders — type "call mum tomorrow at 6pm" and it becomes a reminder. Exact alarms where the
-system allows them, a snooze action on the notification, and repeats for daily, weekly and
-monthly.
+Reminders. Type "call mum tomorrow at 6pm" and it becomes a reminder with a time and a repeat —
+daily, weekly or monthly. Alarms are rebuilt after a reboot, a timezone change or an app update,
+and the notification has snooze and done actions.
 
-Today — a home screen that says good morning, shows what is left, and puts today's quote in
-front of you. Optional widget for the tasks.
+There is also a home-screen widget that lists today's open tasks.
 
-PRIVACY
-
-No accounts, no analytics, no network permission. Everything lives in a local database on your
-device. Export it to a JSON file whenever you like, and import it back.
-
-LICENCE
-
-Free software, GPL-3.0-or-later. Source is on GitHub.
+TiringBiring is free software under the GPL-3.0-or-later. The source code is on GitHub.
