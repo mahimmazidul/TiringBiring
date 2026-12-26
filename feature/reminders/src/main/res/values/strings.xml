@@ -2,6 +2,9 @@
 <resources>
     <string name="reminders_eyebrow">Reminders</string>
     <string name="reminders_title">Nothing slips quietly</string>
+    <string name="reminders_kicker">Reminders · said plainly</string>
+    <string name="reminders_heading">Nothing slips</string>
+    <string name="reminders_heading_accent">quietly.</string>
     <string name="reminders_description">Type it the way you would say it. Snooze it the way you would want to.</string>
 
     <string name="reminders_input_label">Say it plainly</string>

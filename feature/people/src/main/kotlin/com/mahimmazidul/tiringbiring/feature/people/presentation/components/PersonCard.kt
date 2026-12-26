@@ -88,7 +88,10 @@ fun PersonCard(
             maxLines = 2,
         )
 
-        CadenceBar(daysSince = daysSince(card.sinceContact), cadenceDays = card.person.contactCadenceDays)
+        CadenceBar(
+            daysSince = daysSince(card.sinceContact),
+            cadenceDays = card.person.contactCadenceDays ?: UNTRACKED_CADENCE,
+        )
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -105,7 +108,10 @@ fun PersonCard(
                 textColor = colors.ink,
             )
             Text(
-                text = stringResource(R.string.people_cadence_short, card.person.contactCadenceDays),
+                text = stringResource(
+                    R.string.people_cadence_short,
+                    card.person.contactCadenceDays ?: UNTRACKED_CADENCE,
+                ),
                 style = type.kicker,
                 color = colors.faint,
             )
@@ -192,8 +198,9 @@ fun BirthdayRow(
             color = colors.ink,
             modifier = Modifier.weight(WEIGHT_FILL),
         )
-        if (ageTurning != null) {
-            PillChip(text = stringResource(R.string.people_birthday_turning, ageTurning))
+        val age = ageTurning
+        if (age != null) {
+            PillChip(text = stringResource(R.string.people_birthday_turning, age))
         }
         PillChip(
             text = if (daysAway == TODAY) {
@@ -236,3 +243,4 @@ private const val BAR_TRACK_ALPHA = 0.1f
 private const val LATE_ALPHA = 0.28f
 private const val WEIGHT_FILL = 1f
 private const val TODAY = 0L
+private const val UNTRACKED_CADENCE = 0
