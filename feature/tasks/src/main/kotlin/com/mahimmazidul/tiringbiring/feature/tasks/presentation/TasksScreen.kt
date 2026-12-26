@@ -423,7 +423,7 @@ private fun dropTarget(
 }
 
 private val LIST_BOTTOM_PADDING = 168.dp
-private val SHIMMER_ROWS = 4
+private const val SHIMMER_ROWS = 4
 private const val WEIGHT_FILL = 1f
 private const val DRAGGING_ELEVATION = 4f
 private const val DRAGGING_SCALE = 1.02f

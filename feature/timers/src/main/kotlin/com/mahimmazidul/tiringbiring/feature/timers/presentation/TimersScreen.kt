@@ -104,7 +104,6 @@ fun TimersScreen(
 @Composable
 private fun DialCard(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit) {
     val colors = TiringTheme.colors
-    val type = TiringTheme.type
     val clock = formatClock(uiState.flowBreakRemaining ?: uiState.clock)
 
     PaperCard(
@@ -135,51 +134,57 @@ private fun DialCard(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit) {
 
             BudgetLine(uiState = uiState)
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                PillButton(
-                    onClick = { onIntent(if (uiState.isRunning) TimersIntent.Pause else TimersIntent.Start) },
-                    style = PillStyle.Accent,
-                    size = PillSize.Large,
-                    modifier = Modifier.weight(WEIGHT_FILL),
-                ) {
-                    Text(
-                        text = stringResource(
-                            when {
-                                uiState.isRunning -> R.string.timers_pause
-                                uiState.progress > EMPTY_PROGRESS -> R.string.timers_resume
-                                else -> R.string.timers_start
-                            },
-                        ),
-                    )
-                }
+            DialControls(uiState = uiState, onIntent = onIntent)
+        }
+    }
+}
 
-                if (uiState.canTakeBreak) {
-                    PillButton(onClick = { onIntent(TimersIntent.TakeBreak) }, style = PillStyle.Primary) {
-                        Text(text = stringResource(R.string.timers_take_break))
-                    }
-                }
-            }
+/** Start or pause is the loud one; everything else stays a small pill underneath. */
+@Composable
+private fun DialControls(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        PillButton(
+            onClick = { onIntent(if (uiState.isRunning) TimersIntent.Pause else TimersIntent.Start) },
+            style = PillStyle.Accent,
+            size = PillSize.Large,
+            modifier = Modifier.weight(WEIGHT_FILL),
+        ) {
+            Text(
+                text = stringResource(
+                    when {
+                        uiState.isRunning -> R.string.timers_pause
+                        uiState.progress > EMPTY_PROGRESS -> R.string.timers_resume
+                        else -> R.string.timers_start
+                    },
+                ),
+            )
+        }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PillButton(
-                    onClick = { onIntent(TimersIntent.Skip) },
-                    style = PillStyle.Outline,
-                    size = PillSize.Small,
-                ) {
-                    Text(text = stringResource(R.string.timers_skip))
-                }
-                PillButton(
-                    onClick = { onIntent(TimersIntent.Reset) },
-                    style = PillStyle.Outline,
-                    size = PillSize.Small,
-                ) {
-                    Text(text = stringResource(R.string.timers_reset))
-                }
+        if (uiState.canTakeBreak) {
+            PillButton(onClick = { onIntent(TimersIntent.TakeBreak) }, style = PillStyle.Primary) {
+                Text(text = stringResource(R.string.timers_take_break))
             }
+        }
+    }
+
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        PillButton(
+            onClick = { onIntent(TimersIntent.Skip) },
+            style = PillStyle.Outline,
+            size = PillSize.Small,
+        ) {
+            Text(text = stringResource(R.string.timers_skip))
+        }
+        PillButton(
+            onClick = { onIntent(TimersIntent.Reset) },
+            style = PillStyle.Outline,
+            size = PillSize.Small,
+        ) {
+            Text(text = stringResource(R.string.timers_reset))
         }
     }
 }
