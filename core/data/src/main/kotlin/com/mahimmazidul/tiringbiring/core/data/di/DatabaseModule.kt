@@ -4,10 +4,12 @@ import android.content.Context
 import androidx.room.Room
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_1_2
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_2_3
+import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_3_4
 import com.mahimmazidul.tiringbiring.core.data.local.TiringBiringDatabase
 import com.mahimmazidul.tiringbiring.core.data.local.dao.AppMetaDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonMomentDao
+import com.mahimmazidul.tiringbiring.core.data.local.dao.QuoteDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.TaskDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.TimerSessionDao
 import dagger.Module
@@ -29,7 +31,7 @@ object DatabaseModule {
         context,
         TiringBiringDatabase::class.java,
         TiringBiringDatabase.NAME,
-    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3).build()
+    ).addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4).build()
 
     @Provides
     fun provideAppMetaDao(database: TiringBiringDatabase): AppMetaDao = database.appMetaDao()
@@ -46,4 +48,7 @@ object DatabaseModule {
     @Provides
     fun providePersonMomentDao(database: TiringBiringDatabase): PersonMomentDao =
         database.personMomentDao()
+
+    @Provides
+    fun provideQuoteDao(database: TiringBiringDatabase): QuoteDao = database.quoteDao()
 }

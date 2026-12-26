@@ -1,0 +1,3642 @@
+[
+ {
+  "id": 1,
+  "text": "You don't have to see the whole staircase. Just take the first step.",
+  "author": "Martin Luther King Jr.",
+  "category": "Motivation",
+  "daily": true
+ },
+ {
+  "id": 2,
+  "text": "What you do every day matters more than what you do once in a while.",
+  "author": "Gretchen Rubin",
+  "category": "Discipline",
+  "daily": true
+ },
+ {
+  "id": 3,
+  "text": "Almost everything will work again if you unplug it for a few minutes, including you.",
+  "author": "Anne Lamott",
+  "category": "Mindfulness",
+  "daily": true
+ },
+ {
+  "id": 4,
+  "text": "And now that you don't have to be perfect, you can be good.",
+  "author": "John Steinbeck",
+  "category": "Mindfulness",
+  "daily": true
+ },
+ {
+  "id": 5,
+  "text": "How we spend our days is, of course, how we spend our lives.",
+  "author": "Annie Dillard",
+  "category": "Mindfulness",
+  "daily": true
+ },
+ {
+  "id": 6,
+  "text": "Nothing is worth more than this day.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Mindfulness",
+  "daily": true
+ },
+ {
+  "id": 7,
+  "text": "No act of kindness, no matter how small, is ever wasted.",
+  "author": "Aesop",
+  "category": "Love",
+  "daily": true
+ },
+ {
+  "id": 8,
+  "text": "The secret of getting ahead is getting started.",
+  "author": "Mark Twain (attributed)",
+  "category": "Motivation",
+  "daily": true
+ },
+ {
+  "id": 9,
+  "text": "You have power over your mind — not outside events. Realize this, and you will find strength.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": true
+ },
+ {
+  "id": 10,
+  "text": "We suffer more often in imagination than in reality.",
+  "author": "Seneca",
+  "category": "Stoicism",
+  "daily": true
+ },
+ {
+  "id": 11,
+  "text": "First say to yourself what you would be; and then do what you have to do.",
+  "author": "Epictetus",
+  "category": "Discipline",
+  "daily": true
+ },
+ {
+  "id": 12,
+  "text": "If it is not right, do not do it; if it is not true, do not say it.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": true
+ },
+ {
+  "id": 13,
+  "text": "While we wait for life, life passes.",
+  "author": "Seneca",
+  "category": "Stoicism",
+  "daily": true
+ },
+ {
+  "id": 14,
+  "text": "No great thing is created suddenly.",
+  "author": "Epictetus",
+  "category": "Discipline",
+  "daily": true
+ },
+ {
+  "id": 15,
+  "text": "The happiness of your life depends upon the quality of your thoughts.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": true
+ },
+ {
+  "id": 16,
+  "text": "It is not that we have a short time to live, but that we waste much of it.",
+  "author": "Seneca",
+  "category": "Stoicism",
+  "daily": true
+ },
+ {
+  "id": 17,
+  "text": "Adopt the pace of nature: her secret is patience.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Mindfulness",
+  "daily": true
+ },
+ {
+  "id": 18,
+  "text": "To live is the rarest thing in the world. Most people exist, that is all.",
+  "author": "Oscar Wilde",
+  "category": "Motivation",
+  "daily": true
+ },
+ {
+  "id": 19,
+  "text": "I am not afraid of storms, for I am learning how to sail my ship.",
+  "author": "Louisa May Alcott",
+  "category": "Motivation",
+  "daily": true
+ },
+ {
+  "id": 20,
+  "text": "Well done is better than well said.",
+  "author": "Benjamin Franklin",
+  "category": "Discipline",
+  "daily": true
+ },
+ {
+  "id": 21,
+  "text": "Great things are done by a series of small things brought together.",
+  "author": "Vincent van Gogh",
+  "category": "Creativity",
+  "daily": true
+ },
+ {
+  "id": 22,
+  "text": "You can't use up creativity. The more you use, the more you have.",
+  "author": "Maya Angelou",
+  "category": "Creativity",
+  "daily": true
+ },
+ {
+  "id": 23,
+  "text": "Art washes away from the soul the dust of everyday life.",
+  "author": "Pablo Picasso",
+  "category": "Creativity",
+  "daily": true
+ },
+ {
+  "id": 24,
+  "text": "Creativity takes courage.",
+  "author": "Henri Matisse",
+  "category": "Creativity",
+  "daily": true
+ },
+ {
+  "id": 25,
+  "text": "Let the beauty of what you love be what you do.",
+  "author": "Rumi",
+  "category": "Creativity",
+  "daily": true
+ },
+ {
+  "id": 26,
+  "text": "I dwell in possibility.",
+  "author": "Emily Dickinson",
+  "category": "Creativity",
+  "daily": true
+ },
+ {
+  "id": 27,
+  "text": "There is no charm equal to tenderness of heart.",
+  "author": "Jane Austen",
+  "category": "Love",
+  "daily": true
+ },
+ {
+  "id": 28,
+  "text": "Where there is love there is life.",
+  "author": "Mahatma Gandhi",
+  "category": "Love",
+  "daily": true
+ },
+ {
+  "id": 29,
+  "text": "The best thing to hold onto in life is each other.",
+  "author": "Audrey Hepburn",
+  "category": "Love",
+  "daily": true
+ },
+ {
+  "id": 30,
+  "text": "Love all, trust a few, do wrong to none.",
+  "author": "William Shakespeare",
+  "category": "Love",
+  "daily": true
+ },
+ {
+  "id": 31,
+  "text": "A friend is someone who knows all about you and still loves you.",
+  "author": "Elbert Hubbard",
+  "category": "Love",
+  "daily": true
+ },
+ {
+  "id": 32,
+  "text": "A day without laughter is a day wasted.",
+  "author": "Charlie Chaplin",
+  "category": "Humor",
+  "daily": true
+ },
+ {
+  "id": 33,
+  "text": "Be yourself; everyone else is already taken.",
+  "author": "Oscar Wilde (attributed)",
+  "category": "Humor",
+  "daily": true
+ },
+ {
+  "id": 34,
+  "text": "The secret of staying young is to live honestly, eat slowly, and lie about your age.",
+  "author": "Lucille Ball",
+  "category": "Humor",
+  "daily": true
+ },
+ {
+  "id": 35,
+  "text": "I can resist everything except temptation.",
+  "author": "Oscar Wilde",
+  "category": "Humor",
+  "daily": true
+ },
+ {
+  "id": 36,
+  "text": "It always seems impossible until it's done.",
+  "author": "Nelson Mandela",
+  "category": "Motivation",
+  "daily": true
+ },
+ {
+  "id": 37,
+  "text": "It is never too late to be what you might have been.",
+  "author": "George Eliot (attributed)",
+  "category": "Motivation",
+  "daily": true
+ },
+ {
+  "id": 38,
+  "text": "The journey of a thousand miles begins with a single step.",
+  "author": "Lao Tzu",
+  "category": "Motivation",
+  "daily": true
+ },
+ {
+  "id": 39,
+  "text": "If you want to lift yourself up, lift up someone else.",
+  "author": "Booker T. Washington",
+  "category": "Love",
+  "daily": true
+ },
+ {
+  "id": 40,
+  "text": "In the middle of difficulty lies opportunity.",
+  "author": "Albert Einstein",
+  "category": "Motivation",
+  "daily": true
+ },
+ {
+  "id": 41,
+  "text": "What lies behind us and what lies before us are tiny matters compared to what lies within us.",
+  "author": "Henry Stanley Haskins",
+  "category": "Motivation",
+  "daily": true
+ },
+ {
+  "id": 42,
+  "text": "To begin, begin.",
+  "author": "William Wordsworth",
+  "category": "Discipline",
+  "daily": true
+ },
+ {
+  "id": 43,
+  "text": "Simplicity is the ultimate sophistication.",
+  "author": "Leonardo da Vinci (attributed)",
+  "category": "Creativity",
+  "daily": true
+ },
+ {
+  "id": 44,
+  "text": "He who is brave is free.",
+  "author": "Seneca",
+  "category": "Stoicism",
+  "daily": true
+ },
+ {
+  "id": 45,
+  "text": "Be happy for this moment. This moment is your life.",
+  "author": "Omar Khayyam",
+  "category": "Mindfulness",
+  "daily": true
+ },
+ {
+  "id": 46,
+  "text": "Life is really simple, but we insist on making it complicated.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": true
+ },
+ {
+  "id": 47,
+  "text": "Beware the barrenness of a busy life.",
+  "author": "Socrates",
+  "category": "Mindfulness",
+  "daily": true
+ },
+ {
+  "id": 48,
+  "text": "A little progress is still a promise you kept to yourself.",
+  "author": "Kindred Notes",
+  "category": "Discipline",
+  "daily": true
+ },
+ {
+  "id": 49,
+  "text": "Leave a little room in your day for something you did not plan.",
+  "author": "Kindred Notes",
+  "category": "Mindfulness",
+  "daily": true
+ },
+ {
+  "id": 50,
+  "text": "The quiet things count, too. Especially the quiet things.",
+  "author": "Kindred Notes",
+  "category": "Mindfulness",
+  "daily": true
+ },
+ {
+  "id": 51,
+  "text": "A good day is not a finished list. It is a life you were present for.",
+  "author": "Kindred Notes",
+  "category": "Mindfulness",
+  "daily": true
+ },
+ {
+  "id": 52,
+  "text": "Make something small. Make it with care. Let that be enough for today.",
+  "author": "Kindred Notes",
+  "category": "Creativity",
+  "daily": true
+ },
+ {
+  "id": 53,
+  "text": "Your attention is a gift. Give some of it to the people you love.",
+  "author": "Kindred Notes",
+  "category": "Love",
+  "daily": true
+ },
+ {
+  "id": 54,
+  "text": "Begin again, without making an enemy of yesterday.",
+  "author": "Kindred Notes",
+  "category": "Motivation",
+  "daily": true
+ },
+ {
+  "id": 55,
+  "text": "Rest is not the opposite of a meaningful life. It is part of one.",
+  "author": "Kindred Notes",
+  "category": "Mindfulness",
+  "daily": true
+ },
+ {
+  "id": 56,
+  "text": "Even the longest chapter is written one line at a time.",
+  "author": "Kindred Notes",
+  "category": "Discipline",
+  "daily": true
+ },
+ {
+  "id": 57,
+  "text": "Who sows virtue reaps honor.",
+  "author": "Leonardo da Vinci",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 58,
+  "text": "Each day provides its own gifts.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 59,
+  "text": "Do not go where the path may lead, go instead where there is no path and leave a trail.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 60,
+  "text": "Nothing great was ever achieved without enthusiasm.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Discipline",
+  "daily": false
+ },
+ {
+  "id": 61,
+  "text": "There is no duty we so underrate as the duty of being happy. By being happy we sow anonymous benefits upon the world.",
+  "author": "Robert Louis Stevenson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 62,
+  "text": "Friendship, like love, is destroyed by long absence, though it may be increased by short intermissions.",
+  "author": "Samuel Johnson",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 63,
+  "text": "Do you want to know who you are? Don't ask. Act! Action will delineate and define you.",
+  "author": "Thomas Jefferson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 64,
+  "text": "If you wish to be a writer, write.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 65,
+  "text": "Not every difficult and dangerous thing is suitable for training, but only that which is conducive to success in achieving the object of our effort.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 66,
+  "text": "If you correct your mind, the rest of your life will fall into place.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 67,
+  "text": "The function of wisdom is to discriminate between good and evil.",
+  "author": "Cicero",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 68,
+  "text": "Those that know, do. Those that understand, teach.",
+  "author": "Aristotle",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 69,
+  "text": "Choose a job you love, and you will never have to work a day in your life.",
+  "author": "Confucius",
+  "category": "Discipline",
+  "daily": false
+ },
+ {
+  "id": 70,
+  "text": "They must often change, who would be constant in happiness or wisdom.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 71,
+  "text": "Correction does much, but encouragement does more.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 72,
+  "text": "Beauty is not in the face; beauty is a light in the heart.",
+  "author": "Kahlil Gibran",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 73,
+  "text": "What we achieve inwardly will change outer reality.",
+  "author": "Plutarch",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 74,
+  "text": "Our strength grows out of our weaknesses.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 75,
+  "text": "Things that were hard to bear are sweet to remember.",
+  "author": "Seneca the Younger",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 76,
+  "text": "The three great essentials to achieve anything worthwhile are: Hard work, Stick-to-itiveness, and Common sense.",
+  "author": "Thomas Edison",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 77,
+  "text": "If you were to offer a thirsty man all wisdom, you would not please him more than if you gave him a drink.",
+  "author": "Sophocles",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 78,
+  "text": "Love is the attempt to form a friendship inspired by beauty.",
+  "author": "Cicero",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 79,
+  "text": "Quality is never an accident; it is always the result of intelligent effort.",
+  "author": "John Ruskin",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 80,
+  "text": "Everything that exists is in a manner the seed of that which will be.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 81,
+  "text": "Waste no more time arguing about what a good man should be. Be one.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 82,
+  "text": "Fear not for the future, weep not for the past.",
+  "author": "Percy Bysshe Shelley",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 83,
+  "text": "Everyone has been made for some particular work, and the desire for that work has been put in every heart.",
+  "author": "Rumi",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 84,
+  "text": "Memory is the mother of all wisdom.",
+  "author": "Samuel Johnson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 85,
+  "text": "Life is the flower for which love is the honey.",
+  "author": "Victor Hugo",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 86,
+  "text": "The key is to keep company only with people who uplift you, whose presence calls forth your best.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 87,
+  "text": "What you do not want done to yourself, do not do to others.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 88,
+  "text": "When you see a man of worth, think of how you may emulate him. When you see one who is unworthy, examine yourself.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 89,
+  "text": "Meditation is the dissolution of thoughts in eternal awareness or Pure consciousness without objectification, knowing without thinking, merging finitude in infinity.",
+  "author": "Voltaire",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 90,
+  "text": "Nature and books belong to the eyes that see them.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 91,
+  "text": "I don't need a friend who changes when I change and who nods when I nod; my shadow does that much better.",
+  "author": "Plutarch",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 92,
+  "text": "It's not what you look at that matters, it's what you see.",
+  "author": "Henry David Thoreau",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 93,
+  "text": "Doing nothing is better than being busy doing nothing.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 94,
+  "text": "Great acts are made up of small deeds.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 95,
+  "text": "Anybody can make history. Only a great man can write it.",
+  "author": "Oscar Wilde",
+  "category": "Humor",
+  "daily": false
+ },
+ {
+  "id": 96,
+  "text": "It is not a lack of love, but a lack of friendship that makes unhappy marriages.",
+  "author": "Friedrich Nietzsche",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 97,
+  "text": "A man's growth is seen in the successive choirs of his friends",
+  "author": "Ralph Waldo Emerson",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 98,
+  "text": "Be slow in choosing a friend, slower in changing.",
+  "author": "Benjamin Franklin",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 99,
+  "text": "Marriage: A friendship recognized by the police.",
+  "author": "Robert Louis Stevenson",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 100,
+  "text": "To have much learning and skill, to be well-trained in discipline, and good in speech — this is the highest blessing.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 101,
+  "text": "A single lamp may light hundreds of thousands of lamps without itself being diminished.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 102,
+  "text": "Do not be too timid and squeamish about your reactions. All life is an experiment. The more experiments you make the better.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 103,
+  "text": "The doors of wisdom are never shut.",
+  "author": "Benjamin Franklin",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 104,
+  "text": "Don't leave a stone unturned. It's always something, to know you have done the most you could.",
+  "author": "Charles Dickens",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 105,
+  "text": "It does not matter how slowly you go as long as you do not stop.",
+  "author": "Confucius",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 106,
+  "text": "Fine words and an insinuating appearance are seldom associated with true virtue",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 107,
+  "text": "The superior man acts before he speaks, and afterwards speaks according to his action.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 108,
+  "text": "Things do not change; we change.",
+  "author": "Henry David Thoreau",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 109,
+  "text": "To make no mistakes is not in the power of man; but from their errors and mistakes the wise and good learn wisdom for the future.",
+  "author": "Plutarch",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 110,
+  "text": "Make the most of yourself, for that is all there is of you.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 111,
+  "text": "He who talks more is sooner exhausted.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 112,
+  "text": "Very little is needed to make a happy life; it is all within yourself, in your way of thinking.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 113,
+  "text": "If you want a thing done well, do it yourself.",
+  "author": "Napoleon",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 114,
+  "text": "Good thoughts are no better than good dreams, unless they be executed.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 115,
+  "text": "Be great in act, as you have been in thought.",
+  "author": "William Shakespeare",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 116,
+  "text": "Always bear in mind that your own resolution to succeed is more important than any one thing.",
+  "author": "Abraham Lincoln",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 117,
+  "text": "Silence is a source of great strength.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 118,
+  "text": "All difficult things have their origin in that which is easy, and great things in that which is small.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 119,
+  "text": "Most of the shadows of life are caused by standing in our own sunshine.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 120,
+  "text": "He who knows that enough is enough will always have enough.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 121,
+  "text": "Something opens our wings. Something makes boredom and hurt disappear. Someone fills the cup in front of us: We taste only sacredness.",
+  "author": "Rumi",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 122,
+  "text": "Wise men make more opportunities than they find.",
+  "author": "Francis Bacon",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 123,
+  "text": "Difficulties are things that show a person what they are.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 124,
+  "text": "Practice yourself, for heaven's sake in little things, and then proceed to greater.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 125,
+  "text": "A little knowledge that acts is worth infinitely more than much knowledge that is idle.",
+  "author": "Kahlil Gibran",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 126,
+  "text": "By letting it go it all gets done. The world is won by those who let it go. But when you try and try. The world is beyond the winning.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 127,
+  "text": "Bodily exercise, when compulsory, does no harm to the body; but knowledge which is acquired under compulsion obtains no hold on the mind.",
+  "author": "Plato",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 128,
+  "text": "Numberless are the worlds wonders, but none more wonderful than man.",
+  "author": "Sophocles",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 129,
+  "text": "Opportunity is missed by most because it is dressed in overalls and looks like work.",
+  "author": "Thomas Edison",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 130,
+  "text": "Fortune favors the brave.",
+  "author": "Virgil",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 131,
+  "text": "I have learned that to be with those I like is enough.",
+  "author": "Walt Whitman",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 132,
+  "text": "Wherever a man may happen to turn, whatever a man may undertake, he will always end up by returning to the path which nature has marked out for him.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 133,
+  "text": "He who is contented is rich.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 134,
+  "text": "He who lives in harmony with himself lives in harmony with the universe.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 135,
+  "text": "Friendship improves happiness and abates misery, by the doubling of our joy and the dividing of our grief.",
+  "author": "Cicero",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 136,
+  "text": "Let there be no purpose in friendship save the deepening of the spirit.",
+  "author": "Kahlil Gibran",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 137,
+  "text": "If one way be better than another, that you may be sure is nature's way.",
+  "author": "Aristotle",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 138,
+  "text": "I will not be concerned at other men's not knowing me; I will be concerned at my own want of ability.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 139,
+  "text": "Nature gave us one tongue and two ears so we could hear twice as much as we speak.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 140,
+  "text": "The weak can never forgive. Forgiveness is the attribute of the strong.",
+  "author": "Mahatma Gandhi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 141,
+  "text": "We never live; we are always in the expectation of living.",
+  "author": "Voltaire",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 142,
+  "text": "It is only when the mind and character slumber that the dress can be seen.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 143,
+  "text": "The first requisite for success is the ability to apply your physical and mental energies to one problem incessantly without growing weary.",
+  "author": "Thomas Edison",
+  "category": "Discipline",
+  "daily": false
+ },
+ {
+  "id": 144,
+  "text": "To climb steep hills requires a slow pace at first.",
+  "author": "William Shakespeare",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 145,
+  "text": "There are three classes of men; lovers of wisdom, lovers of honor, and lovers of gain.",
+  "author": "Plato",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 146,
+  "text": "You have to do your own growing no matter how tall your grandfather was.",
+  "author": "Abraham Lincoln",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 147,
+  "text": "What is past is left behind. The future is yet unreached. Whatever quality is present, clearly see it right there.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 148,
+  "text": "A friend is one who knows you and loves you just the same.",
+  "author": "Elbert Hubbard",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 149,
+  "text": "Give me six hours to chop down a tree and I will spend the first four sharpening the axe.",
+  "author": "Abraham Lincoln",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 150,
+  "text": "Begin, be bold, and venture to be wise.",
+  "author": "Horace",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 151,
+  "text": "At the center of your being, you have the answer; you know who you are, and you know what you want.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 152,
+  "text": "Our greatness lies not so much in being able to remake the world as being able to remake ourselves.",
+  "author": "Mahatma Gandhi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 153,
+  "text": "There are basically two types of people. People who accomplish things, and people who claim to have accomplished things. The first group is less crowded.",
+  "author": "Mark Twain",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 154,
+  "text": "I had three chairs in my house; one for solitude, two for friendship, three for society.",
+  "author": "Henry David Thoreau",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 155,
+  "text": "It may happen sometimes that a long debate becomes the cause of a longer friendship. Commonly, those who dispute with one another at last agree.",
+  "author": "Elbert Hubbard",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 156,
+  "text": "To be wrong is nothing unless you continue to remember it.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 157,
+  "text": "The universe is transformation; our life is what our thoughts make it.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 158,
+  "text": "Nothing is at last sacred but the integrity of your own mind.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 159,
+  "text": "Belief consists in accepting the affirmations of the soul; Unbelief, in denying them.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 160,
+  "text": "It is not in the stars to hold our destiny but in ourselves.",
+  "author": "William Shakespeare",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 161,
+  "text": "It is more shameful to distrust our friends than to be deceived by them.",
+  "author": "Confucius",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 162,
+  "text": "The greatest good you can do for another is not just share your riches but reveal to them their own.",
+  "author": "Benjamin Disraeli",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 163,
+  "text": "He that respects himself is safe from others; he wears a coat of mail that none can pierce.",
+  "author": "Henry Wadsworth Longfellow",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 164,
+  "text": "He who conquers others is strong; He who conquers himself is mighty.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 165,
+  "text": "Take rest; a field that has rested gives a bountiful crop.",
+  "author": "Ovid",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 166,
+  "text": "Know how to listen, and you will profit even from those who talk badly.",
+  "author": "Plutarch",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 167,
+  "text": "I have not failed. I've just found 10,000 ways that won't work.",
+  "author": "Thomas Edison",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 168,
+  "text": "We know what we are but know not what we may be.",
+  "author": "William Shakespeare",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 169,
+  "text": "Freedom is the right to live as we wish.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 170,
+  "text": "Do not waste yourself in rejection, nor bark against the bad, but chant the beauty of the good.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 171,
+  "text": "Pain and foolishness lead to great bliss and complete knowledge, for Eternal Wisdom created nothing under the sun in vain.",
+  "author": "Kahlil Gibran",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 172,
+  "text": "Wisdom alone is the science of other sciences.",
+  "author": "Plato",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 173,
+  "text": "The energy of the mind is the essence of life.",
+  "author": "Aristotle",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 174,
+  "text": "Conditions fall apart. Persist with diligence.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 175,
+  "text": "Chance is always powerful. Let your hook be always cast; in the pool where you least expect it, there will be a fish.",
+  "author": "Ovid",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 176,
+  "text": "In skating over thin ice our safety is in our speed.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 177,
+  "text": "The virtue of justice consists in moderation, as regulated by wisdom.",
+  "author": "Aristotle",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 178,
+  "text": "We are what we repeatedly do. Excellence, then, is not an act, but a habit.",
+  "author": "Aristotle",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 179,
+  "text": "A prudent question is one half of wisdom.",
+  "author": "Francis Bacon",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 180,
+  "text": "Give a man a fish and you feed him for a day. Teach him how to fish and you feed him for a lifetime.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 181,
+  "text": "Go put your creed into the deed. Nor speak with double tongue.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 182,
+  "text": "To be what we are, and to become what we are capable of becoming, is the only end of life.",
+  "author": "Robert Louis Stevenson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 183,
+  "text": "The deepest craving of human nature is the need to be appreciated.",
+  "author": "William James",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 184,
+  "text": "Quick decisions are unsafe decisions.",
+  "author": "Sophocles",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 185,
+  "text": "A heart well prepared for adversity in bad times hopes, and in good times fears for a change in fortune.",
+  "author": "Horace",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 186,
+  "text": "Friendship is essentially a partnership.",
+  "author": "Aristotle",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 187,
+  "text": "Moral excellence comes about as a result of habit. We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.",
+  "author": "Aristotle",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 188,
+  "text": "Sincerity is the way of Heaven. The attainment of sincerity is the way of men.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 189,
+  "text": "There is only one way to happiness and that is to cease worrying about things which are beyond the power of our will.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 190,
+  "text": "Adversity has the effect of eliciting talents, which in prosperous circumstances would have lain dormant.",
+  "author": "Horace",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 191,
+  "text": "Nothing is softer or more flexible than water, yet nothing can resist it.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 192,
+  "text": "The power of intuitive understanding will protect you from harm until the end of your days.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 193,
+  "text": "Let yourself be silently drawn by the stronger pull of what you really love.",
+  "author": "Rumi",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 194,
+  "text": "The language of friendship is not words but meanings.",
+  "author": "Henry David Thoreau",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 195,
+  "text": "I will prepare and someday my chance will come.",
+  "author": "Abraham Lincoln",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 196,
+  "text": "He is a wise man who does not grieve for the things which he has not but rejoices for those which he has.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 197,
+  "text": "Life is a succession of lessons, which must be lived to be understood.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 198,
+  "text": "Never apologize for showing feeling. When you do so, you apologize for truth.",
+  "author": "Benjamin Disraeli",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 199,
+  "text": "When you are offended at any man's fault, turn to yourself and study your own failings. Then you will forget your anger.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 200,
+  "text": "I have been impressed with the urgency of doing. Knowing is not enough; we must apply. Being willing is not enough; we must do.",
+  "author": "Leonardo da Vinci",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 201,
+  "text": "I'm not afraid of storms, for I'm learning how to sail my ship.",
+  "author": "Louisa May Alcott",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 202,
+  "text": "We must become the change we want to see.",
+  "author": "Mahatma Gandhi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 203,
+  "text": "Experience is simply the name we give our mistakes.",
+  "author": "Oscar Wilde",
+  "category": "Humor",
+  "daily": false
+ },
+ {
+  "id": 204,
+  "text": "The greatest remedy for anger is delay.",
+  "author": "Seneca the Younger",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 205,
+  "text": "Ignorant men don't know what good they hold in their hands until they've flung it away.",
+  "author": "Sophocles",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 206,
+  "text": "The greatest discovery of our generation is that human beings can alter their lives by altering their attitudes of mind. As you think, so shall you be.",
+  "author": "William James",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 207,
+  "text": "We are what our thoughts have made us; so take care about what you think. Words are secondary. Thoughts live; they travel far.",
+  "author": "Swami Vivekananda",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 208,
+  "text": "Without freedom of thought, there can be no such thing as wisdom - and no such thing as public liberty without freedom of speech.",
+  "author": "Benjamin Franklin",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 209,
+  "text": "Knowing is not enough; we must apply!",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 210,
+  "text": "Wise men talk because they have something to say; fools, because they have to say something.",
+  "author": "Plato",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 211,
+  "text": "Don't judge each day by the harvest you reap but by the seeds that you plant.",
+  "author": "Robert Louis Stevenson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 212,
+  "text": "The longer we dwell on our misfortunes, the greater is their power to harm us.",
+  "author": "Voltaire",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 213,
+  "text": "Keep your face always toward the sunshine - and shadows will fall behind you.",
+  "author": "Walt Whitman",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 214,
+  "text": "Before we acquire great power, we must acquire wisdom to use it well.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 215,
+  "text": "True friends stab you in the front.",
+  "author": "Oscar Wilde",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 216,
+  "text": "To give oneself earnestly to the duties due to men, and, while respecting spiritual beings, to keep aloof from them, may be called wisdom.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 217,
+  "text": "Look back over the past, with its changing empires that rose and fell, and you can foresee the future, too.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 218,
+  "text": "There is no great genius without some touch of madness.",
+  "author": "Seneca the Younger",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 219,
+  "text": "The road of excess leads to the palace of wisdom.",
+  "author": "William Blake",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 220,
+  "text": "My friends are my estate.",
+  "author": "Emily Dickinson",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 221,
+  "text": "Our greatest glory is not in never falling, but in rising every time we fall.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 222,
+  "text": "The difference between what we do and what we are capable of doing would suffice to solve most of the world's problems.",
+  "author": "Mahatma Gandhi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 223,
+  "text": "There is more wisdom in your body than in your deepest philosophy.",
+  "author": "Friedrich Nietzsche",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 224,
+  "text": "Does wisdom perhaps appear on the earth as a raven which is inspired by the smell of carrion?",
+  "author": "Friedrich Nietzsche",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 225,
+  "text": "Forgiveness is choosing to love. It is the first skill of self-giving love.",
+  "author": "Mahatma Gandhi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 226,
+  "text": "I have friends in overalls whose friendship I would not swap for the favor of the kings of the world.",
+  "author": "Thomas Edison",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 227,
+  "text": "Victory belongs to the most persevering.",
+  "author": "Napoleon",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 228,
+  "text": "The smallest act of kindness is worth more than the grandest intention.",
+  "author": "Oscar Wilde",
+  "category": "Humor",
+  "daily": false
+ },
+ {
+  "id": 229,
+  "text": "Love is composed of a single soul inhabiting two bodies.",
+  "author": "Aristotle",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 230,
+  "text": "The Superior Man is aware of Righteousness, the inferior man is aware of advantage.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 231,
+  "text": "What do we live for, if it is not to make life less difficult for each other?",
+  "author": "George Eliot",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 232,
+  "text": "Wise men speak because they have something to say; Fools because they have to say something.",
+  "author": "Plato",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 233,
+  "text": "We must be as courteous to a man as we are to a picture, which we are willing to give the advantage of a good light.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 234,
+  "text": "Reason and free inquiry are the only effectual agents against error.",
+  "author": "Thomas Jefferson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 235,
+  "text": "Go to your bosom: Knock there and ask your heart what it doth know.",
+  "author": "William Shakespeare",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 236,
+  "text": "The two most powerful warriors are patience and time.",
+  "author": "Leo Tolstoy",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 237,
+  "text": "Time stays long enough for anyone who will use it.",
+  "author": "Leonardo da Vinci",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 238,
+  "text": "The exercise of an extraordinary gift is the supremist pleasure in life.",
+  "author": "Mark Twain",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 239,
+  "text": "The most certain sign of wisdom is cheerfulness.",
+  "author": "Michel de Montaigne",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 240,
+  "text": "Love is the wisdom of the fool and the folly of the wise.",
+  "author": "Samuel Johnson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 241,
+  "text": "It is a characteristic of wisdom not to do desperate things.",
+  "author": "Henry David Thoreau",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 242,
+  "text": "But friendship is precious, not only in the shade, but in the sunshine of life, and thanks to a benevolent arrangement the greater part of life is sunshine.",
+  "author": "Thomas Jefferson",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 243,
+  "text": "Through perseverance many people win success out of what seemed destined to be certain failure.",
+  "author": "Benjamin Disraeli",
+  "category": "Discipline",
+  "daily": false
+ },
+ {
+  "id": 244,
+  "text": "Silence is the true friend that never betrays.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 245,
+  "text": "Everything has beauty, but not everyone sees it.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 246,
+  "text": "When in doubt, tell the truth.",
+  "author": "Mark Twain",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 247,
+  "text": "If the single man plant himself indomitably on his instincts, and there abide, the huge world will come round to him.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 248,
+  "text": "Imagination is not a talent of some men but is the health of every man.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 249,
+  "text": "Much wisdom often goes with fewest words.",
+  "author": "Sophocles",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 250,
+  "text": "Friendship is always a sweet responsibility, never an opportunity.",
+  "author": "Kahlil Gibran",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 251,
+  "text": "A friend is a gift you give yourself.",
+  "author": "Robert Louis Stevenson",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 252,
+  "text": "Ignorance never settles a question.",
+  "author": "Benjamin Disraeli",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 253,
+  "text": "Ability will never catch up with the demand for it.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 254,
+  "text": "The world is but a canvas to the imagination.",
+  "author": "Henry David Thoreau",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 255,
+  "text": "Great indeed is the sublimity of the Creative, to which all beings owe their beginning, and which permeates all heaven.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 256,
+  "text": "He who knows, does not speak. He who speaks, does not know.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 257,
+  "text": "Let your hook always be cast; in the pool where you least expect it, there will be a fish.",
+  "author": "Ovid",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 258,
+  "text": "The greatest way to live with honor in this world is to be what we pretend to be.",
+  "author": "Socrates",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 259,
+  "text": "No snowflake in an avalanche ever feels responsible.",
+  "author": "Voltaire",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 260,
+  "text": "Act as if what you do makes a difference. It does.",
+  "author": "William James",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 261,
+  "text": "There are three faithful friends - an old wife, an old dog, and ready money.",
+  "author": "Benjamin Franklin",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 262,
+  "text": "Three things cannot be long hidden: the sun, the moon, and the truth.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 263,
+  "text": "No man is free who is not master of himself.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 264,
+  "text": "It is impossible to love and to be wise.",
+  "author": "Francis Bacon",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 265,
+  "text": "Never apologize for showing feelings. When you do so, you apologize for the truth.",
+  "author": "Benjamin Disraeli",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 266,
+  "text": "We love life, not because we are used to living but because we are used to loving.",
+  "author": "Friedrich Nietzsche",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 267,
+  "text": "Silence at the proper season is wisdom, and better than any speech.",
+  "author": "Plutarch",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 268,
+  "text": "I will give you a definition of a proud man: he is a man who has neither vanity nor wisdom one filled with hatreds cannot be vain, neither can he be wise.",
+  "author": "John Keats",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 269,
+  "text": "Experience keeps a dear school, but fools will learn in no other.",
+  "author": "Benjamin Franklin",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 270,
+  "text": "In rivers, the water that you touch is the last of what has passed and the first of that which comes; so with present time.",
+  "author": "Leonardo da Vinci",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 271,
+  "text": "Accept the things to which fate binds you and love the people with whom fate brings you together but do so with all your heart.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 272,
+  "text": "The truest wisdom is a resolute determination.",
+  "author": "Napoleon",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 273,
+  "text": "Imagination rules the world.",
+  "author": "Napoleon",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 274,
+  "text": "Take time to deliberate, but when the time for action has arrived, stop thinking and go in.",
+  "author": "Napoleon",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 275,
+  "text": "We are wiser than we know.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 276,
+  "text": "The essence of true friendship is to make allowance for another's little lapses.",
+  "author": "Ovid",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 277,
+  "text": "I am not bothered by the fact that I am unknown. I am bothered when I do not know others.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 278,
+  "text": "Freedom is not worth having if it does not connote freedom to err.",
+  "author": "Mahatma Gandhi",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 279,
+  "text": "An invasion of armies can be resisted, but not an idea whose time has come.",
+  "author": "Victor Hugo",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 280,
+  "text": "Speak low, if you speak love.",
+  "author": "William Shakespeare",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 281,
+  "text": "The higher we are placed, the more humbly we should walk.",
+  "author": "Cicero",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 282,
+  "text": "It's easier to resist at the beginning than at the end.",
+  "author": "Leonardo da Vinci",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 283,
+  "text": "If there is such a thing as a good marriage, it is because it resembles friendship rather than love.",
+  "author": "Michel de Montaigne",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 284,
+  "text": "Kindness is the language which the deaf can hear and the blind can see.",
+  "author": "Mark Twain",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 285,
+  "text": "To get the full value of joy you must have someone to divide it with.",
+  "author": "Mark Twain",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 286,
+  "text": "Truth, and goodness, and beauty are but different faces of the same all.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 287,
+  "text": "The sum of wisdom is that time is never lost that is devoted to work.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 288,
+  "text": "Friends... they cherish one another's hopes. They are kind to one another's dreams.",
+  "author": "Henry David Thoreau",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 289,
+  "text": "Friendship is the marriage of the soul, and this marriage is liable to divorce.",
+  "author": "Voltaire",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 290,
+  "text": "Be the chief but never the lord.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 291,
+  "text": "To see things in the seed, that is genius.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 292,
+  "text": "There is nothing happens to any person but what was in his power to go through with.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 293,
+  "text": "Important principles may, and must, be inflexible.",
+  "author": "Abraham Lincoln",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 294,
+  "text": "Criticism is something you can easily avoid by saying nothing, doing nothing, and being nothing.",
+  "author": "Aristotle",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 295,
+  "text": "One secret of success in life is for a man to be ready for his opportunity when it comes.",
+  "author": "Benjamin Disraeli",
+  "category": "Discipline",
+  "daily": false
+ },
+ {
+  "id": 296,
+  "text": "Those who are free of resentful thoughts surely find peace.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 297,
+  "text": "Meditation brings wisdom, lack of meditation leaves ignorance. Know well what leads you forward and what holds you back and choose the path that leads to wisdom.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 298,
+  "text": "It's not what happens to you, but how you react to it that matters.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 299,
+  "text": "Self-trust is the first secret of success.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Discipline",
+  "daily": false
+ },
+ {
+  "id": 300,
+  "text": "Most of our pocket wisdom is conceived for the use of mediocre people, to discourage them from ambitious attempts, and generally console them in their mediocrity.",
+  "author": "Robert Louis Stevenson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 301,
+  "text": "All phenomena are preceded by the mind, created by the mind, and have the mind as their master.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 302,
+  "text": "The more you know yourself, the more you forgive yourself.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 303,
+  "text": "The superior man is modest in his speech but exceeds in his actions.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 304,
+  "text": "When you meet someone better than yourself, turn your thoughts to becoming his equal. When you meet someone not as good as you are, look within and examine your own self.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 305,
+  "text": "The world makes way for the man who knows where he is going.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 306,
+  "text": "Much wisdom often goes with fewer words.",
+  "author": "Sophocles",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 307,
+  "text": "Love is blind; friendship closes its eyes.",
+  "author": "Friedrich Nietzsche",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 308,
+  "text": "Friendship always benefits; love sometimes injures.",
+  "author": "Seneca the Younger",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 309,
+  "text": "Truth is generally the best vindication against slander.",
+  "author": "Abraham Lincoln",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 310,
+  "text": "Reviewing what you have learned and learning anew, you are fit to be a teacher.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 311,
+  "text": "Everything that happens as it should, and if you observe carefully, you will find this to be so.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 312,
+  "text": "Everything we hear is an opinion, not a fact. Everything we see is a perspective, not the truth.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 313,
+  "text": "A thing long expected takes the form of the unexpected when at last it comes.",
+  "author": "Mark Twain",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 314,
+  "text": "Twenty years from now you will be more disappointed by the things that you didn't do than by the ones you did do.",
+  "author": "Mark Twain",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 315,
+  "text": "To study and not think is a waste. To think and not study is dangerous.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 316,
+  "text": "The greatest mistake you can make in life is to be continually fearing you will make one.",
+  "author": "Elbert Hubbard",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 317,
+  "text": "I have just three things to teach: simplicity, patience, compassion. These three are your greatest treasures.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 318,
+  "text": "It is one of the blessings of old friends that you can afford to be stupid with them.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 319,
+  "text": "Happiness is a perfume you cannot pour on others without getting a few drops on yourself.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 320,
+  "text": "In the sweetness of friendship let there be laughter and sharing of pleasures. For in the dew of little things the heart finds its morning and is refreshed.",
+  "author": "Kahlil Gibran",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 321,
+  "text": "Tell me and I forget. Teach me and I remember. Involve me and I learn.",
+  "author": "Benjamin Franklin",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 322,
+  "text": "The key to growth is the introduction of higher dimensions of consciousness into our awareness.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 323,
+  "text": "Wisdom is the supreme part of happiness.",
+  "author": "Sophocles",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 324,
+  "text": "Think for yourselves and let others enjoy the privilege to do so too.",
+  "author": "Voltaire",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 325,
+  "text": "I walk slowly, but I never walk backward.",
+  "author": "Abraham Lincoln",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 326,
+  "text": "The secret of success is constancy to purpose.",
+  "author": "Benjamin Disraeli",
+  "category": "Discipline",
+  "daily": false
+ },
+ {
+  "id": 327,
+  "text": "Make the best use of what is in your power and take the rest as it happens.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 328,
+  "text": "If you must tell me your opinions, tell me what you believe in. I have plenty of doubts of my own.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 329,
+  "text": "The cause is hidden. The effect is visible to all.",
+  "author": "Ovid",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 330,
+  "text": "Each man has his own vocation; his talent is his call. There is one direction in which all space is open to him.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 331,
+  "text": "By three methods we may learn wisdom: First, by reflection, which is noblest; Second, by imitation, which is easiest; and third by experience, which is the bitterest.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 332,
+  "text": "A friend may well be reckoned the masterpiece of nature.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 333,
+  "text": "In the end we retain from our studies only that which we practically apply.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 334,
+  "text": "The journey of a thousand miles begins with one step.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 335,
+  "text": "Always tell the truth. That way, you don't have to remember what you said.",
+  "author": "Mark Twain",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 336,
+  "text": "Whoever is happy will make others happy, too.",
+  "author": "Mark Twain",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 337,
+  "text": "The best cure for the body is a quiet mind.",
+  "author": "Napoleon",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 338,
+  "text": "Men of perverse opinion do not know the excellence of what is in their hands, till someone dash it from them.",
+  "author": "Sophocles",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 339,
+  "text": "Grief can be the garden of compassion. If you keep your heart open through everything, your pain can become your greatest ally in your life's search for love and wisdom.",
+  "author": "Rumi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 340,
+  "text": "Knowing others is wisdom, knowing yourself is Enlightenment.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 341,
+  "text": "Wisdom is oftentimes nearer when we stoop than when we soar.",
+  "author": "William Wordsworth",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 342,
+  "text": "All this worldly wisdom was once the unamiable heresy of some wise man.",
+  "author": "Henry David Thoreau",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 343,
+  "text": "One machine can do the work of fifty ordinary men. No machine can do the work of one extraordinary man.",
+  "author": "Elbert Hubbard",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 344,
+  "text": "Mountains cannot be surmounted except by winding paths.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 345,
+  "text": "To lead people walk behind them.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 346,
+  "text": "When you are content to be simply yourself and don't compare or compete, everybody will respect you.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 347,
+  "text": "All things change; nothing perishes.",
+  "author": "Ovid",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 348,
+  "text": "Build a better mousetrap and the world will beat a path to your door.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 349,
+  "text": "For everything that lives is holy, life delights in life.",
+  "author": "William Blake",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 350,
+  "text": "The will to win, the desire to succeed, the urge to reach your full potential... these are the keys that will unlock the door to personal excellence.",
+  "author": "Confucius",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 351,
+  "text": "We must not say every mistake is a foolish one.",
+  "author": "Cicero",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 352,
+  "text": "The superior man is satisfied and composed; the mean man is always full of distress.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 353,
+  "text": "When it is obvious that the goals cannot be reached, don't adjust the goals, adjust the action steps.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 354,
+  "text": "An ant on the move does more than a dozing ox",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 355,
+  "text": "From wonder into wonder existence opens.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 356,
+  "text": "What is a weed? A plant whose virtues have not yet been discovered.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 357,
+  "text": "They can conquer who believe they can.",
+  "author": "Virgil",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 358,
+  "text": "To keep your secret is wisdom; but to expect others to keep it is folly.",
+  "author": "Samuel Johnson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 359,
+  "text": "One that desires to excel should endeavor in those things that are in themselves most excellent.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 360,
+  "text": "A really great talent finds its happiness in execution.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 361,
+  "text": "He who lives in harmony with himself lives in harmony with the world.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 362,
+  "text": "To change one's life, start immediately, do it flamboyantly, no exceptions.",
+  "author": "William James",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 363,
+  "text": "Having nothing, nothing can he lose.",
+  "author": "William Shakespeare",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 364,
+  "text": "Quality is not an act; it is a habit.",
+  "author": "Aristotle",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 365,
+  "text": "Your friend is your needs answered.",
+  "author": "Kahlil Gibran",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 366,
+  "text": "When you have got an elephant by the hind legs and he is trying to run away, it's best to let him run.",
+  "author": "Abraham Lincoln",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 367,
+  "text": "Good luck is another name for tenacity of purpose.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 368,
+  "text": "Appearances are often deceiving.",
+  "author": "Aesop",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 369,
+  "text": "Wishing to be friends is quick work, but friendship is a slow ripening fruit.",
+  "author": "Aristotle",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 370,
+  "text": "Friendship, like the immortality of the soul, is too good to be believed.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 371,
+  "text": "He who hath many friends hath none.",
+  "author": "Aristotle",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 372,
+  "text": "To avoid criticism, do nothing, say nothing, be nothing.",
+  "author": "Elbert Hubbard",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 373,
+  "text": "Our greatest weakness lies in giving up. The most certain way to succeed is always to try just one more time.",
+  "author": "Thomas Edison",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 374,
+  "text": "It is unwise to be too sure of one's own wisdom. It is healthy to be reminded that the strongest might weaken and the wisest might err.",
+  "author": "Mahatma Gandhi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 375,
+  "text": "What sweetness is left in life, if you take away friendship? Robbing life of friendship is like robbing the world of the sun. A true friend is more to be esteemed than kinsfolk.",
+  "author": "Cicero",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 376,
+  "text": "Sometimes our fate resembles a fruit tree in winter. Who would think that those branches would turn green again and blossom, but we hope it, we know it.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 377,
+  "text": "The wise man does not lay up his own treasures. The more he gives to others, the more he has for his own.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 378,
+  "text": "A good decision is based on knowledge and not on numbers.",
+  "author": "Plato",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 379,
+  "text": "Do the difficult things while they are easy and do the great things while they are small. A journey of a thousand miles must begin with a single step.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 380,
+  "text": "Knowledge without justice ought to be called cunning rather than wisdom.",
+  "author": "Plato",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 381,
+  "text": "Wisdom is found only in truth.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 382,
+  "text": "Most people are about as happy as they make up their minds to be",
+  "author": "Abraham Lincoln",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 383,
+  "text": "It is impossible for a man to learn what he thinks he already knows.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 384,
+  "text": "The only way to tell the truth is to speak with kindness. Only the words of a loving man can be heard.",
+  "author": "Henry David Thoreau",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 385,
+  "text": "Sunshine is delicious, rain is refreshing, wind braces us up, snow is exhilarating; there is really no such thing as bad weather, only different kinds of good weather.",
+  "author": "John Ruskin",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 386,
+  "text": "To understand the heart and mind of a person, look not at what he has already achieved, but at what he aspires to do.",
+  "author": "Kahlil Gibran",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 387,
+  "text": "Be like the flower, turn your face to the sun.",
+  "author": "Kahlil Gibran",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 388,
+  "text": "Anticipate the difficult by managing the easy.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 389,
+  "text": "He who fears being conquered is sure of defeat.",
+  "author": "Napoleon",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 390,
+  "text": "Think in the morning. Act in the noon. Eat in the evening. Sleep in the night.",
+  "author": "William Blake",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 391,
+  "text": "A friend to all is a friend to none.",
+  "author": "Aristotle",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 392,
+  "text": "Happiness depends upon ourselves.",
+  "author": "Aristotle",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 393,
+  "text": "There never was a good knife made of bad steel.",
+  "author": "Benjamin Franklin",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 394,
+  "text": "Don’t sacrifice your own welfare for that of another, no matter how great. Realizing your own true welfare, be intent on just that.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 395,
+  "text": "Being in humaneness is good. If we select other goodness and thus are far apart from humaneness, how can we be the wise?",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 396,
+  "text": "Character develops itself in the stream of life.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 397,
+  "text": "The person born with a talent they are meant to use will find their greatest happiness in using it.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 398,
+  "text": "Kindness is the golden chain by which society is bound together.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 399,
+  "text": "Learning never exhausts the mind.",
+  "author": "Leonardo da Vinci",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 400,
+  "text": "You need chaos in your soul to give birth to a dancing star.",
+  "author": "Friedrich Nietzsche",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 401,
+  "text": "To be great is to be misunderstood.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 402,
+  "text": "If one does not know to which port is sailing, no wind is favorable.",
+  "author": "Seneca the Younger",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 403,
+  "text": "There is a wisdom of the head, and a wisdom of the heart.",
+  "author": "Charles Dickens",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 404,
+  "text": "We gain the strength of the temptation we resist.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 405,
+  "text": "Just because something doesn't do what you planned it to do doesn't mean it's useless.",
+  "author": "Thomas Edison",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 406,
+  "text": "I want you to be everything that's you, deep at the center of your being.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 407,
+  "text": "If you seek truth, you will not seek victory by dishonorable means, and if you find truth you will become invincible.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 408,
+  "text": "If you do not change direction, you may end up where you are heading.",
+  "author": "Laozi",
+  "category": "Discipline",
+  "daily": false
+ },
+ {
+  "id": 409,
+  "text": "He who is fixed to a star does not change his mind.",
+  "author": "Leonardo da Vinci",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 410,
+  "text": "We aim above the mark to hit the mark.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 411,
+  "text": "A short saying often contains much wisdom.",
+  "author": "Sophocles",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 412,
+  "text": "The more man meditates upon good thoughts, the better will be his world and the world at large.",
+  "author": "Confucius",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 413,
+  "text": "By failing to prepare, you are preparing to fail.",
+  "author": "Benjamin Franklin",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 414,
+  "text": "Cunning... is but the low mimic of wisdom.",
+  "author": "Plato",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 415,
+  "text": "I, too, do not envision a doctrine of self the clinging to which there would not arise sorrow, lamentation, pain, grief, and despair.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 416,
+  "text": "Know, first, who you are, and then adorn yourself accordingly.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 417,
+  "text": "We have two ears and one mouth so that we can listen twice as much as we speak.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 418,
+  "text": "The world turns aside to let any man pass who knows where he is going.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 419,
+  "text": "I cannot make my days longer, so I strive to make them better.",
+  "author": "Henry David Thoreau",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 420,
+  "text": "People are so constituted that everybody would rather undertake what they see others do, whether they have an aptitude for it or not.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 421,
+  "text": "We choose our joys and sorrows long before we experience them.",
+  "author": "Kahlil Gibran",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 422,
+  "text": "When you realize there is nothing lacking, the whole world belongs to you.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 423,
+  "text": "Honesty is the first chapter in the book of wisdom.",
+  "author": "Thomas Jefferson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 424,
+  "text": "To enjoy life, we must touch much of it lightly.",
+  "author": "Voltaire",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 425,
+  "text": "The way you see people is the way you treat them, and the way you treat them is what they become.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 426,
+  "text": "Ignorant men raise questions that wise men answered a thousand years ago.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 427,
+  "text": "Laughter is not at all a bad beginning for a friendship, and it is far the best ending for one.",
+  "author": "Oscar Wilde",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 428,
+  "text": "Keep silence for the most part, and speak only when you must, and then briefly.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 429,
+  "text": "Treat people as if they were what they ought to be, and you help them to become what they are capable of being.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 430,
+  "text": "If the stars should appear but one night every thousand years how man would marvel and adore.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 431,
+  "text": "A hero is no braver than an ordinary man, but he is braver five minutes longer.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 432,
+  "text": "Be not afraid of greatness: some are born great, some achieve greatness, and some have greatness thrust upon them.",
+  "author": "William Shakespeare",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 433,
+  "text": "Dost thou love life? Then do not squander time, for that is the stuff life is made of.",
+  "author": "Benjamin Franklin",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 434,
+  "text": "Every man is a damn fool for at least five minutes every day; wisdom consists in not exceeding the limit.",
+  "author": "Elbert Hubbard",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 435,
+  "text": "I love you the more in that I believe you had liked me for my own sake and for nothing else.",
+  "author": "John Keats",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 436,
+  "text": "They can do all because they think they can.",
+  "author": "Virgil",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 437,
+  "text": "There is a difference between happiness and wisdom: he that thinks himself the happiest man is really so; but he that thinks himself the wisest is generally the greatest fool.",
+  "author": "Francis Bacon",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 438,
+  "text": "A house divided against itself cannot stand.",
+  "author": "Abraham Lincoln",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 439,
+  "text": "Learning without reflection is a waste, reflection without learning is dangerous.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 440,
+  "text": "No man was ever wise by chance.",
+  "author": "Seneca the Younger",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 441,
+  "text": "Honesty is the best policy.",
+  "author": "Benjamin Franklin",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 442,
+  "text": "Action may not always bring happiness; but there is no happiness without action.",
+  "author": "Benjamin Disraeli",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 443,
+  "text": "Be the change that you want to see in the world.",
+  "author": "Mahatma Gandhi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 444,
+  "text": "Bad times have a scientific value. These are occasions a good learner would not miss.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 445,
+  "text": "Many of life's failures are people who did not realize how close they were to success when they gave up.",
+  "author": "Thomas Edison",
+  "category": "Discipline",
+  "daily": false
+ },
+ {
+  "id": 446,
+  "text": "Keep me away from the wisdom which does not cry, the philosophy which does not laugh and the greatness which does not bow before children.",
+  "author": "Kahlil Gibran",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 447,
+  "text": "The rule of friendship means there should be mutual sympathy between them, each supplying what the other lacks and trying to benefit the other, always using friendly and sincere words.",
+  "author": "Cicero",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 448,
+  "text": "In all things of nature there is something of the marvelous.",
+  "author": "Aristotle",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 449,
+  "text": "Skill to do comes of doing.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 450,
+  "text": "True friendship can afford true knowledge. It does not depend on darkness and ignorance.",
+  "author": "Henry David Thoreau",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 451,
+  "text": "I'll prepare and someday my chance will come.",
+  "author": "Abraham Lincoln",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 452,
+  "text": "Most powerful is he who has himself in his own power.",
+  "author": "Seneca the Younger",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 453,
+  "text": "How far that little candle throws its beams! So shines a good deed in a naughty world.",
+  "author": "William Shakespeare",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 454,
+  "text": "All the world is a stage, And all the men and women merely players. They have their exits and entrances; Each man in his time plays many parts.",
+  "author": "William Shakespeare",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 455,
+  "text": "It is the nature of the wise to resist pleasures, but the foolish to be a slave to them.",
+  "author": "Epictetus",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 456,
+  "text": "Friendship is certainly the finest balm for the pangs of disappointed love.",
+  "author": "Jane Austen",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 457,
+  "text": "If a man does not make new acquaintances as he advances through life, he will soon find himself left alone. A man, sir, should keep his friendship in a constant repair.",
+  "author": "Samuel Johnson",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 458,
+  "text": "Be sure you put your feet in the right place, then stand firm.",
+  "author": "Abraham Lincoln",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 459,
+  "text": "Watch the little things; a small leak will sink a great ship.",
+  "author": "Benjamin Franklin",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 460,
+  "text": "If you would take, you must first give, this is the beginning of intelligence.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 461,
+  "text": "A leader is best when people barely know he exists, when his work is done, his aim fulfilled, they will say: we did it ourselves.",
+  "author": "Laozi",
+  "category": "Discipline",
+  "daily": false
+ },
+ {
+  "id": 462,
+  "text": "The mind unlearns with difficulty what it has long learned.",
+  "author": "Seneca the Younger",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 463,
+  "text": "Begin at once to live and count each separate day as a separate life.",
+  "author": "Seneca the Younger",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 464,
+  "text": "I'm a great believer in luck and I find the harder I work, the more I have of it.",
+  "author": "Thomas Jefferson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 465,
+  "text": "I hope our wisdom will grow with our power, and teach us, that the less we use our power the greater it will be.",
+  "author": "Thomas Jefferson",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 466,
+  "text": "The final proof of greatness lies in being able to endure criticism without resentment.",
+  "author": "Elbert Hubbard",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 467,
+  "text": "Perseverance is a great element of success. If you only knock long enough and loud enough at the gate, you are sure to wake up somebody.",
+  "author": "Henry Wadsworth Longfellow",
+  "category": "Discipline",
+  "daily": false
+ },
+ {
+  "id": 468,
+  "text": "Music in the soul can be heard by the universe.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 469,
+  "text": "We lost because we told ourselves we lost.",
+  "author": "Leo Tolstoy",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 470,
+  "text": "Nothing strengthens authority so much as silence.",
+  "author": "Leonardo da Vinci",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 471,
+  "text": "The only way to have a friend is to be one.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 472,
+  "text": "Never put off till tomorrow what you can do today.",
+  "author": "Thomas Jefferson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 473,
+  "text": "Where is the Life we have lost in living? Where is the wisdom we have lost in knowledge? Where is the knowledge we have lost in information?",
+  "author": "George Eliot",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 474,
+  "text": "The best thing about the future is that it only comes one day at a time.",
+  "author": "Abraham Lincoln",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 475,
+  "text": "By oneself is evil done; by oneself is one defiled. By oneself is evil left undone; by oneself is one made pure.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 476,
+  "text": "Much though he recites the sacred texts, but acts not accordingly, that heedless man is like a cowherd who only counts the cows of others",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 477,
+  "text": "A man sees in the world what he carries in his heart.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 478,
+  "text": "Difficulties increase the nearer we get to the goal.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 479,
+  "text": "When I let go of what I am, I become what I might be.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 480,
+  "text": "The aim of life is self-development. To realize one's nature perfectly - that is what each of us is here for.",
+  "author": "Oscar Wilde",
+  "category": "Humor",
+  "daily": false
+ },
+ {
+  "id": 481,
+  "text": "Great are they who see that spiritual is stronger than any material force, that thoughts rule the world.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 482,
+  "text": "So is cheerfulness, or a good temper, the more it is spent, the more remains.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 483,
+  "text": "The conditions of conquest are always easy. We have but to toil awhile, endure awhile, believe always, and never turn back.",
+  "author": "Seneca the Younger",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 484,
+  "text": "A man cannot be said to succeed in this life who does not satisfy one friend.",
+  "author": "Henry David Thoreau",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 485,
+  "text": "Do not scorn what you have received, nor envy the gains of others. He who envies others does not obtain peace of mind.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 486,
+  "text": "In seed time learn, in harvest teach, in winter enjoy.",
+  "author": "William Blake",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 487,
+  "text": "The most I can do for my friend is simply be his friend.",
+  "author": "Henry David Thoreau",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 488,
+  "text": "Rejoicing in our joy, not suffering over our suffering, makes someone a friend.",
+  "author": "Friedrich Nietzsche",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 489,
+  "text": "He who knows himself is enlightened.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 490,
+  "text": "Iron rusts from disuse; water loses its purity from stagnation... even so does inaction sap the vigor of the mind.",
+  "author": "Leonardo da Vinci",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 491,
+  "text": "The years teach much which the days never know.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 492,
+  "text": "Life is a progress, and not a station.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 493,
+  "text": "Everything in the universe goes by indirection. There are no straight lines.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 494,
+  "text": "Luck is what happens when preparation meets opportunity.",
+  "author": "Seneca the Younger",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 495,
+  "text": "Genius is one percent inspiration and ninety-nine percent perspiration.",
+  "author": "Thomas Edison",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 496,
+  "text": "The doorstep to the temple of wisdom is a knowledge of our own ignorance.",
+  "author": "Benjamin Franklin",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 497,
+  "text": "Change in all things is sweet.",
+  "author": "Aristotle",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 498,
+  "text": "A wise man will make more opportunities than he finds.",
+  "author": "Francis Bacon",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 499,
+  "text": "Business, you know, may bring you money, but friendship hardly ever does.",
+  "author": "Jane Austen",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 500,
+  "text": "In the sky there are no tracks. Outside there is no recluse. There are no conditioned things that are eternal. There is no instability in the Buddhas.",
+  "author": "The Buddha",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 501,
+  "text": "What is not started today is never finished tomorrow.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 502,
+  "text": "Kindness in words creates confidence. Kindness in thinking creates profoundness. Kindness in giving creates love.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 503,
+  "text": "Loss is nothing else but change, and change is Nature's delight.",
+  "author": "Marcus Aurelius",
+  "category": "Stoicism",
+  "daily": false
+ },
+ {
+  "id": 504,
+  "text": "Good actions give strength to ourselves and inspire good actions in others.",
+  "author": "Plato",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 505,
+  "text": "Nature is a mutable cloud which is always and never the same.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 506,
+  "text": "One today is worth two tomorrows.",
+  "author": "Benjamin Franklin",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 507,
+  "text": "Gratitude is not only the greatest of virtues, but the parent of all the others.",
+  "author": "Cicero",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 508,
+  "text": "The really unhappy person is the one who leaves undone what they can do, and starts doing what they don't understand; no wonder they come to grief.",
+  "author": "Johann Wolfgang von Goethe",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 509,
+  "text": "The only thing to do with good advice is to pass it on. It is never of any use to oneself.",
+  "author": "Oscar Wilde",
+  "category": "Humor",
+  "daily": false
+ },
+ {
+  "id": 510,
+  "text": "If we did the things we are capable of, we would astound ourselves.",
+  "author": "Thomas Edison",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 511,
+  "text": "I hear and I forget. I see and I remember. I do and I understand.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 512,
+  "text": "He who wishes to secure the good of others, has already secured his own.",
+  "author": "Confucius",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 513,
+  "text": "Do not follow where the path may lead. Go, instead, where there is no path and leave a trail.",
+  "author": "Ralph Waldo Emerson",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 514,
+  "text": "You win the victory when you yield to friends.",
+  "author": "Sophocles",
+  "category": "Love",
+  "daily": false
+ },
+ {
+  "id": 515,
+  "text": "We make our own fortunes and we call them fate.",
+  "author": "Benjamin Disraeli",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 516,
+  "text": "A failure is a man who has blundered but is not capable of cashing in on the experience.",
+  "author": "Elbert Hubbard",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 517,
+  "text": "Life without love is like a tree without blossoms or fruit.",
+  "author": "Kahlil Gibran",
+  "category": "Motivation",
+  "daily": false
+ },
+ {
+  "id": 518,
+  "text": "One who is too insistent on his own views, finds few to agree with him.",
+  "author": "Laozi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 519,
+  "text": "Strength does not come from physical capacity. It comes from an indomitable will.",
+  "author": "Mahatma Gandhi",
+  "category": "Mindfulness",
+  "daily": false
+ },
+ {
+  "id": 520,
+  "text": "It is the mark of an educated mind to be able to entertain a thought without accepting it.",
+  "author": "Aristotle",
+  "category": "Motivation",
+  "daily": false
+ }
+]

@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.tiringbiring.android.library)
     alias(libs.plugins.tiringbiring.android.hilt)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {

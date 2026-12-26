@@ -5,6 +5,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 
 private const val SCHEMA_V2 = 2
 private const val SCHEMA_V3 = 3
+private const val SCHEMA_V4 = 4
 
 val MIGRATION_1_2 = object : Migration(1, SCHEMA_V2) {
     override fun migrate(db: SupportSQLiteDatabase) {
@@ -70,6 +71,28 @@ val MIGRATION_2_3 = object : Migration(SCHEMA_V2, SCHEMA_V3) {
         db.execSQL(
             "CREATE INDEX IF NOT EXISTS `index_person_moments_occurred_at` " +
                 "ON `person_moments` (`occurred_at`)",
+        )
+    }
+}
+
+val MIGRATION_3_4 = object : Migration(SCHEMA_V3, SCHEMA_V4) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `quotes` (" +
+                "`id` INTEGER NOT NULL, " +
+                "`text` TEXT NOT NULL, " +
+                "`author` TEXT NOT NULL, " +
+                "`category` TEXT NOT NULL, " +
+                "`is_daily_rotation` INTEGER NOT NULL, " +
+                "`is_favourite` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`))",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_quotes_is_favourite` ON `quotes` (`is_favourite`)",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_quotes_is_daily_rotation` " +
+                "ON `quotes` (`is_daily_rotation`)",
         )
     }
 }
