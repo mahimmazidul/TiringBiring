@@ -7,13 +7,17 @@ android {
     namespace = "com.mahimmazidul.tiringbiring.screenshots"
 }
 
+val recording: Provider<Boolean> =
+    providers.gradleProperty("paparazzi.test.record").map(String::toBoolean).orElse(false)
+
 // Paparazzi 2 reads Gradle internals for HTML test reports; Gradle 9 moved them.
 tasks.withType<Test>().configureEach {
     reports.html.required = false
 
     // The gallery only runs when it records: verifying rendered pixels on a CI runner is a
-    // flakiness generator, and the images it writes are for humans, not assertions.
-    if (!name.startsWith("recordPaparazzi")) {
+    // flakiness generator, and the images it writes are for humans, not assertions. The flag
+    // has to be read here because the record task drives the same Test task.
+    if (recording.getOrElse(false).not()) {
         filter {
             excludeTestsMatching("*ScreenGalleryTest*")
             isFailOnNoMatchingTests = false
