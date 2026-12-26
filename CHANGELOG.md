@@ -4,7 +4,32 @@ All notable changes to TiringBiring are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] — 2026-12-26
+
+### Added
+- Settings: display name, theme, dynamic colour, daily quote time, and the people
+  contact cadence, all edited in place with steppers instead of pickers.
+- Export to and import from a JSON document you choose. Import merges by id, so it
+  can be run twice without duplicating a single row, and it refuses a file written
+  by a newer version of the app.
+- Three-page onboarding: a name, a notification ask, and one honest sentence about
+  what the app is for. Everything is skippable.
+- Licences screen listing the runtime stack, with the real OFL texts for Plus Jakarta
+  Sans and Lora now shipped in `LICENSES/`.
+
+### Changed
+- Room entities are `@Serializable` and every DAO exposes `listAll`/`upsertAll`, so
+  the backup file and the tables can never drift apart.
+- The dashboard header carries a settings gear next to the greeting.
+
 ## [Unreleased]
+
+Nothing yet.
+
+## [0.2.0 – 0.6.0] — released
+
+<!-- This block consolidates the milestones shipped between the foundation and the
+     reminders engine; they were written as they landed rather than per tag. -->
 
 ### Added
 - Reminders: `SmartReminderParser` turns "call mum tomorrow at 6pm" into a title, an instant

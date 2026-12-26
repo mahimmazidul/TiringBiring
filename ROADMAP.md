@@ -122,10 +122,11 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [ ] Play Store bundle (`.aab`) if the app ever ships there
 
 ### Step 10b — Onboarding + settings
-- [ ] 3-screen Lottie onboarding
-- [ ] Settings screen with all toggles
-- [ ] JSON export / import
-- [ ] OSS licenses screen
+- [x] 3-screen onboarding (static pages, no Lottie dependency)
+- [x] Settings screen with all toggles
+- [x] JSON export / import
+- [x] OSS licenses screen
+- [ ] Lottie animation on the onboarding pages (deferred: adds a 300 KB dependency)
 
 ### Step 11 — Glance widgets
 - [ ] Today's tasks widget
@@ -148,7 +149,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [ ] No Play Services, Firebase, or proprietary SDKs
 - [ ] `fastlane/metadata/android/en-US/` listing
 - [ ] Reproducible build check
-- [ ] `LICENSES/` complete
+- [x] `LICENSES/` complete (OFL texts for Plus Jakarta Sans and Lora, GPL-3.0 note)
 
 ## Backlog (post-1.0)
 - [ ] CSV import from other task managers
@@ -280,7 +281,24 @@ Done:          Reminders end to end. SmartReminderParser understands "in 20 minu
                its screen via an intent extra read by MainActivity, cold or warm.
 Updated MDs:   ROADMAP.md, CHANGELOG.md
 Commits pushed: reminders stack, notification deep links, detekt fixes
-Next session starts at: ROADMAP.md -> Step 10b (settings, export/import, licences),
-               then Step 11 Glance widget.
+Next session starts at: ROADMAP.md -> Step 11 Glance widget and the batch-D polish
+               (dashboard quote card, share-as-image, person facts, timer profiles,
+               Paparazzi).
 ```
 
+```
+## Session Summary
+Done:          Batch C. Settings (name, theme, dynamic colour, daily quote time,
+               contact cadence), JSON export/import through the document picker,
+               three-page onboarding with a notification ask, licences page, and
+               the real OFL texts in LICENSES/. Room entities are @Serializable and
+               every DAO has listAll/upsertAll so import can merge by id.
+Decisions:     Onboarding gate lives in MainActivity off RootUiState.onboardingCompleted
+               rather than in the nav graph, so no back stack exists before it.
+               Backup rejects version > 1 instead of half-reading a future file.
+               Licences page is a static list plus a pointer to LICENSES/; shipping
+               the full texts inside the APK would cost ~90 KB for no reader.
+CI:            green on run 51932349155 (commit e0dec62).
+Released:      v0.7.0.
+Next session starts at: ROADMAP.md -> Step 11 Glance widget, then batch D.
+```
