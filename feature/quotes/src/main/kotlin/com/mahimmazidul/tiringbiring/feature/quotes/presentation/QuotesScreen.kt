@@ -123,7 +123,11 @@ private fun LibraryControls(uiState: QuotesUiState, onIntent: (QuotesIntent) -> 
                 fill = colors.lake,
                 onClick = { onIntent(QuotesIntent.ToggleFavouritesOnly) },
             )
-            PillButton(onClick = { onIntent(QuotesIntent.SurpriseMe) }, style = PillStyle.Outline, size = PillSize.Small) {
+            PillButton(
+                onClick = { onIntent(QuotesIntent.SurpriseMe) },
+                style = PillStyle.Outline,
+                size = PillSize.Small,
+            ) {
                 Text(text = stringResource(R.string.quotes_surprise))
             }
         }

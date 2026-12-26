@@ -28,6 +28,7 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
+import java.util.Locale
 import com.mahimmazidul.tiringbiring.MainActivity
 import com.mahimmazidul.tiringbiring.R
 import dagger.hilt.android.EntryPointAccessors
@@ -95,8 +96,8 @@ private fun WidgetBody(
             .clickable(actionStartActivity(launchIntent)),
     ) {
         Text(
-            text = heading,
-            style = TextStyle(color = Amber, fontSize = 12.sp, fontWeight = FontWeight.Bold),
+            text = heading.uppercase(Locale.getDefault()),
+            style = TextStyle(color = Tomato, fontSize = 11.sp, fontWeight = FontWeight.Bold),
         )
 
         Spacer(modifier = GlanceModifier.height(ItemSpacing))
@@ -115,15 +116,16 @@ private fun WidgetBody(
         Text(
             text = refreshLabel,
             modifier = GlanceModifier.clickable(actionRunCallback<RefreshTasksAction>()),
-            style = TextStyle(color = Amber, fontSize = 12.sp),
+            style = TextStyle(color = Tomato, fontSize = 12.sp),
         )
     }
 }
 
-private val Background = ColorProvider(Color(0xFF1A221A))
-private val Ink = ColorProvider(Color(0xFFF4EFE4))
-private val Mist = ColorProvider(Color(0xFFB9BFAE))
-private val Amber = ColorProvider(Color(0xFFE0A458))
-private val SpotPadding = 16.dp
+/** The same paper-and-ink tokens the app uses, in their dark cut — the widget is not a different app. */
+private val Background = ColorProvider(Color(0xFF1D1B16))
+private val Ink = ColorProvider(Color(0xFFF3EEE2))
+private val Mist = ColorProvider(Color(0xFFB5AE9C))
+private val Tomato = ColorProvider(Color(0xFFFF6B47))
+private val SpotPadding = 18.dp
 private val SpotCorner = 24.dp
 private val ItemSpacing = 6.dp

@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -106,7 +107,7 @@ private fun DialCard(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit) {
 
     PaperCard(
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(18.dp),
+        contentPadding = PaddingValues(18.dp),
     ) {
         Column(
             modifier = Modifier.fillMaxWidth(),
@@ -162,10 +163,18 @@ private fun DialCard(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit) {
             }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                PillButton(onClick = { onIntent(TimersIntent.Skip) }, style = PillStyle.Outline, size = PillSize.Small) {
+                PillButton(
+                    onClick = { onIntent(TimersIntent.Skip) },
+                    style = PillStyle.Outline,
+                    size = PillSize.Small,
+                ) {
                     Text(text = stringResource(R.string.timers_skip))
                 }
-                PillButton(onClick = { onIntent(TimersIntent.Reset) }, style = PillStyle.Outline, size = PillSize.Small) {
+                PillButton(
+                    onClick = { onIntent(TimersIntent.Reset) },
+                    style = PillStyle.Outline,
+                    size = PillSize.Small,
+                ) {
                     Text(text = stringResource(R.string.timers_reset))
                 }
             }
@@ -243,7 +252,10 @@ private fun HistorySection(history: List<TimerSession>) {
             return@Column
         }
 
-        PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)) {
+        PaperCard(
+            modifier = Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(0.dp),
+        ) {
             history.take(HISTORY_LIMIT).forEach { session ->
                 SessionRow(session = session)
             }

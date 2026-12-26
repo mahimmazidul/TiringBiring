@@ -28,7 +28,6 @@ import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
 import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
 import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
-import com.mahimmazidul.tiringbiring.core.ui.theme.Shadows
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.transition.sharedElementBounds
 import com.mahimmazidul.tiringbiring.feature.people.R
@@ -237,6 +236,3 @@ private const val BAR_TRACK_ALPHA = 0.1f
 private const val LATE_ALPHA = 0.28f
 private const val WEIGHT_FILL = 1f
 private const val TODAY = 0L
-
-@Suppress("unused")
-private val CardShadow = Shadows.card

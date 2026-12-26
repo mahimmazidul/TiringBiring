@@ -41,6 +41,9 @@ jobs:
           key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', 'gradle/libs.versions.toml') }}
           restore-keys: gradle-${{ runner.os }}-
 
+      - name: Compile
+        run: ./gradlew assembleDebug --stacktrace
+
       - name: Detekt
         run: ./gradlew detekt --stacktrace
 
@@ -49,9 +52,6 @@ jobs:
 
       - name: Unit tests
         run: ./gradlew :core:domain:test testDebugUnitTest --stacktrace
-
-      - name: Assemble debug APK
-        run: ./gradlew assembleDebug --stacktrace
 
       # Paparazzi only writes PNGs when it records, so the gallery is recorded here and the
       # images are uploaded; docs/screenshots is kept honest by downloading them from a run.
