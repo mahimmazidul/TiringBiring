@@ -95,23 +95,47 @@ jobs:
       - name: Name, verify and checksum APKs
         id: apks
         run: |
+          set -uo pipefail
           version="${{ steps.version.outputs.name }}"
-          mkdir -p dist
-          build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          sdk="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          build_tools=$(ls -d "$sdk"/build-tools/* 2>/dev/null | sort -V | tail -1)
+          if [ -z "$build_tools" ]; then
+            echo "::error::No Android build-tools found in '$sdk'"
+            exit 1
+          fi
+          echo "using $build_tools/apksigner"
 
-          for apk in app/build/outputs/apk/release/*.apk; do
+          mkdir -p dist
+          shopt -s nullglob
+          apks=(app/build/outputs/apk/release/*.apk)
+          if [ ${#apks[@]} -eq 0 ]; then
+            echo "::error::Gradle produced no release APKs"
+            exit 1
+          fi
+
+          for apk in "${apks[@]}"; do
             base=$(basename "$apk" .apk)
-            abi=$(echo "$base" | sed -E 's/^app-(.*)-release$/\1/')
-            [ "$abi" = "$base" ] && abi="universal"
+            case "$base" in
+              app-universal-release) abi=universal ;;
+              app-*-release) abi="${base#app-}"; abi="${abi%-release}" ;;
+              *) abi="${base}" ;;
+            esac
             out="dist/tiringbiring-${version}-${abi}.apk"
             cp "$apk" "$out"
             echo "verifying $out"
-            "$build_tools/apksigner" verify --print-certs "$out" | grep -E "Signer #1 certificate (DN|SHA-256)"
+
+            if ! "$build_tools/apksigner" verify --verbose --print-certs "$out" > verify.txt 2>&1; then
+              echo "::error::apksigner rejected $out"
+              cat verify.txt
+              exit 1
+            fi
+            sed -n 's/^Signer #1 certificate \(DN\|SHA-256 digest\): /  \1: /p' verify.txt
           done
 
-          (cd dist && sha256sum ./*.apk > SHA256SUMS.txt)
+          cp -f ./*.apk dist/ 2>/dev/null || true
+          ( cd dist && sha256sum ./*.apk > SHA256SUMS.txt )
+          cut -c1-16 dist/SHA256SUMS.txt
           ls -la dist
-          echo "dir=dist" >> "$GITHUB_OUTPUT"
 
       - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
