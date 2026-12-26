@@ -53,12 +53,19 @@ jobs:
       - name: Assemble debug APK
         run: ./gradlew assembleDebug --stacktrace
 
+      # Paparazzi only writes PNGs when it records, so the gallery is recorded here and the
+      # images are uploaded; docs/screenshots is kept honest by downloading them from a run.
+      - name: Record screenshots
+        if: always()
+        continue-on-error: true
+        run: ./gradlew :screenshots:recordPaparazziDebug --stacktrace
+
       - name: Upload screenshots
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: screenshots
-          path: "**/build/reports/paparazzi/**"
+          path: "screenshots/src/test/snapshots/images/**"
           retention-days: 14
           if-no-files-found: ignore
 
