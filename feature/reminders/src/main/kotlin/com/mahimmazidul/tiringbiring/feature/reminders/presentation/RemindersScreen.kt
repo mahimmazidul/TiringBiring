@@ -107,65 +107,85 @@ private fun SmartInput(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(colors.paper, TiringTheme.shapes.medium)
-                .border(
-                    Edges.hairline,
-                    if (uiState.input.isNotEmpty()) colors.accent else colors.line,
-                    TiringTheme.shapes.medium,
-                )
-                .padding(horizontal = 14.dp, vertical = 12.dp),
-        ) {
-            if (uiState.input.isEmpty()) {
-                Text(
-                    text = stringResource(R.string.reminders_input_hint),
-                    style = type.body,
-                    color = colors.faint,
-                )
-            }
-            BasicTextField(
-                value = uiState.input,
-                onValueChange = onInputChanged,
-                textStyle = type.body.copy(color = colors.ink),
-                cursorBrush = SolidColor(colors.accent),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
+        ComposerField(
+            value = uiState.input,
+            hint = stringResource(R.string.reminders_input_hint),
+            onValueChange = onInputChanged,
+        )
 
         Spacer(modifier = Modifier.height(10.dp))
 
         Text(
-            text = when {
-                preview == null -> stringResource(R.string.reminders_input_help)
-                preview.repeatLabel != null ->
-                    "${preview.title} · ${preview.whenLabel} · ${preview.repeatLabel}"
-                else -> "${preview.title} · ${preview.whenLabel}"
-            },
+            text = understoodText(preview),
             style = type.meta,
             color = if (preview == null) colors.faint else colors.leaf,
         )
 
         Spacer(modifier = Modifier.height(14.dp))
 
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            PillButton(
-                onClick = onSave,
-                style = PillStyle.Accent,
-                size = PillSize.Small,
-                enabled = uiState.canSave,
-            ) {
-                Text(text = stringResource(R.string.reminders_save))
-            }
-            if (uiState.hasMissed) {
-                PillChip(
-                    text = stringResource(R.string.reminders_missed, uiState.missed.size),
-                    fill = colors.tomato.copy(alpha = MISSED_ALPHA),
-                    textColor = colors.ink,
-                )
-            }
+        ComposerActions(uiState = uiState, onSave = onSave)
+    }
+}
+
+/** What the parser understood, or the hint when it understood nothing yet. */
+@Composable
+private fun understoodText(preview: ReminderPreview?): String = when {
+    preview == null -> stringResource(R.string.reminders_input_help)
+    preview.repeatLabel != null ->
+        "${preview.title} · ${preview.whenLabel} · ${preview.repeatLabel}"
+    else -> "${preview.title} · ${preview.whenLabel}"
+}
+
+@Composable
+private fun ComposerField(value: String, hint: String, onValueChange: (String) -> Unit) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.paper, TiringTheme.shapes.medium)
+            .border(
+                Edges.hairline,
+                if (value.isNotEmpty()) colors.accent else colors.line,
+                TiringTheme.shapes.medium,
+            )
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+    ) {
+        if (value.isEmpty()) {
+            Text(text = hint, style = type.body, color = colors.faint)
+        }
+        BasicTextField(
+            value = value,
+            onValueChange = onValueChange,
+            textStyle = type.body.copy(color = colors.ink),
+            cursorBrush = SolidColor(colors.accent),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            modifier = Modifier.fillMaxWidth(),
+        )
+    }
+}
+
+@Composable
+private fun ComposerActions(uiState: RemindersUiState, onSave: () -> Unit) {
+    val colors = TiringTheme.colors
+
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        PillButton(
+            onClick = onSave,
+            style = PillStyle.Accent,
+            size = PillSize.Small,
+            enabled = uiState.canSave,
+        ) {
+            Text(text = stringResource(R.string.reminders_save))
+        }
+
+        if (uiState.hasMissed) {
+            PillChip(
+                text = stringResource(R.string.reminders_missed, uiState.missed.size),
+                fill = colors.tomato.copy(alpha = MISSED_ALPHA),
+                textColor = colors.ink,
+            )
         }
     }
 }

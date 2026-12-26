@@ -128,39 +128,13 @@ private fun PeopleContent(
     ) {
         if (uiState.hasReachOut) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Kicker(
-                        text = stringResource(R.string.people_section_reach_out),
-                        dotColor = TiringTheme.colors.accent,
-                        modifier = Modifier.padding(top = 4.dp, bottom = 2.dp),
-                    )
-
-                    uiState.reachOut.take(REACH_OUT_LIMIT).forEach { card ->
-                        ReachOutRow(
-                            card = card,
-                            onMarkContacted = { onIntent(PeopleIntent.MarkContacted(card.person.id)) },
-                        )
-                    }
-                }
+                ReachOutBand(cards = uiState.reachOut, onIntent = onIntent)
             }
         }
 
         if (uiState.birthdays.isNotEmpty()) {
             item(span = { GridItemSpan(maxLineSpan) }) {
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Kicker(
-                        text = stringResource(R.string.people_section_birthdays),
-                        modifier = Modifier.padding(top = 10.dp, bottom = 2.dp),
-                    )
-
-                    uiState.birthdays.take(BIRTHDAY_LIMIT).forEach { birthday ->
-                        BirthdayRow(
-                            name = birthday.person.name,
-                            daysAway = birthday.daysAway,
-                            ageTurning = birthday.ageTurning,
-                        )
-                    }
-                }
+                BirthdayBand(birthdays = uiState.birthdays)
             }
         }
 
@@ -179,6 +153,43 @@ private fun PeopleContent(
                     onLongClick = { onIntent(PeopleIntent.EditPerson(card.person.id)) },
                 )
             }
+        }
+    }
+}
+
+/** The three people the rhythm has run out on, each with a one-tap way to fix it. */
+@Composable
+private fun ReachOutBand(cards: List<PersonCardUi>, onIntent: (PeopleIntent) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Kicker(
+            text = stringResource(R.string.people_section_reach_out),
+            dotColor = TiringTheme.colors.accent,
+            modifier = Modifier.padding(top = 4.dp, bottom = 2.dp),
+        )
+
+        cards.take(REACH_OUT_LIMIT).forEach { card ->
+            ReachOutRow(
+                card = card,
+                onMarkContacted = { onIntent(PeopleIntent.MarkContacted(card.person.id)) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun BirthdayBand(birthdays: List<UpcomingBirthday>) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Kicker(
+            text = stringResource(R.string.people_section_birthdays),
+            modifier = Modifier.padding(top = 10.dp, bottom = 2.dp),
+        )
+
+        birthdays.take(BIRTHDAY_LIMIT).forEach { birthday ->
+            BirthdayRow(
+                name = birthday.person.name,
+                daysAway = birthday.daysAway,
+                ageTurning = birthday.ageTurning,
+            )
         }
     }
 }

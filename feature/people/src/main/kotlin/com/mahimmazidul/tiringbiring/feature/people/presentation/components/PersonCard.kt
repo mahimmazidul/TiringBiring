@@ -62,24 +62,7 @@ fun PersonCard(
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            BlobAvatar(name = card.person.name, size = 38.dp)
-            Column(modifier = Modifier.weight(WEIGHT_FILL)) {
-                Text(
-                    text = card.person.name,
-                    style = type.title,
-                    color = colors.ink,
-                    maxLines = 1,
-                    modifier = Modifier.sharedElementBounds(personNameKey(card.person.id)),
-                )
-                card.person.relationship?.takeIf(String::isNotBlank)?.let { relationship ->
-                    Text(text = relationship, style = type.kicker, color = colors.faint)
-                }
-            }
-        }
+        CardHeader(card = card)
 
         Text(
             text = sinceContactLabel(card.sinceContact),
@@ -93,29 +76,65 @@ fun PersonCard(
             cadenceDays = card.person.contactCadenceDays ?: UNTRACKED_CADENCE,
         )
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            PillChip(
-                text = if (late) {
-                    stringResource(R.string.people_overdue, card.overdueDays)
-                } else {
-                    stringResource(R.string.people_on_time)
-                },
-                fill = if (late) colors.tomato.copy(alpha = LATE_ALPHA) else colors.leaf.copy(alpha = LATE_ALPHA),
-                textColor = colors.ink,
-            )
+        CardFooter(card = card, late = late)
+    }
+}
+
+@Composable
+private fun CardHeader(card: PersonCardUi) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        BlobAvatar(name = card.person.name, size = 38.dp)
+
+        Column(modifier = Modifier.weight(WEIGHT_FILL)) {
             Text(
-                text = stringResource(
-                    R.string.people_cadence_short,
-                    card.person.contactCadenceDays ?: UNTRACKED_CADENCE,
-                ),
-                style = type.kicker,
-                color = colors.faint,
+                text = card.person.name,
+                style = type.title,
+                color = colors.ink,
+                maxLines = 1,
+                modifier = Modifier.sharedElementBounds(personNameKey(card.person.id)),
             )
+
+            card.person.relationship?.takeIf(String::isNotBlank)?.let { relationship ->
+                Text(text = relationship, style = type.kicker, color = colors.faint)
+            }
         }
+    }
+}
+
+@Composable
+private fun CardFooter(card: PersonCardUi, late: Boolean) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        PillChip(
+            text = if (late) {
+                stringResource(R.string.people_overdue, card.overdueDays)
+            } else {
+                stringResource(R.string.people_on_time)
+            },
+            fill = (if (late) colors.tomato else colors.leaf).copy(alpha = LATE_ALPHA),
+            textColor = colors.ink,
+        )
+
+        Text(
+            text = stringResource(
+                R.string.people_cadence_short,
+                card.person.contactCadenceDays ?: UNTRACKED_CADENCE,
+            ),
+            style = type.kicker,
+            color = colors.faint,
+        )
     }
 }
 
