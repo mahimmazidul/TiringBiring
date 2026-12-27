@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -209,14 +210,48 @@ fun ReachOutRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
+    val largeType = LocalDensity.current.fontScale >= LARGE_TYPE_SCALE
+    val shell = modifier
+        .fillMaxWidth()
+        .background(colors.card, TiringTheme.shapes.medium)
+        .border(Edges.hairline, colors.line, TiringTheme.shapes.medium)
+        .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp)
+
+    // Side by side normally; once the text is large the button takes its own line rather than
+    // squeezing the name and how-late into a sliver.
+    if (largeType) {
+        Column(modifier = shell, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            ReachOutIdentity(card = card, modifier = Modifier.fillMaxWidth())
+            PillButton(
+                onClick = onMarkContacted,
+                modifier = Modifier.fillMaxWidth(),
+                style = PillStyle.Outline,
+                size = PillSize.Small,
+            ) {
+                Text(text = stringResource(R.string.people_mark_contacted))
+            }
+        }
+    } else {
+        Row(
+            modifier = shell,
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            ReachOutIdentity(card = card, modifier = Modifier.weight(WEIGHT_FILL))
+            PillButton(onClick = onMarkContacted, style = PillStyle.Outline, size = PillSize.Small) {
+                Text(text = stringResource(R.string.people_mark_contacted))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReachOutIdentity(card: PersonCardUi, modifier: Modifier = Modifier) {
+    val colors = TiringTheme.colors
     val type = TiringTheme.type
 
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(colors.card, TiringTheme.shapes.medium)
-            .border(Edges.hairline, colors.line, TiringTheme.shapes.medium)
-            .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
+        modifier = modifier,
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -237,10 +272,6 @@ fun ReachOutRow(
                 maxLines = 1,
                 softWrap = false,
             )
-        }
-
-        PillButton(onClick = onMarkContacted, style = PillStyle.Outline, size = PillSize.Small) {
-            Text(text = stringResource(R.string.people_mark_contacted))
         }
     }
 }
@@ -312,3 +343,4 @@ private const val BAR_TRACK_ALPHA = 0.1f
 private const val LATE_ALPHA = 0.28f
 private const val WEIGHT_FILL = 1f
 private const val TODAY = 0L
+private const val LARGE_TYPE_SCALE = 1.3f

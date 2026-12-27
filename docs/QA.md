@@ -37,8 +37,9 @@ artifact. `edge-*.png` are for looking at; they are not shipped in the README.
 2. **An untracked person read "every 0d".** A person with no cadence now says "no rhythm".
 3. **"1 days late".** Overdue days are a plural resource now, so one day reads "1 day late".
 4. **Long names escaped their cards at 1.5×.** The name on a card and on a reach-out row is one
-   line with an ellipsis, the relationship is one line with an ellipsis, and the late-by line is
-   a single line, so the "Talked just now" button is never pushed off the row.
+   line with an ellipsis, and the relationship is one line with an ellipsis. At large text the
+   reach-out row also gives its button a line of its own, so the late-by line stops being clipped
+   mid-word.
 5. **Two columns stayed two columns at 1.5×.** The people grid drops to one column once the font
    scale passes 1.3, because two cards at that size are each a word wide.
 6. **The launcher and splash icons were pre-restyle.** Both showed the old amber ring; they are
