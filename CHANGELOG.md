@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.10.0] — 2026-12-27
+
 ### Changed
 - Every screen wears the paper-and-ink design from the web mockup: warm stock, near-black type,
   five accents that each own a section, hard offset shadows instead of glows, a grain layer over
