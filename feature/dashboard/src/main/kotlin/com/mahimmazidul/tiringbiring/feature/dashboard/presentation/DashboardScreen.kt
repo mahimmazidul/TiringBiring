@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -165,7 +167,12 @@ private fun DashboardContent(
         }
 
         StaggeredEntrance(index = 3) {
-            TodayTasks(tasks = state.openTasks, onOpenTasks = onOpenTasks, onToggleTask = onToggleTask)
+            TodayTasks(
+                tasks = state.openTasks,
+                today = state.date,
+                onOpenTasks = onOpenTasks,
+                onToggleTask = onToggleTask,
+            )
         }
 
         StaggeredEntrance(index = 4) {
@@ -414,7 +421,12 @@ private fun SectionHeading(title: String, action: String, onAction: () -> Unit) 
 
 /** What is still open, in the order you put it in. Ticking a row off is one tap, not a trip. */
 @Composable
-private fun TodayTasks(tasks: List<Task>, onOpenTasks: () -> Unit, onToggleTask: (String) -> Unit) {
+private fun TodayTasks(
+    tasks: List<Task>,
+    today: LocalDate,
+    onOpenTasks: () -> Unit,
+    onToggleTask: (String) -> Unit,
+) {
     val colors = TiringTheme.colors
 
     PaperCard(
@@ -443,13 +455,18 @@ private fun TodayTasks(tasks: List<Task>, onOpenTasks: () -> Unit, onToggleTask:
                         .background(colors.line),
                 )
             }
-            TodayTaskRow(task = task, onToggle = { onToggleTask(task.id) }, onOpen = onOpenTasks)
+            TodayTaskRow(
+                task = task,
+                today = today,
+                onToggle = { onToggleTask(task.id) },
+                onOpen = onOpenTasks,
+            )
         }
     }
 }
 
 @Composable
-private fun TodayTaskRow(task: Task, onToggle: () -> Unit, onOpen: () -> Unit) {
+private fun TodayTaskRow(task: Task, today: LocalDate, onToggle: () -> Unit, onOpen: () -> Unit) {
     val colors = TiringTheme.colors
     val type = TiringTheme.type
 
@@ -479,7 +496,7 @@ private fun TodayTaskRow(task: Task, onToggle: () -> Unit, onOpen: () -> Unit) {
                         .background(priorityColor(task.priority), CircleShape),
                 )
                 Text(
-                    text = taskMeta(task),
+                    text = taskMeta(task = task, today = today),
                     style = type.meta,
                     color = colors.faint,
                 )
@@ -490,10 +507,9 @@ private fun TodayTaskRow(task: Task, onToggle: () -> Unit, onOpen: () -> Unit) {
 
 /** "high · due today" — the two facts a row can carry without becoming a table. */
 @Composable
-private fun taskMeta(task: Task): String {
+private fun taskMeta(task: Task, today: LocalDate): String {
     val priority = stringResource(priorityLabel(task.priority))
     val due = task.dueAt?.let { dueAt ->
-        val today = LocalDate.now()
         val day = java.time.Instant.ofEpochMilli(dueAt.toEpochMilli())
             .atZone(ZoneId.systemDefault())
             .toLocalDate()
@@ -506,10 +522,12 @@ private fun taskMeta(task: Task): String {
 @Composable
 private fun UtilityCards(state: DashboardUiState.Ready) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm),
     ) {
-        Box(modifier = Modifier.weight(WEIGHT_FILL)) {
+        Box(modifier = Modifier.weight(WEIGHT_FILL).fillMaxHeight()) {
             ReadingCard(
                 title = stringResource(R.string.dashboard_focus_title),
                 value = state.focusMillisToday
@@ -523,7 +541,7 @@ private fun UtilityCards(state: DashboardUiState.Ready) {
                 ),
             )
         }
-        Box(modifier = Modifier.weight(WEIGHT_FILL)) {
+        Box(modifier = Modifier.weight(WEIGHT_FILL).fillMaxHeight()) {
             ReadingCard(
                 title = stringResource(R.string.dashboard_reach_title),
                 value = state.nextBirthday?.let { birthday ->
@@ -541,7 +559,12 @@ private fun ReadingCard(title: String, value: String, detail: String) {
     val colors = TiringTheme.colors
     val type = TiringTheme.type
 
-    PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(14.dp)) {
+    PaperCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .fillMaxHeight(),
+        contentPadding = PaddingValues(14.dp),
+    ) {
         Kicker(text = title)
         Spacer(modifier = Modifier.height(8.dp))
         Text(text = value, style = type.serif, color = colors.ink)
