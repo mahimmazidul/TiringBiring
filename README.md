@@ -33,6 +33,10 @@ away from the code. Regenerate with
 |---|---|
 | ![Shell](docs/screenshots/shell.png) | ![Light](docs/screenshots/dashboardLight.png) |
 
+| Monochrome at night | Monochrome on paper |
+|---|---|
+| ![Mono night](docs/screenshots/dashboardMono.png) | ![Mono light](docs/screenshots/dashboardMonoLight.png) |
+
 ## What it does
 
 **Tasks.** One ordered list you drag into shape. Priorities from None to High, due dates that
