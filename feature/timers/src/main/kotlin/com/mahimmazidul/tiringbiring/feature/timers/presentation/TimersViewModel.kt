@@ -14,7 +14,7 @@ import com.mahimmazidul.tiringbiring.core.domain.time.PomodoroEngine
 import com.mahimmazidul.tiringbiring.core.domain.time.RunningTimer
 import com.mahimmazidul.tiringbiring.core.domain.time.RunningTimerState
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
-import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTasksUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveOpenTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTimerHistoryUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUserSettingsUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.RecordTimerSessionUseCase
@@ -38,7 +38,7 @@ class TimersViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     observeHistory: ObserveTimerHistoryUseCase,
     observeUserSettings: ObserveUserSettingsUseCase,
-    observeTasks: ObserveTasksUseCase,
+    observeTasks: ObserveOpenTasksUseCase,
 ) : ViewModel() {
 
     private val config = MutableStateFlow(PomodoroConfig.Default)
