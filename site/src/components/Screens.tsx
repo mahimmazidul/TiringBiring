@@ -183,11 +183,11 @@ export function TodayScreen() {
 
 export function TasksScreen() {
   const rows: { t: string; tag: string; dot: string; done?: boolean; lift?: boolean }[] = [
-    { t: "Call Aunt Salma", tag: "family", dot: "var(--amber)", done: true },
-    { t: "Send the invoice", tag: "work", dot: "var(--danger)" },
-    { t: "Water the plants", tag: "home", dot: "var(--sage)", lift: true },
-    { t: "Read twenty pages", tag: "evening", dot: "var(--muted)" },
-    { t: "Book the dentist", tag: "health", dot: "var(--sage)" },
+    { t: "Call Aunt Salma", tag: "High", dot: "var(--accent)", done: true },
+    { t: "Send the invoice", tag: "High", dot: "var(--accent)" },
+    { t: "Water the plants", tag: "Medium", dot: "var(--amber)", lift: true },
+    { t: "Read twenty pages", tag: "Low", dot: "var(--lavender)" },
+    { t: "Book the dentist", tag: "None", dot: "var(--muted)" },
   ];
   return (
     <Shell active="tasks" eyebrow="Tasks & intentions" title="What matters today">
@@ -470,7 +470,7 @@ export function QuotesScreen() {
           <Chip>Share as image</Chip>
         </div>
       </div>
-      <div style={{ ...lbl, margin: "14px 0 7px" }}>520 quotes · six categories</div>
+      <div style={{ ...lbl, margin: "14px 0 7px" }}>520 quotes · seven categories</div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
         {cats.map(([c, n, on]) => (
           <Chip key={c} on={on}>

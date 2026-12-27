@@ -29,7 +29,8 @@ const ROWS: { area: string; state: State; detail: string }[] = [
   {
     area: "Dashboard",
     state: "done",
-    detail: "Greeting, day-phase badge, the ring of what is done today, today\u2019s quote, quick add, the birthdays strip and the missed banner.",
+    detail:
+      "Greeting, day-phase badge, the ring of what is done today, today\u2019s quote and the quick-add dial. A running session rides along in the shell pill.",
   },
   {
     area: "Tasks",
@@ -46,17 +47,19 @@ const ROWS: { area: string; state: State; detail: string }[] = [
   {
     area: "People diary",
     state: "done",
-    detail: "The grid, photos or blob monograms, birthday, cadence, last talked, the moment timeline and a reach-out reminder.",
+    detail:
+      "The grid, photos or blob monograms, birthdays ahead, cadence, when you last talked, the moment timeline and a reach-out reminder.",
   },
   {
     area: "Quotes engine",
     state: "done",
-    detail: "520 quotes in Room across six categories, a daily card keyed to the date, favourites, and share-as-image.",
+    detail: "520 quotes in Room across seven categories, a daily card keyed to the date, favourites, and share-as-image.",
   },
   {
     area: "Reminders and missed engine",
     state: "done",
-    detail: "Plain-language input said or typed, exact alarms that survive reboot and timezone changes, the fifteen-minute missed sweep, snooze presets.",
+    detail:
+      "Plain-language input said or typed, exact alarms that survive reboot and timezone changes, a daily missed sweep and a snooze that counts from when you find it.",
   },
   {
     area: "Voice and photos",
@@ -75,14 +78,19 @@ const ROWS: { area: string; state: State; detail: string }[] = [
     detail: "Today\u2019s open tasks on the home screen, refreshed every thirty minutes, tapping through to the app.",
   },
   {
+    area: "Export and import",
+    state: "done",
+    detail: "A JSON backup written through the document picker, and an import that merges by id. Nothing is trapped on the phone.",
+  },
+  {
     area: "Tags, projects, subtasks, recurrence",
     state: "next",
     detail: "The four that are genuinely not started. Nothing in the schema blocks them.",
   },
   {
-    area: "Export and import",
+    area: "Habits, streaks, anniversaries",
     state: "next",
-    detail: "A local file you can keep. Worth doing before anything else in this list.",
+    detail: "Next in line once the four above are done. Only birthdays are modelled so far.",
   },
   {
     area: "Cloud sync",
