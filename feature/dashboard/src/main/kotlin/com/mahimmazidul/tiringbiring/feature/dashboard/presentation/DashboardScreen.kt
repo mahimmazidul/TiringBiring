@@ -526,15 +526,17 @@ private fun ReadingCard(title: String, value: String, detail: String) {
 }
 
 @Composable
-private fun birthdayDetail(birthday: UpcomingBirthday): String = when {
-    birthday.daysAway == 0L && birthday.ageTurning != null ->
-        stringResource(R.string.dashboard_reach_today, birthday.ageTurning)
+private fun birthdayDetail(birthday: UpcomingBirthday): String {
+    // A property from another module cannot be smart-cast, so the nullable reads into a local.
+    val turning = birthday.ageTurning
+    return when {
+        birthday.daysAway == 0L && turning != null ->
+            stringResource(R.string.dashboard_reach_today, turning)
 
-    birthday.daysAway == 0L -> stringResource(R.string.dashboard_reach_today_bare)
-    birthday.ageTurning != null ->
-        stringResource(R.string.dashboard_reach_soon, birthday.daysAway, birthday.ageTurning)
-
-    else -> stringResource(R.string.dashboard_reach_soon_bare, birthday.daysAway)
+        birthday.daysAway == 0L -> stringResource(R.string.dashboard_reach_today_bare)
+        turning != null -> stringResource(R.string.dashboard_reach_soon, birthday.daysAway, turning)
+        else -> stringResource(R.string.dashboard_reach_soon_bare, birthday.daysAway)
+    }
 }
 
 /**
