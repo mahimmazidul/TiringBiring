@@ -32,6 +32,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
+import com.mahimmazidul.tiringbiring.core.ui.theme.PillShape
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import java.util.Locale
 
@@ -103,8 +104,8 @@ fun VoiceButton(
     Box(
         modifier = modifier
             .size(BUTTON_SIZE)
-            .background(fill, TiringTheme.shapes.pill)
-            .border(Edges.hairline, if (listening) colors.accent else colors.line, TiringTheme.shapes.pill)
+            .background(fill, PillShape)
+            .border(Edges.hairline, if (listening) colors.accent else colors.line, PillShape)
             .clickable(onClick = onClick)
             .semantics { this.contentDescription = contentDescription },
         contentAlignment = Alignment.Center,
