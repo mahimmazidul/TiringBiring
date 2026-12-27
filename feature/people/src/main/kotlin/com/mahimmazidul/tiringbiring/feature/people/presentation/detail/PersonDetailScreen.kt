@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.MomentKind
@@ -333,7 +334,11 @@ private fun PersonHeader(
 
             PillChip(
                 text = if (overdueDays > 0) {
-                    stringResource(R.string.people_overdue, overdueDays)
+                    pluralStringResource(
+                        R.plurals.people_overdue_days,
+                        overdueDays.toInt(),
+                        overdueDays,
+                    )
                 } else {
                     stringResource(R.string.people_on_time)
                 },
