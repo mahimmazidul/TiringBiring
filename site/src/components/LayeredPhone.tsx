@@ -305,7 +305,7 @@ export default function LayeredPhone({
               <path d="m3.8 7.2 2.1 2.1 4.3-4.6" />
             </svg>
           </div>
-          <div style={A(112, 428, 20, 20, { borderRadius: 999, background: "var(--lavender)", opacity: 0.9 })} />
+          <div style={A(112, 428, 20, 20, { borderRadius: 999, background: "var(--accent)", opacity: 0.9 })} />
           <div
             style={{
               ...A(252, 428, 20, 20),
