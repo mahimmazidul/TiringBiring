@@ -189,6 +189,14 @@ private fun ComposerField(
             )
         }
     }
+
+    if (dictation.failed) {
+        Text(
+            text = stringResource(R.string.reminders_input_dictate_failed),
+            style = type.meta,
+            color = colors.faint,
+        )
+    }
 }
 
 @Composable

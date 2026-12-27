@@ -3,8 +3,10 @@ package com.mahimmazidul.tiringbiring
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -48,12 +50,17 @@ class MainActivity : ComponentActivity() {
                 useDynamicColor = rootUiState.useDynamicColor,
                 monochrome = rootUiState.monochrome,
             ) {
-                NotificationPermissionEffect()
+                // Compose looks for a result registry by walking up from the view it draws into,
+                // which finds none inside a bottom sheet's dialog window — so dictation and the
+                // microphone ask would quietly do nothing there. Provide the activity's own.
+                CompositionLocalProvider(LocalActivityResultRegistryOwner provides this@MainActivity) {
+                    NotificationPermissionEffect()
 
-                if (rootUiState.onboardingCompleted) {
-                    AppScaffold(initialDestination = destination(intent))
-                } else {
-                    OnboardingRoute()
+                    if (rootUiState.onboardingCompleted) {
+                        AppScaffold(initialDestination = destination(intent))
+                    } else {
+                        OnboardingRoute()
+                    }
                 }
             }
         }

@@ -49,25 +49,35 @@ private fun TitleField(
         onTitleChange(if (title.isBlank()) spoken else "$title $spoken")
     }
 
-    PaperTextField(
-        value = title,
-        onValueChange = onTitleChange,
-        label = stringResource(R.string.tasks_editor_field_label),
-        placeholder = stringResource(R.string.tasks_editor_field_placeholder),
-        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-        keyboardActions = KeyboardActions(onDone = { onDone() }),
-        trailing = if (dictation.available) {
-            {
-                VoiceButton(
-                    contentDescription = stringResource(R.string.tasks_editor_dictate),
-                    listening = dictation.listening,
-                    onClick = dictation.start,
-                )
-            }
-        } else {
-            null
-        },
-    )
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        PaperTextField(
+            value = title,
+            onValueChange = onTitleChange,
+            label = stringResource(R.string.tasks_editor_field_label),
+            placeholder = stringResource(R.string.tasks_editor_field_placeholder),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { onDone() }),
+            trailing = if (dictation.available) {
+                {
+                    VoiceButton(
+                        contentDescription = stringResource(R.string.tasks_editor_dictate),
+                        listening = dictation.listening,
+                        onClick = dictation.start,
+                    )
+                }
+            } else {
+                null
+            },
+        )
+
+        if (dictation.failed) {
+            Text(
+                text = stringResource(R.string.tasks_editor_dictate_failed),
+                style = TiringTheme.type.meta,
+                color = TiringTheme.colors.faint,
+            )
+        }
+    }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

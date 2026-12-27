@@ -49,9 +49,12 @@
     <string name="task_detail_delete">Delete task</string>
     <string name="tasks_editor_dictate">Speak the task</string>
     <string name="tasks_editor_dictate_prompt">Say the task</string>
+    <string name="tasks_editor_dictate_failed">This phone has no speech app to open.</string>
 
     <string name="task_detail_voice">Voice notes</string>
     <string name="task_detail_voice_allow">Allow the microphone</string>
+    <string name="task_detail_voice_settings">Open settings</string>
+    <string name="task_detail_voice_blocked">The microphone was refused at some point, so Android no longer asks. Settings can give it back.</string>
     <string name="task_detail_voice_record">Record</string>
     <string name="task_detail_voice_stop">Stop</string>
     <string name="task_detail_voice_play">Play</string>

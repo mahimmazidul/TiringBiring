@@ -6,7 +6,20 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+- **The microphone in a bottom sheet did nothing, and no dialog appeared.** Compose finds an
+  activity-result registry by walking up from the view it draws into, and a sheet lives in its own
+  dialog window, so the walk found nothing: dictation quietly hid its button, the voice-note
+  permission ask was a no-op, and the photo picker in the person editor had no registry at all.
+  `MainActivity` now provides its activity's registry to the whole tree.
+- **Dictation could open the recogniser and never hear back.** The speech intent carried
+  `FLAG_ACTIVITY_NEW_TASK`, which starts the recogniser in a task of its own; a result cannot come
+  back across that boundary. The flag is gone, and an instrumented test now pins it that way.
+- **A refused microphone used to look like a broken button.** The permission has three answers, not
+  two: Android stops showing its dialog after the second refusal and returns "denied" immediately.
+  `MicrophoneAccess` (with `microphoneAccess()` and a unit test) separates *ask* from *blocked*, so
+  the voice-note card offers the app's settings page and says why, and the two dictation buttons
+  say so when the phone has no speech app to open.
 
 ## [0.12.0] — 2026-12-27
 

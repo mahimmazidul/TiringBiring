@@ -2,7 +2,6 @@
 
 package com.mahimmazidul.tiringbiring.core.ui.components
 
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.speech.RecognizerIntent
@@ -51,6 +50,7 @@ fun rememberDictation(prompt: String, onText: (String) -> Unit): Dictation {
     val context = LocalContext.current
     val registry = LocalActivityResultRegistryOwner.current
     var listening by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
 
     // A host without an activity-result registry (a preview, a screenshot harness, a widget)
     // cannot start anything, so it is told the microphone is unavailable and draws nothing.
@@ -68,17 +68,21 @@ fun rememberDictation(prompt: String, onText: (String) -> Unit): Dictation {
         if (spoken.isNotEmpty()) onText(spoken)
     }
 
-    return remember(available, listening, prompt) {
+    return remember(available, listening, failed, prompt) {
         Dictation(
             available = available,
             listening = listening,
+            failed = failed,
             start = {
                 listening = true
-                try {
-                    launcher.launch(speechIntent(prompt))
-                } catch (_: ActivityNotFoundException) {
-                    listening = false
-                }
+                failed = false
+                // A phone can advertise a recogniser and still fail to open it. Whatever the
+                // reason, the reader gets told instead of tapping a button that does nothing.
+                runCatching { launcher.launch(speechIntent(prompt)) }
+                    .onFailure {
+                        listening = false
+                        failed = true
+                    }
             },
         )
     }
@@ -88,6 +92,8 @@ fun rememberDictation(prompt: String, onText: (String) -> Unit): Dictation {
 data class Dictation(
     val available: Boolean,
     val listening: Boolean,
+    /** The recogniser could not be opened; the caller can say so rather than stay silent. */
+    val failed: Boolean = false,
     val start: () -> Unit,
 )
 
@@ -169,7 +175,6 @@ internal fun speechIntent(prompt: String): Intent =
         putExtra(RecognizerIntent.EXTRA_PROMPT, prompt)
         putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
         putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
-        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 
 private val BUTTON_SIZE = 38.dp

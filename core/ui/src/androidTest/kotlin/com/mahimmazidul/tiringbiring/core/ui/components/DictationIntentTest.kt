@@ -36,6 +36,15 @@ class DictationIntentTest {
     }
 
     @Test
+    fun theIntentIsNotSentToANewTaskSoTheAnswerCanComeBack(): Unit {
+        val intent = speechIntent("Say the task")
+
+        // An activity started with NEW_TASK is a fresh task, and a for-result launch across tasks
+        // is how a recogniser sheet opens, listens, and then returns nothing at all.
+        assertThat(intent.flags and Intent.FLAG_ACTIVITY_NEW_TASK).isEqualTo(0)
+    }
+
+    @Test
     fun theFirstUsableResultWins(): Unit {
         val reply = Intent().putStringArrayListExtra(
             RecognizerIntent.EXTRA_RESULTS,

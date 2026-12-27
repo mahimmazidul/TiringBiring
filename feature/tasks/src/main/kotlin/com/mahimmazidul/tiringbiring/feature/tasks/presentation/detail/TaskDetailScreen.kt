@@ -45,6 +45,7 @@ import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.components.ShimmerBox
 import com.mahimmazidul.tiringbiring.core.ui.media.VoiceRecorderState
 import com.mahimmazidul.tiringbiring.core.ui.media.rememberVoicePlayer
+import com.mahimmazidul.tiringbiring.core.ui.media.MicrophoneAccess
 import com.mahimmazidul.tiringbiring.core.ui.media.rememberVoiceRecorder
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
@@ -261,14 +262,21 @@ private fun RecorderControls(
             onStopped = { elapsed = 0L },
         )
 
-        if (recorder.isRecording) {
-            Text(
+        when {
+            recorder.isRecording -> Text(
                 text = formatDuration(elapsed),
                 style = TiringTheme.type.mono,
                 color = TiringTheme.colors.ember,
             )
-        } else {
-            NoteCountLabel(count = noteCount)
+
+            recorder.access == MicrophoneAccess.BLOCKED -> Text(
+                text = stringResource(R.string.task_detail_voice_blocked),
+                style = TiringTheme.type.meta,
+                color = TiringTheme.colors.faint,
+                modifier = Modifier.weight(WEIGHT_FILL),
+            )
+
+            else -> NoteCountLabel(count = noteCount)
         }
     }
 }
@@ -282,15 +290,30 @@ private fun RecordButton(
     onRecorded: (filePath: String, durationMillis: Long) -> Unit,
     onStopped: () -> Unit,
 ) {
-    if (!recorder.canRecord) {
-        PillButton(
-            onClick = recorder.requestPermission,
-            style = PillStyle.Outline,
-            size = PillSize.Small,
-        ) {
-            Text(text = stringResource(R.string.task_detail_voice_allow))
+    when (recorder.access) {
+        MicrophoneAccess.BLOCKED -> {
+            PillButton(
+                onClick = recorder.openSettings,
+                style = PillStyle.Outline,
+                size = PillSize.Small,
+            ) {
+                Text(text = stringResource(R.string.task_detail_voice_settings))
+            }
+            return
         }
-        return
+
+        MicrophoneAccess.ASK -> {
+            PillButton(
+                onClick = recorder.requestPermission,
+                style = PillStyle.Outline,
+                size = PillSize.Small,
+            ) {
+                Text(text = stringResource(R.string.task_detail_voice_allow))
+            }
+            return
+        }
+
+        MicrophoneAccess.GRANTED -> Unit
     }
 
     PillButton(
