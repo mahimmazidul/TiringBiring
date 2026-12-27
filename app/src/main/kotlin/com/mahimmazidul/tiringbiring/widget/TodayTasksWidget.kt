@@ -44,7 +44,9 @@ class TodayTasksWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val titles = loadTitles(context)
-        val heading = context.getString(R.string.widget_today_title)
+        // Uppercased outside the composable: lint is right that reading the locale inside one is
+        // not observable state.
+        val heading = context.getString(R.string.widget_today_title).uppercase(Locale.getDefault())
         val empty = context.getString(R.string.widget_today_empty)
         val refresh = context.getString(R.string.widget_today_refresh)
 
@@ -96,7 +98,7 @@ private fun WidgetBody(
             .clickable(actionStartActivity(launchIntent)),
     ) {
         Text(
-            text = heading.uppercase(Locale.getDefault()),
+            text = heading,
             style = TextStyle(color = Tomato, fontSize = 11.sp, fontWeight = FontWeight.Bold),
         )
 
