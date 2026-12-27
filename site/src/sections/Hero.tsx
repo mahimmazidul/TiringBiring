@@ -84,7 +84,7 @@ function FloatingFocus() {
           width: 10,
           height: 10,
           borderRadius: 99,
-          background: "var(--amber)",
+          background: "var(--ember)",
           animation: "breathe 5s ease-in-out infinite",
           ["--grow" as string]: 1.5,
         }}

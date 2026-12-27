@@ -213,7 +213,7 @@ export default function Breath() {
                   </div>
                   <div
                     className="eyebrow"
-                    style={{ marginTop: 14, color: done ? "var(--sage)" : phase === "in" ? "var(--hi)" : "var(--muted)", transition: "color .6s" }}
+                    style={{ marginTop: 14, color: done ? "var(--sage)" : phase === "in" ? "var(--ember)" : "var(--muted)", transition: "color .6s" }}
                   >
                     {done ? "Block complete" : running || elapsed > 0 ? (phase === "in" ? "Breathe in" : "Breathe out") : "Ready when you are"}
                   </div>
@@ -288,7 +288,7 @@ export default function Breath() {
             </div>
             <div className="bg-panel p-4">
               <p className="eyebrow">Break budget</p>
-              <p className="font-mono tnum mt-2 text-[20px] leading-tight" style={{ color: mode === "flow" ? "var(--hi)" : "var(--muted)" }}>
+              <p className="font-mono tnum mt-2 text-[20px] leading-tight" style={{ color: mode === "flow" ? "var(--ember)" : "var(--muted)" }}>
                 {mode === "flow" ? fmt(budget) : "—"}
               </p>
               <p className="mt-1 text-[12.5px] text-muted">

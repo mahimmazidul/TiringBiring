@@ -13,7 +13,7 @@ const ROWS: { area: string; state: State; detail: string }[] = [
     area: "Design system",
     state: "done",
     detail:
-      "Paper and ink in light and dark: paper, card, sunk, ink, soft, faint, line, plus tomato, sun, rose, lake and leaf. Bricolage Grotesque, Instrument Serif Italic and JetBrains Mono bundled. Radii 8 to 32, edges at 1.5dp.",
+      "Paper and sage in light, dark and a hue-free twin of each: paper, card, sunk, ink, soft, faint, line, sage as the one accent, ember for what is live, and tomato, sun, rose, lake and leaf as data colours. Newsreader, Bricolage Grotesque and JetBrains Mono bundled. Radii 8 to 28, edges at 1.5dp.",
   },
   {
     area: "Component library",

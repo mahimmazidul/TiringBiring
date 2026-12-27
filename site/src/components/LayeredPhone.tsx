@@ -40,15 +40,15 @@ export const LAYERS = [
     hex: { dark: "#34312a", light: "#dad2bf" },
   },
   {
-    token: "tomato",
-    title: "What matters",
-    line: "The primary action and today's ring. One accent per section: tomato for tasks, sun for timers, rose for people, lake for quotes, leaf for reminders.",
-    hex: { dark: "#ff6b47", light: "#ee5b37" },
+    token: "sage",
+    title: "The one accent",
+    line: "The primary action, today's ring, the active tab — the same green in every room. The five hues moved down to label data: a priority, a person, a quote card, a finished session.",
+    hex: { dark: "#9dbaaa", light: "#4f6e5e" },
   },
   {
     token: "text",
     title: "The words",
-    line: "Bricolage Grotesque for the interface, Instrument Serif Italic for the half of a headline that should feel written, JetBrains Mono for clocks.",
+    line: "Newsreader for the half of a headline that should feel written, Bricolage Grotesque for the interface, JetBrains Mono for counts and clocks.",
     hex: { dark: "#f3eee2", light: "#1c1a15" },
   },
 ] as const;

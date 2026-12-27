@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-/* The app's own type, bundled — Bricolage Grotesque structural, Instrument Serif Italic for the
-   written half of a headline, JetBrains Mono for kickers and clocks. Converted from the TTFs in
-   core/ui/src/main/res/font/ so this page cannot drift from the app it is selling. */
+/* The app's own type, bundled — Newsreader for the written half of a headline, Bricolage
+   Grotesque for everything structural, JetBrains Mono for kickers and clocks. Converted from the
+   TTFs in core/ui/src/main/res/font/ so this page cannot drift from the app it is selling. */
 @font-face {
   font-family: "Bricolage";
   src: url("./assets/fonts/bricolage-400.woff2") format("woff2");
@@ -28,8 +28,15 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Instrument Serif";
-  src: url("./assets/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-family: "Newsreader";
+  src: url("./assets/fonts/newsreader-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("./assets/fonts/newsreader-italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -47,10 +54,9 @@
   font-display: swap;
 }
 
-/* The paper-and-ink tokens, straight from docs/DESIGN.md. Section accents keep the app's names:
-   tomato is the primary action, sun is the timer, rose is people, lake is quotes, leaf is
-   reminders. `sage`, `amber` and `lavender` below are those tokens under the old names this
-   page's components already reach for. */
+/* The paper-and-sage tokens, straight from docs/DESIGN.md: chrome is sage in every room, and the
+   five hues label data instead of sections. `--sage`, `--amber` and `--lavender` below keep the
+   names this page's components already reach for; they are data colours, not the accent. */
 :root {
   --bg: #14130f; /* paper */
   --sidebar: #0f0e0b; /* sunk */
@@ -60,14 +66,15 @@
   --border-subtle: #2a2721;
   --ink: #f3eee2;
   --muted: #b5ae9c; /* soft */
-  --accent: #ff6b47; /* tomato */
-  --accent-ink: #1c1a15;
-  --sage: #6bbb82; /* leaf */
-  --amber: #f7c14b; /* sun */
-  --lavender: #f08dab; /* rose */
+  --accent: #9dbaaa; /* sage: the accent */
+  --accent-ink: #0f1f19;
+  --sage: #6bbb82; /* leaf: data */
+  --amber: #f7c14b; /* sun: data */
+  --lavender: #f08dab; /* rose: data */
+  --ember: #ff8767; /* live only */
   --danger: #ff8a73;
   --track: #2b2822;
-  --hi: #ff6b47;
+  --hi: #9dbaaa; /* selected/active: sage */
   --device: #100e0a;
   --contour: 181, 174, 156;
   /* Shadows are offset and hard, never soft: the shape is drawn again in ink a few pixels down
@@ -86,14 +93,15 @@
   --border-subtle: #e6dfcd;
   --ink: #1c1a15;
   --muted: #5b5546;
-  --accent: #ee5b37;
-  --accent-ink: #1c1a15;
+  --accent: #4f6e5e;
+  --accent-ink: #f7f6f0;
   --sage: #4fa066;
   --amber: #f3b52f;
   --lavender: #e9799c;
+  --ember: #e2522d;
   --danger: #c2412b;
   --track: #e2dbc8;
-  --hi: #d24a26;
+  --hi: #4f6e5e;
   --device: #0b0906;
   --contour: 91, 85, 70;
   --lift: 6px 6px 0 0 var(--ink);
@@ -104,7 +112,7 @@
 @theme inline {
   --font-sans: "Bricolage", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Bricolage", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
   --color-bg: var(--bg);
   --color-sidebar: var(--sidebar);
