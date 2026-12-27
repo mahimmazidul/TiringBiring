@@ -38,8 +38,15 @@ class TodayReader @Inject constructor(
             observeDailyQuote(),
             observeOpenTasks(),
             observeUpcomingReminders(),
-            ::Plan,
-        ),
+        ) { settings, summary, quote, openTasks, reminders ->
+            Plan(
+                displayName = settings.displayName,
+                summary = summary,
+                quote = quote,
+                openTasks = openTasks,
+                nextReminder = reminders.firstOrNull(),
+            )
+        },
         observeTimerHistory.focusSessionsToday(),
         observeUpcomingBirthdays(),
     ) { plan, sessions, birthdays ->
