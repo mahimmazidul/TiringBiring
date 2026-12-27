@@ -1,12 +1,16 @@
 package com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail
 
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.domain.model.VoiceNote
 
 sealed interface TaskDetailUiState {
 
     data object Loading : TaskDetailUiState
 
-    data class Ready(val task: Task) : TaskDetailUiState
+    data class Ready(
+        val task: Task,
+        val voiceNotes: List<VoiceNote> = emptyList(),
+    ) : TaskDetailUiState
 }
 
 sealed interface TaskDetailEvent {

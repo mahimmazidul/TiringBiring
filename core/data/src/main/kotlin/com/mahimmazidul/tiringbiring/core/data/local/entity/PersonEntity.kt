@@ -31,6 +31,8 @@ data class PersonEntity(
     val contactCadenceDays: Int?,
     @ColumnInfo(name = "accent")
     val accent: String,
+    @ColumnInfo(name = "photo_path")
+    val photoPath: String? = null,
     @ColumnInfo(name = "notes")
     val notes: String?,
     @ColumnInfo(name = "is_archived")

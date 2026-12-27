@@ -43,6 +43,8 @@ data class PersonEditor(
     val birthdayText: String = "",
     val cadenceDays: Int? = DEFAULT_CADENCE_DAYS,
     val accent: PersonAccent = PersonAccent.SAGE,
+    /** Path in the app's own files directory, or null for the monogram. */
+    val photoPath: String? = null,
 ) {
     val isEditing: Boolean get() = personId != null
 
@@ -70,6 +72,7 @@ data class PersonEditor(
         birthday = parsedBirthday(),
         contactCadenceDays = cadenceDays,
         accent = accent,
+        photoPath = photoPath,
     )
 
     companion object {
@@ -95,6 +98,8 @@ sealed interface PeopleIntent {
     data class CadenceChanged(val days: Int?) : PeopleIntent
 
     data class AccentChanged(val accent: PersonAccent) : PeopleIntent
+
+    data class PhotoChanged(val photoPath: String?) : PeopleIntent
 
     data object Save : PeopleIntent
 

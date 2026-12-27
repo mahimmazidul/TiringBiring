@@ -19,6 +19,7 @@ dependencies {
     api(libs.coil.compose)
 
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.activity.compose)
 
     testImplementation(libs.junit4)
 }

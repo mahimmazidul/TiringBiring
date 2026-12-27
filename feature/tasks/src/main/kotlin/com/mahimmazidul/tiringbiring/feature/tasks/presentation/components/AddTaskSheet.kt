@@ -25,11 +25,50 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
+import com.mahimmazidul.tiringbiring.core.ui.components.VoiceButton
+import com.mahimmazidul.tiringbiring.core.ui.components.rememberDictation
 import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
 import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
 import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.tasks.R
+
+/**
+ * The title, with a microphone when the phone has a recogniser. Dictation appends rather than
+ * replaces: it is common to type half a task and say the rest.
+ */
+@Composable
+private fun TitleField(
+    title: String,
+    onTitleChange: (String) -> Unit,
+    onDone: () -> Unit,
+) {
+    val dictation = rememberDictation(
+        prompt = stringResource(R.string.tasks_editor_dictate_prompt),
+    ) { spoken ->
+        onTitleChange(if (title.isBlank()) spoken else "$title $spoken")
+    }
+
+    PaperTextField(
+        value = title,
+        onValueChange = onTitleChange,
+        label = stringResource(R.string.tasks_editor_field_label),
+        placeholder = stringResource(R.string.tasks_editor_field_placeholder),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { onDone() }),
+        trailing = if (dictation.available) {
+            {
+                VoiceButton(
+                    contentDescription = stringResource(R.string.tasks_editor_dictate),
+                    listening = dictation.listening,
+                    onClick = dictation.start,
+                )
+            }
+        } else {
+            null
+        },
+    )
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -65,15 +104,10 @@ fun AddTaskSheet(
                 color = colors.ink,
             )
 
-            PaperTextField(
-                value = title,
-                onValueChange = { title = it },
-                label = stringResource(R.string.tasks_editor_field_label),
-                placeholder = stringResource(R.string.tasks_editor_field_placeholder),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(
-                    onDone = { if (canSubmit) onCreate(title, priority) },
-                ),
+            TitleField(
+                title = title,
+                onTitleChange = { title = it },
+                onDone = { if (canSubmit) onCreate(title, priority) },
             )
 
             Kicker(text = stringResource(R.string.tasks_editor_priority))

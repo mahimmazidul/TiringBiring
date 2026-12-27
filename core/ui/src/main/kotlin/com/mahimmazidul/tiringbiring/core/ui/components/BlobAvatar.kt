@@ -11,11 +11,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
+import java.io.File
 import com.mahimmazidul.tiringbiring.core.ui.theme.BricolageFamily
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
@@ -30,24 +34,49 @@ fun BlobAvatar(
     modifier: Modifier = Modifier,
     size: Dp = 44.dp,
     fill: Color = hueFor(name),
+    photoPath: String? = null,
 ) {
     val shape = blobFor(name)
+    val photo = photoPath?.takeIf { path -> File(path).exists() }
+
     Box(
         modifier = modifier
             .size(size)
             .background(fill, shape)
+            .then(
+                if (photo == null) {
+                    Modifier
+                } else {
+                    // The face is cut to the same blob, so a photo sits in the same shape as the
+                    // monogram it replaces and nothing about the grid moves.
+                    Modifier.clip(shape)
+                },
+            )
             .border(Edges.strong, TiringTheme.colors.ink, shape),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = initials(name),
-            color = TiringTheme.colors.onAccent,
-            fontFamily = BricolageFamily,
-            fontWeight = FontWeight.Bold,
-            fontSize = (size.value * 0.36f).sp,
-        )
+        if (photo != null) {
+            // Coil decodes off the main thread and caches, so a grid of faces does not decode
+            // the same file every time a card scrolls back into view.
+            AsyncImage(
+                model = photo,
+                contentDescription = null,
+                modifier = Modifier.matchParentSize(),
+                contentScale = ContentScale.Crop,
+            )
+        } else {
+            Text(
+                text = initials(name),
+                color = TiringTheme.colors.onAccent,
+                fontFamily = BricolageFamily,
+                fontWeight = FontWeight.Bold,
+                fontSize = (size.value * 0.36f).sp,
+            )
+        }
     }
 }
+
+
 
 private val Blobs = listOf(
     RoundedCornerShape(topStart = 62.dp, topEnd = 40.dp, bottomEnd = 58.dp, bottomStart = 44.dp),

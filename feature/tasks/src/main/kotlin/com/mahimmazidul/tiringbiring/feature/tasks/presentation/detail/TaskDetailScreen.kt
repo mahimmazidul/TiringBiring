@@ -19,14 +19,21 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.domain.model.VoiceNote
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
@@ -35,6 +42,9 @@ import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
 import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
 import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.components.ShimmerBox
+import com.mahimmazidul.tiringbiring.core.ui.media.VoiceRecorderState
+import com.mahimmazidul.tiringbiring.core.ui.media.rememberVoicePlayer
+import com.mahimmazidul.tiringbiring.core.ui.media.rememberVoiceRecorder
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
@@ -47,6 +57,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlinx.coroutines.delay
 
 @Composable
 fun TaskDetailScreen(
@@ -54,6 +65,8 @@ fun TaskDetailScreen(
     onBack: () -> Unit,
     onToggleCompletion: () -> Unit,
     onDelete: () -> Unit,
+    onVoiceNoteRecorded: (filePath: String, durationMillis: Long) -> Unit = { _, _ -> },
+    onVoiceNoteDeleted: (VoiceNote) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -72,8 +85,11 @@ fun TaskDetailScreen(
             TaskDetailUiState.Loading -> DetailLoading()
             is TaskDetailUiState.Ready -> DetailContent(
                 task = uiState.task,
+                voiceNotes = uiState.voiceNotes,
                 onToggleCompletion = onToggleCompletion,
                 onDelete = onDelete,
+                onVoiceNoteRecorded = onVoiceNoteRecorded,
+                onVoiceNoteDeleted = onVoiceNoteDeleted,
             )
         }
     }
@@ -104,8 +120,11 @@ private fun DetailTopBar(onBack: () -> Unit) {
 @Composable
 private fun DetailContent(
     task: Task,
+    voiceNotes: List<VoiceNote>,
     onToggleCompletion: () -> Unit,
     onDelete: () -> Unit,
+    onVoiceNoteRecorded: (filePath: String, durationMillis: Long) -> Unit,
+    onVoiceNoteDeleted: (VoiceNote) -> Unit,
 ) {
     val colors = TiringTheme.colors
     val type = TiringTheme.type
@@ -138,6 +157,12 @@ private fun DetailContent(
             )
         }
 
+        VoiceNoteCard(
+            notes = voiceNotes,
+            onRecorded = onVoiceNoteRecorded,
+            onDeleted = onVoiceNoteDeleted,
+        )
+
         TimestampRow(task = task)
 
         Spacer(modifier = Modifier.weight(WEIGHT_FILL))
@@ -150,6 +175,178 @@ private fun DetailContent(
 
         Spacer(modifier = Modifier.height(16.dp))
     }
+}
+
+/**
+ * The place for a recording: one microphone, the notes already kept, and a player that only ever
+ * plays one at a time. Recording asks for the microphone the first time it is used and says so
+ * when it is refused, rather than silently doing nothing.
+ */
+@Composable
+private fun VoiceNoteCard(
+    notes: List<VoiceNote>,
+    onRecorded: (filePath: String, durationMillis: Long) -> Unit,
+    onDeleted: (VoiceNote) -> Unit,
+) {
+    val recorder = rememberVoiceRecorder()
+    val player = rememberVoicePlayer()
+
+    PaperCard(modifier = Modifier.fillMaxWidth()) {
+        Kicker(
+            text = stringResource(R.string.task_detail_voice),
+            dotColor = TiringTheme.colors.accent,
+        )
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        RecorderControls(
+            recorder = recorder,
+            noteCount = notes.size,
+            onStart = player.stop,
+            onRecorded = onRecorded,
+        )
+
+        notes.forEach { note ->
+            Spacer(modifier = Modifier.height(8.dp))
+            VoiceNoteRow(
+                note = note,
+                isPlaying = player.playingId == note.id,
+                onToggle = { player.toggle(note.id, note.filePath) },
+                onDelete = {
+                    if (player.playingId == note.id) player.stop()
+                    onDeleted(note)
+                },
+            )
+        }
+    }
+}
+
+/** Record, stop, and the running clock that tells you it is still going. */
+@Composable
+private fun RecorderControls(
+    recorder: VoiceRecorderState,
+    noteCount: Int,
+    onStart: () -> Unit,
+    onRecorded: (filePath: String, durationMillis: Long) -> Unit,
+) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+    var elapsed by remember { mutableLongStateOf(0L) }
+
+    LaunchedEffect(recorder.isRecording) {
+        elapsed = 0L
+        while (recorder.isRecording) {
+            delay(TICK_MILLIS)
+            elapsed += TICK_MILLIS
+        }
+    }
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (!recorder.canRecord) {
+            PillButton(
+                onClick = recorder.requestPermission,
+                style = PillStyle.Outline,
+                size = PillSize.Small,
+            ) {
+                Text(text = stringResource(R.string.task_detail_voice_allow))
+            }
+        } else {
+            PillButton(
+                onClick = {
+                    if (recorder.isRecording) {
+                        recorder.stop()?.let { file -> onRecorded(file.absolutePath, elapsed) }
+                        elapsed = 0L
+                    } else {
+                        onStart()
+                        recorder.start()
+                    }
+                },
+                style = if (recorder.isRecording) PillStyle.Accent else PillStyle.Primary,
+                size = PillSize.Small,
+            ) {
+                Text(
+                    text = stringResource(
+                        if (recorder.isRecording) {
+                            R.string.task_detail_voice_stop
+                        } else {
+                            R.string.task_detail_voice_record
+                        },
+                    ),
+                )
+            }
+        }
+
+        if (recorder.isRecording) {
+            Text(text = formatDuration(elapsed), style = type.mono, color = colors.tomato)
+        } else {
+            Text(
+                text = if (noteCount == 0) {
+                    stringResource(R.string.task_detail_voice_empty)
+                } else {
+                    pluralStringResource(
+                        R.plurals.task_detail_voice_count,
+                        noteCount,
+                        noteCount,
+                    )
+                },
+                style = type.meta,
+                color = colors.faint,
+            )
+        }
+    }
+}
+
+@Composable
+private fun VoiceNoteRow(
+    note: VoiceNote,
+    isPlaying: Boolean,
+    onToggle: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.sunk, TiringTheme.shapes.small)
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        PillButton(onClick = onToggle, style = PillStyle.Outline, size = PillSize.Small) {
+            Text(
+                text = stringResource(
+                    if (isPlaying) R.string.task_detail_voice_pause else R.string.task_detail_voice_play,
+                ),
+            )
+        }
+
+        Text(
+            text = formatDuration(note.durationMillis),
+            style = type.mono,
+            color = colors.ink,
+            modifier = Modifier.weight(WEIGHT_FILL),
+        )
+
+        IconAction(
+            icon = Icons.Rounded.DeleteOutline,
+            contentDescription = stringResource(R.string.task_detail_voice_delete),
+            onClick = onDelete,
+            tint = colors.danger,
+        )
+    }
+}
+
+/** mm:ss — a voice note is never an hour long, and if it is, it still reads. */
+private fun formatDuration(millis: Long): String {
+    val totalSeconds = millis / MILLIS_PER_SECOND
+    val minutes = totalSeconds / SECONDS_PER_MINUTE
+    val seconds = totalSeconds % SECONDS_PER_MINUTE
+    return "%d:%02d".format(Locale.getDefault(), minutes, seconds)
 }
 
 @Composable
@@ -297,3 +494,7 @@ private fun TaskDetailPreview() {
         )
     }
 }
+
+private const val TICK_MILLIS = 200L
+private const val MILLIS_PER_SECOND = 1000L
+private const val SECONDS_PER_MINUTE = 60L

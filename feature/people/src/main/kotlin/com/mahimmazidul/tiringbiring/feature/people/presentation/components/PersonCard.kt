@@ -89,7 +89,12 @@ private fun CardHeader(card: PersonCardUi) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        BlobAvatar(name = card.person.name, size = 38.dp, fill = card.person.accent.toColor())
+        BlobAvatar(
+            name = card.person.name,
+            size = 38.dp,
+            fill = card.person.accent.toColor(),
+            photoPath = card.person.photoPath,
+        )
 
         Column(modifier = Modifier.weight(WEIGHT_FILL)) {
             Text(
@@ -255,7 +260,12 @@ private fun ReachOutIdentity(card: PersonCardUi, modifier: Modifier = Modifier) 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        BlobAvatar(name = card.person.name, size = 38.dp, fill = card.person.accent.toColor())
+        BlobAvatar(
+            name = card.person.name,
+            size = 38.dp,
+            fill = card.person.accent.toColor(),
+            photoPath = card.person.photoPath,
+        )
 
         Column(modifier = Modifier.weight(WEIGHT_FILL)) {
             Text(

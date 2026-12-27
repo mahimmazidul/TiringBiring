@@ -21,4 +21,6 @@
 
     <string name="reminders_empty_title">Nothing scheduled</string>
     <string name="reminders_empty_body">Write a line above and it becomes a reminder with an exact alarm behind it.</string>
+    <string name="reminders_input_dictate">Say the reminder</string>
+    <string name="reminders_input_dictate_prompt">Say it the way you would say it</string>
 </resources>

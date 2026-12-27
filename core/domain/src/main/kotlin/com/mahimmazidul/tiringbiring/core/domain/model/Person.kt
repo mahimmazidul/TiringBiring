@@ -17,6 +17,8 @@ data class Person(
     val lastContactedAt: Instant? = null,
     val contactCadenceDays: Int? = null,
     val accent: PersonAccent = PersonAccent.SAGE,
+    /** A square JPEG-ish crop in the app's own files directory; null means use the monogram. */
+    val photoPath: String? = null,
     val notes: String? = null,
     val isArchived: Boolean = false,
     val createdAt: Instant,

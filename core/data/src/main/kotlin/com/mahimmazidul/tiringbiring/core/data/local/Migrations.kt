@@ -7,6 +7,7 @@ private const val SCHEMA_V2 = 2
 private const val SCHEMA_V3 = 3
 private const val SCHEMA_V4 = 4
 private const val SCHEMA_V5 = 5
+private const val SCHEMA_V6 = 6
 
 val MIGRATION_1_2 = object : Migration(1, SCHEMA_V2) {
     override fun migrate(db: SupportSQLiteDatabase) {
@@ -118,6 +119,29 @@ val MIGRATION_4_5 = object : Migration(SCHEMA_V4, SCHEMA_V5) {
         db.execSQL(
             "CREATE INDEX IF NOT EXISTS `index_reminders_is_completed` " +
                 "ON `reminders` (`is_completed`)",
+        )
+    }
+}
+
+val MIGRATION_5_6 = object : Migration(SCHEMA_V5, SCHEMA_V6) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        // People can carry a face instead of a monogram.
+        db.execSQL("ALTER TABLE `people` ADD COLUMN `photo_path` TEXT")
+
+        // And a task can carry a recording of the thought that made it.
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `voice_notes` (" +
+                "`id` TEXT NOT NULL, " +
+                "`task_id` TEXT NOT NULL, " +
+                "`file_path` TEXT NOT NULL, " +
+                "`duration_millis` INTEGER NOT NULL, " +
+                "`created_at` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`), " +
+                "FOREIGN KEY(`task_id`) REFERENCES `tasks`(`id`) " +
+                "ON UPDATE NO ACTION ON DELETE CASCADE )",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_voice_notes_task_id` ON `voice_notes` (`task_id`)",
         )
     }
 }

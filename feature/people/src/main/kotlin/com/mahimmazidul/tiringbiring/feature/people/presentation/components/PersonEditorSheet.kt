@@ -13,27 +13,35 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonAccent
+import com.mahimmazidul.tiringbiring.core.ui.components.BlobAvatar
 import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
 import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
 import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
 import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
+import com.mahimmazidul.tiringbiring.core.ui.media.importAvatarPhoto
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.people.R
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleIntent
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PersonEditor
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,6 +78,8 @@ fun PersonEditorSheet(
                 color = colors.ink,
             )
 
+            PhotoRow(editor = editor, onIntent = onIntent)
+
             EditorFields(editor = editor, onIntent = onIntent)
 
             Kicker(text = stringResource(R.string.people_field_cadence))
@@ -81,6 +91,79 @@ fun PersonEditorSheet(
             AccentRow(selected = editor.accent, onIntent = onIntent)
 
             EditorActions(canSave = editor.canSave, onIntent = onIntent)
+        }
+    }
+}
+
+/**
+ * A face for the card. The photo picker needs no storage permission, and the chosen image is
+ * copied into the app's own directory at 256px — see `importAvatarPhoto`. Removing it simply
+ * clears the path, so the monogram comes back.
+ */
+@Composable
+private fun PhotoRow(editor: PersonEditor, onIntent: (PeopleIntent) -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val monogramName = editor.name.ifBlank {
+        stringResource(R.string.people_field_name_hint)
+    }
+
+    val picker = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickVisualMedia(),
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                importAvatarPhoto(context, uri)?.let { path ->
+                    onIntent(PeopleIntent.PhotoChanged(path))
+                }
+            }
+        }
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        BlobAvatar(
+            name = monogramName,
+            size = 64.dp,
+            fill = editor.accent.toColor(),
+            photoPath = editor.photoPath,
+        )
+
+        PhotoActions(
+            hasPhoto = editor.photoPath != null,
+            onPick = {
+                picker.launch(
+                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                )
+            },
+            onRemove = { onIntent(PeopleIntent.PhotoChanged(null)) },
+        )
+    }
+}
+
+@Composable
+private fun PhotoActions(hasPhoto: Boolean, onPick: () -> Unit, onRemove: () -> Unit) {
+    val colors = TiringTheme.colors
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        PillButton(onClick = onPick, style = PillStyle.Outline, size = PillSize.Small) {
+            Text(
+                text = stringResource(
+                    if (hasPhoto) R.string.people_photo_change else R.string.people_photo_add,
+                ),
+            )
+        }
+
+        if (hasPhoto) {
+            PillButton(onClick = onRemove, style = PillStyle.Ghost, size = PillSize.Small) {
+                Text(
+                    text = stringResource(R.string.people_photo_remove),
+                    color = colors.soft,
+                )
+            }
         }
     }
 }

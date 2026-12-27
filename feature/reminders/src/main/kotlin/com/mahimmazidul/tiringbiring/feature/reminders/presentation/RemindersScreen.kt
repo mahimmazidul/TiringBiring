@@ -35,7 +35,10 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
+import com.mahimmazidul.tiringbiring.core.ui.components.Dictation
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
+import com.mahimmazidul.tiringbiring.core.ui.components.VoiceButton
+import com.mahimmazidul.tiringbiring.core.ui.components.rememberDictation
 import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
 import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
 import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
@@ -107,10 +110,15 @@ private fun SmartInput(
 
         Spacer(modifier = Modifier.height(10.dp))
 
+        val dictation = rememberDictation(
+            prompt = stringResource(R.string.reminders_input_dictate_prompt),
+        ) { spoken -> onInputChanged(spoken) }
+
         ComposerField(
             value = uiState.input,
             hint = stringResource(R.string.reminders_input_hint),
             onValueChange = onInputChanged,
+            dictation = dictation,
         )
 
         Spacer(modifier = Modifier.height(10.dp))
@@ -137,11 +145,16 @@ private fun understoodText(preview: ReminderPreview?): String = when {
 }
 
 @Composable
-private fun ComposerField(value: String, hint: String, onValueChange: (String) -> Unit) {
+private fun ComposerField(
+    value: String,
+    hint: String,
+    onValueChange: (String) -> Unit,
+    dictation: Dictation,
+) {
     val colors = TiringTheme.colors
     val type = TiringTheme.type
 
-    Box(
+    Row(
         modifier = Modifier
             .fillMaxWidth()
             .background(colors.paper, TiringTheme.shapes.medium)
@@ -150,19 +163,31 @@ private fun ComposerField(value: String, hint: String, onValueChange: (String) -
                 if (value.isNotEmpty()) colors.accent else colors.line,
                 TiringTheme.shapes.medium,
             )
-            .padding(horizontal = 14.dp, vertical = 12.dp),
+            .padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        if (value.isEmpty()) {
-            Text(text = hint, style = type.body, color = colors.faint)
+        Box(modifier = Modifier.weight(WEIGHT_FILL)) {
+            if (value.isEmpty()) {
+                Text(text = hint, style = type.body, color = colors.faint)
+            }
+            BasicTextField(
+                value = value,
+                onValueChange = onValueChange,
+                textStyle = type.body.copy(color = colors.ink),
+                cursorBrush = SolidColor(colors.accent),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
-        BasicTextField(
-            value = value,
-            onValueChange = onValueChange,
-            textStyle = type.body.copy(color = colors.ink),
-            cursorBrush = SolidColor(colors.accent),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            modifier = Modifier.fillMaxWidth(),
-        )
+
+        if (dictation.available) {
+            VoiceButton(
+                contentDescription = stringResource(R.string.reminders_input_dictate),
+                listening = dictation.listening,
+                onClick = dictation.start,
+            )
+        }
     }
 }
 

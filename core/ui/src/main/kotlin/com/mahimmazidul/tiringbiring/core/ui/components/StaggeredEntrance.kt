@@ -30,7 +30,8 @@ fun StaggeredEntrance(
             visible = true
             return@LaunchedEffect
         }
-        delay(index * staggerStepMillis)
+        // Past a screenful the stagger stops being entrance and starts being lag.
+        delay(index.coerceAtMost(MAX_STAGGER_INDEX) * staggerStepMillis)
         visible = true
     }
 
@@ -45,3 +46,5 @@ fun StaggeredEntrance(
 }
 
 private const val SLIDE_DIVISOR = 3
+
+private const val MAX_STAGGER_INDEX = 8

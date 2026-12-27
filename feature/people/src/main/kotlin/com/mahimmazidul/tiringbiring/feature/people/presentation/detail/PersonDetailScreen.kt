@@ -312,7 +312,12 @@ private fun PersonHeader(
     val type = TiringTheme.type
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        BlobAvatar(name = person.name, size = AVATAR_SIZE, fill = accent)
+        BlobAvatar(
+            name = person.name,
+            size = AVATAR_SIZE,
+            fill = accent,
+            photoPath = person.photoPath,
+        )
 
         Text(
             text = person.name,

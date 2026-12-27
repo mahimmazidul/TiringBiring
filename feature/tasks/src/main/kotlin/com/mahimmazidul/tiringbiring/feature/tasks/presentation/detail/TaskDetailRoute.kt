@@ -24,6 +24,8 @@ fun TaskDetailRoute(
         onBack = onBack,
         onToggleCompletion = viewModel::onToggleCompletion,
         onDelete = viewModel::onDelete,
+        onVoiceNoteRecorded = viewModel::onVoiceNoteRecorded,
+        onVoiceNoteDeleted = viewModel::onVoiceNoteDeleted,
         modifier = modifier,
     )
 }

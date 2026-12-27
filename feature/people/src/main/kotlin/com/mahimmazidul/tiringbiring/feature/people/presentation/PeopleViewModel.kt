@@ -67,6 +67,7 @@ class PeopleViewModel @Inject constructor(
             is PeopleIntent.BirthdayChanged -> updateEditor { it.copy(birthdayText = intent.value) }
             is PeopleIntent.CadenceChanged -> updateEditor { it.copy(cadenceDays = intent.days) }
             is PeopleIntent.AccentChanged -> updateEditor { it.copy(accent = intent.accent) }
+            is PeopleIntent.PhotoChanged -> updateEditor { it.copy(photoPath = intent.photoPath) }
             PeopleIntent.Save -> save()
             is PeopleIntent.MarkContacted -> contact(intent.personId)
             is PeopleIntent.Archive -> archive(intent.personId)
@@ -89,6 +90,7 @@ class PeopleViewModel @Inject constructor(
                 birthdayText = person.birthday?.let { "${it.monthValue}/${it.dayOfMonth}" }.orEmpty(),
                 cadenceDays = person.contactCadenceDays,
                 accent = person.accent,
+                photoPath = person.photoPath,
             )
         }
     }

@@ -1,0 +1,159 @@
+@file:Suppress("MagicNumber")
+
+package com.mahimmazidul.tiringbiring.core.ui.components
+
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import android.speech.RecognizerIntent
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
+import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
+import java.util.Locale
+
+/**
+ * Dictation, through the recogniser the phone already ships. There is no speech dependency and
+ * no model to download: an `ACTION_RECOGNIZE_SPEECH` intent opens the system sheet, the person
+ * talks, and the first result comes back as text. English-first — the intent asks for the
+ * device language and the recogniser falls back on its own when it does not have it.
+ *
+ * If the phone has no recogniser at all (some AOSP builds, some de-Googled setups) [available] is
+ * false and the caller can leave the microphone out entirely instead of showing a dead button.
+ */
+@Composable
+fun rememberDictation(prompt: String, onText: (String) -> Unit): Dictation {
+    val context = LocalContext.current
+    val available = remember(context) { context.canRecognizeSpeech() }
+    var listening by remember { mutableStateOf(false) }
+
+    val launcher = rememberLauncherForActivityResult(
+        ActivityResultContracts.StartActivityForResult(),
+    ) { result ->
+        listening = false
+        val spoken = result.data
+            ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+            ?.firstOrNull()
+            ?.trim()
+            .orEmpty()
+        if (spoken.isNotEmpty()) onText(spoken)
+    }
+
+    return remember(available, listening, prompt) {
+        Dictation(
+            available = available,
+            listening = listening,
+            start = {
+                listening = true
+                try {
+                    launcher.launch(speechIntent(context, prompt))
+                } catch (_: ActivityNotFoundException) {
+                    listening = false
+                }
+            },
+        )
+    }
+}
+
+/** What a microphone button needs to know. */
+data class Dictation(
+    val available: Boolean,
+    val listening: Boolean,
+    val start: () -> Unit,
+)
+
+/**
+ * The microphone: a drawn pip rather than an icon font, so it matches the paper control set and
+ * does not drag the whole extended icon pack into a feature module.
+ */
+@Composable
+fun VoiceButton(
+    contentDescription: String,
+    listening: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = TiringTheme.colors
+    val fill = if (listening) colors.accent else colors.sunk
+    val ink = if (listening) colors.onAccent else colors.soft
+
+    Box(
+        modifier = modifier
+            .size(BUTTON_SIZE)
+            .background(fill, TiringTheme.shapes.pill)
+            .border(Edges.hairline, if (listening) colors.accent else colors.line, TiringTheme.shapes.pill)
+            .clickable(onClick = onClick)
+            .semantics { this.contentDescription = contentDescription },
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(modifier = Modifier.size(GLYPH_SIZE)) {
+            val unit = size.minDimension / 20f
+            val stroke = 1.8f * unit
+            // capsule
+            drawRoundRect(
+                color = ink,
+                topLeft = Offset(7.4f * unit, 2.4f * unit),
+                size = Size(5.2f * unit, 9.6f * unit),
+                cornerRadius = CornerRadius(2.6f * unit, 2.6f * unit),
+            )
+            // stand
+            val stand = Path().apply {
+                moveTo(5.4f * unit, 9.4f * unit)
+                quadraticBezierTo(10f * unit, 16.6f * unit, 14.6f * unit, 9.4f * unit)
+            }
+            drawPath(stand, ink, style = Stroke(width = stroke, cap = StrokeCap.Round))
+            drawLine(
+                color = ink,
+                start = Offset(10f * unit, 15.2f * unit),
+                end = Offset(10f * unit, 18.2f * unit),
+                strokeWidth = stroke,
+                cap = StrokeCap.Round,
+            )
+        }
+    }
+}
+
+private fun Context.canRecognizeSpeech(): Boolean = try {
+    packageManager.queryIntentActivities(
+        Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH),
+        0,
+    ).isNotEmpty()
+} catch (_: Exception) {
+    false
+}
+
+private fun speechIntent(context: Context, prompt: String): Intent =
+    Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+        putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+        putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault().toLanguageTag())
+        putExtra(RecognizerIntent.EXTRA_PROMPT, prompt)
+        putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
+        putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3)
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+
+private val BUTTON_SIZE = 38.dp
+private val GLYPH_SIZE = 20.dp

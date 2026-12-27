@@ -7,12 +7,25 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- **Dictation.** The microphone on the add-task field and on the reminders composer opens the
+  system recogniser through `ACTION_RECOGNIZE_SPEECH` — no speech library bundled, English-first,
+  and the button is not drawn at all when the phone has no recogniser.
+- **Voice notes.** A task can carry recordings: record with `MediaRecorder` into the app's own
+  directory, play them back one at a time, delete one and its file goes with it.
+- **Photos for people.** The photo picker needs no storage permission; the chosen image is
+  copied into the app at a square 256px and drawn inside the same blob the monogram used.
+- The launcher mark is the redesigned one: dots and a smile, which survives a 24dp preview.
 - `docs/DESIGN.md`: the paper-and-ink system written down — tokens, type slots, edges, shadows,
   every component and what it is for — so a new screen has something to be measured against.
 - `docs/QA.md` and an edge-case gallery: the shipping screens rendered at 1.5× text with long
   names, midnight typing, years-late dates and empty lists.
 - The launcher and splash icons are the app's own mark now, with a monochrome twin for themed
   icons and paper/night window colours instead of the old navy.
+
+### Changed
+- The grain overlay is a single tiled shader instead of a few thousand blended rectangles per
+  frame, the entrance stagger stops after the first screenful, and avatars decode through Coil —
+  the scrolling hitching was mostly the grain layer drawing itself every frame.
 
 ### Fixed
 - A due date in another year printed without its year, so a task from 2022 looked like next

@@ -95,9 +95,16 @@ Motion is short and mechanical: 120–260ms, `FastOutSlowIn`. `reduceMotion` (or
 ## 5. The mark
 
 `LogoMark` is a tomato squircle with two sleeping eyes and a small mouth, drawn on a 40-unit
-grid. While a timer runs the eyes open — the only place the logo does anything. The launcher
-icon (`app/src/main/res/drawable/ic_launcher_foreground.xml`) is the same geometry on a 108dp
-canvas, with a monochrome twin for themed icons.
+grid. The eyes are dots and the mouth is a shallow curve, not the thin strokes of the original
+web mockup, because the mark has to survive a 24dp launcher preview: below 32dp the strokes grey
+out and a filled oval turns into a blob. While a timer runs the eyes open — the only place the
+logo does anything.
+
+The web mockup's version is kept as `WebLogoMark` in the same file, unused, as the backup —
+swap the two bodies to go back. The launcher icon
+(`app/src/main/res/drawable/ic_launcher_foreground.xml`) is the same geometry on a 108dp canvas,
+with a monochrome twin for themed icons; the mockup's launcher drawable is kept next to it as
+`ic_launcher_foreground_web.xml`.
 
 ## 6. Screens
 

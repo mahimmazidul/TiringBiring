@@ -8,6 +8,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Person
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonAccent
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.domain.model.VoiceNote
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringSection
@@ -18,6 +19,8 @@ import com.mahimmazidul.tiringbiring.feature.people.presentation.SinceContact
 import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersScreen
 import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersUiState
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksScreen
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailScreen
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailUiState
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksUiState
 import java.time.Instant
 import java.time.MonthDay
@@ -81,6 +84,42 @@ class EdgeCaseGalleryTest {
                     ),
                     onIntent = {},
                     onOpenPerson = {},
+                )
+            }
+        }
+    }
+
+    @Test
+    fun edgeTaskDetailWithVoiceNotes() {
+        paparazzi.snapshot {
+            TiringBiringTheme(
+                themeMode = ThemeMode.DARK,
+                reduceMotion = true,
+                section = TiringSection.TASKS,
+            ) {
+                TaskDetailScreen(
+                    uiState = TaskDetailUiState.Ready(
+                        task = HOSTILE_TASKS.first(),
+                        voiceNotes = listOf(
+                            VoiceNote(
+                                id = "v1",
+                                taskId = "x1",
+                                filePath = "/nonexistent/note-1.m4a",
+                                durationMillis = 42_000,
+                                createdAt = NOW,
+                            ),
+                            VoiceNote(
+                                id = "v2",
+                                taskId = "x1",
+                                filePath = "/nonexistent/note-2.m4a",
+                                durationMillis = 3_600_000,
+                                createdAt = NOW,
+                            ),
+                        ),
+                    ),
+                    onBack = {},
+                    onToggleCompletion = {},
+                    onDelete = {},
                 )
             }
         }
