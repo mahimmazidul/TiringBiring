@@ -124,10 +124,9 @@ private fun CadenceRow(card: PersonCardUi) {
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         Box(modifier = Modifier.weight(WEIGHT_FILL)) {
-            CadenceBar(
-                daysSince = daysSince(card.sinceContact),
-                cadenceDays = card.person.contactCadenceDays ?: UNTRACKED_CADENCE,
-            )
+            card.person.contactCadenceDays?.let { cadence ->
+                CadenceBar(daysSince = daysSince(card.sinceContact), cadenceDays = cadence)
+            } ?: CadenceTrack()
         }
 
         val cadence = card.person.contactCadenceDays
@@ -149,18 +148,35 @@ private fun CadenceRow(card: PersonCardUi) {
 private fun CardFooter(card: PersonCardUi, late: Boolean) {
     val colors = TiringTheme.colors
 
+    val untracked = card.person.contactCadenceDays == null
+    val fill = when {
+        untracked -> colors.ink.copy(alpha = BAR_TRACK_ALPHA)
+        late -> colors.tomato
+        else -> colors.leaf
+    }
     PillChip(
-        text = if (late) {
-            pluralStringResource(
+        text = when {
+            untracked -> stringResource(R.string.people_cadence_none)
+            late -> pluralStringResource(
                 R.plurals.people_overdue_days,
                 card.overdueDays.toInt(),
                 card.overdueDays,
             )
-        } else {
-            stringResource(R.string.people_on_time)
+            else -> stringResource(R.string.people_on_time)
         },
-        fill = (if (late) colors.tomato else colors.leaf).copy(alpha = LATE_ALPHA),
+        fill = fill.copy(alpha = LATE_ALPHA),
         textColor = colors.ink,
+    )
+}
+
+/** An empty rhythm: the track with nothing in it, for a person nobody keeps a cadence for. */
+@Composable
+private fun CadenceTrack() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(BAR_HEIGHT)
+            .background(TiringTheme.colors.ink.copy(alpha = BAR_TRACK_ALPHA), CircleShape),
     )
 }
 
@@ -215,11 +231,7 @@ fun ReachOutRow(
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                text = pluralStringResource(
-                    R.plurals.people_overdue_days,
-                    card.overdueDays.toInt(),
-                    card.overdueDays,
-                ),
+                text = stringResource(R.string.people_overdue_compact, card.overdueDays),
                 style = type.kicker,
                 color = colors.tomato,
                 maxLines = 1,
@@ -300,4 +312,3 @@ private const val BAR_TRACK_ALPHA = 0.1f
 private const val LATE_ALPHA = 0.28f
 private const val WEIGHT_FILL = 1f
 private const val TODAY = 0L
-private const val UNTRACKED_CADENCE = 0
