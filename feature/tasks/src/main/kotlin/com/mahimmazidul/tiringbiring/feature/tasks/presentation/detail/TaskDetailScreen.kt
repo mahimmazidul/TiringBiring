@@ -229,8 +229,6 @@ private fun RecorderControls(
     onStart: () -> Unit,
     onRecorded: (filePath: String, durationMillis: Long) -> Unit,
 ) {
-    val colors = TiringTheme.colors
-    val type = TiringTheme.type
     var elapsed by remember { mutableLongStateOf(0L) }
 
     LaunchedEffect(recorder.isRecording) {
@@ -245,58 +243,82 @@ private fun RecorderControls(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        if (!recorder.canRecord) {
-            PillButton(
-                onClick = recorder.requestPermission,
-                style = PillStyle.Outline,
-                size = PillSize.Small,
-            ) {
-                Text(text = stringResource(R.string.task_detail_voice_allow))
-            }
-        } else {
-            PillButton(
-                onClick = {
-                    if (recorder.isRecording) {
-                        recorder.stop()?.let { file -> onRecorded(file.absolutePath, elapsed) }
-                        elapsed = 0L
-                    } else {
-                        onStart()
-                        recorder.start()
-                    }
-                },
-                style = if (recorder.isRecording) PillStyle.Accent else PillStyle.Primary,
-                size = PillSize.Small,
-            ) {
-                Text(
-                    text = stringResource(
-                        if (recorder.isRecording) {
-                            R.string.task_detail_voice_stop
-                        } else {
-                            R.string.task_detail_voice_record
-                        },
-                    ),
-                )
-            }
-        }
+        RecordButton(
+            recorder = recorder,
+            elapsed = elapsed,
+            onStart = onStart,
+            onRecorded = onRecorded,
+            onStopped = { elapsed = 0L },
+        )
 
         if (recorder.isRecording) {
-            Text(text = formatDuration(elapsed), style = type.mono, color = colors.tomato)
-        } else {
             Text(
-                text = if (noteCount == 0) {
-                    stringResource(R.string.task_detail_voice_empty)
-                } else {
-                    pluralStringResource(
-                        R.plurals.task_detail_voice_count,
-                        noteCount,
-                        noteCount,
-                    )
-                },
-                style = type.meta,
-                color = colors.faint,
+                text = formatDuration(elapsed),
+                style = TiringTheme.type.mono,
+                color = TiringTheme.colors.tomato,
             )
+        } else {
+            NoteCountLabel(count = noteCount)
         }
     }
+}
+
+/** The one button: ask for the microphone, start, or stop and keep the file. */
+@Composable
+private fun RecordButton(
+    recorder: VoiceRecorderState,
+    elapsed: Long,
+    onStart: () -> Unit,
+    onRecorded: (filePath: String, durationMillis: Long) -> Unit,
+    onStopped: () -> Unit,
+) {
+    if (!recorder.canRecord) {
+        PillButton(
+            onClick = recorder.requestPermission,
+            style = PillStyle.Outline,
+            size = PillSize.Small,
+        ) {
+            Text(text = stringResource(R.string.task_detail_voice_allow))
+        }
+        return
+    }
+
+    PillButton(
+        onClick = {
+            if (recorder.isRecording) {
+                recorder.stop()?.let { file -> onRecorded(file.absolutePath, elapsed) }
+                onStopped()
+            } else {
+                onStart()
+                recorder.start()
+            }
+        },
+        style = if (recorder.isRecording) PillStyle.Accent else PillStyle.Primary,
+        size = PillSize.Small,
+    ) {
+        Text(
+            text = stringResource(
+                if (recorder.isRecording) {
+                    R.string.task_detail_voice_stop
+                } else {
+                    R.string.task_detail_voice_record
+                },
+            ),
+        )
+    }
+}
+
+@Composable
+private fun NoteCountLabel(count: Int) {
+    Text(
+        text = if (count == 0) {
+            stringResource(R.string.task_detail_voice_empty)
+        } else {
+            pluralStringResource(R.plurals.task_detail_voice_count, count, count)
+        },
+        style = TiringTheme.type.meta,
+        color = TiringTheme.colors.faint,
+    )
 }
 
 @Composable

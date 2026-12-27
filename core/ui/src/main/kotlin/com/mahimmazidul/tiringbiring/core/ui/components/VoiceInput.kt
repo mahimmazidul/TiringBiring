@@ -70,7 +70,7 @@ fun rememberDictation(prompt: String, onText: (String) -> Unit): Dictation {
             start = {
                 listening = true
                 try {
-                    launcher.launch(speechIntent(context, prompt))
+                    launcher.launch(speechIntent(prompt))
                 } catch (_: ActivityNotFoundException) {
                     listening = false
                 }
@@ -123,7 +123,7 @@ fun VoiceButton(
             // stand
             val stand = Path().apply {
                 moveTo(5.4f * unit, 9.4f * unit)
-                quadraticBezierTo(10f * unit, 16.6f * unit, 14.6f * unit, 9.4f * unit)
+                quadraticTo(10f * unit, 16.6f * unit, 14.6f * unit, 9.4f * unit)
             }
             drawPath(stand, ink, style = Stroke(width = stroke, cap = StrokeCap.Round))
             drawLine(
@@ -146,7 +146,7 @@ private fun Context.canRecognizeSpeech(): Boolean = try {
     false
 }
 
-private fun speechIntent(context: Context, prompt: String): Intent =
+private fun speechIntent(prompt: String): Intent =
     Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
         putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
         putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault().toLanguageTag())

@@ -119,12 +119,12 @@ fun WebLogoMark(
 /** The mouth: a shallow smile, from the left cheek to the right. */
 private fun mouthPath(unit: Float): Path = Path().apply {
     moveTo(15.4f * unit, 25.6f * unit)
-    quadraticBezierTo(20f * unit, 29.8f * unit, 24.6f * unit, 25.6f * unit)
+    quadraticTo(20f * unit, 29.8f * unit, 24.6f * unit, 25.6f * unit)
 }
 
 private fun eyePath(unit: Float, startX: Float): Path = Path().apply {
     moveTo(startX * unit, 17.5f * unit)
-    quadraticBezierTo(13.5f * unit, 21.1f * unit, 17.5f * unit, 17.5f * unit)
+    quadraticTo(13.5f * unit, 21.1f * unit, 17.5f * unit, 17.5f * unit)
 }
 
 /** "Tiring" in the grotesque, "Biring" in the serif italic — the wordmark is always both. */
