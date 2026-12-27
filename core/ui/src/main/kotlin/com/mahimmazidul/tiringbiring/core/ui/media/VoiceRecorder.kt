@@ -6,6 +6,7 @@ import android.content.pm.PackageManager
 import android.media.MediaRecorder
 import android.os.Build
 import android.os.SystemClock
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
@@ -35,9 +36,16 @@ fun rememberVoiceRecorder(directory: String = DEFAULT_DIRECTORY): VoiceRecorderS
     var elapsed by remember { mutableLongStateOf(0L) }
     val recorder = remember { RecorderHandle() }
 
-    val permission = rememberLauncherForActivityResult(
-        ActivityResultContracts.RequestPermission(),
-    ) { allowed -> granted = allowed }
+    // Screenshot harnesses and previews have no activity-result registry; there is nothing to
+    // ask, so the recorder stays unavailable instead of throwing.
+    val registry = LocalActivityResultRegistryOwner.current
+    val permission = if (registry == null) {
+        null
+    } else {
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+            granted = allowed
+        }
+    }
 
     DisposableEffect(Unit) {
         onDispose { recorder.cancel() }
@@ -48,7 +56,7 @@ fun rememberVoiceRecorder(directory: String = DEFAULT_DIRECTORY): VoiceRecorderS
             canRecord = granted,
             isRecording = recording,
             elapsedMillis = elapsed,
-            requestPermission = { permission.launch(Manifest.permission.RECORD_AUDIO) },
+            requestPermission = { permission?.launch(Manifest.permission.RECORD_AUDIO) },
             start = {
                 if (granted && !recording) {
                     val file = context.voiceNoteFile(directory)

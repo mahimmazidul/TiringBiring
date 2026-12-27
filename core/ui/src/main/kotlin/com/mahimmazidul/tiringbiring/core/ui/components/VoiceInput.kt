@@ -6,6 +6,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.speech.RecognizerIntent
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Canvas
@@ -48,8 +49,16 @@ import java.util.Locale
 @Composable
 fun rememberDictation(prompt: String, onText: (String) -> Unit): Dictation {
     val context = LocalContext.current
-    val available = remember(context) { context.canRecognizeSpeech() }
+    val registry = LocalActivityResultRegistryOwner.current
     var listening by remember { mutableStateOf(false) }
+
+    // A host without an activity-result registry (a preview, a screenshot harness, a widget)
+    // cannot start anything, so it is told the microphone is unavailable and draws nothing.
+    if (registry == null) {
+        return remember { Dictation(available = false, listening = false, start = {}) }
+    }
+
+    val available = remember(context) { context.canRecognizeSpeech() }
 
     val launcher = rememberLauncherForActivityResult(
         ActivityResultContracts.StartActivityForResult(),
