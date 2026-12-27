@@ -24,10 +24,10 @@
     <string name="tasks_editor_save">Add to today</string>
     <string name="tasks_editor_cancel">Cancel</string>
 
-    <string name="tasks_priority_p1">P1</string>
-    <string name="tasks_priority_p2">P2</string>
-    <string name="tasks_priority_p3">P3</string>
-    <string name="tasks_priority_p4">P4</string>
+    <string name="tasks_priority_p1">High</string>
+    <string name="tasks_priority_p2">Medium</string>
+    <string name="tasks_priority_p3">Low</string>
+    <string name="tasks_priority_p4">None</string>
 
     <string name="tasks_complete_description">Mark %1$s complete</string>
     <string name="tasks_delete_description">Delete %1$s</string>

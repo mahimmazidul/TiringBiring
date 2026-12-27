@@ -134,6 +134,8 @@ private fun CardFooter(card: PersonCardUi, late: Boolean) {
             ),
             style = type.kicker,
             color = colors.faint,
+            maxLines = 1,
+            softWrap = false,
         )
     }
 }
@@ -173,7 +175,7 @@ fun ReachOutRow(
         modifier = modifier
             .fillMaxWidth()
             .background(colors.card, TiringTheme.shapes.medium)
-            .border(Edges.hairline, colors.ink, TiringTheme.shapes.medium)
+            .border(Edges.hairline, colors.line, TiringTheme.shapes.medium)
             .padding(start = 12.dp, end = 12.dp, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),

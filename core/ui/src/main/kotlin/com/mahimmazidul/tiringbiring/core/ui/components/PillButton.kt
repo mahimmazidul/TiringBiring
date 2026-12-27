@@ -8,11 +8,11 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.matchParentSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
@@ -25,10 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -85,24 +81,20 @@ fun PillButton(
         label = "pillShadow",
     )
 
-    Box(
-        modifier = modifier
-            .alpha(if (enabled) 1f else DISABLED_ALPHA)
-            .drawBehind {
-                if (skin.hardShadow) {
-                    val offset = lift.toPx()
-                    drawRoundRect(
-                        color = colors.ink,
-                        topLeft = Offset(offset, offset),
-                        size = Size(this.size.width - offset, this.size.height - offset),
-                        cornerRadius = CornerRadius(this.size.height / 2f, this.size.height / 2f),
-                    )
-                }
-            },
-    ) {
+    Box(modifier = modifier.alpha(if (enabled) 1f else DISABLED_ALPHA)) {
+        if (skin.hardShadow) {
+            // The edge sits behind and below the pill by exactly the lift, so the two read as one
+            // printed object rather than a glow.
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .padding(start = lift, top = lift)
+                    .background(colors.ink, PillShape),
+            )
+        }
+
         Row(
             modifier = Modifier
-                .offset(x = if (skin.hardShadow) (-lift + Shadows.button) / 2 else 0.dp)
                 .padding(
                     end = if (skin.hardShadow) lift else 0.dp,
                     bottom = if (skin.hardShadow) lift else 0.dp,

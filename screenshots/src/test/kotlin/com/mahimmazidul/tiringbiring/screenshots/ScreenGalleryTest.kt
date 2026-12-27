@@ -2,6 +2,13 @@
 
 package com.mahimmazidul.tiringbiring.screenshots
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.FormatQuote
+import androidx.compose.material.icons.rounded.NotificationsActive
+import androidx.compose.material.icons.rounded.People
+import androidx.compose.material.icons.rounded.Timer
+import androidx.compose.material.icons.rounded.WbSunny
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.mahimmazidul.tiringbiring.core.domain.model.Person
@@ -17,7 +24,11 @@ import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerSession
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhase
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.AdaptiveScaffold
+import com.mahimmazidul.tiringbiring.core.ui.components.BottomBarItem
+import com.mahimmazidul.tiringbiring.core.ui.components.MiniTimer
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
+import com.mahimmazidul.tiringbiring.core.ui.theme.TiringDarkColors
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardScreen
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardUiState
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleScreen
@@ -48,6 +59,50 @@ class ScreenGalleryTest {
 
     @get:Rule
     val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5)
+
+    @Test
+    fun shell() {
+        paparazzi.snapshot {
+            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
+                AdaptiveScaffold(
+                    items = listOf(
+                        BottomBarItem("Today", Icons.Rounded.WbSunny, TiringDarkColors.tomato),
+                        BottomBarItem("Tasks", Icons.Rounded.CheckCircle, TiringDarkColors.tomato),
+                        BottomBarItem("Focus", Icons.Rounded.Timer, TiringDarkColors.sun),
+                        BottomBarItem("People", Icons.Rounded.People, TiringDarkColors.rose),
+                        BottomBarItem("Quotes", Icons.Rounded.FormatQuote, TiringDarkColors.lake),
+                        BottomBarItem(
+                            "Reminders",
+                            Icons.Rounded.NotificationsActive,
+                            TiringDarkColors.leaf,
+                        ),
+                    ),
+                    selectedIndex = 2,
+                    onSelect = {},
+                    miniTimer = {
+                        MiniTimer(
+                            remaining = Duration.ofMinutes(18).plusSeconds(42),
+                            isRunning = true,
+                            label = "Focus",
+                            onClick = {},
+                        )
+                    },
+                ) { _ ->
+                    TimersScreen(
+                        uiState = TimersUiState(
+                            phase = PomodoroPhase.FOCUS,
+                            remaining = Duration.ofMinutes(18).plusSeconds(42),
+                            total = Duration.ofMinutes(25),
+                            isRunning = true,
+                            completedFocusSessions = 2,
+                            config = PomodoroConfig(focusMinutes = 25, shortBreakMinutes = 5),
+                        ),
+                        onIntent = {},
+                    )
+                }
+            }
+        }
+    }
 
     @Test
     fun dashboard() {
