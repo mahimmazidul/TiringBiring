@@ -351,8 +351,9 @@ Decisions:     Cards carry 1.5dp ink edges and a hard shadow instead of blur, so
                names a hue; widgets compute locale-dependent strings outside the composable.
                The gallery renders light and dark, and the shell, so the design is checked
                as it ships rather than per-screen in isolation.
-CI:            every push verified by compile, detekt, lint, unit tests, Paparazzi record and
-               the emulator DAO tests; screenshots and the debug APK are published as artifacts.
+CI:            green on run 52071736488 (commit 714b1bd) — compile, detekt, lint, unit tests,
+               Paparazzi record, the emulator DAO tests, and the artifact uploads.
+Released:      v0.10.0 — versionCode 132, four signed APKs plus SHA256SUMS on the release page.
 Open:          Rotate the PAT, back up signing/release.jks, confirm the default branch, settle
                the F-Droid listing wording.
 ```
