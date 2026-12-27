@@ -6,7 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.11.0] — 2026-12-27
+
 ### Added
+- **Time books itself.** Pick the task you are working on in the timers screen and every focus
+  session lands on it: `spent_millis` on the task row, "Focused for 1h 20m" on its detail page
+  and a small tracked chip in the task list. Breaks and abandoned runs book nothing, and a
+  session with no task chosen still goes into the history exactly as before.
+- Database schema 7, one additive migration (`ALTER TABLE tasks ADD COLUMN spent_millis`), with
+  `MIGRATION_6_7` registered and the exported schemas uploaded from CI.
+- Tests for the new surfaces: `TrackedTimeTest` (formatting), `DictationIntentTest` (the
+  dictation intent and its reply parsing, on an emulator), spent-time accumulation and
+  completion cases in `TaskDaoTest`, and focus/break/no-task booking in `TimerUseCasesTest`.
 - **Dictation.** The microphone on the add-task field and on the reminders composer opens the
   system recogniser through `ACTION_RECOGNIZE_SPEECH` — no speech library bundled, English-first,
   and the button is not drawn at all when the phone has no recogniser.
@@ -23,6 +34,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   icons and paper/night window colours instead of the old navy.
 
 ### Changed
+- Detekt's interface ceiling matches its class ceiling (15): a DAO is a list of queries, and the
+  twelfth one is the spent-time update.
 - The grain overlay is a single tiled shader instead of a few thousand blended rectangles per
   frame, the entrance stagger stops after the first screenful, and avatars decode through Coil —
   the scrolling hitching was mostly the grain layer drawing itself every frame.

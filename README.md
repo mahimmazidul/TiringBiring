@@ -37,8 +37,10 @@ slipped instead of hiding it. Tap the microphone and say the task instead of typ
 thought can be recorded as **voice notes** on the task and played back later.
 
 **Focus.** A Pomodoro timer with three saved profiles (25/5, 50/10, 90/20) and a flow mode that
-counts up and pays out break time. Sessions go into the history, and a running session follows
-you around the app as a small pill in the shell.
+counts up and pays out break time. Pick the task you are on and each focus session books itself
+against it (`spent_millis`), so the task list shows how long a thing actually took; breaks book
+nothing. Sessions go into the history, and a running session follows you around the app as a
+small pill in the shell.
 
 **People.** A grid of the people you keep close: **a photo or a hand-cut blob monogram**,
 birthday, contact cadence, the last time you actually talked, and a timeline of small moments per
