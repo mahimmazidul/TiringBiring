@@ -357,3 +357,26 @@ Released:      v0.10.0 — versionCode 132, four signed APKs plus SHA256SUMS on 
 Open:          Rotate the PAT, back up signing/release.jks, confirm the default branch, settle
                the F-Droid listing wording.
 ```
+
+```
+## Session Summary
+Done:          The mark redrawn for the sizes it appears at (dots and a smile) with the web
+               mockup's version kept beside it as WebLogoMark and as ic_launcher_foreground_web;
+               dictation through the system recogniser on the add-task field and the reminders
+               composer; voice notes recorded into the app's own directory and attached to a
+               task; photos for people through the photo picker, stored as a square 256px copy
+               and drawn inside the same blob; the scrolling hitch traced to the grain overlay
+               and replaced with a single tiled shader plus a capped stagger and Coil for
+               avatars; README, DESIGN.md and QA.md rewritten around all of it.
+Decisions:     No speech dependency and no INTERNET permission: the recogniser belongs to
+               another app, and the README says so plainly.
+               Photos are copied, not linked, because a content URI is a permission that can be
+               revoked or moved.
+               Room goes to 6 with one migration for both features.
+CI:            green on run 52082797643 (commit 6e6f91d) — compile, detekt, lint, unit tests,
+               Paparazzi (11 renders), the emulator DAO tests and the debug APK artifact.
+Open:          A migration test for v5 -> v6 (needs the exported schemas in git); device testing
+               of the recorder, the picker and the recogniser; rotate the PAT; back up the
+               keystore; settle the F-Droid wording. v0.11.0 is ready to cut once the migration
+               has a test.
+```

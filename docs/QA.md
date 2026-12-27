@@ -46,8 +46,26 @@ artifact. `edge-*.png` are for looking at; they are not shipped in the README.
    the app's own mark now, with a monochrome twin for themed icons, and the window background
    follows light and night instead of the old navy.
 
+## The newest ground: voice and photos
+
+| case | what happens | verified how |
+|---|---|---|
+| phone has no speech recogniser | the microphone is not drawn — `rememberDictation` reports `available = false` | rendered in the harness, where no registry exists |
+| host with no activity-result registry (preview, widget, screenshot harness) | nothing throws; the microphone and recorder stay unavailable | the whole Paparazzi suite runs through this path |
+| microphone permission never granted | the card shows "Allow the microphone" instead of a dead record button | rendered |
+| permission refused after being asked | the same button comes back; nothing else changes | code path only |
+| recording under half a second | the file is discarded rather than kept as an unplayable stub | code path only |
+| a voice note whose file was deleted behind our back | playback fails quietly and the row still deletes | code path only |
+| a photo the picker cannot decode | `importAvatarPhoto` returns null and the monogram stays | code path only |
+| a person with a photo path that no longer exists | `BlobAvatar` falls back to the monogram | code path only |
+| upgrading a v5 database to v6 | `MIGRATION_5_6` adds `people.photo_path` and creates `voice_notes` | **not yet covered by a test** — see below |
+
 ## Still unverified, and why
 
+- **The v5 → v6 migration** has no automated test yet: `MigrationTestHelper` needs the exported
+  schemas checked in, and they are not. Until that exists, the migration is a careful reading of
+  Room's own naming rules, not a proof. Add `core/data/schemas/` to git and a migration test
+  before the next release.
 - **Anything that needs a running app**: sheets, sheets-with-keyboard, notification permission
   flow, exact alarms, the widget refresh, undo after delete. There is no emulator in the build
   environment, so these are reviewed by reading the code. The DAO tests do run on an emulator in
