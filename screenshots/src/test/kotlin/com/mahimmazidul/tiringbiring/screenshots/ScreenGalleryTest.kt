@@ -379,42 +379,67 @@ class ScreenGalleryTest {
     }
 }
 
+/** The sample day the Today snapshots draw, kept out of the fixture so it stays short. */
+private val DASHBOARD_NOW: Instant = Instant.parse("2026-12-25T09:00:00Z")
+
+private val DASHBOARD_TASKS = listOf(
+    Task(
+        id = "d1",
+        title = "Send the invoice",
+        priority = Priority.P1,
+        dueAt = DASHBOARD_NOW,
+        sortIndex = 0.0,
+        createdAt = DASHBOARD_NOW,
+        updatedAt = DASHBOARD_NOW,
+    ),
+    Task(
+        id = "d2",
+        title = "Water the plants",
+        priority = Priority.P2,
+        sortIndex = 1.0,
+        createdAt = DASHBOARD_NOW,
+        updatedAt = DASHBOARD_NOW,
+    ),
+    Task(
+        id = "d3",
+        title = "Call the dentist",
+        priority = Priority.P3,
+        sortIndex = 2.0,
+        createdAt = DASHBOARD_NOW,
+        updatedAt = DASHBOARD_NOW,
+    ),
+)
+
+private val DASHBOARD_REMINDER = Reminder(
+    id = "r1",
+    title = "Stand up and walk",
+    remindAt = Instant.parse("2026-12-25T16:00:00Z"),
+    createdAt = DASHBOARD_NOW,
+    updatedAt = DASHBOARD_NOW,
+)
+
+private val DASHBOARD_BIRTHDAY = UpcomingBirthday(
+    person = Person(
+        id = "p0",
+        name = "Amma",
+        relationship = "Mother",
+        birthday = MonthDay.of(12, 25),
+        birthYear = 1965,
+        accent = PersonAccent.SAGE,
+        createdAt = DASHBOARD_NOW,
+        updatedAt = DASHBOARD_NOW,
+    ),
+    date = LocalDate.of(2026, 12, 25),
+    daysAway = 0,
+    ageTurning = 61,
+)
+
 /**
  * The dashboard in whichever palette is asked for — the mono twins need no separate fixture, just
- * the same screen with `monochrome` on. The sample day is written here rather than borrowed from
- * the class fixtures, so the picture does not depend on what another test happens to need.
+ * the same screen with `monochrome` on.
  */
 @Composable
 private fun DashboardFixture(themeMode: ThemeMode, monochrome: Boolean = false) {
-    val now = Instant.parse("2026-12-25T09:00:00Z")
-    val dashboardTasks = listOf(
-        Task(
-            id = "d1",
-            title = "Send the invoice",
-            priority = Priority.P1,
-            dueAt = now,
-            sortIndex = 0.0,
-            createdAt = now,
-            updatedAt = now,
-        ),
-        Task(
-            id = "d2",
-            title = "Water the plants",
-            priority = Priority.P2,
-            sortIndex = 1.0,
-            createdAt = now,
-            updatedAt = now,
-        ),
-        Task(
-            id = "d3",
-            title = "Call the dentist",
-            priority = Priority.P3,
-            sortIndex = 2.0,
-            createdAt = now,
-            updatedAt = now,
-        ),
-    )
-
     TiringBiringTheme(
         themeMode = themeMode,
         monochrome = monochrome,
@@ -433,31 +458,11 @@ private fun DashboardFixture(themeMode: ThemeMode, monochrome: Boolean = false) 
                     category = "Stoicism",
                 ),
                 date = LocalDate.of(2026, 12, 25),
-                openTasks = dashboardTasks,
-                nextReminder = Reminder(
-                    id = "r1",
-                    title = "Stand up and walk",
-                    remindAt = Instant.parse("2026-12-25T16:00:00Z"),
-                    createdAt = now,
-                    updatedAt = now,
-                ),
+                openTasks = DASHBOARD_TASKS,
+                nextReminder = DASHBOARD_REMINDER,
                 focusMillisToday = 80 * 60_000L,
                 focusSessionsToday = 3,
-                nextBirthday = UpcomingBirthday(
-                    person = Person(
-                        id = "p0",
-                        name = "Amma",
-                        relationship = "Mother",
-                        birthday = MonthDay.of(12, 25),
-                        birthYear = 1965,
-                        accent = PersonAccent.SAGE,
-                        createdAt = now,
-                        updatedAt = now,
-                    ),
-                    date = LocalDate.of(2026, 12, 25),
-                    daysAway = 0,
-                    ageTurning = 61,
-                ),
+                nextBirthday = DASHBOARD_BIRTHDAY,
             ),
             onOpenTasks = {},
             onOpenSettings = {},
