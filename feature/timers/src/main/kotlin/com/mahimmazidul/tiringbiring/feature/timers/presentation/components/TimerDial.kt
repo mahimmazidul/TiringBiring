@@ -80,11 +80,11 @@ fun TimerDial(
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             Text(text = phaseLabel.uppercase(), style = type.kicker, color = colors.faint)
-            Text(text = clock, style = type.monoClock, color = colors.ink)
+            Text(text = clock, style = type.dial, color = colors.ink)
             if (roundsDone > 0) {
                 RoundDots(done = roundsDone)
             } else if (isRunning) {
-                Text(text = "running", style = type.kicker, color = colors.accent)
+                Text(text = "running", style = type.kicker, color = colors.ember)
             }
         }
     }

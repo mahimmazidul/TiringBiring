@@ -54,6 +54,12 @@ class UserSettingsRepository @Inject constructor(
         }
     }
 
+    override suspend fun setMonochrome(enabled: Boolean) {
+        dataStore.edit { preferences ->
+            preferences[KEY_MONOCHROME] = enabled
+        }
+    }
+
     override suspend fun setDailyQuoteTime(hour: Int, minute: Int) {
         dataStore.edit { preferences ->
             preferences[KEY_QUOTE_HOUR] = hour.coerceIn(MIN_HOUR, MAX_HOUR)
@@ -83,6 +89,7 @@ class UserSettingsRepository @Inject constructor(
             displayName = this[KEY_DISPLAY_NAME] ?: defaults.displayName,
             themeMode = this[KEY_THEME_MODE]?.toThemeMode() ?: defaults.themeMode,
             useDynamicColor = this[KEY_DYNAMIC_COLOR] ?: defaults.useDynamicColor,
+            monochrome = this[KEY_MONOCHROME] ?: defaults.monochrome,
             onboardingCompleted = this[KEY_ONBOARDING_COMPLETED] ?: defaults.onboardingCompleted,
             dailyQuoteHour = this[KEY_QUOTE_HOUR] ?: defaults.dailyQuoteHour,
             dailyQuoteMinute = this[KEY_QUOTE_MINUTE] ?: defaults.dailyQuoteMinute,
@@ -100,6 +107,7 @@ class UserSettingsRepository @Inject constructor(
         val KEY_DISPLAY_NAME = stringPreferencesKey("display_name")
         val KEY_THEME_MODE = stringPreferencesKey("theme_mode")
         val KEY_DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
+        val KEY_MONOCHROME = booleanPreferencesKey("monochrome")
         val KEY_ONBOARDING_COMPLETED = booleanPreferencesKey("onboarding_completed")
         val KEY_QUOTE_HOUR = intPreferencesKey("quote_hour")
         val KEY_QUOTE_MINUTE = intPreferencesKey("quote_minute")

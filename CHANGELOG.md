@@ -7,6 +7,12 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- **Monochrome, as a twin of light and dark.** `TiringColors` grew two hue-free palettes
+  (`TiringMonoLightColors`, `TiringMonoDarkColors`) and `monochrome` became a stored preference
+  next to the theme mode, so a reader can ask for no colour at either lightness. The five data
+  hues collapse to ink and the five chip tints to greys; hierarchy survives, hue does not, and
+  "follow the system palette" is ignored while it is on.
+
 - **A landing page.** `site/` is a React + Vite page in the app's own tokens and type — the
   paper-and-ink palettes from `docs/DESIGN.md`, the same three font families converted to woff2,
   the squircle-and-smile mark — built to one self-contained `index.html` and deployed to GitHub
@@ -20,6 +26,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   so a crawler or a reader with script off still gets the page.
 
 ### Changed
+- **Sage leads, ember marks what is live.** The accent is one green in every room — the bottom
+  bar, the kickers, the rings, the primary buttons — while tomato, sun, rose, lake and leaf move
+  down a level to label data: a priority, a person, a quote card, a completed session. Type that
+  sits on an accent fill is now chosen by the fill's own luminance (`Color.readableInk()`)
+  instead of being hand-picked, so a pale pill stops getting cream words.
+- **Newsreader replaces Instrument Serif.** Headlines, the word that should sing, quotes and the
+  focus dial are now one serif with an upright weight and a real italic; Bricolage keeps the
+  structural voice, and kickers moved from mono to a letterspaced sans. Radii came down (cards
+  24 → 20), and the standard easing now settles instead of snapping.
 - The landing page is responsive from 320px to 1920px. A hamburger menu below `lg` with a real
   `aria-expanded` panel, icon tabs in the rooms carousel so six sections fit a phone, 44px
   minimum on every control, one column below `sm` with full-width buttons, and a shorter scroll

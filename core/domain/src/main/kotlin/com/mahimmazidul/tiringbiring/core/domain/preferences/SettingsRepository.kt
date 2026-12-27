@@ -14,6 +14,8 @@ interface SettingsRepository {
 
     suspend fun setDynamicColor(enabled: Boolean)
 
+    suspend fun setMonochrome(enabled: Boolean)
+
     suspend fun setDailyQuoteTime(hour: Int, minute: Int)
 
     suspend fun setContactCadenceDays(days: Int)

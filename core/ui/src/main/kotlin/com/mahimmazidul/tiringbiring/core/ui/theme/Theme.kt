@@ -19,6 +19,7 @@ import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
 fun TiringBiringTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     useDynamicColor: Boolean = false,
+    monochrome: Boolean = false,
     reduceMotion: Boolean = false,
     section: TiringSection = TiringSection.TODAY,
     content: @Composable () -> Unit,
@@ -32,8 +33,16 @@ fun TiringBiringTheme(
     val animationsOff = remember(context) { systemAnimationsAreOff(context) }
     val motionReduced = reduceMotion || animationsOff
 
-    val base = if (darkTheme) TiringDarkColors else TiringLightColors
-    val dynamicAccent = if (useDynamicColor) rememberDynamicAccent(context) else null
+    // Monochrome is a twin of whichever lightness is on screen, so it works in both — a reader
+    // who wants no colour at 2am gets greys, not a different layout.
+    val base = when {
+        monochrome && darkTheme -> TiringMonoDarkColors
+        monochrome -> TiringMonoLightColors
+        darkTheme -> TiringDarkColors
+        else -> TiringLightColors
+    }
+    // Borrowing the platform accent would undo a hue-free palette, so the switch is ignored there.
+    val dynamicAccent = if (useDynamicColor && !monochrome) rememberDynamicAccent(context) else null
     val colors = base.forSection(section).let { sectioned ->
         if (dynamicAccent == null) sectioned else sectioned.copy(accent = dynamicAccent)
     }

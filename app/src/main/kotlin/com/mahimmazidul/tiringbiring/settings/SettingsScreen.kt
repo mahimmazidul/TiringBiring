@@ -74,6 +74,8 @@ fun SettingsScreen(
 
             item { DynamicColourSection(uiState = uiState, onIntent = onIntent) }
 
+            item { MonochromeSection(uiState = uiState, onIntent = onIntent) }
+
             item { QuoteTimeSection(uiState = uiState, onIntent = onIntent) }
 
             item { CadenceSection(uiState = uiState, onIntent = onIntent) }
@@ -161,6 +163,22 @@ private fun DynamicColourSection(uiState: SettingsUiState, onIntent: (SettingsIn
             description = stringResource(R.string.settings_dynamic_colour_hint),
             checked = uiState.useDynamicColor,
             onCheckedChange = { onIntent(SettingsIntent.DynamicColorChanged(it)) },
+        )
+    }
+}
+
+/**
+ * Hue-free is a twin of light and dark rather than a third lightness, so it gets a switch next to
+ * the theme control instead of a fourth pill there.
+ */
+@Composable
+private fun MonochromeSection(uiState: SettingsUiState, onIntent: (SettingsIntent) -> Unit) {
+    PaperCard(modifier = Modifier.fillMaxWidth()) {
+        PaperSwitchRow(
+            title = stringResource(R.string.settings_monochrome),
+            description = stringResource(R.string.settings_monochrome_hint),
+            checked = uiState.monochrome,
+            onCheckedChange = { onIntent(SettingsIntent.MonochromeChanged(it)) },
         )
     }
 }

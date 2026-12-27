@@ -1,13 +1,13 @@
 # DESIGN.md — the paper-and-ink system
 
-The app is a sheet of warm stock with near-black ink on it. Cards are cut out of the paper,
-edges are drawn rather than blurred, and each section owns one saturated accent. This is the
-reference for anyone adding a screen: if a decision is not written here, the answer is usually
-"a 1.5dp edge and no shadow".
+The app is a sheet of warm stock with near-black ink on it, and one green it is allowed to rest
+on. Cards are cut out of the paper, edges are drawn rather than blurred. This is the reference
+for anyone adding a screen: if a decision is not written here, the answer is usually "a 1.5dp
+edge and no shadow".
 
 ## 1. Colour
 
-Every token lives in `core/ui/src/main/kotlin/.../theme/Color.kt`. `TiringColors` holds two
+Every token lives in `core/ui/src/main/kotlin/.../theme/Color.kt`. `TiringColors` holds four
 absolute palettes plus one moving colour.
 
 | token | light | dark | use |
@@ -19,18 +19,34 @@ absolute palettes plus one moving colour.
 | `soft` | `#5b5546` | `#b5ae9c` | body copy, descriptions |
 | `faint` | `#8c846f` | `#7d7767` | kickers, meta, disabled |
 | `line` | `#dad2bf` | `#34312a` | hairlines and dividers |
-| `tomato` | `#ee5b37` | `#ff6b47` | today, tasks, primary action |
-| `sun` | `#f3b52f` | `#f7c14b` | timers |
-| `rose` | `#e9799c` | `#f08dab` | people |
-| `lake` | `#4a86bc` | `#6ba3d6` | quotes |
-| `leaf` | `#4fa066` | `#6bbb82` | reminders |
+| `sage` | `#4f6e5e` | `#9dbaaa` | the accent: primary action, rings, the active pill |
+| `ember` | `#e2522d` | `#ff8767` | only what is *live*: a running session, a high priority |
+| `tomato` | `#ee5b37` | `#ff6b47` | data: overdue, destructive emphasis |
+| `sun` | `#f3b52f` | `#f7c14b` | data: today's chip, P2, amber person |
+| `rose` | `#e9799c` | `#f08dab` | data: a person |
+| `lake` | `#4a86bc` | `#6ba3d6` | data: a quote card |
+| `leaf` | `#4fa066` | `#6bbb82` | data: a reminder |
+| `tintSage` `tintSand` `tintClay` `tintSlate` `tintMoss` | `#dbe4d9` `#ece1c9` `#f1dbd1` `#d9e2e7` `#e4e2d0` | `#26332b` `#37311f` `#3c2a23` `#24313a` `#2f3126` | chip tints, never type |
 | `danger` | `#c2412b` | `#ff8a73` | destructive action |
-| `onAccent` | `#1c1a15` | `#1c1a15` | type on any accent fill |
-| `onLake` | `#10161c` | `#10161c` | type on the quote card |
+| `onAccent` | computed | computed | type on an accent fill, by the fill's own lightness |
 
-`accent` is the only field that moves: `TiringBiringTheme(..., section = TiringSection.TIMERS)`
-recolours every accent-drawn thing on the screen at once, including the bottom bar's active pill
-and the marks in `PageIntro`. Screens never name a hue directly.
+The rule that keeps the app calm: **chrome is sage, and the five hues label data**. A high
+priority is ember, a person is rose, a quote card is lake — but the bottom bar, the kickers and
+the primary buttons are all the same green in every room, so walking between rooms feels like one
+room.
+
+`accent` is the only field that moves, and today it moves nowhere: `TiringColors.forSection`
+returns sage for every room, so screens can keep calling it and never name a hue directly.
+`onAccent` is not hand-picked — `Color.readableInk()` reads the fill's own luminance and returns
+cream on the deep hues and ink on the pale ones, which is how a yellow pill stops getting white
+words.
+
+There are four palettes, and they are not four modes: **paper**, **night**, and a hue-free twin
+of each. `TiringBiringTheme(themeMode = …, monochrome = true)` swaps in `TiringMonoLightColors`
+or `TiringMonoDarkColors`, so monochrome works at either lightness. In a hue-free palette the
+five data hues collapse to `ink` and the five tints become five greys, so hierarchy survives
+without colour. `useDynamicColor` is ignored while monochrome is on — borrowing the platform
+accent would undo the point of it.
 
 There are no translucent surfaces. The one exception is `GrainOverlay`, a 0.022-alpha speckle
 drawn over the shell so the paper is not perfectly flat; it disables itself when the system asks
@@ -40,22 +56,25 @@ for reduced motion and never sits above text.
 
 Three families, all bundled (`core/ui/src/main/res/font/`), all OFL:
 
-- **Bricolage Grotesque** — everything structural: hero titles, card titles, buttons, body.
-- **Instrument Serif Italic** — the second half of a headline, and quotes. A headline is always
-  a sentence split between the two: *"Get it out of* **your head**".
-- **JetBrains Mono** — kickers, timers, counts, `18:42`.
+- **Newsreader** — anything that should carry a feeling: headlines, the one word in a sentence
+  that should sing, big numbers, quotes. Upright 400/500 and a real italic, so a headline and a
+  quote are the same family at two volumes.
+- **Bricolage Grotesque** — everything structural: buttons, card titles, body, kickers.
+- **JetBrains Mono** — counts and small clocks, because a number that changes width is a number
+  that jumps.
 
-Slots live in `TiringType`: `hero` (34/36, −1.2), `display` (27/30, −0.9), `title` (16/21),
-`subtitle` (15/20), `body` (15/22), `meta` (13/18), `kicker` (11/14, +0.12em, uppercase),
-`mono`, `monoClock`, `serif`, `serifSmall`.
+Slots live in `TiringType`: `hero` (Newsreader 40/44, −0.8), `display` (Newsreader 30/34, −0.5),
+`title` (16/21), `subtitle` (15/20), `body` (15/22), `meta` (13/18), `kicker` (Bricolage
+SemiBold 11/14, +0.16em, uppercase), `mono`, `monoClock`, `serif` (Newsreader italic 26/30),
+`serifSmall`, and `dial` — the one number a focus screen is allowed to make a hero of.
 
 Kickers are uppercase, mono, letterspaced, and prefixed with a 6dp accent dot — that dot is the
 only decoration a label gets.
 
 ## 3. Shape, edges and shadows
 
-`Radii`: `xs 8`, `s 12`, `m 16`, `l 20`, `xl 24`, `xxl 32`, `pill 999`. Cards use `xl`, inputs
-`m`, chips and buttons `pill`.
+`Radii`: `xs 8`, `sm 12`, `md 16`, `lg 18`, `xl 20`, `xxl 28`, `pill 999`. Cards use `xl`, inputs
+`md`, chips and buttons `pill`.
 
 `Edges`: `hairline 1.5dp`, `strong 2dp`. Every card, chip, input and button is drawn with a
 1.5dp `ink` edge. Nothing relies on a blur to separate itself from the page.
@@ -89,7 +108,7 @@ field anywhere in the app — the Material namespace is used for layout, icons a
 | `AnimatedEmptyState` | dashed-border empty state with a soft breathing illustration |
 | `LogoMark` / `Wordmark` | the tomato squircle and "Tiring" + *Biring* |
 
-Motion is short and mechanical: 120–260ms, `FastOutSlowIn`. `reduceMotion` (or the system
+Motion is short and settles rather than snaps: 140–400ms on `cubic-bezier(0.2, 0.8, 0.2, 1)`. `reduceMotion` (or the system
 "remove animations" setting) turns every one of them into a plain state change.
 
 ## 5. The mark
@@ -110,12 +129,12 @@ with a monochrome twin for themed icons; the mockup's launcher drawable is kept 
 
 | screen | accent | shape of the page |
 |---|---|---|
-| Today | tomato | greeting, the day's ring, today's quote, quick add |
-| Tasks | tomato | the list, drag to order, swipe to complete or delete, missed sweep |
-| Focus | sun | segmented mode, presets, the dial, history |
-| People | rose | reach out, the grid of people, birthdays |
-| Quotes | lake | one quote for the day, the library, share as an image |
-| Reminders | leaf | say-it-plainly input with a preview, missed, coming up |
+| Today | sage | greeting, the day's ring, today's quote, quick add |
+| Tasks | sage | the list, drag to order, swipe to complete or delete, missed sweep |
+| Focus | sage | segmented mode, presets, the dial, history |
+| People | sage | reach out, the grid of people, birthdays |
+| Quotes | sage | one quote for the day, the library, share as an image |
+| Reminders | sage | say-it-plainly input with a preview, missed, coming up |
 
 Screenshots of all of them, rendered by `:screenshots` from the real composables, are in
 `screenshots/` and `docs/screenshots/`.

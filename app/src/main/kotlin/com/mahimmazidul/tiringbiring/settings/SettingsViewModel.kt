@@ -32,6 +32,7 @@ class SettingsViewModel @Inject constructor(
             displayName = settings.displayName,
             themeMode = settings.themeMode,
             useDynamicColor = settings.useDynamicColor,
+            monochrome = settings.monochrome,
             quoteHour = settings.dailyQuoteHour,
             quoteMinute = settings.dailyQuoteMinute,
             contactCadenceDays = settings.peopleContactCadenceDays,
@@ -51,6 +52,7 @@ class SettingsViewModel @Inject constructor(
             is SettingsIntent.DisplayNameChanged -> update { setDisplayName(intent.value) }
             is SettingsIntent.ThemeChanged -> update { setThemeMode(intent.mode) }
             is SettingsIntent.DynamicColorChanged -> update { setDynamicColor(intent.enabled) }
+            is SettingsIntent.MonochromeChanged -> update { settingsRepository.setMonochrome(intent.enabled) }
             is SettingsIntent.QuoteHourChanged ->
                 update { settingsRepository.setDailyQuoteTime(intent.hour, uiState.value.quoteMinute) }
             is SettingsIntent.QuoteMinuteChanged ->

@@ -13,9 +13,13 @@ import androidx.compose.ui.unit.sp
 import com.mahimmazidul.tiringbiring.core.ui.R
 
 /**
- * Three voices, borrowed from the reference design: a tight grotesque for anything structural,
- * a high-contrast serif italic for the one word in a headline that should sing, and a mono for
- * labels, counts and clocks — mono because a number that changes width is a number that jumps.
+ * Three voices: a soft serif for anything that should carry a feeling (headlines, names, big
+ * numbers, the one word in a sentence that should sing), a tight grotesque for anything
+ * structural (labels, buttons, body), and a mono for counts and clocks — mono because a number
+ * that changes width is a number that jumps.
+ *
+ * The serif is Newsreader, not a display italic: it has upright weight and a real italic, so a
+ * headline and a quote can be the same family at two different volumes.
  */
 val BricolageFamily = FontFamily(
     Font(R.font.bricolage_regular, FontWeight.Normal),
@@ -25,9 +29,10 @@ val BricolageFamily = FontFamily(
     Font(R.font.bricolage_extrabold, FontWeight.ExtraBold),
 )
 
-val InstrumentSerifFamily = FontFamily(
-    Font(R.font.instrument_serif_regular, FontWeight.Normal, FontStyle.Normal),
-    Font(R.font.instrument_serif_italic, FontWeight.Normal, FontStyle.Italic),
+val NewsreaderFamily = FontFamily(
+    Font(R.font.newsreader_regular, FontWeight.Normal, FontStyle.Normal),
+    Font(R.font.newsreader_medium, FontWeight.Medium, FontStyle.Normal),
+    Font(R.font.newsreader_italic, FontWeight.Normal, FontStyle.Italic),
 )
 
 val JetBrainsMonoFamily = FontFamily(
@@ -43,8 +48,7 @@ private val TrimmedLineHeight = LineHeightStyle(
 
 private fun TextStyle.trimmed(): TextStyle = copy(lineHeightStyle = TrimmedLineHeight)
 
-private val DisplayTracking = (-1.2).sp
-private val KickerTracking = 1.5.sp
+private val KickerTracking = 1.6.sp
 
 /** The handful of styles the screens reach for by name rather than through Material's slots. */
 @Immutable
@@ -60,22 +64,24 @@ data class TiringType(
     val monoClock: TextStyle,
     val serif: TextStyle,
     val serifSmall: TextStyle,
+    /** The one number a focus screen is allowed to make a hero of. */
+    val dial: TextStyle,
 ) {
     companion object {
         val Default = TiringType(
             hero = TextStyle(
-                fontFamily = BricolageFamily,
-                fontWeight = FontWeight.ExtraBold,
+                fontFamily = NewsreaderFamily,
+                fontWeight = FontWeight.Medium,
                 fontSize = 40.sp,
-                lineHeight = 40.sp,
-                letterSpacing = DisplayTracking,
+                lineHeight = 44.sp,
+                letterSpacing = (-0.8).sp,
             ).trimmed(),
             display = TextStyle(
-                fontFamily = BricolageFamily,
-                fontWeight = FontWeight.ExtraBold,
+                fontFamily = NewsreaderFamily,
+                fontWeight = FontWeight.Medium,
                 fontSize = 30.sp,
-                lineHeight = 32.sp,
-                letterSpacing = (-1).sp,
+                lineHeight = 34.sp,
+                letterSpacing = (-0.5).sp,
             ).trimmed(),
             title = TextStyle(
                 fontFamily = BricolageFamily,
@@ -103,9 +109,9 @@ data class TiringType(
                 lineHeight = 18.sp,
             ).trimmed(),
             kicker = TextStyle(
-                fontFamily = JetBrainsMonoFamily,
-                fontWeight = FontWeight.Normal,
-                fontSize = 11.sp,
+                fontFamily = BricolageFamily,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 10.5.sp,
                 lineHeight = 14.sp,
                 letterSpacing = KickerTracking,
             ).trimmed(),
@@ -123,18 +129,25 @@ data class TiringType(
                 letterSpacing = (-2).sp,
             ).trimmed(),
             serif = TextStyle(
-                fontFamily = InstrumentSerifFamily,
+                fontFamily = NewsreaderFamily,
                 fontWeight = FontWeight.Normal,
                 fontStyle = FontStyle.Italic,
                 fontSize = 26.sp,
-                lineHeight = 29.sp,
+                lineHeight = 30.sp,
             ).trimmed(),
             serifSmall = TextStyle(
-                fontFamily = InstrumentSerifFamily,
+                fontFamily = NewsreaderFamily,
                 fontWeight = FontWeight.Normal,
                 fontStyle = FontStyle.Italic,
                 fontSize = 19.sp,
                 lineHeight = 23.sp,
+            ).trimmed(),
+            dial = TextStyle(
+                fontFamily = NewsreaderFamily,
+                fontWeight = FontWeight.Medium,
+                fontSize = 64.sp,
+                lineHeight = 66.sp,
+                letterSpacing = (-2).sp,
             ).trimmed(),
         )
     }
@@ -146,11 +159,11 @@ val TiringTypography = Typography(
     displayLarge = TiringType.Default.hero.trimmed(),
     displayMedium = TiringType.Default.display.trimmed(),
     displaySmall = TextStyle(
-        fontFamily = BricolageFamily,
-        fontWeight = FontWeight.ExtraBold,
+        fontFamily = NewsreaderFamily,
+        fontWeight = FontWeight.Medium,
         fontSize = 26.sp,
-        lineHeight = 28.sp,
-        letterSpacing = (-0.9).sp,
+        lineHeight = 30.sp,
+        letterSpacing = (-0.4).sp,
     ).trimmed(),
     headlineLarge = TiringType.Default.title.trimmed(),
     headlineMedium = TextStyle(
@@ -204,7 +217,7 @@ val TiringTypography = Typography(
 )
 
 val QuoteText = TextStyle(
-    fontFamily = InstrumentSerifFamily,
+    fontFamily = NewsreaderFamily,
     fontStyle = FontStyle.Italic,
     fontWeight = FontWeight.Normal,
     fontSize = 26.sp,

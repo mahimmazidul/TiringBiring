@@ -46,6 +46,7 @@ class MainActivity : ComponentActivity() {
             TiringBiringTheme(
                 themeMode = rootUiState.themeMode,
                 useDynamicColor = rootUiState.useDynamicColor,
+                monochrome = rootUiState.monochrome,
             ) {
                 NotificationPermissionEffect()
 

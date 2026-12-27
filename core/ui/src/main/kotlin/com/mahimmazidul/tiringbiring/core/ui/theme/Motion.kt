@@ -12,7 +12,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 data class TiringMotion(
     val instantMillis: Int = 90,
     val fastMillis: Int = 140,
-    val baseMillis: Int = 240,
+    val baseMillis: Int = 260,
     val slowMillis: Int = 400,
     val ceremonialMillis: Int = 720,
     val staggerStepMillis: Long = 70L,
@@ -28,7 +28,8 @@ val LocalTiringMotion = staticCompositionLocalOf { TiringMotion() }
 val LocalReduceMotion = staticCompositionLocalOf { false }
 
 object TiringEasing {
-    val standard = CubicBezierEasing(0.2f, 0f, 0f, 1f)
+    /** Settles rather than snaps: fast out of the gate, unhurried into place. */
+    val standard = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)
     val emphasized = CubicBezierEasing(0.05f, 0.7f, 0.1f, 1f)
     val decelerate = CubicBezierEasing(0f, 0f, 0.2f, 1f)
     val accelerate = CubicBezierEasing(0.4f, 0f, 1f, 1f)
@@ -68,7 +69,7 @@ object TiringTween {
 object MotionDefaults {
     const val INSTANT = 90
     const val FAST = 140
-    const val BASE = 240
+    const val BASE = 260
     const val SLOW = 400
     const val CEREMONIAL = 720
     const val STAGGER_STEP = 70L

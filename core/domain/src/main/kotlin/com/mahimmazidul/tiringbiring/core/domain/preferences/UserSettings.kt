@@ -6,6 +6,8 @@ data class UserSettings(
     val displayName: String = DEFAULT_DISPLAY_NAME,
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val useDynamicColor: Boolean = false,
+    /** A hue-free twin of whichever lightness is on screen; orthogonal to [themeMode]. */
+    val monochrome: Boolean = false,
     val onboardingCompleted: Boolean = false,
     val dailyQuoteHour: Int = DEFAULT_QUOTE_HOUR,
     val dailyQuoteMinute: Int = DEFAULT_QUOTE_MINUTE,

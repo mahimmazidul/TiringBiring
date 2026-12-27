@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
@@ -50,7 +51,7 @@ fun TaskDonut(
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 text = summary.remaining.toString(),
-                style = TiringTheme.type.monoClock,
+                style = TiringTheme.type.dial.copy(fontSize = 34.sp, lineHeight = 34.sp),
                 color = colors.ink,
             )
 

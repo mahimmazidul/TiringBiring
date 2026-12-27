@@ -6,6 +6,7 @@ data class SettingsUiState(
     val displayName: String = "",
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val useDynamicColor: Boolean = false,
+    val monochrome: Boolean = false,
     val quoteHour: Int = 8,
     val quoteMinute: Int = 0,
     val contactCadenceDays: Int = 30,
@@ -21,6 +22,8 @@ sealed interface SettingsIntent {
     data class ThemeChanged(val mode: ThemeMode) : SettingsIntent
 
     data class DynamicColorChanged(val enabled: Boolean) : SettingsIntent
+
+    data class MonochromeChanged(val enabled: Boolean) : SettingsIntent
 
     data class QuoteHourChanged(val hour: Int) : SettingsIntent
 
