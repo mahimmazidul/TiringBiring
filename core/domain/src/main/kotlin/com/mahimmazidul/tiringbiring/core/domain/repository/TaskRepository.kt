@@ -18,6 +18,9 @@ interface TaskRepository {
 
     suspend fun setCompleted(taskId: String, completedAt: Instant?)
 
+    /** Books focused time against a task; the timer owns this, nothing else. */
+    suspend fun addSpentTime(taskId: String, millis: Long)
+
     suspend fun delete(tasks: List<Task>)
 
     suspend fun updateSortIndex(taskId: String, sortIndex: Double)

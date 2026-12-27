@@ -38,6 +38,8 @@ data class TaskEntity(
     val completedAt: Long?,
     @ColumnInfo(name = "sort_index")
     val sortIndex: Double,
+    @ColumnInfo(name = "spent_millis", defaultValue = "0")
+    val spentMillis: Long = 0,
     @ColumnInfo(name = "streak_count")
     val streakCount: Int,
     @ColumnInfo(name = "created_at")

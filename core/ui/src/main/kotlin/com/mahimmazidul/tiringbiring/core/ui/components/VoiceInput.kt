@@ -64,11 +64,7 @@ fun rememberDictation(prompt: String, onText: (String) -> Unit): Dictation {
         ActivityResultContracts.StartActivityForResult(),
     ) { result ->
         listening = false
-        val spoken = result.data
-            ?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
-            ?.firstOrNull()
-            ?.trim()
-            .orEmpty()
+        val spoken = firstSpokenWord(result.data)
         if (spoken.isNotEmpty()) onText(spoken)
     }
 
@@ -146,7 +142,18 @@ fun VoiceButton(
     }
 }
 
-private fun Context.canRecognizeSpeech(): Boolean = try {
+/**
+ * What the recogniser said, from the intent it returned. Pulled out of the composable so it can
+ * be tested: the recogniser is another app, and its reply is the part that can be malformed.
+ */
+fun firstSpokenWord(data: Intent?): String =
+    data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
+        ?.firstOrNull { candidate -> candidate.isNotBlank() }
+        ?.trim()
+        .orEmpty()
+
+/** True when this phone has an app that can answer a speech intent. */
+fun Context.canRecognizeSpeech(): Boolean = try {
     packageManager.queryIntentActivities(
         Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH),
         0,
@@ -155,7 +162,7 @@ private fun Context.canRecognizeSpeech(): Boolean = try {
     false
 }
 
-private fun speechIntent(prompt: String): Intent =
+internal fun speechIntent(prompt: String): Intent =
     Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
         putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
         putExtra(RecognizerIntent.EXTRA_LANGUAGE, Locale.getDefault().toLanguageTag())

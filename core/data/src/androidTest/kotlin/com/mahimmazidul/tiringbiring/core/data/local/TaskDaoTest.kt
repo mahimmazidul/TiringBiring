@@ -36,6 +36,30 @@ class TaskDaoTest {
     }
 
     @Test
+    fun spentTimeAccumulatesAndSurvivesACompletion() = runTest {
+        val dao = database.taskDao()
+        dao.upsert(task(id = "focus", title = "Draft the Q1 plan"))
+
+        dao.addSpentTime(taskId = "focus", millis = 25 * 60_000L, updatedAt = 1L)
+        dao.addSpentTime(taskId = "focus", millis = 5 * 60_000L, updatedAt = 2L)
+
+        assertThat(dao.findById("focus")?.spentMillis).isEqualTo(30 * 60_000L)
+
+        // Finishing the task does not erase what it cost.
+        dao.setCompleted(taskId = "focus", completed = true, completedAt = 3L, updatedAt = 3L)
+        assertThat(dao.findById("focus")?.spentMillis).isEqualTo(30 * 60_000L)
+    }
+
+    @Test
+    fun spentTimeOnAnUnknownTaskDoesNothing() = runTest {
+        val dao = database.taskDao()
+
+        dao.addSpentTime(taskId = "ghost", millis = 60_000L, updatedAt = 1L)
+
+        assertThat(dao.listAll()).isEmpty()
+    }
+
+    @Test
     fun upsertReplacesTheSameId() = runTest {
         val dao = database.taskDao()
         dao.upsert(task(id = "a", title = "First"))

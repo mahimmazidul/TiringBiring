@@ -27,6 +27,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedCheckbox
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
+import com.mahimmazidul.tiringbiring.core.ui.format.formatTrackedTime
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.RowShape
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
@@ -119,6 +120,15 @@ private fun TaskMeta(task: Task) {
                 text = DueFormatter.format(instant),
                 fill = fill,
                 textColor = if (overdue || today) colors.ink else colors.soft,
+            )
+        }
+
+        val tracked = formatTrackedTime(task.spentMillis)
+        if (tracked.isNotEmpty()) {
+            PillChip(
+                text = tracked,
+                fill = colors.sun.copy(alpha = TODAY_ALPHA),
+                textColor = colors.ink,
             )
         }
 

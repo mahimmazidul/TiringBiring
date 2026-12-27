@@ -28,6 +28,12 @@ interface TaskDao {
     suspend fun upsertAll(entities: List<TaskEntity>)
 
     @Query(
+        "UPDATE tasks SET spent_millis = spent_millis + :millis, updated_at = :updatedAt " +
+            "WHERE id = :taskId",
+    )
+    suspend fun addSpentTime(taskId: String, millis: Long, updatedAt: Long)
+
+    @Query(
         "UPDATE tasks SET is_completed = :completed, completed_at = :completedAt, updated_at = :updatedAt " +
             "WHERE id = :taskId",
     )

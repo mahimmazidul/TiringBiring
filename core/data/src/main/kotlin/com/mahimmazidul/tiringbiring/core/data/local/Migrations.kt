@@ -8,6 +8,7 @@ private const val SCHEMA_V3 = 3
 private const val SCHEMA_V4 = 4
 private const val SCHEMA_V5 = 5
 private const val SCHEMA_V6 = 6
+private const val SCHEMA_V7 = 7
 
 val MIGRATION_1_2 = object : Migration(1, SCHEMA_V2) {
     override fun migrate(db: SupportSQLiteDatabase) {
@@ -143,5 +144,12 @@ val MIGRATION_5_6 = object : Migration(SCHEMA_V5, SCHEMA_V6) {
         db.execSQL(
             "CREATE INDEX IF NOT EXISTS `index_voice_notes_task_id` ON `voice_notes` (`task_id`)",
         )
+    }
+}
+
+val MIGRATION_6_7 = object : Migration(SCHEMA_V6, SCHEMA_V7) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        // Time the timer books against a task. Existing rows start at zero, which is the truth.
+        db.execSQL("ALTER TABLE `tasks` ADD COLUMN `spent_millis` INTEGER NOT NULL DEFAULT 0")
     }
 }

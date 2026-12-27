@@ -347,6 +347,7 @@ class ScreenGalleryTest {
                 id = "t2",
                 title = "Draft the Q1 plan",
                 priority = Priority.P2,
+                spentMillis = 80 * 60_000L,
                 sortIndex = 1.0,
                 createdAt = NOW,
                 updatedAt = NOW,

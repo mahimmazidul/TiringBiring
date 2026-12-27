@@ -3,6 +3,7 @@ package com.mahimmazidul.tiringbiring.feature.timers.presentation
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroConfig
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroPhase
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerMode
+import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerSession
 import com.mahimmazidul.tiringbiring.core.domain.time.FlowEngine
 import java.time.Duration
@@ -19,6 +20,10 @@ data class TimersUiState(
     val flowBreakRemaining: Duration? = null,
     val config: PomodoroConfig = PomodoroConfig.Default,
     val history: List<TimerSession> = emptyList(),
+    /** The task the next focus block will be booked against, and a few to choose from. */
+    val focusTaskId: String? = null,
+    val focusTaskTitle: String? = null,
+    val openTasks: List<Task> = emptyList(),
 ) {
     val isFlow: Boolean get() = mode == TimerMode.FLOW
 
@@ -55,5 +60,7 @@ sealed interface TimersIntent {
     data object Reset : TimersIntent
     data object TakeBreak : TimersIntent
     data class SwitchMode(val mode: TimerMode) : TimersIntent
+    data class FocusOn(val taskId: String?) : TimersIntent
+
     data class ApplyProfile(val config: PomodoroConfig) : TimersIntent
 }

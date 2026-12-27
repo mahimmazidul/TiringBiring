@@ -31,6 +31,15 @@ class TaskRepositoryImpl @Inject constructor(
     override suspend fun upsertAll(tasks: List<Task>) =
         taskDao.upsertAll(tasks.map(Task::toEntity))
 
+    override suspend fun addSpentTime(taskId: String, millis: Long) {
+        if (millis <= 0) return
+        taskDao.addSpentTime(
+            taskId = taskId,
+            millis = millis,
+            updatedAt = clockProvider.now().toEpochMilli(),
+        )
+    }
+
     override suspend fun setCompleted(taskId: String, completedAt: Instant?) {
         taskDao.setCompleted(
             taskId = taskId,

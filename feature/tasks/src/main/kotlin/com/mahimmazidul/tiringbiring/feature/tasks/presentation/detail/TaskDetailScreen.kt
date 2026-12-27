@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.VoiceNote
+import com.mahimmazidul.tiringbiring.core.ui.format.formatTrackedTime
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
@@ -145,6 +146,15 @@ private fun DetailContent(
         )
 
         DetailMeta(task = task)
+
+        val tracked = formatTrackedTime(task.spentMillis)
+        if (tracked.isNotEmpty()) {
+            Text(
+                text = stringResource(R.string.task_detail_tracked, tracked),
+                style = type.meta,
+                color = colors.soft,
+            )
+        }
 
         PaperCard(modifier = Modifier.fillMaxWidth()) {
             Kicker(text = stringResource(R.string.task_detail_notes))

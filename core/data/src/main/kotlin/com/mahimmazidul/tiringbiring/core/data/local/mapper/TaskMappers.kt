@@ -17,6 +17,7 @@ fun TaskEntity.toDomain(): Task = Task(
     completedAt = completedAt?.let(Instant::ofEpochMilli),
     sortIndex = sortIndex,
     streakCount = streakCount,
+    spentMillis = spentMillis,
     createdAt = Instant.ofEpochMilli(createdAt),
     updatedAt = Instant.ofEpochMilli(updatedAt),
 )
@@ -33,6 +34,7 @@ fun Task.toEntity(): TaskEntity = TaskEntity(
     completedAt = completedAt?.toEpochMilli(),
     sortIndex = sortIndex,
     streakCount = streakCount,
+    spentMillis = spentMillis,
     createdAt = createdAt.toEpochMilli(),
     updatedAt = updatedAt.toEpochMilli(),
 )

@@ -124,6 +124,17 @@ jobs:
           disable-animations: true
           script: ./gradlew connectedDebugAndroidTest --stacktrace
 
+      # The exported Room schemas are what a migration test would read. They are published so
+      # they can be checked in rather than regenerated on someone else's machine.
+      - name: Upload Room schemas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: room-schemas
+          path: "core/data/schemas/**"
+          retention-days: 14
+          if-no-files-found: ignore
+
       - name: Upload instrumented reports
         if: always()
         uses: actions/upload-artifact@v4

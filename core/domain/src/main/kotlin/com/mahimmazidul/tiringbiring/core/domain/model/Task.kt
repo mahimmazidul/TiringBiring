@@ -14,6 +14,8 @@ data class Task(
     val completedAt: Instant? = null,
     val sortIndex: Double = 0.0,
     val streakCount: Int = 0,
+    /** Focused milliseconds booked against this task by the timer. Never reset by completing it. */
+    val spentMillis: Long = 0,
     val createdAt: Instant,
     val updatedAt: Instant,
 )

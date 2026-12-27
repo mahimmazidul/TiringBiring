@@ -27,6 +27,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroPhase
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerMode
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerSession
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
+import androidx.compose.ui.text.style.TextOverflow
 import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
@@ -83,6 +84,8 @@ fun TimersScreen(
 
         ProfilePicker(config = uiState.config, isFlow = uiState.isFlow, onIntent = onIntent)
 
+        FocusTargetCard(uiState = uiState, onIntent = onIntent)
+
         DialCard(uiState = uiState, onIntent = onIntent)
 
         Text(
@@ -98,6 +101,63 @@ fun TimersScreen(
         HistorySection(history = uiState.history)
 
         Spacer(modifier = Modifier.height(BOTTOM_SPACE))
+    }
+}
+
+/**
+ * What the block is for. A focus session is only useful if the time lands on the thing you were
+ * avoiding, so the chosen task is booked with the minutes when the phase ends — the timer does
+ * the bookkeeping, as Super Productivity does.
+ */
+@Composable
+private fun FocusTargetCard(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+    val chosen = uiState.focusTaskTitle
+
+    PaperCard(modifier = Modifier.fillMaxWidth()) {
+        Kicker(
+            text = stringResource(R.string.timers_focus_kicker),
+            dotColor = colors.accent,
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(
+            text = chosen ?: stringResource(R.string.timers_focus_none),
+            style = type.title,
+            color = if (chosen == null) colors.faint else colors.ink,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+
+        if (uiState.openTasks.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(10.dp))
+
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                uiState.openTasks.forEach { task ->
+                    ChoicePill(
+                        text = task.title,
+                        active = task.id == uiState.focusTaskId,
+                        onClick = { onIntent(TimersIntent.FocusOn(task.id)) },
+                    )
+                }
+            }
+
+            if (uiState.focusTaskId != null) {
+                Spacer(modifier = Modifier.height(6.dp))
+                PillButton(
+                    onClick = { onIntent(TimersIntent.FocusOn(null)) },
+                    style = PillStyle.Ghost,
+                    size = PillSize.Small,
+                ) {
+                    Text(
+                        text = stringResource(R.string.timers_focus_clear),
+                        color = colors.soft,
+                    )
+                }
+            }
+        }
     }
 }
 

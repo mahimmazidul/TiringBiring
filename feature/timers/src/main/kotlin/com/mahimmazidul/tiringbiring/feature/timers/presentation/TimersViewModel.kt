@@ -13,6 +13,8 @@ import com.mahimmazidul.tiringbiring.core.domain.time.FlowEngine
 import com.mahimmazidul.tiringbiring.core.domain.time.PomodoroEngine
 import com.mahimmazidul.tiringbiring.core.domain.time.RunningTimer
 import com.mahimmazidul.tiringbiring.core.domain.time.RunningTimerState
+import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTimerHistoryUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUserSettingsUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.RecordTimerSessionUseCase
@@ -36,6 +38,7 @@ class TimersViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     observeHistory: ObserveTimerHistoryUseCase,
     observeUserSettings: ObserveUserSettingsUseCase,
+    observeTasks: ObserveTasksUseCase,
 ) : ViewModel() {
 
     private val config = MutableStateFlow(PomodoroConfig.Default)
@@ -43,6 +46,9 @@ class TimersViewModel @Inject constructor(
     private val pomodoro = MutableStateFlow(PomodoroState.start(PomodoroConfig.Default))
     private val flow = MutableStateFlow(FlowState.Idle)
     private val flowBreak = MutableStateFlow<Duration?>(null)
+
+    /** Which task the next focus block belongs to. Survives phase changes, not the process. */
+    private val focusTaskId = MutableStateFlow<String?>(null)
 
     private var ticker: Job? = null
     private var flowBreakSpent: Duration = Duration.ZERO
@@ -57,7 +63,9 @@ class TimersViewModel @Inject constructor(
         snapshot,
         config,
         observeHistory.recent(HISTORY_LIMIT),
-    ) { current, currentConfig, history ->
+        observeTasks(),
+        focusTaskId,
+    ) { current, currentConfig, history, tasks, focusing ->
         val state = TimersUiState(
             mode = current.mode,
             phase = current.pomodoro.phase,
@@ -70,6 +78,9 @@ class TimersViewModel @Inject constructor(
             flowBreakRemaining = current.flowBreak,
             config = currentConfig,
             history = history,
+            focusTaskId = focusing,
+            focusTaskTitle = tasks.firstOrNull { task -> task.id == focusing }?.title,
+            openTasks = tasks.filterNot(Task::isCompleted).take(FOCUS_TASK_CHOICES),
         )
         // The shell draws the same session in a small pill, so it is published from here rather
         // than ticked a second time somewhere else.
@@ -119,6 +130,7 @@ class TimersViewModel @Inject constructor(
             TimersIntent.TakeBreak -> takeBreak()
             is TimersIntent.SwitchMode -> switchMode(intent.mode)
             is TimersIntent.ApplyProfile -> applyProfile(intent.config)
+            is TimersIntent.FocusOn -> focusTaskId.value = intent.taskId
         }
     }
 
@@ -198,7 +210,13 @@ class TimersViewModel @Inject constructor(
 
     private suspend fun finishPhase(finished: PomodoroState) {
         val planned = PomodoroEngine.durationOf(finished.phase, config.value)
-        recordSession(phase = finished.phase, planned = planned, actual = planned, wasCompleted = true)
+        recordSession(
+            phase = finished.phase,
+            planned = planned,
+            actual = planned,
+            wasCompleted = true,
+            taskId = focusTaskId.value,
+        )
         timerNotifier.onPhaseFinished(finished.phase, finished.completedFocusSessions + 1)
         pomodoro.value = PomodoroEngine.advance(finished, config.value)
         ticker?.cancel()
@@ -224,7 +242,13 @@ class TimersViewModel @Inject constructor(
         val planned = PomodoroEngine.durationOf(current.phase, config.value)
         val actual = planned.minus(current.remaining)
         viewModelScope.launch {
-            recordSession(phase = current.phase, planned = planned, actual = actual, wasCompleted = false)
+            recordSession(
+                phase = current.phase,
+                planned = planned,
+                actual = actual,
+                wasCompleted = false,
+                taskId = focusTaskId.value,
+            )
             pomodoro.value = PomodoroEngine.advance(current, config.value)
             ticker?.cancel()
         }
@@ -249,6 +273,7 @@ class TimersViewModel @Inject constructor(
         const val STOP_TIMEOUT_MILLIS = 5_000L
         const val TICK_MILLIS = 250L
         const val HISTORY_LIMIT = 6
+        const val FOCUS_TASK_CHOICES = 3
     }
 
 /** Only a session that is actually moving earns a pill in the shell. */

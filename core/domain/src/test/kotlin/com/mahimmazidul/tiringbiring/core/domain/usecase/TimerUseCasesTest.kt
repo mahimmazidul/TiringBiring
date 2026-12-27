@@ -4,6 +4,7 @@ import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroPhase
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerSession
+import com.mahimmazidul.tiringbiring.core.domain.repository.TaskRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TimerRepository
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import com.mahimmazidul.tiringbiring.core.domain.time.SystemClockProvider
@@ -25,6 +26,7 @@ class TimerUseCasesTest {
     private val clockProvider: ClockProvider =
         SystemClockProvider(Clock.fixed(fixedInstant, ZoneId.of("Asia/Dhaka")))
     private val timerRepository: TimerRepository = mockk(relaxed = true)
+    private val taskRepository: TaskRepository = mockk(relaxed = true)
 
     @Test
     fun `a session is stamped backwards from the clock by what actually elapsed`() = runTest {
@@ -32,7 +34,7 @@ class TimerUseCasesTest {
         coEvery { timerRepository.record(capture(stored)) } returns Unit
         val actual = Duration.ofMinutes(25)
 
-        RecordTimerSessionUseCase(timerRepository, clockProvider)(
+        RecordTimerSessionUseCase(timerRepository, taskRepository, clockProvider)(
             phase = PomodoroPhase.FOCUS,
             planned = actual,
             actual = actual,
@@ -86,5 +88,47 @@ class TimerUseCasesTest {
             assertThat(awaitItem().map(TimerSession::id)).containsExactly("focus")
             awaitComplete()
         }
+    }
+
+    @Test
+    fun `a focus session books its minutes against the task it was for`() = runTest {
+        val booked = slot<Long>()
+        coEvery { taskRepository.addSpentTime(any(), capture(booked)) } returns Unit
+
+        RecordTimerSessionUseCase(timerRepository, taskRepository, clockProvider)(
+            phase = PomodoroPhase.FOCUS,
+            planned = Duration.ofMinutes(25),
+            actual = Duration.ofMinutes(25),
+            wasCompleted = true,
+            taskId = "task-1",
+        )
+
+        assertThat(booked.captured).isEqualTo(Duration.ofMinutes(25).toMillis())
+    }
+
+    @Test
+    fun `a break is not work and books nothing`() = runTest {
+        RecordTimerSessionUseCase(timerRepository, taskRepository, clockProvider)(
+            phase = PomodoroPhase.SHORT_BREAK,
+            planned = Duration.ofMinutes(5),
+            actual = Duration.ofMinutes(5),
+            wasCompleted = true,
+            taskId = "task-1",
+        )
+
+        io.mockk.coVerify(exactly = 0) { taskRepository.addSpentTime(any(), any()) }
+    }
+
+    @Test
+    fun `a session with no task still records itself`() = runTest {
+        RecordTimerSessionUseCase(timerRepository, taskRepository, clockProvider)(
+            phase = PomodoroPhase.FOCUS,
+            planned = Duration.ofMinutes(25),
+            actual = Duration.ofMinutes(10),
+            wasCompleted = false,
+        )
+
+        io.mockk.coVerify(exactly = 1) { timerRepository.record(any()) }
+        io.mockk.coVerify(exactly = 0) { taskRepository.addSpentTime(any(), any()) }
     }
 }

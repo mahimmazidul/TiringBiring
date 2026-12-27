@@ -62,4 +62,5 @@
         <item quantity="one">%1$d note kept</item>
         <item quantity="other">%1$d notes kept</item>
     </plurals>
+    <string name="task_detail_tracked">Focused for %1$s</string>
 </resources>
