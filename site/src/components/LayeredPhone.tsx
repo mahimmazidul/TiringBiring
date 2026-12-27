@@ -421,8 +421,8 @@ export default function LayeredPhone({
             </div>
           ))}
 
-          <div style={A(28, 425, 100, 10, { fontSize: 7, fontWeight: 700, letterSpacing: "0.16em", color: "var(--muted)" })}>BIRTHDAYS</div>
-          <div style={A(28, 441, 90, 14, { fontSize: 10, letterSpacing: 0 })}>Nobody this week</div>
+          <div style={A(28, 425, 100, 10, { fontSize: 7, fontWeight: 700, letterSpacing: "0.16em", color: "var(--muted)" })}>QUICK ADD</div>
+          <div style={A(28, 441, 90, 14, { fontSize: 10, letterSpacing: 0 })}>Speak, or type</div>
           <div style={A(166, 425, 80, 10, { fontSize: 7, fontWeight: 700, letterSpacing: "0.16em", color: "var(--muted)" })}>FOCUS</div>
           <div style={A(166, 441, 90, 14, { fontSize: 10, letterSpacing: 0 })}>No block running</div>
 
