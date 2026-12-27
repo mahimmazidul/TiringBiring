@@ -139,6 +139,35 @@ class ScreenGalleryTest {
     }
 
     @Test
+    fun dashboardLight() {
+        paparazzi.snapshot {
+            TiringBiringTheme(
+                themeMode = ThemeMode.LIGHT,
+                reduceMotion = true,
+                section = TiringSection.TODAY,
+            ) {
+                DashboardScreen(
+                    uiState = DashboardUiState.Ready(
+                        displayName = "Mahim",
+                        dayPhase = DayPhase.MORNING,
+                        taskSummary = TaskSummary(total = 5, completed = 2),
+                        dailyQuote = Quote(
+                            id = 1,
+                            text = "You do not rise to the level of your goals. You fall to the " +
+                                "level of your systems.",
+                            author = "James Clear",
+                            category = "Systems",
+                        ),
+                    ),
+                    onOpenTasks = {},
+                    onOpenSettings = {},
+                    onOpenQuotes = {},
+                )
+            }
+        }
+    }
+
+    @Test
     fun tasks() {
         paparazzi.snapshot {
             TiringBiringTheme(

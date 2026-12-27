@@ -71,10 +71,7 @@ fun PersonCard(
             maxLines = 2,
         )
 
-        CadenceBar(
-            daysSince = daysSince(card.sinceContact),
-            cadenceDays = card.person.contactCadenceDays ?: UNTRACKED_CADENCE,
-        )
+        CadenceRow(card = card)
 
         CardFooter(card = card, late = late)
     }
@@ -89,7 +86,7 @@ private fun CardHeader(card: PersonCardUi) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        BlobAvatar(name = card.person.name, size = 38.dp)
+        BlobAvatar(name = card.person.name, size = 38.dp, fill = card.person.accent.toColor())
 
         Column(modifier = Modifier.weight(WEIGHT_FILL)) {
             Text(
@@ -107,37 +104,49 @@ private fun CardHeader(card: PersonCardUi) {
     }
 }
 
+/** The rhythm as a bar with its interval written beside it — never two things fighting for width. */
 @Composable
-private fun CardFooter(card: PersonCardUi, late: Boolean) {
+private fun CadenceRow(card: PersonCardUi) {
     val colors = TiringTheme.colors
-    val type = TiringTheme.type
 
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        PillChip(
-            text = if (late) {
-                stringResource(R.string.people_overdue, card.overdueDays)
-            } else {
-                stringResource(R.string.people_on_time)
-            },
-            fill = (if (late) colors.tomato else colors.leaf).copy(alpha = LATE_ALPHA),
-            textColor = colors.ink,
-        )
+        Box(modifier = Modifier.weight(WEIGHT_FILL)) {
+            CadenceBar(
+                daysSince = daysSince(card.sinceContact),
+                cadenceDays = card.person.contactCadenceDays ?: UNTRACKED_CADENCE,
+            )
+        }
 
         Text(
             text = stringResource(
                 R.string.people_cadence_short,
                 card.person.contactCadenceDays ?: UNTRACKED_CADENCE,
             ),
-            style = type.kicker,
+            style = TiringTheme.type.kicker,
             color = colors.faint,
             maxLines = 1,
             softWrap = false,
         )
     }
+}
+
+@Composable
+private fun CardFooter(card: PersonCardUi, late: Boolean) {
+    val colors = TiringTheme.colors
+
+    PillChip(
+        text = if (late) {
+            stringResource(R.string.people_overdue, card.overdueDays)
+        } else {
+            stringResource(R.string.people_on_time)
+        },
+        fill = (if (late) colors.tomato else colors.leaf).copy(alpha = LATE_ALPHA),
+        textColor = colors.ink,
+    )
 }
 
 /** How much of the rhythm between two conversations has run out. */
@@ -180,7 +189,7 @@ fun ReachOutRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        BlobAvatar(name = card.person.name, size = 38.dp)
+        BlobAvatar(name = card.person.name, size = 38.dp, fill = card.person.accent.toColor())
 
         Column(modifier = Modifier.weight(WEIGHT_FILL)) {
             Text(text = card.person.name, style = type.subtitle, color = colors.ink)
