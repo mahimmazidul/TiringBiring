@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+- **Today was a reskin and is now the drawing.** The first pass moved the palette, the type, the
+  radii and the easing but kept the old screen arrangement — the ring inside a card that announced
+  itself, a day-phase stamp, no way to add a task without leaving the room, and the quote in a blue
+  block with nothing after it. Today now runs in the order the redesign has it: date and the day's
+  ring at the top, the greeting, one line about what is left and the next reminder, the quick-add
+  line with its microphone, On today with its rows, the two readings (minutes focused today from the
+  timer's own history, and the closest birthday from the people), then the quote on paper at the
+  end. `TodayReader` reads those four rooms; the view model only stamps the clock and writes.
+
 ### Fixed
 - **The microphone in a bottom sheet did nothing, and no dialog appeared.** Compose finds an
   activity-result registry by walking up from the view it draws into, and a sheet lives in its own
