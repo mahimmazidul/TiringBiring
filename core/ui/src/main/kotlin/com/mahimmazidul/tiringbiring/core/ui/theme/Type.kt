@@ -29,9 +29,13 @@ val BricolageFamily = FontFamily(
     Font(R.font.bricolage_extrabold, FontWeight.ExtraBold),
 )
 
+/**
+ * Two files, both straight from the foundry: the regular carries every upright size and the
+ * italic carries the emphasis. Asking for a weight the family does not ship is how a headline
+ * ends up in the platform sans, so the styles below all ask for Normal.
+ */
 val NewsreaderFamily = FontFamily(
     Font(R.font.newsreader_regular, FontWeight.Normal, FontStyle.Normal),
-    Font(R.font.newsreader_medium, FontWeight.Medium, FontStyle.Normal),
     Font(R.font.newsreader_italic, FontWeight.Normal, FontStyle.Italic),
 )
 
@@ -71,14 +75,14 @@ data class TiringType(
         val Default = TiringType(
             hero = TextStyle(
                 fontFamily = NewsreaderFamily,
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.Normal,
                 fontSize = 40.sp,
                 lineHeight = 44.sp,
                 letterSpacing = (-0.8).sp,
             ).trimmed(),
             display = TextStyle(
                 fontFamily = NewsreaderFamily,
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.Normal,
                 fontSize = 30.sp,
                 lineHeight = 34.sp,
                 letterSpacing = (-0.5).sp,
@@ -144,7 +148,7 @@ data class TiringType(
             ).trimmed(),
             dial = TextStyle(
                 fontFamily = NewsreaderFamily,
-                fontWeight = FontWeight.Medium,
+                fontWeight = FontWeight.Normal,
                 fontSize = 64.sp,
                 lineHeight = 66.sp,
                 letterSpacing = (-2).sp,
@@ -160,7 +164,7 @@ val TiringTypography = Typography(
     displayMedium = TiringType.Default.display.trimmed(),
     displaySmall = TextStyle(
         fontFamily = NewsreaderFamily,
-        fontWeight = FontWeight.Medium,
+        fontWeight = FontWeight.Normal,
         fontSize = 26.sp,
         lineHeight = 30.sp,
         letterSpacing = (-0.4).sp,
