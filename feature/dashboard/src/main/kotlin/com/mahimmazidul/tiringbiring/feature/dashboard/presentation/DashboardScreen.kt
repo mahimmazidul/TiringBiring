@@ -236,7 +236,7 @@ private fun DayCard(summary: TaskSummary, onOpenTasks: () -> Unit) {
                 progress = progress,
                 size = RING_SIZE,
                 stroke = RING_STROKE,
-                color = colors.tomato,
+                color = colors.accent,
             ) {
                 Text(
                     text = "$done",

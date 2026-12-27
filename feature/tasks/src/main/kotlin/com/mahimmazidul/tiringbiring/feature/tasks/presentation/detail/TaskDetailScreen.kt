@@ -265,7 +265,7 @@ private fun RecorderControls(
             Text(
                 text = formatDuration(elapsed),
                 style = TiringTheme.type.mono,
-                color = TiringTheme.colors.tomato,
+                color = TiringTheme.colors.ember,
             )
         } else {
             NoteCountLabel(count = noteCount)

@@ -161,7 +161,7 @@ private fun TasksHeader(tasks: List<Task>) {
                     progress = if (tasks.isEmpty()) 0f else done.toFloat() / tasks.size,
                     size = 46.dp,
                     stroke = 6.dp,
-                    color = TiringTheme.colors.tomato,
+                    color = TiringTheme.colors.accent,
                 ) {
                     Text(text = "$done", style = TiringTheme.type.mono, color = TiringTheme.colors.ink)
                 }

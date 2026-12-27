@@ -85,7 +85,7 @@ fun AppScaffold(
     }
 }
 
-/** The six sections, each wearing its own accent on the nav pill. */
+/** The six dots: sage for the two daily rooms, then one hue each for the collections. */
 @Composable
 private fun navItems(): List<BottomBarItem> {
     val colors = TiringTheme.colors
@@ -93,12 +93,12 @@ private fun navItems(): List<BottomBarItem> {
         BottomBarItem(
             label = stringResource(R.string.nav_today),
             icon = Icons.Rounded.WbSunny,
-            color = colors.tomato,
+            color = colors.sage,
         ),
         BottomBarItem(
             label = stringResource(R.string.nav_tasks),
             icon = Icons.Rounded.CheckCircle,
-            color = colors.tomato,
+            color = colors.sage,
         ),
         BottomBarItem(
             label = stringResource(R.string.nav_focus),
