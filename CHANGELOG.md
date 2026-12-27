@@ -6,6 +6,18 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- **A landing page.** `site/` is a React + Vite page in the app's own tokens and type — the
+  paper-and-ink palettes from `docs/DESIGN.md`, the same three font families converted to woff2,
+  the squircle-and-smile mark — built to one self-contained `index.html` and deployed to GitHub
+  Pages by `.github/workflows/pages.yml`. It is checked against the app, not a wishlist: the
+  status table is what this changelog says has shipped.
+
+### Removed
+- The F-Droid artefacts: `docs/FDROID.md`, the `fastlane/` metadata tree and the recipe step in
+  the roadmap. Releases ship from GitHub only, so there is no store listing to keep in sync.
+  Both are still in the history if a store ever happens.
+
 ## [0.11.0] — 2026-12-27
 
 ### Added

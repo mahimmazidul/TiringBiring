@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+/* The app's own type, bundled — Bricolage Grotesque structural, Instrument Serif Italic for the
+   written half of a headline, JetBrains Mono for kickers and clocks. Converted from the TTFs in
+   core/ui/src/main/res/font/ so this page cannot drift from the app it is selling. */
+@font-face {
+  font-family: "Bricolage";
+  src: url("./assets/fonts/bricolage-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage";
+  src: url("./assets/fonts/bricolage-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage";
+  src: url("./assets/fonts/bricolage-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage";
+  src: url("./assets/fonts/bricolage-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./assets/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jbmono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./assets/fonts/jbmono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* The paper-and-ink tokens, straight from docs/DESIGN.md. Section accents keep the app's names:
+   tomato is the primary action, sun is the timer, rose is people, lake is quotes, leaf is
+   reminders. `sage`, `amber` and `lavender` below are those tokens under the old names this
+   page's components already reach for. */
+:root {
+  --bg: #14130f; /* paper */
+  --sidebar: #0f0e0b; /* sunk */
+  --panel: #1d1b16; /* card */
+  --raised: #24221b; /* a step above card */
+  --border: #34312a; /* line */
+  --border-subtle: #2a2721;
+  --ink: #f3eee2;
+  --muted: #b5ae9c; /* soft */
+  --accent: #ff6b47; /* tomato */
+  --accent-ink: #1c1a15;
+  --sage: #6bbb82; /* leaf */
+  --amber: #f7c14b; /* sun */
+  --lavender: #f08dab; /* rose */
+  --danger: #ff8a73;
+  --track: #2b2822;
+  --hi: #ff6b47;
+  --device: #100e0a;
+  --contour: 181, 174, 156;
+  /* Shadows are offset and hard, never soft: the shape is drawn again in ink a few pixels down
+     and to the right, and the fill sits on top. Same trick as PaperCard and PillButton. */
+  --lift: 6px 6px 0 0 var(--ink);
+  --lift-sm: 3px 3px 0 0 var(--ink);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f1ece0;
+  --sidebar: #e8e2d2;
+  --panel: #fbf8f1;
+  --raised: #e8e2d2;
+  --border: #dad2bf;
+  --border-subtle: #e6dfcd;
+  --ink: #1c1a15;
+  --muted: #5b5546;
+  --accent: #ee5b37;
+  --accent-ink: #1c1a15;
+  --sage: #4fa066;
+  --amber: #f3b52f;
+  --lavender: #e9799c;
+  --danger: #c2412b;
+  --track: #e2dbc8;
+  --hi: #d24a26;
+  --device: #0b0906;
+  --contour: 91, 85, 70;
+  --lift: 6px 6px 0 0 var(--ink);
+  --lift-sm: 3px 3px 0 0 var(--ink);
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Bricolage", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --color-bg: var(--bg);
+  --color-sidebar: var(--sidebar);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-line: var(--border);
+  --color-line-soft: var(--border-subtle);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-hi: var(--hi);
+  --color-sage: var(--sage);
+  --color-amber: var(--amber);
+  --color-lavender: var(--lavender);
+  --color-danger: var(--danger);
+  --color-track: var(--track);
+}
+
+html {
+  background: var(--bg);
+  overflow-x: clip;
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: -0.004em;
+  word-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer base {
+  button {
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* A headline is one sentence split between two families: Bricolage for the structure, the
+     italic serif for the half that should feel written. Same rule as TiringType. */
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.035em;
+  }
+
+  .display em,
+  .display .italic,
+  .display .serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.005em;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* ---------- 3D plumbing ---------- */
+.preserve {
+  transform-style: preserve-3d;
+}
+
+/* ---------- Motion ---------- */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: translateZ(var(--z, 0px)) scale(1);
+  }
+  40% {
+    transform: translateZ(var(--z, 0px)) scale(var(--grow, 1.08));
+  }
+}
+
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rise {
+  animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .breathing {
+    animation: none !important;
+  }
+}
+
+/* scrollbars: quiet */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}

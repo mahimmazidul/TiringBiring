@@ -10,7 +10,7 @@ into either Compose or Flutter, so the work does not have to be redone if the st
 
 The web edition is a **design reference and feature checklist**, not a build target: it needs a
 server and Postgres, and it explicitly does not implement exact alarms, WorkManager, widgets or
-F-Droid packaging.
+no-proprietary-SDK packaging.
 
 ## 1. Palette
 

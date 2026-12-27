@@ -11,6 +11,10 @@ Works offline. No account, no sync server, no analytics, and no `INTERNET` permi
 manifest at all. Everything lives in a local database, and you can export it to a JSON file
 whenever you want.
 
+The landing page is live at **https://mahimmazidul.github.io/TiringBiring/** — built from
+[`site/`](site/) in the app's own tokens and type, deployed by
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) on every push that touches it.
+
 ## Screenshots
 
 Rendered from the real composables on the JVM (Paparazzi, `:screenshots`), so they cannot drift
@@ -117,8 +121,7 @@ screenshots/        Paparazzi galleries that render the real screens
 ```
 
 Details in [ARCHITECTURE.md](ARCHITECTURE.md). Plan and current state in [ROADMAP.md](ROADMAP.md).
-The store listing — summary, category, licence, anti-features, draft F-Droid recipe — is in
-[docs/FDROID.md](docs/FDROID.md).
+The marketing page lives in [`site/`](site/) and is a static build, not part of the APK.
 
 ## Licence
 

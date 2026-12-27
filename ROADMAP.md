@@ -153,12 +153,13 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] Edge cases from QA.md covered where they are cheap to state as a test (empty states,
       undo, missed reminder sweep, reorder persistence)
 
-### Step 14 — F-Droid compliance
+### Step 14 — Portability (stores dropped)
 - [x] No Play Services, Firebase, or proprietary SDKs
-- [x] `fastlane/metadata/android/en-US/` listing, including real screenshots
 - [x] Reproducible build check (`BUILD.md` → "Reproducible builds")
-- [x] Draft recipe with id, category, licence and anti-features in [docs/FDROID.md](docs/FDROID.md)
-- [x] `LICENSES/` complete (OFL texts for Plus Jakarta Sans and Lora, GPL-3.0 note)
+- [x] `LICENSES/` complete (OFL texts for the three bundled families, GPL-3.0 note)
+- [x] GitHub Releases only: no store listing, no F-Droid recipe — the APK and the source are
+      the distribution channels
+- [x] Landing page in `site/`, built and deployed to GitHub Pages by CI
 
 ## Backlog (post-1.0)
 - [ ] CSV import from other task managers
@@ -355,7 +356,7 @@ CI:            green on run 52071736488 (commit 714b1bd) — compile, detekt, li
                Paparazzi record, the emulator DAO tests, and the artifact uploads.
 Released:      v0.10.0 — versionCode 132, four signed APKs plus SHA256SUMS on the release page.
 Open:          Rotate the PAT, back up signing/release.jks, confirm the default branch, settle
-               the F-Droid listing wording.
+               the landing page wording.
 ```
 
 ```
@@ -377,6 +378,6 @@ CI:            green on run 52082797643 (commit 6e6f91d) — compile, detekt, li
                Paparazzi (11 renders), the emulator DAO tests and the debug APK artifact.
 Open:          A migration test for v5 -> v6 (needs the exported schemas in git); device testing
                of the recorder, the picker and the recogniser; rotate the PAT; back up the
-               keystore; settle the F-Droid wording. v0.11.0 is ready to cut once the migration
+               keystore; settle the landing page wording. v0.11.0 is ready to cut once the migration
                has a test.
 ```

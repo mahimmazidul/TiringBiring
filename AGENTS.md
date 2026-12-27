@@ -58,7 +58,7 @@ Always announce which role you are acting in before doing that work.
 - Build, test, lint pipelines
 - Release automation (APK/AAB artifact uploads)
 - Branch protection rules
-- F-Droid build compliance checks
+- No proprietary SDKs, Play Services or trackers, enforced in review
 - Updates: .github/workflows/
 
 ### ROLE 5 — QA ENGINEER
@@ -148,7 +148,7 @@ Every commit must:
    docs(readme): add build instructions section
    test(tasks): add use case unit tests for recurring logic
    refactor(ui): extract AnimatedCard to core:ui module
-   ci(actions): add F-Droid build compliance check workflow
+   ci(actions): add a job that asserts no proprietary SDK sneaks in
    ```
 
 NEVER:
@@ -196,7 +196,7 @@ ON MERGE TO main:
 - Sign APK with secrets stored in GitHub Secrets (NEVER in code)
 - Upload APK as GitHub Release artifact
 - Generate release notes from CHANGELOG.md
-- F-Droid metadata validation
+- The Pages build of `site/` (typecheck, self-contained output)
 
 SCHEDULED (weekly, Monday):
 - Dependency update check (Dependabot)
@@ -281,8 +281,8 @@ Manual QA before every merge to main:
 ## SECTION 6 — GITHUB ACTIONS vs LOCAL
 
 IN ACTIONS: full test suites, release APK/AAB builds and signing, Detekt/Lint,
-dependency vulnerability scans, Paparazzi comparisons, F-Droid metadata
-validation, release artifact uploads, changelog generation, scheduled dep checks.
+dependency vulnerability scans, Paparazzi comparisons, the Pages build of
+`site/`, release artifact uploads, changelog generation, scheduled dep checks.
 
 LOCALLY: fast debug builds and hot reload, running on device/emulator, writing
 code, quick unit test runs for TDD, Layout Inspector / profiling.

@@ -213,7 +213,7 @@ About screen with OSS licenses.
 - README with description, screenshots, build instructions, contributing.
 - `.github/workflows/` CI on every PR.
 - CHANGELOG.md from day one.
-- F-Droid compatible: no proprietary SDKs, no Firebase, no Play Services.
+- Store-agnostic: no proprietary SDKs, no Firebase, no Play Services.
 - Reproducible builds where possible.
 
 ---
@@ -248,7 +248,7 @@ About screen with OSS licenses.
 11. Glance widgets
 12. Polish pass: audit every screen for animation completeness
 13. Tests
-14. F-Droid build compliance check
+14. The Pages build of `site/` (typecheck, self-contained output)
 
 ---
 
@@ -274,20 +274,20 @@ backwards, and the same signing certificate — otherwise it insists on an unins
 - `.github/workflows/release.yml` runs on a `v*` tag (or manual dispatch): builds the four APKs,
   verifies each certificate with `apksigner`, writes `SHA256SUMS.txt`, uploads artifacts and
   publishes the GitHub release.
-- F-Droid rebuilds from source with its own key; that is expected and unrelated to these
+- A rebuild from source with a different key is expected and unrelated to these
   releases.
 
 ## Reproducible builds
 
-F-Droid rebuilds every release from source and compares the result, so the build has to be
+Anyone rebuilding a release from source should get the same result, so the build has to be
 deterministic. What the project does about it:
 
 - **No timestamps in the APK.** Nothing writes `Build.TIME`; the only date-like values come
   from the source tree.
 - **`versionCode` is the commit count** (`git rev-list --count HEAD`), so it is a function of
   the tag, not of when the build ran.
-- **One signing key**, held in the maintainer's vault and in the repository secrets. F-Droid
-  signs with its own key when it rebuilds; the APK we publish uses ours, and the two are
+- **One signing key**, held in the maintainer's vault and in the repository secrets. Anyone who
+  rebuilds from source uses their own key; the published APK uses ours, and the two are
   compared by content, not signature.
 - **Room schemas are committed** under `core/data/schemas`, so the generated code does not
   depend on the machine that built it.
@@ -307,10 +307,12 @@ Two known differences remain and are documented rather than papered over: R8 emi
 ordering that can depend on the JDK, and the APK signature block differs between rebuilders.
 Compare the compiled dex and resource table, not the whole zip.
 
-## Publishing (F-Droid)
+## Publishing
 
-- `fastlane/metadata/android/en-US/` holds the title, descriptions and changelogs F-Droid
-  reads. Changelog files are named after the `versionCode`, which is the commit count.
+Releases go out as GitHub Release APKs from a `v*` tag; there is no store listing to keep in
+sync, by choice. The marketing page is `site/`, deployed to GitHub Pages by
+`.github/workflows/pages.yml`.
+
 - No Play Services, no Firebase, no analytics SDK: the dependency list is AndroidX, Hilt,
-  Room, WorkManager, Glance, kotlinx and the two OFL fonts.
+  Room, WorkManager, Glance, kotlinx and three OFL font families.
 - The licence is GPL-3.0-or-later and the full text ships in `LICENSE`.

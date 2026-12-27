@@ -1,6 +1,0 @@
-A whole new skin, nothing lost: the app is paper and ink now — warm stock, near-black type, and
-one accent colour per section. Cards have hard offset shadows instead of glows, the shell has a
-fine grain, and the bottom bar floats as a pill.
-
-Priorities read High, Medium, Low and None. Contact cadence sits quietly beside its bar, and
-person avatars take that person's own accent.

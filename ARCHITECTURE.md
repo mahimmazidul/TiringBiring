@@ -257,5 +257,5 @@ layout-agnostic: they fill the space they are given.
 | 5 | ClockProvider injected | Deterministic time in tests |
 | 6 | Feature-local use cases stay in feature | Only cross-feature contracts go in `:core:domain` |
 | 7 | java.time, not kotlinx-datetime | API 26 ships it; no desugaring, no extra dependency surface |
-| 8 | Fonts bundled as variable TTFs | Downloadable Google Fonts need Play Services, which F-Droid rules forbid |
+| 8 | Fonts bundled as TTFs | Downloadable Google Fonts need Play Services, and this app has no Play Services |
 | 9 | Design tokens suppressed from detekt MagicNumber via path excludes | Hex literals in the palette are the tokens; the rule stays active everywhere else |
