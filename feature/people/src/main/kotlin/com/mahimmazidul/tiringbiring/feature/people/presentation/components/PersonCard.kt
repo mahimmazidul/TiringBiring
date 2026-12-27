@@ -19,7 +19,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonAccent
 import com.mahimmazidul.tiringbiring.core.ui.components.BlobAvatar
@@ -94,11 +96,18 @@ private fun CardHeader(card: PersonCardUi) {
                 style = type.title,
                 color = colors.ink,
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.sharedElementBounds(personNameKey(card.person.id)),
             )
 
             card.person.relationship?.takeIf(String::isNotBlank)?.let { relationship ->
-                Text(text = relationship, style = type.kicker, color = colors.faint)
+                Text(
+                    text = relationship,
+                    style = type.kicker,
+                    color = colors.faint,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
         }
     }
@@ -121,11 +130,13 @@ private fun CadenceRow(card: PersonCardUi) {
             )
         }
 
+        val cadence = card.person.contactCadenceDays
         Text(
-            text = stringResource(
-                R.string.people_cadence_short,
-                card.person.contactCadenceDays ?: UNTRACKED_CADENCE,
-            ),
+            text = if (cadence == null) {
+                stringResource(R.string.people_cadence_none)
+            } else {
+                stringResource(R.string.people_cadence_short, cadence)
+            },
             style = TiringTheme.type.kicker,
             color = colors.faint,
             maxLines = 1,
@@ -140,7 +151,11 @@ private fun CardFooter(card: PersonCardUi, late: Boolean) {
 
     PillChip(
         text = if (late) {
-            stringResource(R.string.people_overdue, card.overdueDays)
+            pluralStringResource(
+                R.plurals.people_overdue_days,
+                card.overdueDays.toInt(),
+                card.overdueDays,
+            )
         } else {
             stringResource(R.string.people_on_time)
         },
@@ -192,11 +207,23 @@ fun ReachOutRow(
         BlobAvatar(name = card.person.name, size = 38.dp, fill = card.person.accent.toColor())
 
         Column(modifier = Modifier.weight(WEIGHT_FILL)) {
-            Text(text = card.person.name, style = type.subtitle, color = colors.ink)
             Text(
-                text = stringResource(R.string.people_overdue, card.overdueDays),
+                text = card.person.name,
+                style = type.subtitle,
+                color = colors.ink,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                text = pluralStringResource(
+                    R.plurals.people_overdue_days,
+                    card.overdueDays.toInt(),
+                    card.overdueDays,
+                ),
                 style = type.kicker,
                 color = colors.tomato,
+                maxLines = 1,
+                softWrap = false,
             )
         }
 

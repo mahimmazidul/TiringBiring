@@ -149,14 +149,18 @@ private fun isToday(instant: Instant): Boolean =
 private object DueFormatter {
     private val sameDay = DateTimeFormatter.ofPattern("HH:mm", Locale.getDefault())
     private val otherDay = DateTimeFormatter.ofPattern("d MMM", Locale.getDefault())
+    private val otherYear = DateTimeFormatter.ofPattern("d MMM yyyy", Locale.getDefault())
 
     fun format(dueAt: Instant): String {
         val zoned = dueAt.atZone(ZoneId.systemDefault())
         val today = LocalDate.now()
         val day = zoned.toLocalDate()
-        return when (day) {
-            today -> zoned.format(sameDay)
-            today.plusDays(DAYS_TOMORROW) -> "Tomorrow"
+        return when {
+            day == today -> zoned.format(sameDay)
+            day == today.plusDays(DAYS_TOMORROW) -> "Tomorrow"
+            day == today.minusDays(DAYS_TOMORROW) -> "Yesterday"
+            // A date from another year is not "4 Jan"; it is "4 Jan 2022", or the row lies.
+            day.year != today.year -> zoned.format(otherYear)
             else -> zoned.format(otherDay)
         }
     }

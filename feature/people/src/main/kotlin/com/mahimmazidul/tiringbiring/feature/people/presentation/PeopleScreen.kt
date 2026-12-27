@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -119,8 +120,12 @@ private fun PeopleContent(
 ) {
     val spacing = TiringTheme.spacing
 
+    // Two up on a phone at normal text, one up once the type is large enough that two cards
+    // would each be a single word wide.
+    val columns = if (LocalDensity.current.fontScale >= LARGE_TYPE_SCALE) 1 else GRID_COLUMNS
+
     LazyVerticalGrid(
-        columns = GridCells.Fixed(GRID_COLUMNS),
+        columns = GridCells.Fixed(columns),
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(10.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -236,5 +241,6 @@ private fun PeopleScreenPreview() {
 }
 
 private const val GRID_COLUMNS = 2
+private const val LARGE_TYPE_SCALE = 1.3f
 private const val REACH_OUT_LIMIT = 3
 private const val BIRTHDAY_LIMIT = 3

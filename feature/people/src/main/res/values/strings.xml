@@ -4,6 +4,7 @@
     <string name="people_title">The ones you</string>
     <string name="people_title_accent">keep close.</string>
     <string name="people_cadence_short">every %1$dd</string>
+    <string name="people_cadence_none">no rhythm</string>
     <string name="people_description">Birthdays, small facts, and the last time you actually talked.</string>
 
     <string name="people_add">Add someone</string>
@@ -19,7 +20,10 @@
     <string name="people_contacted_days">Talked %1$d days ago</string>
     <string name="people_contacted_never">Not talked yet</string>
 
-    <string name="people_overdue">%1$d days late</string>
+    <plurals name="people_overdue_days">
+        <item quantity="one">%1$d day late</item>
+        <item quantity="other">%1$d days late</item>
+    </plurals>
     <string name="people_on_time">In rhythm</string>
     <string name="people_mark_contacted">Talked just now</string>
     <string name="people_archive">Archive</string>
