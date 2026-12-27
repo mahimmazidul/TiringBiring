@@ -1,3 +1,7 @@
+> **Superseded.** This describes the previous identity (moss, Plus Jakarta Sans, Lora).
+> The app now wears the paper-and-ink design in [DESIGN.md](DESIGN.md); this file is kept
+> only as the record of what the earlier upload asked for.
+
 # Kindred design port — source of truth
 
 Captured from the uploaded web edition (`life-companion-app-development.zip`, Next.js + Postgres,

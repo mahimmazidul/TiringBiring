@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One colour, so the launcher can tint it: the same geometry as the foreground, drawn as
+     outlines and fills the alpha channel can carry. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:pathData="M28.8,28.8 h50.4 a16.8,16.8 0 0,1 16.8,16.8 v16.8 a16.8,16.8 0 0,1 -16.8,16.8 h-50.4 a16.8,16.8 0 0,1 -16.8,-16.8 v-16.8 a16.8,16.8 0 0,1 16.8,-16.8 z"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="4"
+        android:fillColor="#00000000" />
+
+    <path
+        android:pathData="M39.3,50.5 q5.6,5.04 11.2,0"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <path
+        android:pathData="M57.5,50.5 q5.6,5.04 11.2,0"
+        android:strokeColor="#FF000000"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000" />
+
+    <path
+        android:pathData="M49.8,65.9 a4.2,5.04 0 1,0 8.4,0 a4.2,5.04 0 1,0 -8.4,0 z"
+        android:fillColor="#FF000000" />
+</vector>
