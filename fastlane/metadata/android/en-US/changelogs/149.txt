@@ -1,0 +1,4 @@
+Pomodoro time books itself now. Choose the task you are working on in the timers screen and
+every focus session lands on it: the task list shows a small tracked chip, and its page says
+"Focused for 1h 20m". Breaks and abandoned runs book nothing, and sessions with no task still
+go into the history as before.
