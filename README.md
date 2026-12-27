@@ -20,10 +20,14 @@ code that ships. Regenerate with
 |---|---|---|
 | ![People](docs/screenshots/people.png) | ![Quotes](docs/screenshots/quotes.png) | ![Reminders](docs/screenshots/reminders.png) |
 
+| The shell, mid-session | The same day on paper |
+|---|---|
+| ![Shell](docs/screenshots/shell.png) | ![Light](docs/screenshots/dashboardLight.png) |
+
 ## What it does
 
-**Tasks.** One ordered list you drag into shape. Priorities P1–P4, due dates, undo after delete,
-and a "missed" sweep that tells you what slipped instead of hiding it.
+**Tasks.** One ordered list you drag into shape. Priorities from None to High, due dates, undo
+after delete, and a "missed" sweep that tells you what slipped instead of hiding it.
 
 **Focus.** A Pomodoro timer with three saved profiles (25/5, 50/10, 90/20) and a flow mode that
 counts up and pays out break time. Sessions go into the history.

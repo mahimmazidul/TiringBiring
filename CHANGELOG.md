@@ -6,7 +6,17 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+- Every screen wears the paper-and-ink design from the web mockup: warm stock, near-black type,
+  five accents that each own a section, hard offset shadows instead of glows, a grain layer over
+  the shell, and cards that are 1.5px edges rather than blur. The bottom bar is a floating pill
+  with per-section accents.
+- Priorities read as High, Medium, Low and None instead of P1–P4.
+- Contact cadence is written as "every 30d" beside its bar instead of colliding with it, and
+  person avatars take the person's own accent rather than a sixth pastel colour.
+
+### Removed
+- The unused glass/translucent surfaces: `GlassCard` and thirteen colour fields nothing read.
 
 ## [0.9.0] — 2026-12-26
 

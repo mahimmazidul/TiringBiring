@@ -26,7 +26,7 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] Six destinations wired: Overview, Tasks, Focus, People, Quotes, Reminders
 - [ ] Sidebar "garden" quote block and footer status
 - [ ] Page padding 36dp on expanded widths
-- [ ] Light-mode preview render for the README
+- [x] Light-mode preview render for the README
 
 ### Step 2 — Core UI library
 - [x] Design tokens: elevation, spacing, radii, motion durations
@@ -331,4 +331,28 @@ Released:      v0.8.0.
 Remaining:     Step 12 (animation + accessibility audit, baseline profile, startup),
                Step 13 (use-case and DAO tests, Compose UI tests), Step 14 (fastlane
                metadata, reproducible build check).
+```
+
+```
+## Session Summary
+Done:          The paper-and-ink restyle. The theme is rebuilt from the uploaded web
+               mockup — warm paper, ink type, five section accents, 1.5dp edges, hard
+               offset shadows, grain over the shell, floating pill bottom bar — and every
+               screen follows it: dashboard, tasks (with swipe actions and the missed
+               sweep), timers with the dial and flow mode, people, quotes, reminders,
+               settings and onboarding. Component set in core/ui is the vocabulary:
+               PillButton, PillChip, PaperCard, PaperTextField, PaperSwitch, SegmentedPills,
+               PageIntro, ProgressRing, BlobAvatar, MiniTimer, GrainOverlay.
+Decisions:     Cards carry 1.5dp ink edges and a hard shadow instead of blur, so the shell
+               stays quiet and type stays sharp at small sizes.
+               PillButton draws its own offset shadow with drawBehind on the padded row —
+               a sibling Box sized to the container smears the shadow across the screen.
+               Section accent travels through the theme (one moving colour) so no screen
+               names a hue; widgets compute locale-dependent strings outside the composable.
+               The gallery renders light and dark, and the shell, so the design is checked
+               as it ships rather than per-screen in isolation.
+CI:            every push verified by compile, detekt, lint, unit tests, Paparazzi record and
+               the emulator DAO tests; screenshots and the debug APK are published as artifacts.
+Open:          Rotate the PAT, back up signing/release.jks, confirm the default branch, settle
+               the F-Droid listing wording.
 ```
