@@ -35,7 +35,7 @@ fun TiringBiringTheme(
     val base = if (darkTheme) TiringDarkColors else TiringLightColors
     val dynamicAccent = if (useDynamicColor) rememberDynamicAccent(context) else null
     val colors = base.forSection(section).let { sectioned ->
-        if (dynamicAccent == null) sectioned else sectioned.copy(accent = dynamicAccent, accentDeep = dynamicAccent)
+        if (dynamicAccent == null) sectioned else sectioned.copy(accent = dynamicAccent)
     }
 
     CompositionLocalProvider(

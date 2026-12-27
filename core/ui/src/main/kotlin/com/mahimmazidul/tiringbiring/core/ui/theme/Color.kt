@@ -131,7 +131,7 @@ fun TiringColors.forSection(section: TiringSection): TiringColors {
         TiringSection.QUOTES -> lake
         TiringSection.REMINDERS -> leaf
     }
-    return copy(accent = sectionAccent, accentDeep = sectionAccent)
+    return copy(accent = sectionAccent)
 }
 
 internal fun TiringColors.toMaterialScheme() = if (isDark) {
