@@ -152,100 +152,113 @@ enum class TiringSection {
     REMINDERS,
 }
 
-private fun hiFi(isDark: Boolean): TiringColors {
-    val paper = if (isDark) Night.Paper else Paper.Base
-    val card = if (isDark) Night.Card else Paper.Card
-    val sunk = if (isDark) Night.Sunk else Paper.Sunk
-    val ink = if (isDark) Night.Ink else Paper.Ink
-    val soft = if (isDark) Night.Soft else Paper.Soft
-    val faint = if (isDark) Night.Faint else Paper.Faint
-    val line = if (isDark) Night.Line else Paper.Line
-    val sage = if (isDark) Night.Sage else Paper.Sage
-    val ember = if (isDark) Night.Ember else Paper.Ember
-    val tomato = if (isDark) Night.Tomato else Paper.Tomato
-    val sun = if (isDark) Night.Sun else Paper.Sun
-    val rose = if (isDark) Night.Rose else Paper.Rose
-    val lake = if (isDark) Night.Lake else Paper.Lake
-    val leaf = if (isDark) Night.Leaf else Paper.Leaf
+val TiringLightColors: TiringColors = TiringColors(
+    isDark = false,
+    ink = Paper.Ink,
+    accent = Paper.Sage,
+    danger = Paper.Danger,
+    paper = Paper.Base,
+    card = Paper.Card,
+    sunk = Paper.Sunk,
+    soft = Paper.Soft,
+    faint = Paper.Faint,
+    line = Paper.Line,
+    tomato = Paper.Tomato,
+    sun = Paper.Sun,
+    rose = Paper.Rose,
+    lake = Paper.Lake,
+    leaf = Paper.Leaf,
+    onAccent = Paper.InkOnLight,
+    onLake = Paper.OnLake,
+    sage = Paper.Sage,
+    ember = Paper.Ember,
+    tintSage = Paper.TintSage,
+    tintSand = Paper.TintSand,
+    tintClay = Paper.TintClay,
+    tintSlate = Paper.TintSlate,
+    tintMoss = Paper.TintMoss,
+)
 
-    return TiringColors(
-        isDark = isDark,
-        ink = ink,
-        accent = sage,
-        danger = if (isDark) Night.Danger else Paper.Danger,
-        paper = paper,
-        card = card,
-        sunk = sunk,
-        soft = soft,
-        faint = faint,
-        line = line,
-        tomato = tomato,
-        sun = sun,
-        rose = rose,
-        lake = lake,
-        leaf = leaf,
-        onAccent = Paper.InkOnLight,
-        onLake = Paper.OnLake,
-        sage = sage,
-        ember = ember,
-        tintSage = if (isDark) Night.TintSage else Paper.TintSage,
-        tintSand = if (isDark) Night.TintSand else Paper.TintSand,
-        tintClay = if (isDark) Night.TintClay else Paper.TintClay,
-        tintSlate = if (isDark) Night.TintSlate else Paper.TintSlate,
-        tintMoss = if (isDark) Night.TintMoss else Paper.TintMoss,
-    )
-}
+val TiringDarkColors: TiringColors = TiringColors(
+    isDark = true,
+    ink = Night.Ink,
+    accent = Night.Sage,
+    danger = Night.Danger,
+    paper = Night.Paper,
+    card = Night.Card,
+    sunk = Night.Sunk,
+    soft = Night.Soft,
+    faint = Night.Faint,
+    line = Night.Line,
+    tomato = Night.Tomato,
+    sun = Night.Sun,
+    rose = Night.Rose,
+    lake = Night.Lake,
+    leaf = Night.Leaf,
+    onAccent = Night.InkOnLight,
+    onLake = Night.OnLake,
+    sage = Night.Sage,
+    ember = Night.Ember,
+    tintSage = Night.TintSage,
+    tintSand = Night.TintSand,
+    tintClay = Night.TintClay,
+    tintSlate = Night.TintSlate,
+    tintMoss = Night.TintMoss,
+)
 
-private fun hueFree(isDark: Boolean): TiringColors {
-    val paper = if (isDark) MonoNight.Base else Mono.Base
-    val card = if (isDark) MonoNight.Card else Mono.Card
-    val sunk = if (isDark) MonoNight.Sunk else Mono.Sunk
-    val ink = if (isDark) MonoNight.Ink else Mono.Ink
-    val soft = if (isDark) MonoNight.Soft else Mono.Soft
-    val faint = if (isDark) MonoNight.Faint else Mono.Faint
-    val line = if (isDark) MonoNight.Line else Mono.Line
-    val mark = if (isDark) MonoNight.Mark else Mono.Mark
-    val tint1 = if (isDark) MonoNight.Tint1 else Mono.Tint1
-    val tint2 = if (isDark) MonoNight.Tint2 else Mono.Tint2
-    val tint3 = if (isDark) MonoNight.Tint3 else Mono.Tint3
-    val tint4 = if (isDark) MonoNight.Tint4 else Mono.Tint4
-    val tint5 = if (isDark) MonoNight.Tint5 else Mono.Tint5
+val TiringMonoLightColors: TiringColors = TiringColors(
+    isDark = false,
+    ink = Mono.Ink,
+    accent = Mono.Mark,
+    danger = Mono.Mark,
+    paper = Mono.Base,
+    card = Mono.Card,
+    sunk = Mono.Sunk,
+    soft = Mono.Soft,
+    faint = Mono.Faint,
+    line = Mono.Line,
+    tomato = Mono.Mark,
+    sun = Mono.Mark,
+    rose = Mono.Mark,
+    lake = Mono.Mark,
+    leaf = Mono.Mark,
+    onAccent = Mono.Card,
+    onLake = Mono.Card,
+    sage = Mono.Mark,
+    ember = Mono.Mark,
+    tintSage = Mono.Tint1,
+    tintSand = Mono.Tint2,
+    tintClay = Mono.Tint3,
+    tintSlate = Mono.Tint4,
+    tintMoss = Mono.Tint5,
+)
 
-    return TiringColors(
-        isDark = isDark,
-        ink = ink,
-        accent = mark,
-        danger = mark,
-        paper = paper,
-        card = card,
-        sunk = sunk,
-        soft = soft,
-        faint = faint,
-        line = line,
-        tomato = mark,
-        sun = mark,
-        rose = mark,
-        lake = mark,
-        leaf = mark,
-        onAccent = if (isDark) MonoNight.Base else Mono.Card,
-        onLake = if (isDark) MonoNight.Base else Mono.Card,
-        sage = mark,
-        ember = mark,
-        tintSage = tint1,
-        tintSand = tint2,
-        tintClay = tint3,
-        tintSlate = tint4,
-        tintMoss = tint5,
-    )
-}
-
-val TiringDarkColors: TiringColors = hiFi(isDark = true)
-
-val TiringLightColors: TiringColors = hiFi(isDark = false)
-
-val TiringMonoDarkColors: TiringColors = hueFree(isDark = true)
-
-val TiringMonoLightColors: TiringColors = hueFree(isDark = false)
+val TiringMonoDarkColors: TiringColors = TiringColors(
+    isDark = true,
+    ink = MonoNight.Ink,
+    accent = MonoNight.Mark,
+    danger = MonoNight.Mark,
+    paper = MonoNight.Base,
+    card = MonoNight.Card,
+    sunk = MonoNight.Sunk,
+    soft = MonoNight.Soft,
+    faint = MonoNight.Faint,
+    line = MonoNight.Line,
+    tomato = MonoNight.Mark,
+    sun = MonoNight.Mark,
+    rose = MonoNight.Mark,
+    lake = MonoNight.Mark,
+    leaf = MonoNight.Mark,
+    onAccent = MonoNight.Base,
+    onLake = MonoNight.Base,
+    sage = MonoNight.Mark,
+    ember = MonoNight.Mark,
+    tintSage = MonoNight.Tint1,
+    tintSand = MonoNight.Tint2,
+    tintClay = MonoNight.Tint3,
+    tintSlate = MonoNight.Tint4,
+    tintMoss = MonoNight.Tint5,
+)
 
 /**
  * Type that sits on an accent fill, chosen by the fill's own lightness: cream on the deep hues,
