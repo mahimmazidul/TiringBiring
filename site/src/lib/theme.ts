@@ -15,11 +15,17 @@ export function useTheme(): Theme {
   return useSyncExternalStore(subscribe, get, () => "dark" as Theme);
 }
 
-export function setTheme(t: Theme) {
+const PAPER = { dark: "#14130f", light: "#f1ece0" };
+
+/** Applies a palette. `persist` is false when the OS preference, not the reader, is deciding. */
+export function setTheme(t: Theme, persist = true) {
   document.documentElement.setAttribute("data-theme", t);
-  document
-    .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", t === "dark" ? "#1a1e1b" : "#f4f3eb");
+  // The two theme-color metas carry media queries; keep the un-queried last one in step so
+  // browsers that ignore the media attribute still get the current paper colour.
+  document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+    if (!meta.getAttribute("media")) meta.setAttribute("content", PAPER[t]);
+  });
+  if (!persist) return;
   try {
     localStorage.setItem("tb-theme", t);
   } catch {
@@ -27,12 +33,28 @@ export function setTheme(t: Theme) {
   }
 }
 
-export function initTheme() {
-  let saved: string | null = null;
+function savedPreference(): Theme | null {
   try {
-    saved = localStorage.getItem("tb-theme");
+    const v = localStorage.getItem("tb-theme");
+    return v === "light" || v === "dark" ? v : null;
   } catch {
-    saved = null;
+    return null;
   }
-  if (saved === "light" || saved === "dark") setTheme(saved);
+}
+
+/**
+ * Follows the OS on first visit — the inline script in index.html has already painted the right
+ * palette, this keeps the toggle and the meta colours in agreement — and keeps following it until
+ * the reader picks a side.
+ */
+export function initTheme() {
+  const saved = savedPreference();
+  const media = window.matchMedia("(prefers-color-scheme: light)");
+  setTheme(saved ?? (media.matches ? "light" : "dark"), saved !== null);
+
+  const onSystem = (e: MediaQueryListEvent) => {
+    if (savedPreference() === null) setTheme(e.matches ? "light" : "dark", false);
+  };
+  if (media.addEventListener) media.addEventListener("change", onSystem);
+  else media.addListener(onSystem);
 }

@@ -62,7 +62,7 @@ export default function Layers() {
   const cur = active >= 0 ? LAYERS[active] : null;
 
   return (
-    <section id="layers" ref={secRef} className="relative z-10" style={{ height: "640vh" }}>
+    <section id="layers" ref={secRef} className="relative z-10" style={{ height: "var(--layers-h, 640vh)" }}>
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
         <div className="mx-auto grid h-full w-full max-w-[1240px] grid-rows-[auto_1fr_auto] gap-0 px-5 pb-4 pt-20 sm:px-8 lg:grid-cols-[minmax(0,440px)_1fr] lg:grid-rows-1 lg:gap-6 lg:pb-10 lg:pt-28">
           {/* copy */}

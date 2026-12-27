@@ -128,7 +128,32 @@ html {
   background: var(--bg);
   overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  /* The nav is a fixed card; anchors have to clear it or a heading lands underneath. */
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Anything with an id and a heading gets the same clearance. */
+section[id],
+[id="top"] {
+  scroll-margin-top: 88px;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+/* A phone viewport is short: the same seven layers do not need 6.4 screens of scrolling. */
+@media (max-width: 640px) {
+  :root {
+    --layers-h: 520vh;
+  }
+  html {
+    scroll-padding-top: 84px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -138,6 +163,7 @@ html {
 
 body {
   margin: 0;
+  overflow-wrap: break-word;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);

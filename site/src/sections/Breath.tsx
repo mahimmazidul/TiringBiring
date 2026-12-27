@@ -250,7 +250,7 @@ export default function Breath() {
                     setMode(m);
                     reset();
                   }}
-                  className="rounded-[8px] px-4 py-2 text-[13px] font-semibold capitalize transition-colors"
+                  className="flex min-h-11 items-center rounded-[8px] px-4 text-[13px] font-semibold capitalize transition-colors"
                   style={{
                     background: mode === m ? "var(--accent)" : "transparent",
                     color: mode === m ? "var(--accent-ink)" : "var(--muted)",

@@ -48,7 +48,7 @@ export default function DepthGauge() {
           style={{ height: `calc((100% - 8px) * ${pct})` }}
         />
         {STOPS.map((s, i) => (
-          <a key={s.id} href={`#${s.id}`} className="group relative flex items-center gap-3" aria-label={s.label}>
+          <a key={s.id} href={`#${s.id}`} className="group relative flex min-h-8 items-center gap-3" aria-label={s.label}>
             <span
               className="font-mono text-[10.5px] transition-all duration-300"
               style={{

@@ -11,9 +11,12 @@ const FACTS = [
   ["No trackers", "No Firebase, no analytics, no Play Services."],
 ];
 
+// The two floating cards are decoration: the same facts are in the page copy, so screen
+// readers skip them and they never enter the tab order.
 function FloatingNote() {
   return (
     <div
+      aria-hidden="true"
       style={{
         position: "absolute",
         left: -46,
@@ -58,6 +61,7 @@ function FloatingNote() {
 function FloatingFocus() {
   return (
     <div
+      aria-hidden="true"
       style={{
         position: "absolute",
         left: 236,
@@ -139,7 +143,7 @@ export default function Hero() {
     <section
       id="top"
       ref={sectionRef}
-      className="relative z-10 mx-auto grid min-h-[100svh] overflow-x-clip max-w-[1240px] grid-cols-1 items-center gap-6 px-5 pb-10 pt-28 sm:px-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-4 lg:pt-24"
+      className="relative z-10 mx-auto grid min-h-[100svh] max-w-[1240px] grid-cols-1 items-center gap-2 overflow-x-clip px-4 pb-10 pt-24 sm:gap-6 sm:px-8 sm:pt-28 lg:grid-cols-[1.08fr_0.92fr] lg:gap-4 lg:pt-24"
     >
       <div className="relative z-10">
         <div className="rise flex flex-wrap items-center gap-x-3 gap-y-2" style={{ animationDelay: "0.05s" }}>
@@ -151,7 +155,7 @@ export default function Hero() {
         </div>
 
         <h1
-          className="display rise mt-6 text-[clamp(3rem,7.4vw,6.9rem)] leading-[0.94] tracking-[-0.045em]"
+          className="display rise mt-6 text-[clamp(2.6rem,7.4vw,6.9rem)] leading-[0.94] tracking-[-0.045em]"
           style={{ animationDelay: "0.12s" }}
         >
           A companion
@@ -160,7 +164,7 @@ export default function Hero() {
         </h1>
 
         <p
-          className="rise mt-7 max-w-[34rem] text-[17px] leading-[1.6] text-muted sm:text-[18px]"
+          className="rise mt-5 max-w-[34rem] text-[16px] leading-[1.6] text-muted sm:mt-7 sm:text-[18px]"
           style={{ animationDelay: "0.22s" }}
         >
           Tasks, focus timers, the people you care about, and a daily quote, in one calm, animated place. Say the
@@ -170,12 +174,12 @@ export default function Hero() {
           you.
         </p>
 
-        <div className="rise mt-9 flex flex-wrap items-center gap-3" style={{ animationDelay: "0.3s" }}>
+        <div className="rise mt-7 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center" style={{ animationDelay: "0.3s" }}>
           <a
             href={RELEASES}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex items-center gap-2.5 rounded-[11px] bg-accent px-5 py-3 text-[14.5px] font-semibold text-accent-ink transition-transform hover:-translate-y-0.5"
+            className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[11px] bg-accent px-5 py-3 text-[14.5px] font-semibold text-accent-ink transition-transform hover:-translate-y-0.5"
             style={{ boxShadow: "var(--lift-sm)" }}
           >
             Get the APK
@@ -185,7 +189,7 @@ export default function Hero() {
             href={REPO}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2.5 rounded-[11px] border border-line bg-panel px-5 py-3 text-[14.5px] font-semibold transition-transform hover:-translate-y-0.5"
+            className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-[11px] border border-line bg-panel px-5 py-3 text-[14.5px] font-semibold transition-transform hover:-translate-y-0.5"
             style={{ boxShadow: "var(--lift-sm)" }}
           >
             <GithubMark size={16} />
@@ -196,7 +200,7 @@ export default function Hero() {
           </span>
         </div>
 
-        <dl className="rise mt-14 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-line pt-5 sm:grid-cols-4" style={{ animationDelay: "0.4s" }}>
+        <dl className="rise mt-10 grid grid-cols-2 gap-x-5 gap-y-5 border-t border-line pt-5 sm:mt-14 sm:grid-cols-4 sm:gap-x-6" style={{ animationDelay: "0.4s" }}>
           {FACTS.map(([t, d]) => (
             <div key={t}>
               <dt className="text-[13.5px] font-semibold">{t}</dt>
@@ -208,7 +212,7 @@ export default function Hero() {
 
       <div
         ref={fitRef}
-        className="relative h-[560px] w-full sm:h-[680px] lg:h-[780px]"
+        className="relative h-[430px] w-full min-[420px]:h-[520px] sm:h-[680px] lg:h-[780px]"
         style={{ perspective: 1900, perspectiveOrigin: "50% 42%" }}
       >
         <div

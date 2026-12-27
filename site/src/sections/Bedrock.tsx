@@ -87,7 +87,7 @@ const DECISIONS = [
 
 export default function Bedrock() {
   const [active, setActive] = useState(3);
-  const [fitRef, scale] = useFit<HTMLDivElement>(560, 580, 1.3);
+  const [fitRef, scale] = useFit<HTMLDivElement>(560, 470, 1.25);
 
   return (
     <section id="bedrock" className="relative z-10 overflow-x-clip py-28 sm:py-36">
@@ -95,21 +95,22 @@ export default function Bedrock() {
         <p className="eyebrow">04 — Bedrock</p>
         <div className="mt-4 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
           <h2 className="display text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1] tracking-[-0.04em]">
-            Ten modules.
+            Eleven modules.
             <br />
             <span className="italic text-muted">Dependencies only point down.</span>
           </h2>
-          <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
+          <p className="max-w-[28rem] text-[15px] leading-relaxed text-muted sm:text-[15.5px]">
             The direction is enforced by the Gradle module graph, not by convention. A feature that reaches sideways
             simply does not compile.
           </p>
         </div>
 
-        <div className="mt-14 grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
+        <div className="mt-10 grid items-center gap-10 lg:mt-14 lg:grid-cols-[1.2fr_0.8fr] lg:gap-10">
           {/* strata */}
           <div
             ref={fitRef}
-            className="relative mx-auto aspect-[1/0.82] w-full max-w-[740px]"
+            aria-hidden="true"
+            className="relative mx-auto hidden aspect-[1/0.82] w-full max-w-[740px] lg:block"
             style={{ perspective: 2000, perspectiveOrigin: "50% 35%" }}
           >
             <div className="preserve absolute left-1/2 top-1/2" style={{ width: 0, height: 0, transform: `scale(${scale})` }}>
@@ -212,7 +213,7 @@ export default function Bedrock() {
                       type="button"
                       onClick={() => setActive(k)}
                       onPointerEnter={() => setActive(k)}
-                      className="block w-full py-4 text-left"
+                      className="block min-h-12 w-full py-4 text-left"
                       aria-expanded={on}
                     >
                       <span className="flex items-baseline justify-between gap-4">
@@ -230,6 +231,16 @@ export default function Bedrock() {
                       >
                         <span className="overflow-hidden">
                           <span className="block pb-1 pl-[34px] pt-3 text-[14px] leading-relaxed text-muted">{s.body}</span>
+                          <span className="mt-2 flex flex-wrap gap-1.5 pl-[34px] lg:hidden">
+                            {s.tiles.map((t) => (
+                              <span
+                                key={t}
+                                className="rounded-[6px] border border-line bg-panel px-1.5 py-0.5 font-mono text-[10.5px] text-muted"
+                              >
+                                {t}
+                              </span>
+                            ))}
+                          </span>
                         </span>
                       </span>
                     </button>

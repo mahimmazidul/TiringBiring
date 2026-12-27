@@ -1,0 +1,5 @@
+# The whole page is public; the only thing worth telling a crawler is where the map is.
+User-agent: *
+Allow: /
+
+Sitemap: https://mahimmazidul.github.io/TiringBiring/sitemap.xml

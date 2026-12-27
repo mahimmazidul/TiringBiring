@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ComponentType } from "react";
-import { Arrow, Tick } from "../components/Icons";
+import { Arrow, RoomIcon, Tick, type RoomKey } from "../components/Icons";
 import { FocusScreen, PeopleScreen, QuotesScreen, RemindersScreen, TasksScreen, TodayScreen } from "../components/Screens";
 
 type Room = {
@@ -119,8 +119,10 @@ export default function Rooms() {
   }, []);
 
   const go = (n: number) => setIdx(Math.max(0, Math.min(ROOMS.length - 1, n)));
-  const s = w < 520 ? 0.72 : w < 900 ? 0.84 : 0.98;
-  const dx = w < 520 ? 138 : w < 900 ? 218 : 292;
+  // Phones get a smaller stage and a tighter fan, so the neighbours peek without crowding the
+  // centre screen off a 320px display.
+  const s = w < 380 ? 0.56 : w < 520 ? 0.68 : w < 900 ? 0.84 : 0.98;
+  const dx = w < 380 ? 108 : w < 520 ? 128 : w < 900 ? 218 : 292;
   const room = ROOMS[idx];
 
   return (
@@ -164,7 +166,9 @@ export default function Rooms() {
         }}
         onPointerCancel={() => (drag.current = null)}
         className="relative mx-auto mt-10 w-full max-w-[1400px] cursor-grab touch-pan-y select-none outline-none active:cursor-grabbing"
-        style={{ height: 640 * s + 70, perspective: 1900, perspectiveOrigin: "50% 45%" }}
+        // A 320x640 screen scaled about its centre moves down by 640 * (1 - s) / 2, so the box has
+        // to be (8 top + that + 640 * s) tall plus a little air for the hard shadow beneath it.
+        style={{ height: 356 + 320 * s, perspective: 1900, perspectiveOrigin: "50% 45%" }}
       >
         {/* the floor the screens stand on */}
         <div
@@ -192,7 +196,7 @@ export default function Rooms() {
                 style={{
                   position: "absolute",
                   left: "50%",
-                  top: 16,
+                  top: 8,
                   marginLeft: -160,
                   width: 320,
                   height: 640,
@@ -214,33 +218,43 @@ export default function Rooms() {
         </div>
       </div>
 
-      <div className="mx-auto mt-4 flex max-w-[1240px] items-center justify-center gap-2 px-5">
+      <div className="mx-auto mt-4 flex max-w-[1240px] items-center justify-center gap-2 px-4 sm:px-5">
         <button
           type="button"
           onClick={() => go(idx - 1)}
           disabled={idx === 0}
           aria-label="Previous room"
-          className="grid size-9 place-items-center rounded-[10px] border border-line bg-panel transition-opacity disabled:opacity-30"
+          className="hidden size-11 shrink-0 place-items-center rounded-[10px] border border-line bg-panel transition-opacity disabled:opacity-30 sm:grid"
           style={{ boxShadow: "var(--lift-sm)" }}
         >
           <Arrow size={15} className="rotate-180" />
         </button>
-        <div className="flex items-center gap-1 rounded-[12px] border border-line bg-panel p-1" style={{ boxShadow: "var(--lift-sm)" }} role="tablist">
+        <div
+          className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto rounded-[12px] border border-line bg-panel p-1 [scrollbar-width:none] sm:flex-none sm:justify-center sm:gap-1 sm:overflow-visible [&::-webkit-scrollbar]:hidden"
+          style={{ boxShadow: "var(--lift-sm)" }}
+          role="tablist"
+          aria-label="Rooms"
+        >
           {ROOMS.map((r, i) => (
             <button
               key={r.short}
               type="button"
               role="tab"
               aria-selected={i === idx}
+              aria-controls="room-detail"
+              aria-label={r.short}
+              id={`room-tab-${r.short.toLowerCase()}`}
               onClick={() => go(i)}
-              className="rounded-[8px] px-2.5 py-1.5 text-[12px] font-semibold transition-colors sm:px-3.5 sm:text-[12.5px]"
+              className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-[8px] px-3 text-[12px] font-semibold transition-colors sm:px-3.5 sm:text-[12.5px]"
               style={{
                 background: i === idx ? "var(--accent)" : "transparent",
                 color: i === idx ? "var(--accent-ink)" : "var(--muted)",
               }}
             >
+              {/* Icon only on a phone: six words do not fit across 350px, and the icons are the
+                  ones the app itself uses for these six sections. */}
+              <RoomIcon name={r.short.toLowerCase() as RoomKey} size={17} className="sm:hidden" />
               <span className="hidden sm:inline">{r.short}</span>
-              <span className="sm:hidden">{i + 1}</span>
             </button>
           ))}
         </div>
@@ -249,7 +263,7 @@ export default function Rooms() {
           onClick={() => go(idx + 1)}
           disabled={idx === ROOMS.length - 1}
           aria-label="Next room"
-          className="grid size-9 place-items-center rounded-[10px] border border-line bg-panel transition-opacity disabled:opacity-30"
+          className="hidden size-11 shrink-0 place-items-center rounded-[10px] border border-line bg-panel transition-opacity disabled:opacity-30 sm:grid"
           style={{ boxShadow: "var(--lift-sm)" }}
         >
           <Arrow size={15} />
@@ -258,7 +272,14 @@ export default function Rooms() {
 
       {/* detail */}
       <div className="mx-auto mt-14 max-w-[1240px] px-5 sm:px-8">
-        <div key={idx} className="rise grid gap-8 border-t border-line pt-8 lg:grid-cols-[1.1fr_0.95fr_0.95fr] lg:gap-10">
+        <div
+          key={idx}
+          id="room-detail"
+          role="tabpanel"
+          aria-labelledby={`room-tab-${room.short.toLowerCase()}`}
+          aria-live="polite"
+          className="rise grid gap-6 border-t border-line pt-6 sm:gap-8 sm:pt-8 lg:grid-cols-[1.1fr_0.95fr_0.95fr] lg:gap-10"
+        >
           <div>
             <div className="flex items-center gap-3">
               <span className="font-mono text-[11px] text-muted">

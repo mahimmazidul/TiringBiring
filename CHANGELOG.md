@@ -12,6 +12,21 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the squircle-and-smile mark — built to one self-contained `index.html` and deployed to GitHub
   Pages by `.github/workflows/pages.yml`. It is checked against the app, not a wishlist: the
   status table is what this changelog says has shipped.
+- **Search metadata for that page.** Canonical URL, `og:` and Twitter cards with a 2400×1260
+  card rendered from the page's own tokens, JSON-LD `@graph` (WebSite, Person, MobileApplication
+  with the shipped version, licence and price), `robots.txt` and `sitemap.xml`. The head is
+  written for what the page is, not a wishlist.
+- A no-JavaScript fallback: `<noscript>` carries the real copy and the APK/source/changelog links,
+  so a crawler or a reader with script off still gets the page.
+
+### Changed
+- The landing page is responsive from 320px to 1920px. A hamburger menu below `lg` with a real
+  `aria-expanded` panel, icon tabs in the rooms carousel so six sections fit a phone, 44px
+  minimum on every control, one column below `sm` with full-width buttons, and a shorter scroll
+  budget for the layers section on narrow screens. No horizontal scroll at any width.
+- The theme now follows the operating system on a first visit and only pins the reader's choice
+  once they pick one; an inline script sets it before paint, so there is no flash and
+  `theme-color` follows the palette.
 
 ### Removed
 - The F-Droid artefacts: `docs/FDROID.md`, the `fastlane/` metadata tree and the recipe step in

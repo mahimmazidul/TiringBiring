@@ -44,7 +44,7 @@ export default function Install() {
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <p className="eyebrow">06 — Install</p>
         <div className="mt-4 grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-          <h2 className="display text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1] tracking-[-0.04em]">
+          <h2 className="display text-[clamp(1.9rem,4.8vw,4.2rem)] leading-[1] tracking-[-0.04em]">
             Pick the file
             <br />
             <span className="italic text-muted">for your phone&rsquo;s CPU.</span>
@@ -72,7 +72,7 @@ export default function Install() {
                       role="radio"
                       aria-checked={on}
                       onClick={() => setAbi(i)}
-                      className="grid w-full grid-cols-[22px_1fr_auto] items-center gap-4 px-5 py-4 text-left transition-colors"
+                      className="grid min-h-14 w-full grid-cols-[22px_1fr_auto] items-center gap-3 px-4 py-4 text-left transition-colors sm:gap-4 sm:px-5"
                       style={{ background: on ? "var(--raised)" : "transparent" }}
                     >
                       <span
@@ -85,7 +85,7 @@ export default function Install() {
                         <span className="block font-mono text-[14px] font-medium">{a.title}</span>
                         <span className="mt-0.5 block text-[13px] text-muted">{a.note}</span>
                       </span>
-                      <span className="text-[12px] text-muted">{a.size}</span>
+                      <span className="shrink-0 whitespace-nowrap text-[11.5px] text-muted">{a.size}</span>
                     </button>
                   );
                 })}
@@ -99,7 +99,7 @@ export default function Install() {
                   href={RELEASES}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-2.5 rounded-[11px] bg-accent px-5 py-2.5 text-[14px] font-semibold text-accent-ink transition-transform hover:-translate-y-0.5"
+                  className="group inline-flex min-h-11 w-full items-center justify-center gap-2.5 rounded-[11px] bg-accent px-5 py-2.5 text-[14px] font-semibold text-accent-ink transition-transform hover:-translate-y-0.5 sm:w-auto"
                   style={{ boxShadow: "var(--lift-sm)" }}
                 >
                   Open releases
@@ -109,21 +109,24 @@ export default function Install() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.1}>
+          <Reveal delay={0.1} className="min-w-0">
             <p className="eyebrow">Or build it</p>
-            <div className="relative mt-3 overflow-hidden rounded-[14px] border border-line bg-sidebar" style={{ boxShadow: "var(--lift)" }}>
+            <div
+              className="relative mt-3 min-w-0 overflow-hidden rounded-[14px] border border-line bg-sidebar"
+              style={{ boxShadow: "var(--lift)" }}
+            >
               <div className="flex items-center justify-between border-b border-line-soft px-4 py-2.5">
                 <span className="font-mono text-[11px] text-muted">bash</span>
                 <button
                   type="button"
                   onClick={copy}
-                  className="flex items-center gap-1.5 rounded-md px-2 py-1 text-[12px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
+                  className="flex min-h-11 items-center gap-1.5 rounded-md px-3 text-[12px] font-medium text-muted transition-colors hover:bg-raised hover:text-ink"
                 >
                   {copied ? <Tick size={13} className="text-sage" /> : <Copy size={13} />}
                   {copied ? "Copied" : "Copy"}
                 </button>
               </div>
-              <pre className="overflow-x-auto px-4 py-4 font-mono text-[12.5px] leading-[1.9] text-ink">
+              <pre className="-mx-px overflow-x-auto px-4 py-4 font-mono text-[12px] leading-[1.9] text-ink sm:text-[12.5px]">
                 {CMD.split("\n").map((l) => (
                   <div key={l}>
                     <span className="select-none text-muted">$ </span>
@@ -148,7 +151,7 @@ export default function Install() {
                   href={`${REPO}/blob/dev/${f}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-baseline justify-between gap-4 py-3.5"
+                  className="group flex min-h-12 flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 py-3.5"
                 >
                   <span>
                     <span className="font-mono text-[13px] font-medium transition-colors group-hover:text-hi">{f}</span>
@@ -176,7 +179,7 @@ export default function Install() {
               href={REPO}
               target="_blank"
               rel="noreferrer"
-              className="mt-5 inline-flex items-center gap-2 rounded-[10px] border border-line bg-panel px-4 py-2 text-[13px] font-semibold transition-transform hover:-translate-y-0.5"
+              className="mt-5 inline-flex min-h-11 items-center gap-2 rounded-[10px] border border-line bg-panel px-4 text-[13px] font-semibold transition-transform hover:-translate-y-0.5"
               style={{ boxShadow: "var(--lift-sm)" }}
             >
               <GithubMark size={15} />

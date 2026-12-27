@@ -1,30 +1,182 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>TiringBiring — offline tasks, focus timer and people</title>
     <meta
       name="description"
-      content="TiringBiring — a personal life companion for Android. Tasks, focus timers that book their own minutes, the people you care about, and a daily quote. Local-first. No account. No cloud. No trackers."
+      content="An offline Android app: tasks, a focus timer that books its minutes onto the task, reminders, the people you keep close and a daily quote. No trackers."
     />
-    <meta name="theme-color" content="#14130f" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="author" content="Mahim Mazidul" />
+    <meta name="application-name" content="TiringBiring" />
+    <meta name="keywords" content="android, tasks, to-do, focus timer, pomodoro, reminders, personal CRM, offline, local-first, open source, GPL-3.0" />
     <link rel="canonical" href="https://mahimmazidul.github.io/TiringBiring/" />
+
+    <!-- Both palettes are real: the OS choice is honoured, and the toggle overrides it. -->
+    <meta name="theme-color" content="#14130f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f1ece0" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14130f" />
+    <meta name="color-scheme" content="dark light" />
+
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="TiringBiring — a companion that notices" />
+    <meta property="og:site_name" content="TiringBiring" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://mahimmazidul.github.io/TiringBiring/" />
+    <meta property="og:title" content="TiringBiring — offline tasks, focus timer and people" />
     <meta
       property="og:description"
       content="Tasks, focus, the people you keep close and a daily quote, in one local-first Android app. GPL-3.0, no account, no cloud, no trackers."
     />
-    <meta property="og:url" content="https://mahimmazidul.github.io/TiringBiring/" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://mahimmazidul.github.io/TiringBiring/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="TiringBiring: the mark, the name, and the Today screen showing two of five tasks done." />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TiringBiring — offline tasks, focus timer and people" />
+    <meta
+      name="twitter:description"
+      content="A local-first Android app for tasks, focus, the people you keep close and a daily quote. No account, no cloud, no trackers."
+    />
+    <meta name="twitter:image" content="https://mahimmazidul.github.io/TiringBiring/og.png" />
+    <meta name="twitter:image:alt" content="TiringBiring: the mark, the name, and the Today screen showing two of five tasks done." />
+
     <link
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='2' width='36' height='36' rx='12' fill='%23ee5b37'/%3E%3Cellipse cx='13.8' cy='17.2' rx='2.7' ry='2.2' fill='%231c1a15'/%3E%3Cellipse cx='26.2' cy='17.2' rx='2.7' ry='2.2' fill='%231c1a15'/%3E%3Cpath d='M15.4 25.6q4.6 4.2 9.2 0' fill='none' stroke='%231c1a15' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E"
     />
-    <title>TiringBiring — a companion that notices</title>
+    <link rel="apple-touch-icon" href="./og.png" />
+
+    <!-- Structured data: one application, one author, one canonical page. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://mahimmazidul.github.io/TiringBiring/#website",
+            "url": "https://mahimmazidul.github.io/TiringBiring/",
+            "name": "TiringBiring",
+            "description": "The landing page for TiringBiring, a local-first Android app for tasks, focus, people and quotes.",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://mahimmazidul.github.io/TiringBiring/#author" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://mahimmazidul.github.io/TiringBiring/#author",
+            "name": "Mahim Mazidul",
+            "url": "https://github.com/mahimmazidul"
+          },
+          {
+            "@type": "MobileApplication",
+            "@id": "https://mahimmazidul.github.io/TiringBiring/#app",
+            "name": "TiringBiring",
+            "url": "https://mahimmazidul.github.io/TiringBiring/",
+            "description": "An offline Android app for the day you actually have: tasks, a focus timer that books its minutes onto the task, reminders, the people you keep close, and a daily quote.",
+            "applicationCategory": "ProductivityApplication",
+            "applicationSubCategory": "Task manager",
+            "operatingSystem": "Android 8.0 and up",
+            "softwareVersion": "0.11.0",
+            "downloadUrl": "https://github.com/mahimmazidul/TiringBiring/releases/latest",
+            "installUrl": "https://github.com/mahimmazidul/TiringBiring/releases/latest",
+            "codeRepository": "https://github.com/mahimmazidul/TiringBiring",
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+            "isAccessibleForFree": true,
+            "inLanguage": "en",
+            "screenshot": [
+              "https://raw.githubusercontent.com/mahimmazidul/TiringBiring/dev/docs/screenshots/dashboard.png",
+              "https://raw.githubusercontent.com/mahimmazidul/TiringBiring/dev/docs/screenshots/tasks.png",
+              "https://raw.githubusercontent.com/mahimmazidul/TiringBiring/dev/docs/screenshots/timers.png",
+              "https://raw.githubusercontent.com/mahimmazidul/TiringBiring/dev/docs/screenshots/people.png"
+            ],
+            "featureList": [
+              "Tasks with priorities, due dates, drag order and undo",
+              "Focus timer that books its minutes onto the chosen task",
+              "Reminders parsed from plain language",
+              "People diary with birthdays, cadence and moments",
+              "520 quotes with a daily card",
+              "Dictation through the system recogniser",
+              "Voice notes on a task",
+              "JSON export and import"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD",
+              "availability": "https://schema.org/InStock"
+            },
+            "author": { "@id": "https://mahimmazidul.github.io/TiringBiring/#author" },
+            "publisher": { "@id": "https://mahimmazidul.github.io/TiringBiring/#author" },
+            "sameAs": [
+              "https://github.com/mahimmazidul/TiringBiring",
+              "https://github.com/mahimmazidul/TiringBiring/releases"
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <!-- Set the palette before first paint, so a saved choice never flashes the other one. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("tb-theme");
+          var dark = saved ? saved === "dark" : !window.matchMedia("(prefers-color-scheme: light)").matches;
+          document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+
+    <style>
+      /* Only the no-JS fallback needs styles in the document head; everything else ships inlined
+         with the bundle. */
+      .no-js {
+        max-width: 40rem;
+        margin: 0 auto;
+        padding: 3rem 1.25rem;
+        font-family: system-ui, sans-serif;
+        line-height: 1.6;
+        color: #f3eee2;
+        background: #14130f;
+      }
+      .no-js h1 {
+        font-size: 2rem;
+        line-height: 1.1;
+        margin: 0 0 1rem;
+      }
+      .no-js a {
+        color: #ff6b47;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <div class="no-js">
+        <h1>TiringBiring — offline tasks, focus timer and people</h1>
+        <p>
+          A local-first Android app for the day you actually have: tasks with priorities and due dates, a focus
+          timer that books its minutes onto the task you chose, reminders parsed from plain language, the people you
+          keep close with birthdays and contact cadence, and 520 quotes with a daily card. Dictation, voice notes and
+          photos are in there too.
+        </p>
+        <p>
+          No account, no cloud, no trackers, and no <code>INTERNET</code> permission in the manifest. Data stays in a
+          local database and can be exported to JSON. GPL-3.0, minSdk 26.
+        </p>
+        <p>
+          <a href="https://github.com/mahimmazidul/TiringBiring/releases/latest">Download the APK</a> ·
+          <a href="https://github.com/mahimmazidul/TiringBiring">Read the source</a> ·
+          <a href="https://github.com/mahimmazidul/TiringBiring/blob/dev/CHANGELOG.md">Changelog</a>
+        </p>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
