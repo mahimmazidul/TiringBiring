@@ -381,10 +381,40 @@ class ScreenGalleryTest {
 
 /**
  * The dashboard in whichever palette is asked for — the mono twins need no separate fixture, just
- * the same screen with `monochrome` on.
+ * the same screen with `monochrome` on. The sample day is written here rather than borrowed from
+ * the class fixtures, so the picture does not depend on what another test happens to need.
  */
 @Composable
 private fun DashboardFixture(themeMode: ThemeMode, monochrome: Boolean = false) {
+    val now = Instant.parse("2026-12-25T09:00:00Z")
+    val dashboardTasks = listOf(
+        Task(
+            id = "d1",
+            title = "Send the invoice",
+            priority = Priority.P1,
+            dueAt = now,
+            sortIndex = 0.0,
+            createdAt = now,
+            updatedAt = now,
+        ),
+        Task(
+            id = "d2",
+            title = "Water the plants",
+            priority = Priority.P2,
+            sortIndex = 1.0,
+            createdAt = now,
+            updatedAt = now,
+        ),
+        Task(
+            id = "d3",
+            title = "Call the dentist",
+            priority = Priority.P3,
+            sortIndex = 2.0,
+            createdAt = now,
+            updatedAt = now,
+        ),
+    )
+
     TiringBiringTheme(
         themeMode = themeMode,
         monochrome = monochrome,
@@ -394,28 +424,36 @@ private fun DashboardFixture(themeMode: ThemeMode, monochrome: Boolean = false) 
         DashboardScreen(
             uiState = DashboardUiState.Ready(
                 displayName = "Mahim",
-                dayPhase = DayPhase.MORNING,
+                dayPhase = DayPhase.EVENING,
                 taskSummary = TaskSummary(total = 5, completed = 2),
                 dailyQuote = Quote(
                     id = 1,
-                    text = "You do not rise to the level of your goals. You fall to the " +
-                        "level of your systems.",
-                    author = "James Clear",
-                    category = "Systems",
+                    text = "What stands in the way becomes the way.",
+                    author = "Marcus Aurelius",
+                    category = "Stoicism",
                 ),
                 date = LocalDate.of(2026, 12, 25),
-                openTasks = TASKS.filterNot(Task::isCompleted),
+                openTasks = dashboardTasks,
                 nextReminder = Reminder(
                     id = "r1",
                     title = "Stand up and walk",
                     remindAt = Instant.parse("2026-12-25T16:00:00Z"),
-                    createdAt = NOW,
-                    updatedAt = NOW,
+                    createdAt = now,
+                    updatedAt = now,
                 ),
                 focusMillisToday = 80 * 60_000L,
                 focusSessionsToday = 3,
                 nextBirthday = UpcomingBirthday(
-                    person = person("p0", "Amma", "Mother", PersonAccent.SAGE),
+                    person = Person(
+                        id = "p0",
+                        name = "Amma",
+                        relationship = "Mother",
+                        birthday = MonthDay.of(12, 25),
+                        birthYear = 1965,
+                        accent = PersonAccent.SAGE,
+                        createdAt = now,
+                        updatedAt = now,
+                    ),
                     date = LocalDate.of(2026, 12, 25),
                     daysAway = 0,
                     ageTurning = 61,

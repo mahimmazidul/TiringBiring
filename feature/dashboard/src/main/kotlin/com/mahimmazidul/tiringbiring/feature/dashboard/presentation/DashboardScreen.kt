@@ -196,54 +196,12 @@ private fun TodayHeader(
     nextReminder: Reminder?,
     onOpenSettings: () -> Unit,
 ) {
-    val colors = TiringTheme.colors
     val type = TiringTheme.type
     val first = displayName.trim().substringBefore(" ")
-    val done = summary.completed.coerceAtMost(summary.total)
-    val progress = if (summary.total == 0) 0f else done.toFloat() / summary.total
     val greeting = greetingFor(dayPhase)
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.Top,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Column(
-                modifier = Modifier
-                    .weight(WEIGHT_FILL)
-                    .clickable(
-                        onClickLabel = stringResource(R.string.dashboard_settings),
-                        onClick = onOpenSettings,
-                    ),
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    Kicker(text = dateLabel(date))
-                    Icon(
-                        imageVector = Icons.Rounded.Settings,
-                        contentDescription = null,
-                        tint = colors.faint,
-                        modifier = Modifier.size(SETTINGS_GLYPH),
-                    )
-                }
-            }
-
-            ProgressRing(
-                progress = progress,
-                size = RING_SIZE,
-                stroke = RING_STROKE,
-                color = colors.accent,
-            ) {
-                Text(
-                    text = stringResource(R.string.dashboard_ring_count, done, summary.total),
-                    style = type.mono,
-                    color = colors.ink,
-                )
-            }
-        }
+        TodayTopRow(date = date, summary = summary, onOpenSettings = onOpenSettings)
 
         TypewriterText(
             text = if (first.isBlank()) "$greeting." else "$greeting,\n$first.",
@@ -255,8 +213,54 @@ private fun TodayHeader(
         Text(
             text = summaryLine(summary = summary, nextReminder = nextReminder),
             style = type.body,
-            color = colors.soft,
+            color = TiringTheme.colors.soft,
         )
+    }
+}
+
+/** The date on the left, the day's arithmetic on the right, and the way into settings. */
+@Composable
+private fun TodayTopRow(date: LocalDate, summary: TaskSummary, onOpenSettings: () -> Unit) {
+    val colors = TiringTheme.colors
+    val done = summary.completed.coerceAtMost(summary.total)
+    val progress = if (summary.total == 0) 0f else done.toFloat() / summary.total
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Row(
+            modifier = Modifier
+                .weight(WEIGHT_FILL)
+                .clickable(
+                    onClickLabel = stringResource(R.string.dashboard_settings),
+                    onClick = onOpenSettings,
+                ),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Kicker(text = dateLabel(date))
+            Icon(
+                imageVector = Icons.Rounded.Settings,
+                contentDescription = null,
+                tint = colors.faint,
+                modifier = Modifier.size(SETTINGS_GLYPH),
+            )
+        }
+
+        ProgressRing(
+            progress = progress,
+            size = RING_SIZE,
+            stroke = RING_STROKE,
+            color = colors.accent,
+        ) {
+            Text(
+                text = stringResource(R.string.dashboard_ring_count, done, summary.total),
+                style = TiringTheme.type.mono,
+                color = colors.ink,
+            )
+        }
     }
 }
 
@@ -281,7 +285,6 @@ private fun summaryLine(summary: TaskSummary, nextReminder: Reminder?): String {
  */
 @Composable
 private fun QuickAddRow(onCreateTask: (String) -> Unit) {
-    val colors = TiringTheme.colors
     val type = TiringTheme.type
     var draft by remember { mutableStateOf("") }
 
@@ -308,63 +311,85 @@ private fun QuickAddRow(onCreateTask: (String) -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Box(
-                modifier = Modifier
-                    .size(QUICK_ADD_MARK)
-                    .background(colors.sage.copy(alpha = MARK_ALPHA), CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Add,
-                    contentDescription = null,
-                    tint = colors.sage,
-                    modifier = Modifier.size(QUICK_ADD_GLYPH),
-                )
-            }
-
+            QuickAddMark()
             Box(modifier = Modifier.weight(WEIGHT_FILL)) {
                 if (draft.isEmpty()) {
                     Text(
                         text = stringResource(R.string.dashboard_quick_hint),
                         style = type.body,
-                        color = colors.faint,
+                        color = TiringTheme.colors.faint,
                     )
                 }
                 BasicTextField(
                     value = draft,
                     onValueChange = { draft = it },
-                    textStyle = type.body.copy(color = colors.ink),
-                    cursorBrush = SolidColor(colors.accent),
+                    textStyle = type.body.copy(color = TiringTheme.colors.ink),
+                    cursorBrush = SolidColor(TiringTheme.colors.accent),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { submit() }),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .semantics {
-                            contentDescription = QUICK_ADD_DESCRIPTION
-                        },
+                        .semantics { contentDescription = QUICK_ADD_DESCRIPTION },
                 )
             }
-
-            when {
-                draft.isNotBlank() -> Icon(
-                    imageVector = Icons.Rounded.Add,
-                    contentDescription = stringResource(R.string.dashboard_quick_add),
-                    tint = colors.accent,
-                    modifier = Modifier
-                        .size(QUICK_ADD_MARK)
-                        .clickable(onClick = { submit() }),
-                )
-
-                dictation.available -> VoiceButton(
-                    contentDescription = stringResource(R.string.dashboard_quick_dictate),
-                    listening = dictation.listening,
-                    onClick = dictation.start,
-                )
-
-                else -> Unit
-            }
+            QuickAddTrailing(
+                draft = draft,
+                listening = dictation.listening,
+                dictationAvailable = dictation.available,
+                onAdd = { submit() },
+                onDictate = dictation.start,
+            )
         }
+    }
+}
+
+/** The circle the "+" sits in — sage washed back so it reads as a suggestion, not a button. */
+@Composable
+private fun QuickAddMark() {
+    val colors = TiringTheme.colors
+
+    Box(
+        modifier = Modifier
+            .size(QUICK_ADD_MARK)
+            .background(colors.sage.copy(alpha = MARK_ALPHA), CircleShape),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Add,
+            contentDescription = null,
+            tint = colors.sage,
+            modifier = Modifier.size(QUICK_ADD_GLYPH),
+        )
+    }
+}
+
+/** Speak it while the line is empty; commit it once there is something to commit. */
+@Composable
+private fun QuickAddTrailing(
+    draft: String,
+    listening: Boolean,
+    dictationAvailable: Boolean,
+    onAdd: () -> Unit,
+    onDictate: () -> Unit,
+) {
+    when {
+        draft.isNotBlank() -> Icon(
+            imageVector = Icons.Rounded.Add,
+            contentDescription = stringResource(R.string.dashboard_quick_add),
+            tint = TiringTheme.colors.accent,
+            modifier = Modifier
+                .size(QUICK_ADD_MARK)
+                .clickable(onClick = onAdd),
+        )
+
+        dictationAvailable -> VoiceButton(
+            contentDescription = stringResource(R.string.dashboard_quick_dictate),
+            listening = listening,
+            onClick = onDictate,
+        )
+
+        else -> Unit
     }
 }
 
