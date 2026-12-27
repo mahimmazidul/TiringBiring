@@ -150,7 +150,7 @@ export default function Hero() {
           <span className="eyebrow">Android · Kotlin · Jetpack Compose</span>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-line px-2.5 py-1 text-[11px] font-semibold text-sage">
             <span className="size-1.5 rounded-full bg-sage" />
-            v0.11.0 · shipped
+            v0.12.0 · shipped
           </span>
         </div>
 

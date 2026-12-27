@@ -381,3 +381,28 @@ Open:          A migration test for v5 -> v6 (needs the exported schemas in git)
                keystore; settle the landing page wording. v0.11.0 is ready to cut once the migration
                has a test.
 ```
+
+```
+## Session Summary (paper-and-sage port + monochrome)
+Done:          The approved preview became the app. `Color.kt` holds four literal palettes —
+               paper and night, plus a hue-free twin of each — with sage as the only accent and
+               ember reserved for what is live; `Type.kt`, `Shape.kt` and `Motion.kt` follow the
+               same source. Newsreader ships as the foundry's own 400 regular and italic, and the
+               gallery now renders the mono twins alongside light and dark. The focus dial, the
+               quote card, the day rings and the pill buttons all take the room accent.
+               `site/` carries the same palette and serif, and `site/tools/make-og.py` rebuilds
+               `og.png` from the app's fonts and the CI screenshot of the dashboard.
+Decisions:     Monochrome is a switch over light *and* dark, not a fourth theme mode: the twin
+               palettes keep every contrast relationship and drop every hue, and dynamic colour
+               is ignored while it is on.
+               The five data hues did not disappear with the accent change — they moved down a
+               level, to priorities, blobs, quotes and completed sessions. Chrome is one green,
+               which is what makes six rooms feel like one room.
+               Fonts come from the foundry as statics. A varLib instance that was subset
+               afterwards renders in the browser and falls back to the platform sans on Android;
+               the CI gallery is what caught it, which is the argument for keeping it.
+CI:            green on run 52127575060 (commit c495ec5) — compile, detekt, lint, unit tests,
+               Paparazzi (14 renders), the emulator DAO tests and the artifact uploads.
+Open:          Device testing of the sheets, the recorder, the picker and the recogniser; the
+               standalone preview page's mono switch; rotate the PAT; back up signing/release.jks.
+```

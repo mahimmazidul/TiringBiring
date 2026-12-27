@@ -13,7 +13,7 @@ const ROWS: { area: string; state: State; detail: string }[] = [
     area: "Design system",
     state: "done",
     detail:
-      "Paper and sage in light, dark and a hue-free twin of each: paper, card, sunk, ink, soft, faint, line, sage as the one accent, ember for what is live, and tomato, sun, rose, lake and leaf as data colours. Newsreader, Bricolage Grotesque and JetBrains Mono bundled. Radii 8 to 28, edges at 1.5dp.",
+      "Paper and sage in light and dark, plus monochrome \u2014 a hue-free twin of each, on its own switch, so a reader can have no colour at either lightness. Sage is the one accent, ember is only for what is live, and tomato, sun, rose, lake and leaf label data. Newsreader, Bricolage Grotesque and JetBrains Mono bundled. Radii 8 to 28, edges at 1.5dp.",
   },
   {
     area: "Component library",
@@ -121,7 +121,7 @@ export default function Status() {
             <span className="italic text-muted">without the polish.</span>
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
-            {count("done")} of {ROWS.length} areas are shipped as of v0.11.0. The rest are listed as they are: {count("next")} not
+            {count("done")} of {ROWS.length} areas are shipped as of v0.12.0. The rest are listed as they are: {count("next")} not
             started, and one thing that is not going to happen.
           </p>
         </div>

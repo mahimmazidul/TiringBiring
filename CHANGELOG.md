@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.12.0] — 2026-12-27
+
 ### Added
 - **Monochrome, as a twin of light and dark.** `TiringColors` grew two hue-free palettes
   (`TiringMonoLightColors`, `TiringMonoDarkColors`) and `monochrome` became a stored preference
