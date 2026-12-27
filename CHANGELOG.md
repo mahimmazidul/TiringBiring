@@ -22,6 +22,9 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   card rendered from the page's own tokens, JSON-LD `@graph` (WebSite, Person, MobileApplication
   with the shipped version, licence and price), `robots.txt` and `sitemap.xml`. The head is
   written for what the page is, not a wishlist.
+- **Cards and screenshots that come from the source, not from memory.** `site/tools/make-og.py`
+  rebuilds `site/public/og.png` out of the app's own TTFs and the CI screenshot of the dashboard,
+  so the social card cannot describe a theme the app no longer wears.
 - A no-JavaScript fallback: `<noscript>` carries the real copy and the APK/source/changelog links,
   so a crawler or a reader with script off still gets the page.
 

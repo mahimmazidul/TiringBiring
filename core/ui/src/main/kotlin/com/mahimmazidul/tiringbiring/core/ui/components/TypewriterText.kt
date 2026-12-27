@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.SpanStyle
@@ -16,6 +17,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import com.mahimmazidul.tiringbiring.core.ui.theme.LocalReduceMotion
 import com.mahimmazidul.tiringbiring.core.ui.theme.LocalTiringType
+import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import kotlinx.coroutines.delay
 
 /**
@@ -27,6 +29,7 @@ fun TypewriterText(
     text: String,
     style: TextStyle,
     modifier: Modifier = Modifier,
+    color: Color = TiringTheme.colors.ink,
     accentSuffix: String? = null,
     charDelayMillis: Long = DEFAULT_CHAR_DELAY_MILLIS,
     onFinished: () -> Unit = {},
@@ -69,6 +72,7 @@ fun TypewriterText(
     Text(
         text = rendered,
         style = style,
+        color = color,
         modifier = modifier.clearAndSetSemantics { contentDescription = text },
     )
 }
