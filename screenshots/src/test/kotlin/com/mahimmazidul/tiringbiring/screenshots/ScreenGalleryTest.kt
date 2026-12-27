@@ -9,6 +9,7 @@ import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.WbSunny
+import androidx.compose.runtime.Composable
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
 import com.mahimmazidul.tiringbiring.core.domain.model.Person
@@ -112,58 +113,28 @@ class ScreenGalleryTest {
     @Test
     fun dashboard() {
         paparazzi.snapshot {
-            TiringBiringTheme(
-                themeMode = ThemeMode.DARK,
-                reduceMotion = true,
-                section = TiringSection.TODAY,
-            ) {
-                DashboardScreen(
-                    uiState = DashboardUiState.Ready(
-                        displayName = "Mahim",
-                        dayPhase = DayPhase.MORNING,
-                        taskSummary = TaskSummary(total = 5, completed = 2),
-                        dailyQuote = Quote(
-                            id = 1,
-                            text = "You do not rise to the level of your goals. You fall to the " +
-                                "level of your systems.",
-                            author = "James Clear",
-                            category = "Systems",
-                        ),
-                    ),
-                    onOpenTasks = {},
-                    onOpenSettings = {},
-                    onOpenQuotes = {},
-                )
-            }
+            DashboardFixture(themeMode = ThemeMode.DARK)
         }
     }
 
     @Test
     fun dashboardLight() {
         paparazzi.snapshot {
-            TiringBiringTheme(
-                themeMode = ThemeMode.LIGHT,
-                reduceMotion = true,
-                section = TiringSection.TODAY,
-            ) {
-                DashboardScreen(
-                    uiState = DashboardUiState.Ready(
-                        displayName = "Mahim",
-                        dayPhase = DayPhase.MORNING,
-                        taskSummary = TaskSummary(total = 5, completed = 2),
-                        dailyQuote = Quote(
-                            id = 1,
-                            text = "You do not rise to the level of your goals. You fall to the " +
-                                "level of your systems.",
-                            author = "James Clear",
-                            category = "Systems",
-                        ),
-                    ),
-                    onOpenTasks = {},
-                    onOpenSettings = {},
-                    onOpenQuotes = {},
-                )
-            }
+            DashboardFixture(themeMode = ThemeMode.LIGHT)
+        }
+    }
+
+    @Test
+    fun dashboardMono() {
+        paparazzi.snapshot {
+            DashboardFixture(themeMode = ThemeMode.DARK, monochrome = true)
+        }
+    }
+
+    @Test
+    fun dashboardMonoLight() {
+        paparazzi.snapshot {
+            DashboardFixture(themeMode = ThemeMode.LIGHT, monochrome = true)
         }
     }
 
@@ -402,6 +373,38 @@ class ScreenGalleryTest {
             accent = accent,
             createdAt = NOW,
             updatedAt = NOW,
+        )
+    }
+}
+
+/**
+ * The dashboard in whichever palette is asked for — the mono twins need no separate fixture, just
+ * the same screen with `monochrome` on.
+ */
+@Composable
+private fun DashboardFixture(themeMode: ThemeMode, monochrome: Boolean = false) {
+    TiringBiringTheme(
+        themeMode = themeMode,
+        monochrome = monochrome,
+        reduceMotion = true,
+        section = TiringSection.TODAY,
+    ) {
+        DashboardScreen(
+            uiState = DashboardUiState.Ready(
+                displayName = "Mahim",
+                dayPhase = DayPhase.MORNING,
+                taskSummary = TaskSummary(total = 5, completed = 2),
+                dailyQuote = Quote(
+                    id = 1,
+                    text = "You do not rise to the level of your goals. You fall to the " +
+                        "level of your systems.",
+                    author = "James Clear",
+                    category = "Systems",
+                ),
+            ),
+            onOpenTasks = {},
+            onOpenSettings = {},
+            onOpenQuotes = {},
         )
     }
 }
