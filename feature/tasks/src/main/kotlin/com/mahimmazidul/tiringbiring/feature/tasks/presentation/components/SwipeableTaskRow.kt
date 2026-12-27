@@ -86,7 +86,7 @@ private fun SwipeWash(
             .clip(RoundedCornerShape(Radii.md))
             .background(
                 if (isCompleting) {
-                    colors.sage.copy(alpha = WASH_ALPHA)
+                    colors.leaf.copy(alpha = WASH_ALPHA)
                 } else {
                     colors.danger.copy(alpha = WASH_ALPHA)
                 },
@@ -97,7 +97,7 @@ private fun SwipeWash(
         Icon(
             imageVector = if (isCompleting) Icons.Rounded.Check else Icons.Rounded.Delete,
             contentDescription = null,
-            tint = if (isCompleting) colors.sage else colors.danger,
+            tint = if (isCompleting) colors.leaf else colors.danger,
             modifier = Modifier.size(WashIconSize),
         )
     }
