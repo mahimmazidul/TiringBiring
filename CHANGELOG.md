@@ -6,7 +6,23 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+- `docs/DESIGN.md`: the paper-and-ink system written down — tokens, type slots, edges, shadows,
+  every component and what it is for — so a new screen has something to be measured against.
+- `docs/QA.md` and an edge-case gallery: the shipping screens rendered at 1.5× text with long
+  names, midnight typing, years-late dates and empty lists.
+- The launcher and splash icons are the app's own mark now, with a monochrome twin for themed
+  icons and paper/night window colours instead of the old navy.
+
+### Fixed
+- A due date in another year printed without its year, so a task from 2022 looked like next
+  week; yesterday has a word of its own.
+- A person with no contact cadence read "every 0d" over a full red bar, as if they were late for
+  a rhythm nobody set. They now read "no rhythm" over an empty track.
+- "1 days late" is "1 day late".
+- Long names and relationships ellipsized instead of wrapping out of their cards at large text,
+  the people grid drops to one column past 1.3× font scale, and the reach-out row gives its
+  button a line of its own rather than clipping the late-by line.
 
 ## [0.10.0] — 2026-12-27
 
