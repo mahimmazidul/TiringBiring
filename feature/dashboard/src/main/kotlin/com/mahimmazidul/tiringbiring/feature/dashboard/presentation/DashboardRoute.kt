@@ -22,5 +22,7 @@ fun DashboardRoute(
         onOpenSettings = onOpenSettings,
         onOpenQuotes = onOpenQuotes,
         modifier = modifier,
+        onCreateTask = viewModel::onCreateTask,
+        onToggleTask = viewModel::onToggleTask,
     )
 }

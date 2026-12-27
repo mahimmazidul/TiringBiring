@@ -44,4 +44,42 @@
     <string name="dashboard_open_tasks">Open tasks</string>
     <string name="dashboard_summary_empty">Nothing pressing. Go outside, maybe.</string>
     <string name="dashboard_summary_todo">%1$d to go · %2$d done</string>
+
+    <!-- Today, as the redesign laid it out -->
+    <string name="dashboard_on_today">On today</string>
+    <string name="dashboard_all_tasks">All tasks</string>
+    <string name="dashboard_quick_hint">Add something for today…</string>
+    <string name="dashboard_quick_add">Add the task</string>
+    <string name="dashboard_quick_dictate">Say the task</string>
+    <string name="dashboard_ring_count">%1$d/%2$d</string>
+    <string name="dashboard_task_done">Tick off %1$s</string>
+    <string name="dashboard_list_empty">Nothing on today. Add one thing above.</string>
+    <string name="dashboard_due_today">due today</string>
+    <string name="dashboard_priority_high">high</string>
+    <string name="dashboard_priority_medium">medium</string>
+    <string name="dashboard_priority_low">low</string>
+    <string name="dashboard_priority_none">no priority</string>
+    <string name="dashboard_focus_title">Focus</string>
+    <string name="dashboard_focus_none">None yet</string>
+    <string name="dashboard_reach_title">Reach out</string>
+    <string name="dashboard_reach_name">%1$s\'s birthday</string>
+    <string name="dashboard_reach_none">Nobody soon</string>
+    <string name="dashboard_reach_none_detail">No birthdays in the next month</string>
+    <string name="dashboard_reach_today">Today · turning %1$d</string>
+    <string name="dashboard_reach_today_bare">Today</string>
+    <string name="dashboard_reach_soon">In %1$d days · turning %2$d</string>
+    <string name="dashboard_reach_soon_bare">In %1$d days</string>
+
+    <plurals name="dashboard_still_on">
+        <item quantity="one">%1$d task still on today</item>
+        <item quantity="other">%1$d tasks still on today</item>
+    </plurals>
+
+    <plurals name="dashboard_focus_sessions">
+        <item quantity="zero">No sessions today</item>
+        <item quantity="one">%1$d session today</item>
+        <item quantity="other">%1$d sessions today</item>
+    </plurals>
+
+    <string name="dashboard_reminder_next">next reminder at %1$s</string>
 </resources>

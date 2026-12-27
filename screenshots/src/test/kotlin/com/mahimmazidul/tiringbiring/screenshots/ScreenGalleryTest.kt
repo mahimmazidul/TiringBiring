@@ -22,6 +22,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
 import com.mahimmazidul.tiringbiring.core.domain.model.ReminderRepeat
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
+import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerSession
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhase
@@ -48,6 +49,7 @@ import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersScreen
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersUiState
 import java.time.Duration
 import java.time.Instant
+import java.time.LocalDate
 import java.time.MonthDay
 import org.junit.Rule
 import org.junit.Test
@@ -400,6 +402,23 @@ private fun DashboardFixture(themeMode: ThemeMode, monochrome: Boolean = false) 
                         "level of your systems.",
                     author = "James Clear",
                     category = "Systems",
+                ),
+                date = LocalDate.of(2026, 12, 25),
+                openTasks = TASKS.filterNot(Task::isCompleted),
+                nextReminder = Reminder(
+                    id = "r1",
+                    title = "Stand up and walk",
+                    remindAt = Instant.parse("2026-12-25T16:00:00Z"),
+                    createdAt = NOW,
+                    updatedAt = NOW,
+                ),
+                focusMillisToday = 80 * 60_000L,
+                focusSessionsToday = 3,
+                nextBirthday = UpcomingBirthday(
+                    person = person("p0", "Amma", "Mother", PersonAccent.SAGE),
+                    date = LocalDate.of(2026, 12, 25),
+                    daysAway = 0,
+                    ageTurning = 61,
                 ),
             ),
             onOpenTasks = {},

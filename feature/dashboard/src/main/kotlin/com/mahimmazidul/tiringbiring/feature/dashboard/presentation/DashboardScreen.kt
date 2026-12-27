@@ -11,11 +11,11 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,49 +26,64 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.ArrowOutward
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.DarkMode
-import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.NightsStay
-import androidx.compose.material.icons.rounded.WbSunny
-import androidx.compose.material.icons.rounded.WbTwilight
+import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
+import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Quote
+import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
+import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
+import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhase
+import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedCheckbox
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
-import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
-import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.components.ProgressRing
 import com.mahimmazidul.tiringbiring.core.ui.components.StaggeredEntrance
 import com.mahimmazidul.tiringbiring.core.ui.components.TypewriterText
+import com.mahimmazidul.tiringbiring.core.ui.components.VoiceButton
+import com.mahimmazidul.tiringbiring.core.ui.components.rememberDictation
+import com.mahimmazidul.tiringbiring.core.ui.format.formatTrackedTime
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
-import com.mahimmazidul.tiringbiring.core.ui.theme.Shadows
-import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringEasing
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.dashboard.R
-import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.QuickAction
-import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.QuickAddSpeedDial
+import java.time.LocalDate
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
+/**
+ * Today, in the order the day happens: the date and the ring, the greeting, one line about what is
+ * left, the field you add the next thing to, the list itself, then the two small readings at the
+ * bottom — how long you have focused, and whose birthday is close. The quote is the last thing on
+ * the page, where you have to pass it to leave.
+ */
 @Composable
 fun DashboardScreen(
     uiState: DashboardUiState,
@@ -76,16 +91,10 @@ fun DashboardScreen(
     onOpenSettings: () -> Unit,
     onOpenQuotes: () -> Unit,
     modifier: Modifier = Modifier,
+    onCreateTask: (String) -> Unit = {},
+    onToggleTask: (String) -> Unit = {},
 ) {
-    val spacing = TiringTheme.spacing
     val colors = TiringTheme.colors
-    val quickActions = listOf(
-        QuickAction(
-            label = stringResource(R.string.dashboard_quick_new_task),
-            icon = Icons.Rounded.CheckCircle,
-            onClick = onOpenTasks,
-        ),
-    )
 
     Box(modifier = modifier.fillMaxSize().background(colors.paper)) {
         AnimatedContent(
@@ -103,17 +112,11 @@ fun DashboardScreen(
                     onOpenSettings = onOpenSettings,
                     onOpenQuotes = onOpenQuotes,
                     onOpenTasks = onOpenTasks,
+                    onCreateTask = onCreateTask,
+                    onToggleTask = onToggleTask,
                 )
             }
         }
-
-        QuickAddSpeedDial(
-            actions = quickActions,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(spacing.screenGutter)
-                .padding(bottom = spacing.xxl + spacing.md),
-        )
     }
 }
 
@@ -123,6 +126,8 @@ private fun DashboardContent(
     onOpenSettings: () -> Unit,
     onOpenQuotes: () -> Unit,
     onOpenTasks: () -> Unit,
+    onCreateTask: (String) -> Unit,
+    onToggleTask: (String) -> Unit,
 ) {
     val spacing = TiringTheme.spacing
     val scroll = rememberScrollState()
@@ -137,20 +142,38 @@ private fun DashboardContent(
         Spacer(modifier = Modifier.height(spacing.sm))
 
         StaggeredEntrance(index = 0) {
-            DashboardHeader(
+            TodayHeader(
                 displayName = state.displayName,
                 dayPhase = state.dayPhase,
-                summary = summaryFor(state.taskSummary),
+                date = state.date,
+                summary = state.taskSummary,
+                nextReminder = state.nextReminder,
                 onOpenSettings = onOpenSettings,
             )
         }
 
         StaggeredEntrance(index = 1) {
-            DayCard(summary = state.taskSummary, onOpenTasks = onOpenTasks)
+            QuickAddRow(onCreateTask = onCreateTask)
+        }
+
+        StaggeredEntrance(index = 2) {
+            SectionHeading(
+                title = stringResource(R.string.dashboard_on_today),
+                action = stringResource(R.string.dashboard_all_tasks),
+                onAction = onOpenTasks,
+            )
+        }
+
+        StaggeredEntrance(index = 3) {
+            TodayTasks(tasks = state.openTasks, onOpenTasks = onOpenTasks, onToggleTask = onToggleTask)
+        }
+
+        StaggeredEntrance(index = 4) {
+            UtilityCards(state = state)
         }
 
         state.dailyQuote?.let { quote ->
-            StaggeredEntrance(index = 2) {
+            StaggeredEntrance(index = 5) {
                 DailyQuoteCard(quote = quote, onOpenQuotes = onOpenQuotes)
             }
         }
@@ -159,29 +182,67 @@ private fun DashboardContent(
     }
 }
 
+/**
+ * The date, the ring and the greeting. The ring sits at the top right where the hand expects a
+ * clock, and says the day's arithmetic in numbers rather than degrees, so an arc that looks half
+ * full cannot mean 2 of 5 and 4 of 9 at the same time.
+ */
 @Composable
-private fun DashboardHeader(
+private fun TodayHeader(
     displayName: String,
     dayPhase: DayPhase,
-    summary: String,
+    date: LocalDate,
+    summary: TaskSummary,
+    nextReminder: Reminder?,
     onOpenSettings: () -> Unit,
 ) {
     val colors = TiringTheme.colors
     val type = TiringTheme.type
     val first = displayName.trim().substringBefore(" ")
-    val greeting = greetingFor(dayPhase = dayPhase)
+    val done = summary.completed.coerceAtMost(summary.total)
+    val progress = if (summary.total == 0) 0f else done.toFloat() / summary.total
+    val greeting = greetingFor(dayPhase)
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
+            verticalAlignment = Alignment.Top,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Kicker(
-                text = stringResource(dayPhaseLabel(dayPhase)),
-                dotColor = colors.accent,
-            )
-            PhaseStamp(dayPhase = dayPhase, onClick = onOpenSettings)
+            Column(
+                modifier = Modifier
+                    .weight(WEIGHT_FILL)
+                    .clickable(
+                        onClickLabel = stringResource(R.string.dashboard_settings),
+                        onClick = onOpenSettings,
+                    ),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Kicker(text = dateLabel(date))
+                    Icon(
+                        imageVector = Icons.Rounded.Settings,
+                        contentDescription = null,
+                        tint = colors.faint,
+                        modifier = Modifier.size(SETTINGS_GLYPH),
+                    )
+                }
+            }
+
+            ProgressRing(
+                progress = progress,
+                size = RING_SIZE,
+                stroke = RING_STROKE,
+                color = colors.accent,
+            ) {
+                Text(
+                    text = stringResource(R.string.dashboard_ring_count, done, summary.total),
+                    style = type.mono,
+                    color = colors.ink,
+                )
+            }
         }
 
         TypewriterText(
@@ -191,100 +252,294 @@ private fun DashboardHeader(
             accentSuffix = if (first.isBlank()) null else "$first.",
         )
 
-        Text(text = summary, style = type.body, color = colors.soft)
-    }
-}
-
-@Composable
-private fun PhaseStamp(dayPhase: DayPhase, onClick: () -> Unit) {
-    val colors = TiringTheme.colors
-    val label = stringResource(dayPhaseLabel(dayPhase))
-
-    Box(
-        modifier = Modifier
-            .size(STAMP_SIZE)
-            .semantics { contentDescription = label }
-            .clip(CircleShape)
-            .background(colors.card)
-            .border(Edges.hairline, colors.ink, CircleShape)
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center,
-    ) {
-        Icon(
-            imageVector = dayPhaseIcon(dayPhase),
-            contentDescription = null,
-            tint = colors.accent,
-            modifier = Modifier.size(STAMP_ICON),
+        Text(
+            text = summaryLine(summary = summary, nextReminder = nextReminder),
+            style = type.body,
+            color = colors.soft,
         )
     }
 }
 
+/** One line: what is left, and the next thing the day will remind you of. */
 @Composable
-private fun DayCard(summary: TaskSummary, onOpenTasks: () -> Unit) {
+private fun summaryLine(summary: TaskSummary, nextReminder: Reminder?): String {
+    val open = (summary.total - summary.completed).coerceAtLeast(0)
+    val base = if (summary.total == 0) {
+        stringResource(R.string.dashboard_summary_empty)
+    } else {
+        pluralStringResource(R.plurals.dashboard_still_on, open, open)
+    }
+    val reminder = nextReminder?.let { reminder ->
+        stringResource(R.string.dashboard_reminder_next, clockLabel(reminder.remindAt.toEpochMilli()))
+    }
+    return if (reminder == null) base else "$base · $reminder"
+}
+
+/**
+ * The field the day gets written into. It is the same single line the redesign promised: type it
+ * or say it, and it lands at the top of the list without a sheet in the way.
+ */
+@Composable
+private fun QuickAddRow(onCreateTask: (String) -> Unit) {
     val colors = TiringTheme.colors
     val type = TiringTheme.type
-    val hasTasks = summary.total > 0
-    val done = summary.completed.coerceAtMost(summary.total)
-    val progress = if (hasTasks) done.toFloat() / summary.total else 0f
+    var draft by remember { mutableStateOf("") }
 
-    PaperCard(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            ProgressRing(
-                progress = progress,
-                size = RING_SIZE,
-                stroke = RING_STROKE,
-                color = colors.accent,
-            ) {
-                Text(
-                    text = "$done",
-                    style = type.mono,
-                    color = colors.ink,
-                )
-            }
+    val dictation = rememberDictation(
+        prompt = stringResource(R.string.dashboard_quick_hint),
+    ) { spoken ->
+        draft = if (draft.isBlank()) spoken else "$draft $spoken"
+    }
 
-            Column(
-                modifier = Modifier.weight(WEIGHT_FILL),
-                verticalArrangement = Arrangement.spacedBy(3.dp),
-            ) {
-                Kicker(text = stringResource(R.string.dashboard_phase_kicker))
-                Text(
-                    text = stringResource(
-                        if (hasTasks) R.string.dashboard_tasks_title else R.string.dashboard_empty_title,
-                    ),
-                    style = type.title,
-                    color = colors.ink,
-                )
-                Text(
-                    text = if (hasTasks) {
-                        pluralStringResource(
-                            R.plurals.dashboard_tasks_progress,
-                            summary.total,
-                            done,
-                            summary.total,
-                        )
-                    } else {
-                        stringResource(R.string.dashboard_empty_body)
-                    },
-                    style = type.meta,
-                    color = colors.soft,
-                )
-            }
+    fun submit() {
+        val title = draft.trim()
+        if (title.isNotEmpty()) {
+            onCreateTask(title)
+            draft = ""
         }
+    }
 
-        Spacer(modifier = Modifier.height(16.dp))
+    PaperCard(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(QUICK_ADD_MARK)
+                    .background(colors.sage.copy(alpha = MARK_ALPHA), CircleShape),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Add,
+                    contentDescription = null,
+                    tint = colors.sage,
+                    modifier = Modifier.size(QUICK_ADD_GLYPH),
+                )
+            }
 
-        PillButton(onClick = onOpenTasks, style = PillStyle.Accent) {
-            Text(text = stringResource(R.string.dashboard_open_tasks))
+            Box(modifier = Modifier.weight(WEIGHT_FILL)) {
+                if (draft.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.dashboard_quick_hint),
+                        style = type.body,
+                        color = colors.faint,
+                    )
+                }
+                BasicTextField(
+                    value = draft,
+                    onValueChange = { draft = it },
+                    textStyle = type.body.copy(color = colors.ink),
+                    cursorBrush = SolidColor(colors.accent),
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                    keyboardActions = KeyboardActions(onDone = { submit() }),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .semantics {
+                            contentDescription = QUICK_ADD_DESCRIPTION
+                        },
+                )
+            }
+
+            when {
+                draft.isNotBlank() -> Icon(
+                    imageVector = Icons.Rounded.Add,
+                    contentDescription = stringResource(R.string.dashboard_quick_add),
+                    tint = colors.accent,
+                    modifier = Modifier
+                        .size(QUICK_ADD_MARK)
+                        .clickable(onClick = { submit() }),
+                )
+
+                dictation.available -> VoiceButton(
+                    contentDescription = stringResource(R.string.dashboard_quick_dictate),
+                    listening = dictation.listening,
+                    onClick = dictation.start,
+                )
+
+                else -> Unit
+            }
         }
     }
 }
 
+@Composable
+private fun SectionHeading(title: String, action: String, onAction: () -> Unit) {
+    val colors = TiringTheme.colors
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Kicker(text = title, dotColor = colors.accent)
+        Text(
+            text = action,
+            style = TiringTheme.type.meta,
+            color = colors.soft,
+            modifier = Modifier.clickable(onClick = onAction),
+        )
+    }
+}
+
+/** What is still open, in the order you put it in. Ticking a row off is one tap, not a trip. */
+@Composable
+private fun TodayTasks(tasks: List<Task>, onOpenTasks: () -> Unit, onToggleTask: (String) -> Unit) {
+    val colors = TiringTheme.colors
+
+    PaperCard(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(vertical = 4.dp),
+    ) {
+        if (tasks.isEmpty()) {
+            Text(
+                text = stringResource(R.string.dashboard_list_empty),
+                style = TiringTheme.type.body,
+                color = colors.faint,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onOpenTasks)
+                    .padding(horizontal = 16.dp, vertical = 18.dp),
+            )
+            return@PaperCard
+        }
+
+        tasks.take(MAX_TODAY_ROWS).forEachIndexed { index, task ->
+            if (index > 0) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(Edges.hairline)
+                        .background(colors.line),
+                )
+            }
+            TodayTaskRow(task = task, onToggle = { onToggleTask(task.id) }, onOpen = onOpenTasks)
+        }
+    }
+}
+
+@Composable
+private fun TodayTaskRow(task: Task, onToggle: () -> Unit, onOpen: () -> Unit) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpen)
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        AnimatedCheckbox(
+            checked = task.isCompleted,
+            onCheckedChange = { onToggle() },
+            contentDescription = stringResource(R.string.dashboard_task_done, task.title),
+        )
+
+        Column(modifier = Modifier.weight(WEIGHT_FILL), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(text = task.title, style = type.subtitle, color = colors.ink)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(PRIORITY_DOT)
+                        .background(priorityColor(task.priority), CircleShape),
+                )
+                Text(
+                    text = taskMeta(task),
+                    style = type.meta,
+                    color = colors.faint,
+                )
+            }
+        }
+    }
+}
+
+/** "high · due today" — the two facts a row can carry without becoming a table. */
+@Composable
+private fun taskMeta(task: Task): String {
+    val priority = stringResource(priorityLabel(task.priority))
+    val due = task.dueAt?.let { dueAt ->
+        val today = LocalDate.now()
+        val day = java.time.Instant.ofEpochMilli(dueAt.toEpochMilli())
+            .atZone(ZoneId.systemDefault())
+            .toLocalDate()
+        if (day == today) stringResource(R.string.dashboard_due_today) else dayLabel(day)
+    }
+    return if (due == null) priority else "$priority · $due"
+}
+
+/** The two readings under the list: minutes focused today, and the closest birthday. */
+@Composable
+private fun UtilityCards(state: DashboardUiState.Ready) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(TiringTheme.spacing.sm),
+    ) {
+        Box(modifier = Modifier.weight(WEIGHT_FILL)) {
+            ReadingCard(
+                title = stringResource(R.string.dashboard_focus_title),
+                value = state.focusMillisToday
+                    .takeIf { it > 0L }
+                    ?.let(::formatTrackedTime)
+                    ?: stringResource(R.string.dashboard_focus_none),
+                detail = pluralStringResource(
+                    R.plurals.dashboard_focus_sessions,
+                    state.focusSessionsToday,
+                    state.focusSessionsToday,
+                ),
+            )
+        }
+        Box(modifier = Modifier.weight(WEIGHT_FILL)) {
+            ReadingCard(
+                title = stringResource(R.string.dashboard_reach_title),
+                value = state.nextBirthday?.let { birthday ->
+                    stringResource(R.string.dashboard_reach_name, birthday.person.name)
+                } ?: stringResource(R.string.dashboard_reach_none),
+                detail = state.nextBirthday?.let { birthdayDetail(it) }
+                    ?: stringResource(R.string.dashboard_reach_none_detail),
+            )
+        }
+    }
+}
+
+@Composable
+private fun ReadingCard(title: String, value: String, detail: String) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+
+    PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(14.dp)) {
+        Kicker(text = title)
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(text = value, style = type.serif, color = colors.ink)
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(text = detail, style = type.meta, color = colors.faint)
+    }
+}
+
+@Composable
+private fun birthdayDetail(birthday: UpcomingBirthday): String = when {
+    birthday.daysAway == 0L && birthday.ageTurning != null ->
+        stringResource(R.string.dashboard_reach_today, birthday.ageTurning)
+
+    birthday.daysAway == 0L -> stringResource(R.string.dashboard_reach_today_bare)
+    birthday.ageTurning != null ->
+        stringResource(R.string.dashboard_reach_soon, birthday.daysAway, birthday.ageTurning)
+
+    else -> stringResource(R.string.dashboard_reach_soon_bare, birthday.daysAway)
+}
+
 /**
- * The same line the Quotes screen calls today's, kept here because a quote only works if you
- * trip over it. Lake stock, a hard edge, and the quote set in the serif.
+ * Today's line, on paper rather than on a coloured card: the dashboard already spends its one
+ * colour on the ring, and a quote is read, not announced.
  */
 @Composable
 private fun DailyQuoteCard(quote: Quote, onOpenQuotes: () -> Unit) {
@@ -298,42 +553,32 @@ private fun DailyQuoteCard(quote: Quote, onOpenQuotes: () -> Unit) {
                 onClickLabel = stringResource(R.string.dashboard_quote_open),
                 onClick = onOpenQuotes,
             ),
-        fill = colors.lake,
-        border = colors.ink,
-        borderWidth = Edges.strong,
-        hardShadow = Shadows.hero,
+        contentPadding = PaddingValues(18.dp),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Kicker(
-                text = stringResource(R.string.dashboard_quote_eyebrow),
-                color = colors.onLake.copy(alpha = KICKER_ALPHA),
-            )
+            Kicker(text = stringResource(R.string.dashboard_quote_eyebrow), dotColor = colors.accent)
             Icon(
                 imageVector = Icons.Rounded.ArrowOutward,
                 contentDescription = null,
-                tint = colors.onLake,
-                modifier = Modifier.size(18.dp),
+                tint = colors.faint,
+                modifier = Modifier.size(16.dp),
             )
         }
 
-        Spacer(modifier = Modifier.height(12.dp))
+        Spacer(modifier = Modifier.height(10.dp))
+
+        Text(text = "“${quote.text}”", style = type.serif, color = colors.ink)
+
+        Spacer(modifier = Modifier.height(10.dp))
 
         Text(
-            text = "“${quote.text}”",
-            style = type.serif,
-            color = colors.onLake,
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Text(
-            text = "— ${quote.author}".uppercase(),
+            text = "— ${quote.author}".uppercase(Locale.getDefault()),
             style = type.kicker,
-            color = colors.onLake,
+            color = colors.faint,
         )
     }
 }
@@ -379,17 +624,6 @@ private fun DashboardLoading() {
 }
 
 @Composable
-private fun summaryFor(summary: TaskSummary): String = if (summary.total == 0) {
-    stringResource(R.string.dashboard_summary_empty)
-} else {
-    stringResource(
-        R.string.dashboard_summary_todo,
-        summary.total - summary.completed,
-        summary.completed,
-    )
-}
-
-@Composable
 private fun greetingFor(dayPhase: DayPhase): String = stringResource(
     when (dayPhase) {
         DayPhase.DAWN -> R.string.dashboard_greeting_dawn
@@ -400,65 +634,50 @@ private fun greetingFor(dayPhase: DayPhase): String = stringResource(
     },
 )
 
-private fun dayPhaseLabel(dayPhase: DayPhase): Int = when (dayPhase) {
-    DayPhase.DAWN -> R.string.dashboard_phase_dawn
-    DayPhase.MORNING -> R.string.dashboard_phase_morning
-    DayPhase.AFTERNOON -> R.string.dashboard_phase_afternoon
-    DayPhase.EVENING -> R.string.dashboard_phase_evening
-    DayPhase.NIGHT -> R.string.dashboard_phase_night
+private fun priorityLabel(priority: Priority): Int = when (priority) {
+    Priority.P1 -> R.string.dashboard_priority_high
+    Priority.P2 -> R.string.dashboard_priority_medium
+    Priority.P3 -> R.string.dashboard_priority_low
+    Priority.P4 -> R.string.dashboard_priority_none
 }
 
-private fun dayPhaseIcon(dayPhase: DayPhase): ImageVector = when (dayPhase) {
-    DayPhase.DAWN -> Icons.Rounded.WbTwilight
-    DayPhase.MORNING -> Icons.Rounded.WbSunny
-    DayPhase.AFTERNOON -> Icons.Rounded.LightMode
-    DayPhase.EVENING -> Icons.Rounded.NightsStay
-    DayPhase.NIGHT -> Icons.Rounded.DarkMode
+@Composable
+private fun priorityColor(priority: Priority): Color {
+    val colors = TiringTheme.colors
+    return when (priority) {
+        Priority.P1 -> colors.ember
+        Priority.P2 -> colors.sun
+        Priority.P3 -> colors.leaf
+        Priority.P4 -> colors.faint
+    }
 }
 
-private val STAMP_SIZE = 38.dp
-private val STAMP_ICON = 19.dp
+/** "THURSDAY, 25 DECEMBER" — the date, in the app's own shouting, upper-cased by the kicker. */
+private fun dateLabel(date: LocalDate): String =
+    date.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.getDefault()))
+
+/** "16:00" — a reminder is a clock time, so it is written like one. */
+private fun clockLabel(epochMillis: Long): String = java.time.Instant.ofEpochMilli(epochMillis)
+    .atZone(ZoneId.systemDefault())
+    .toLocalTime()
+    .format(DateTimeFormatter.ofPattern("HH:mm", Locale.getDefault()))
+
+private fun dayLabel(day: LocalDate): String =
+    day.format(DateTimeFormatter.ofPattern("d MMM", Locale.getDefault()))
+
 private val RING_SIZE = 62.dp
-private val RING_STROKE = 7.dp
-private val SHIMMER_BLOCK_HEIGHT = 96.dp
-private val SHIMMER_RADIUS = 24.dp
-private const val CONTENT_ENTRY_SCALE = 0.99f
-private const val MIN_GLOW = 0.35f
-private const val MAX_GLOW = 0.8f
-private const val SHIMMER_DURATION_MILLIS = 1200
-private const val KICKER_ALPHA = 0.85f
+private val RING_STROKE = 6.dp
+private val PRIORITY_DOT = 6.dp
+private val QUICK_ADD_MARK = 26.dp
+private val QUICK_ADD_GLYPH = 16.dp
+private val SETTINGS_GLYPH = 13.dp
+private const val MARK_ALPHA = 0.16f
+private const val MAX_TODAY_ROWS = 4
 private const val WEIGHT_FILL = 1f
-
-@Preview(name = "Dashboard — morning", showBackground = true)
-@Composable
-private fun DashboardScreenMorningPreview() {
-    TiringBiringTheme(themeMode = com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode.LIGHT) {
-        DashboardScreen(
-            uiState = DashboardUiState.Ready(
-                displayName = "Mahim",
-                dayPhase = DayPhase.MORNING,
-                taskSummary = TaskSummary(total = 5, completed = 2),
-            ),
-            onOpenTasks = {},
-            onOpenSettings = {},
-            onOpenQuotes = {},
-        )
-    }
-}
-
-@Preview(name = "Dashboard — empty night", showBackground = true)
-@Composable
-private fun DashboardScreenNightPreview() {
-    TiringBiringTheme(themeMode = com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode.DARK) {
-        DashboardScreen(
-            uiState = DashboardUiState.Ready(
-                displayName = "",
-                dayPhase = DayPhase.NIGHT,
-                taskSummary = TaskSummary.Empty,
-            ),
-            onOpenTasks = {},
-            onOpenSettings = {},
-            onOpenQuotes = {},
-        )
-    }
-}
+private const val CONTENT_ENTRY_SCALE = 0.98f
+private const val MIN_GLOW = 0.25f
+private const val MAX_GLOW = 0.6f
+private const val SHIMMER_DURATION_MILLIS = 900
+private val SHIMMER_BLOCK_HEIGHT = 96.dp
+private val SHIMMER_RADIUS = 20.dp
+private const val QUICK_ADD_DESCRIPTION = "Quick add"
