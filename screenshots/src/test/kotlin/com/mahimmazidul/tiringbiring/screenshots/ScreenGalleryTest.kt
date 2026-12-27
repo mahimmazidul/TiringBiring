@@ -29,6 +29,7 @@ import com.mahimmazidul.tiringbiring.core.ui.components.BottomBarItem
 import com.mahimmazidul.tiringbiring.core.ui.components.MiniTimer
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringDarkColors
+import com.mahimmazidul.tiringbiring.core.ui.theme.TiringSection
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardScreen
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardUiState
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleScreen
@@ -63,7 +64,11 @@ class ScreenGalleryTest {
     @Test
     fun shell() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
+            TiringBiringTheme(
+                themeMode = ThemeMode.DARK,
+                reduceMotion = true,
+                section = TiringSection.TIMERS,
+            ) {
                 AdaptiveScaffold(
                     items = listOf(
                         BottomBarItem("Today", Icons.Rounded.WbSunny, TiringDarkColors.tomato),
@@ -107,7 +112,11 @@ class ScreenGalleryTest {
     @Test
     fun dashboard() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
+            TiringBiringTheme(
+                themeMode = ThemeMode.DARK,
+                reduceMotion = true,
+                section = TiringSection.TODAY,
+            ) {
                 DashboardScreen(
                     uiState = DashboardUiState.Ready(
                         displayName = "Mahim",
@@ -132,7 +141,11 @@ class ScreenGalleryTest {
     @Test
     fun tasks() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
+            TiringBiringTheme(
+                themeMode = ThemeMode.DARK,
+                reduceMotion = true,
+                section = TiringSection.TASKS,
+            ) {
                 TasksScreen(
                     uiState = TasksUiState(isLoading = false, tasks = TASKS),
                     onIntent = {},
@@ -145,7 +158,11 @@ class ScreenGalleryTest {
     @Test
     fun timers() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
+            TiringBiringTheme(
+                themeMode = ThemeMode.DARK,
+                reduceMotion = true,
+                section = TiringSection.TIMERS,
+            ) {
                 TimersScreen(
                     uiState = TimersUiState(
                         phase = PomodoroPhase.FOCUS,
@@ -175,7 +192,11 @@ class ScreenGalleryTest {
     @Test
     fun people() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
+            TiringBiringTheme(
+                themeMode = ThemeMode.DARK,
+                reduceMotion = true,
+                section = TiringSection.PEOPLE,
+            ) {
                 PeopleScreen(
                     uiState = PeopleUiState(
                         isLoading = false,
@@ -204,7 +225,11 @@ class ScreenGalleryTest {
     @Test
     fun quotes() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
+            TiringBiringTheme(
+                themeMode = ThemeMode.DARK,
+                reduceMotion = true,
+                section = TiringSection.QUOTES,
+            ) {
                 QuotesScreen(
                     uiState = QuotesUiState(
                         isLoading = false,
@@ -228,7 +253,11 @@ class ScreenGalleryTest {
     @Test
     fun reminders() {
         paparazzi.snapshot {
-            TiringBiringTheme(themeMode = ThemeMode.DARK, reduceMotion = true) {
+            TiringBiringTheme(
+                themeMode = ThemeMode.DARK,
+                reduceMotion = true,
+                section = TiringSection.REMINDERS,
+            ) {
                 RemindersScreen(
                     uiState = RemindersUiState(
                         isLoading = false,

@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.PillShape
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringSprings
@@ -138,9 +139,10 @@ private fun NavTab(
         )
         Text(
             text = item.label,
-            style = TiringTheme.type.kicker,
+            style = TiringTheme.type.kicker.copy(fontSize = 9.sp, letterSpacing = 0.6.sp),
             color = contentColor,
             maxLines = 1,
+            softWrap = false,
         )
     }
 }

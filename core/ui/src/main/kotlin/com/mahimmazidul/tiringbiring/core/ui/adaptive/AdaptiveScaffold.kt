@@ -297,5 +297,5 @@ private fun TopBar(
 
 private val RAIL_WIDTH = 240.dp
 private val BAR_CLEARANCE = 88.dp
-private val BAR_CLEARANCE_WITH_TIMER = 136.dp
+private val BAR_CLEARANCE_WITH_TIMER = 152.dp
 private const val WEIGHT_FILL = 1f

@@ -7,7 +7,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
@@ -24,6 +23,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -80,45 +83,44 @@ fun PillButton(
         label = "pillShadow",
     )
 
-    Box(modifier = modifier.alpha(if (enabled) 1f else DISABLED_ALPHA)) {
-        if (skin.hardShadow) {
-            // The edge sits behind and below the pill by exactly the lift, so the two read as one
-            // printed object rather than a glow.
-            Box(
-                modifier = Modifier
-                    .matchParentSize()
-                    .padding(start = lift, top = lift)
-                    .background(colors.ink, PillShape),
+    Row(
+        modifier = modifier
+            .alpha(if (enabled) 1f else DISABLED_ALPHA)
+            .padding(
+                end = if (skin.hardShadow) lift else 0.dp,
+                bottom = if (skin.hardShadow) lift else 0.dp,
             )
-        }
-
-        Row(
-            modifier = Modifier
-                .padding(
-                    end = if (skin.hardShadow) lift else 0.dp,
-                    bottom = if (skin.hardShadow) lift else 0.dp,
-                )
-                .heightIn(min = size.height)
-                .defaultMinSize(minHeight = size.height)
-                .background(skin.fill, PillShape)
-                .border(Edges.hairline, skin.border, PillShape)
-                .clickable(
-                    enabled = enabled,
-                    role = Role.Button,
-                    interactionSource = interactionSource,
-                    indication = null,
-                    onClick = onClick,
-                )
-                .padding(horizontal = size.horizontal, vertical = VERTICAL_PADDING),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(7.dp),
-        ) {
-            CompositionLocalProvider(
-                LocalContentColor provides skin.text,
-                LocalTextStyle provides labelStyle(),
-            ) {
-                ProvideTextStyle(value = buttonTextStyle(size)) { content() }
+            .drawBehind {
+                if (skin.hardShadow) {
+                    val offset = lift.toPx()
+                    drawRoundRect(
+                        color = colors.ink,
+                        topLeft = Offset(offset, offset),
+                        size = Size(this.size.width, this.size.height),
+                        cornerRadius = CornerRadius(this.size.height / 2f, this.size.height / 2f),
+                    )
+                }
             }
+            .heightIn(min = size.height)
+            .defaultMinSize(minHeight = size.height)
+            .background(skin.fill, PillShape)
+            .border(Edges.hairline, skin.border, PillShape)
+            .clickable(
+                enabled = enabled,
+                role = Role.Button,
+                interactionSource = interactionSource,
+                indication = null,
+                onClick = onClick,
+            )
+            .padding(horizontal = size.horizontal, vertical = VERTICAL_PADDING),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        CompositionLocalProvider(
+            LocalContentColor provides skin.text,
+            LocalTextStyle provides labelStyle(),
+        ) {
+            ProvideTextStyle(value = buttonTextStyle(size)) { content() }
         }
     }
 }

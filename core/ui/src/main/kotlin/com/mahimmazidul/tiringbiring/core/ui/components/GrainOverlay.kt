@@ -52,7 +52,7 @@ fun BoxScope.GrainOverlay(strength: Float = DEFAULT_STRENGTH) {
     )
 }
 
-private val STEP = 13.dp
+private val STEP = 9.dp
 private const val SEED = 20260101
-private const val DOT_DIVISOR = 2f
-private const val DEFAULT_STRENGTH = 0.06f
+private const val DOT_DIVISOR = 2.4f
+private const val DEFAULT_STRENGTH = 0.022f
