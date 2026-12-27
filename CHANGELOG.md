@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.13.0] — 2026-12-27
+
 ### Changed
 - **Today was a reskin and is now the drawing.** The first pass moved the palette, the type, the
   radii and the easing but kept the old screen arrangement — the ring inside a card that announced
