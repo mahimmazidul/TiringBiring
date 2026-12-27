@@ -285,7 +285,7 @@ export default function LayeredPhone({
       {layer(
         5,
         <>
-          <RoomIcon name="today" size={40} stroke={1.25} style={{ ...A(240, 40, 40, 40), color: "var(--amber)" }} />
+          <RoomIcon name="today" size={40} stroke={1.25} style={{ ...A(240, 40, 40, 40), color: "var(--accent)" }} />
           <div style={A(30, 166, 16, 2, { background: "var(--accent)", borderRadius: 2 })} />
           <svg style={A(46, 302, 70, 70)} viewBox="0 0 70 70" fill="none">
             <circle
@@ -310,7 +310,7 @@ export default function LayeredPhone({
             style={{
               ...A(252, 428, 20, 20),
               borderRadius: 999,
-              background: "var(--amber)",
+              background: "var(--accent)",
               display: "grid",
               placeItems: "center",
             }}
@@ -369,20 +369,33 @@ export default function LayeredPhone({
             MONDAY, 25 DECEMBER
           </div>
           <div
-            className="display"
-            style={A(20, 58, 220, 60, { fontSize: 26, lineHeight: 1.06, letterSpacing: "-0.03em" })}
+            style={A(20, 56, 220, 62, {
+              fontFamily: "var(--font-serif)",
+              fontWeight: 400,
+              fontSize: 27,
+              lineHeight: 1.06,
+              letterSpacing: "-0.012em",
+              color: "var(--ink)",
+            })}
           >
             Good morning,
             <br />
-            Mahim.
+            <span style={{ fontStyle: "italic" }}>Mahim.</span>
           </div>
           <div style={A(20, 122, 240, 14, { fontSize: 10.5, color: "var(--muted)", letterSpacing: 0 })}>
             Three things open today. That is plenty.
           </div>
 
           <div
-            className="display"
-            style={A(30, 176, 244, 56, { fontSize: 12.5, lineHeight: 1.38, fontStyle: "italic", letterSpacing: "-0.01em" })}
+            style={A(30, 176, 244, 56, {
+              fontFamily: "var(--font-serif)",
+              fontWeight: 400,
+              fontSize: 12.5,
+              lineHeight: 1.38,
+              fontStyle: "italic",
+              letterSpacing: "-0.005em",
+              color: "var(--ink)",
+            })}
           >
             The impediment to action advances action. What stands in the way becomes the way.
           </div>
