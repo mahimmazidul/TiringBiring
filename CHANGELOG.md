@@ -8,6 +8,24 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [0.17.0] — 2026-12-28
+
+### Added
+- **Habits can be made now.** The card on Today always draws itself, even with nothing in it, and
+  its header carries an add. A sheet takes a name — "Read twenty pages" — and lists what you keep
+  so one can be taken away. Before this the section was unreachable: it appeared only when a habit
+  already existed, and nothing could create one.
+- **Manage, where the drawing puts it.** The link beside TAGS opens a drawer with every word and
+  every box: rename one where it stands, delete it, or add another. Projects can be made here too,
+  which means the board is one tap from empty to the drawing's "Q1 planning".
+
+### Fixed
+- **The launch icon is the whole icon.** The splash theme was handing the system the foreground
+  vector alone, so the mark arrived without its paper and at 61% of the space the mask keeps. It
+  now gets the adaptive icon, and the icon's background follows the theme into the dark instead of
+  flashing cream at midnight.
+- The empty habits card told you to go to Tasks and add one, which was never possible.
+
 ## [0.16.0] — 2026-12-28
 
 ### Added

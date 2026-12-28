@@ -92,7 +92,7 @@ const ROWS: { area: string; state: State; detail: string }[] = [
     area: "Habits and streaks",
     state: "done",
     detail:
-      "Seven dots a habit, filled where it was kept, a streak beside it, and a tap on the row ticks today. The streak forgives today \u2014 an unticked habit is not broken until the day ends.",
+      "Seven dots a habit, filled where it was kept, a streak beside it, and a tap on the row ticks today. The streak forgives today \u2014 an unticked habit is not broken until the day ends. Habits are made and removed from Today itself.",
   },
   {
     area: "Anniversaries",
@@ -129,7 +129,7 @@ export default function Status() {
             <span className="italic text-muted">without the polish.</span>
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
-            {count("done")} of {ROWS.length} areas are shipped as of v0.16.0. The rest are listed as they are: {count("next")} not
+            {count("done")} of {ROWS.length} areas are shipped as of v0.17.0. The rest are listed as they are: {count("next")} not
             started, and one thing that is not going to happen.
           </p>
         </div>
