@@ -8,6 +8,41 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [0.20.0] — 2026-12-28
+
+### Changed
+- **Focus is the drawing's Focus.** The dial is a hairline: a 256dp ring with a 2dp track and a
+  2.8dp sage arc, a sage-soft halo breathing behind it on a 6.5s cycle (held still when motion is
+  reduced), the clock in the serif at 56sp, and one word under it — *running*, *paused*, *ready when
+  you are*. The booked task is a lifted surface pill with a priority dot and a faint "· booked 25m".
+  Controls are `[Pause][End session]` side by side with a glyph in the primary, presets sit under
+  them in sage-soft, and the note underneath says what a break costs. The kicker reads
+  "Focus · pomodoro 25", the heading breaks onto its second line.
+- **A task row is one line of facts, not a row of chips.** The priority is a dot — ember, a hollow
+  ring, a pale slate — then the tag, then the facts as words: due, tracked, *repeats · Mon, Fri*,
+  how many subtasks are left. Medium is hollow and low is slate, exactly as the drawing has them.
+  The repeat glyph sits at the end of the row, and a finished row says "done 11:20".
+- **Nothing casts a hard shadow.** The ink slab behind buttons and cards is gone; a button is a fill
+  and an edge, and the one card that asks to sit above the paper gets a soft lift instead.
+- **Kickers lost their dot.** No eyebrow in the drawing carries a coloured dot, and ember is kept
+  for what is actually live.
+- `+ tag` no longer arrives with a second plus. The Today ring is 58dp with a 3.4dp stroke.
+
+### Added
+- **Subtasks can be created again — from the board and from a task.** A quiet "+ subtask" line sits
+  under a task that already has subtasks, and the task's own screen offers it for every task;
+  `CreateTaskUseCase` takes a `parentTaskId`.
+- **A repeat now actually repeats.** Completing a task with repeat days stamps the one you did and
+  puts the next on the board: same title, priority, project and days, due on the next repeat day at
+  the same hour, with no time booked against it and no streak carried over.
+
+### Fixed
+- The dial's halo was drawn as a rectangular gradient, which read as a pale square behind the clock;
+  it is a filled circle now.
+- The launcher icon is a proper icon map: ember to the edges of the adaptive background, the face
+  alone on top, a monochrome layer for themed launchers, and every legacy raster regenerated from
+  the same geometry.
+
 ## [0.19.0] — 2026-12-28
 
 ### Changed
