@@ -421,18 +421,22 @@ private fun TaskGroup(
     }
 }
 
+private val DASH = 5.dp
+private val GAP = 4.dp
+
 /** The line the mock puts between a parent and its subtasks: hairline, and dashed. */
 @Composable
 private fun DashedRule() {
     val color = TiringTheme.colors.line
-    val dash = 5.dp.toPx()
-    val gap = 4.dp.toPx()
 
     Canvas(
         modifier = Modifier
             .fillMaxWidth()
             .height(Edges.hairline),
     ) {
+        val dash = DASH.toPx()
+        val gap = GAP.toPx()
+
         drawLine(
             color = color,
             start = Offset(x = 0f, y = size.height / 2f),
