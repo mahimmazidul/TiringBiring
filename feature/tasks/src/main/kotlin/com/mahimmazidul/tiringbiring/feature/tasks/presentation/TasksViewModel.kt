@@ -127,7 +127,8 @@ class TasksViewModel @Inject constructor(
 
     private fun makeTag(name: String) {
         viewModelScope.launch {
-            createTag(name).onSuccess { tagFieldOpen.value = false }
+            // A blank name is not a tag, so the field stays open and the button does nothing.
+            if (createTag(name) != null) tagFieldOpen.value = false
         }
     }
 
