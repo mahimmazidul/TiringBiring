@@ -284,6 +284,60 @@ fun SubtaskRow(task: Task, onToggle: () -> Unit, modifier: Modifier = Modifier) 
     }
 }
 
+/**
+ * The one place a subtask can be born: a quiet line at the foot of a parent's subtasks that turns
+ * into a field. It belongs to the row above it, so it never floats to the top of the list.
+ */
+@Composable
+fun AddSubtaskRow(onAdd: (String) -> Unit, modifier: Modifier = Modifier) {
+    val colors = TiringTheme.colors
+    var open by remember { mutableStateOf(false) }
+    var draft by remember { mutableStateOf("") }
+
+    fun submit() {
+        if (draft.isNotBlank()) onAdd(draft)
+        draft = ""
+        open = false
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(start = SUBTASK_INDENT, top = 4.dp, bottom = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(GAP),
+    ) {
+        if (open) {
+            PaperTextField(
+                value = draft,
+                onValueChange = { draft = it },
+                placeholder = stringResource(R.string.tasks_subtask_hint),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { submit() }),
+            )
+            PillButton(onClick = { submit() }, style = PillStyle.Accent, size = PillSize.Small) {
+                Text(text = stringResource(R.string.tasks_subtask_add))
+            }
+        } else {
+            Row(
+                modifier = Modifier
+                    .clip(PillShape)
+                    .clickable { open = true }
+                    .padding(horizontal = 6.dp, vertical = 4.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Add,
+                    contentDescription = null,
+                    tint = colors.faint,
+                    modifier = Modifier.size(GLYPH),
+                )
+                Kicker(text = stringResource(R.string.tasks_subtask_add))
+            }
+        }
+    }
+}
+
 /** "Mon, Fri" — the days are the phone's own words, not the app's. */
 fun repeatLabel(days: Set<DayOfWeek>): String = days
     .sortedBy { day -> day.value }

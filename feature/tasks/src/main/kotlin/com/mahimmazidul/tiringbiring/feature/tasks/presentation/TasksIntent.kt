@@ -15,6 +15,9 @@ sealed interface TasksIntent {
         val dueAt: Instant?,
     ) : TasksIntent
 
+    /** A subtask is a task with a parent, so it is created through the same door. */
+    data class CreateSubtask(val parentId: String, val title: String) : TasksIntent
+
     data class Move(val fromIndex: Int, val toIndex: Int) : TasksIntent
 
     data object OpenEditor : TasksIntent

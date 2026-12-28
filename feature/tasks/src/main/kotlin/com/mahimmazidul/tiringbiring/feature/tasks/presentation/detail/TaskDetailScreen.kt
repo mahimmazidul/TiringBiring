@@ -49,6 +49,7 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.transition.sharedElementBounds
 import com.mahimmazidul.tiringbiring.feature.tasks.R
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddSubtaskRow
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.PriorityDot
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.priorityColor
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.priorityLabel
@@ -72,6 +73,7 @@ fun TaskDetailScreen(
     onProject: (String) -> Unit = {},
     onRepeatDay: (DayOfWeek) -> Unit = {},
     onCreateProject: (String) -> Unit = {},
+    onAddSubtask: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -98,6 +100,7 @@ fun TaskDetailScreen(
                 onProject = onProject,
                 onRepeatDay = onRepeatDay,
                 onCreateProject = onCreateProject,
+                onAddSubtask = onAddSubtask,
             )
         }
     }
@@ -155,6 +158,7 @@ private fun DetailContent(
     onProject: (String) -> Unit,
     onRepeatDay: (DayOfWeek) -> Unit,
     onCreateProject: (String) -> Unit,
+    onAddSubtask: (String) -> Unit,
 ) {
     val task = state.task
     val voiceNotes = state.voiceNotes
@@ -200,6 +204,8 @@ private fun DetailContent(
             onRepeatDay = onRepeatDay,
             onCreateProject = onCreateProject,
         )
+
+        AddSubtaskRow(onAdd = onAddSubtask)
 
         VoiceNoteCard(
             notes = voiceNotes,

@@ -77,6 +77,8 @@
     <string name="tasks_repeat_never">never</string>
     <string name="tasks_subtasks_left">%1$d left</string>
     <string name="tasks_done">done</string>
+    <string name="tasks_subtask_add">subtask</string>
+    <string name="tasks_subtask_hint">What has to happen first?</string>
     <string name="tasks_done_at">done %1$s</string>
     <string name="tasks_fact_project">Project</string>
     <string name="tasks_fact_tags">Tags</string>

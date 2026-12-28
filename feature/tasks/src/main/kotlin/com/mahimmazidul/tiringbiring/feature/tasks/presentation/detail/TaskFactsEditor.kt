@@ -4,6 +4,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.repository.TagRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TaskRepository
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateProjectUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
 import java.time.DayOfWeek
 import javax.inject.Inject
 
@@ -15,6 +16,7 @@ class TaskFactsEditor @Inject constructor(
     private val tagRepository: TagRepository,
     private val taskRepository: TaskRepository,
     private val createProject: CreateProjectUseCase,
+    private val createTask: CreateTaskUseCase,
 ) {
 
     /** Ticking the tag it already wears takes it off. */
@@ -33,6 +35,11 @@ class TaskFactsEditor @Inject constructor(
         val current = task.repeatDays
         val next = if (day in current) current - day else current + day
         taskRepository.upsert(task.copy(repeatDays = next))
+    }
+
+    /** A subtask written here hangs off this task, with nothing else asked of it. */
+    suspend fun addSubtask(task: Task, title: String) {
+        createTask(title = title, parentTaskId = task.id)
     }
 
     /** A project invented here is a project this task is in. */

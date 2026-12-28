@@ -56,7 +56,36 @@ class CreateTaskUseCaseTest {
         }
     }
 
+    @Test
+    fun `a task created for a parent hangs off it`() = runTest {
+        coEvery { taskRepository.countTasks() } returns EXISTING_TASK_COUNT
+        val useCase = CreateTaskUseCase(taskRepository, clockProvider)
+
+        val result = useCase(title = "List the three outcomes", parentTaskId = PARENT_ID)
+
+        assertThat(result.isSuccess).isTrue()
+        coVerify {
+            taskRepository.upsert(
+                match<Task> { task ->
+                    task.parentTaskId == PARENT_ID && task.title == "List the three outcomes"
+                },
+            )
+        }
+    }
+
+    @Test
+    fun `a task created on its own has no parent`() = runTest {
+        coEvery { taskRepository.countTasks() } returns EXISTING_TASK_COUNT
+        val useCase = CreateTaskUseCase(taskRepository, clockProvider)
+
+        useCase(title = "Send the invoice")
+
+        coVerify { taskRepository.upsert(match<Task> { task -> task.parentTaskId == null }) }
+    }
+
     private companion object {
+        const val PARENT_ID = "t2"
+
         const val EXISTING_TASK_COUNT = 4
     }
 }

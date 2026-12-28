@@ -17,6 +17,7 @@ class CreateTaskUseCase @Inject constructor(
         priority: Priority = Priority.P4,
         dueAt: Instant? = null,
         description: String? = null,
+        parentTaskId: String? = null,
     ): Result<String> {
         val trimmedTitle = title.trim()
         if (trimmedTitle.isEmpty()) return Result.failure(BlankTitleException())
@@ -28,6 +29,7 @@ class CreateTaskUseCase @Inject constructor(
             description = description?.trim()?.takeIf(String::isNotEmpty),
             dueAt = dueAt,
             priority = priority,
+            parentTaskId = parentTaskId,
             createdAt = now,
             updatedAt = now,
             sortIndex = taskRepository.countTasks().toDouble(),

@@ -9,7 +9,10 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
 import java.time.Clock
+import java.time.DayOfWeek
 import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -55,6 +58,46 @@ class TaskToggleAndBulkUseCasesTest {
     }
 
     @Test
+    fun `completing a one-off task puts nothing back on the board`() = runTest {
+        coEvery { taskRepository.findTask(TASK_ID) } returns openTask()
+        val useCase = ToggleTaskCompletionUseCase(taskRepository, clockProvider)
+
+        useCase(TASK_ID)
+
+        coVerify(exactly = 0) { taskRepository.upsert(any()) }
+    }
+
+    @Test
+    fun `completing a repeating task rolls the next one onto its own day`() = runTest {
+        // The fixture's clock reads Friday 25 December 2026, 10:30 in Dhaka.
+        val friday = LocalDate.of(2026, 12, 25)
+        val repeating = openTask().copy(
+            dueAt = friday.atTime(18, 0).atZone(ZONE).toInstant(),
+            repeatDays = setOf(DayOfWeek.MONDAY, DayOfWeek.FRIDAY),
+        )
+        coEvery { taskRepository.findTask(TASK_ID) } returns repeating
+        val useCase = ToggleTaskCompletionUseCase(taskRepository, clockProvider)
+
+        useCase(TASK_ID)
+
+        coVerify {
+            taskRepository.upsert(
+                match<Task> { rolled ->
+                    val due = rolled.dueAt?.atZone(ZONE)
+                    rolled.id != TASK_ID &&
+                        !rolled.isCompleted &&
+                        rolled.completedAt == null &&
+                        rolled.spentMillis == 0L &&
+                        rolled.repeatDays == repeating.repeatDays &&
+                        due?.dayOfWeek == DayOfWeek.MONDAY &&
+                        due?.toLocalDate() == LocalDate.of(2026, 12, 28) &&
+                        due?.toLocalTime() == LocalTime.of(18, 0)
+                },
+            )
+        }
+    }
+
+    @Test
     fun `deleting an empty list never reaches storage`() = runTest {
         DeleteTasksUseCase(taskRepository)(emptyList())
 
@@ -89,5 +132,6 @@ class TaskToggleAndBulkUseCasesTest {
 
     private companion object {
         const val TASK_ID = "task-1"
+        val ZONE: ZoneId = ZoneId.of("Asia/Dhaka")
     }
 }

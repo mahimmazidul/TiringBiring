@@ -107,6 +107,11 @@ class TaskDetailViewModel @Inject constructor(
 
     private fun ready(): TaskDetailUiState.Ready? = uiState.value as? TaskDetailUiState.Ready
 
+    fun onAddSubtask(title: String) {
+        val task = ready()?.task ?: return
+        viewModelScope.launch { facts.addSubtask(task = task, title = title) }
+    }
+
     fun onDelete() {
         val current = uiState.value as? TaskDetailUiState.Ready ?: return
         viewModelScope.launch {

@@ -59,6 +59,7 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.tasks.R
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddSubtaskRow
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddTaskSheet
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.BoardManageSheet
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.ProjectCard
@@ -355,6 +356,9 @@ private fun TaskListItem(
                     task = subtask,
                     onToggle = { onIntent(TasksIntent.ToggleCompletion(subtask.id)) },
                 )
+            }
+            if (subtasks.isNotEmpty()) {
+                AddSubtaskRow(onAdd = { title -> onIntent(TasksIntent.CreateSubtask(task.id, title)) })
             }
         }
     }

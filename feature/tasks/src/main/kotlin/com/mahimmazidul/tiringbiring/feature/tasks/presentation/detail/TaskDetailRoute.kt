@@ -30,6 +30,7 @@ fun TaskDetailRoute(
         onProject = viewModel::onProject,
         onRepeatDay = viewModel::onRepeatDay,
         onCreateProject = viewModel::onCreateProject,
+        onAddSubtask = viewModel::onAddSubtask,
         modifier = modifier,
     )
 }

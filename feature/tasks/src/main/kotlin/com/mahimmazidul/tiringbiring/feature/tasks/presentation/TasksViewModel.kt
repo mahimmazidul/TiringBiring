@@ -73,6 +73,7 @@ class TasksViewModel @Inject constructor(
             is TasksIntent.ToggleCompletion -> toggle(intent.taskId)
             is TasksIntent.Delete -> delete(intent.taskId)
             is TasksIntent.Create -> create(intent)
+            is TasksIntent.CreateSubtask -> createSubtask(intent)
             is TasksIntent.Move -> move(intent)
             TasksIntent.OpenEditor -> editorVisible.value = true
             TasksIntent.DismissEditor -> editorVisible.value = false
@@ -102,6 +103,15 @@ class TasksViewModel @Inject constructor(
                 priority = intent.priority,
                 dueAt = intent.dueAt,
             ).onSuccess { editorVisible.value = false }
+        }
+    }
+
+    private fun createSubtask(intent: TasksIntent.CreateSubtask) {
+        viewModelScope.launch {
+            createTask(
+                title = intent.title,
+                parentTaskId = intent.parentId,
+            )
         }
     }
 
