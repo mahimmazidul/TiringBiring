@@ -139,9 +139,10 @@ with a monochrome twin for themed icons; the mockup's launcher drawable is kept 
 Today and Focus follow the Paper & sage drawings line for line: their order, their sections and
 their density come from the drawing, not from the theme. The other four rooms have no drawing in
 the mock, so they keep their own arrangement on the same paper, type, radii and easing. The mock's
-third phone — projects, tags, subtasks, recurrence, habits and anniversaries — is labelled *next,
-not built yet* on its own page, and is not built: there is no project or tag or habit table behind
-it, and a row that pretends otherwise would be a lie with a border on it.
+third phone — projects, tags, subtasks, recurrence and habits — is labelled *next, not built yet*
+on its own page, and is now built: the project card, the tag row that filters, the indented
+subtasks, the repeat glyph and the week's dots all come from that drawing. Anniversaries are the
+one thing on it that has its columns in the database and no row on any screen yet.
 
 Screenshots of all of them, rendered by `:screenshots` from the real composables, are in
 `screenshots/` and `docs/screenshots/`.

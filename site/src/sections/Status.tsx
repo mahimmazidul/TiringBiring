@@ -84,13 +84,21 @@ const ROWS: { area: string; state: State; detail: string }[] = [
   },
   {
     area: "Tags, projects, subtasks, recurrence",
-    state: "next",
-    detail: "The four that are genuinely not started. Nothing in the schema blocks them.",
+    state: "done",
+    detail:
+      "A project is a box a few tasks live in, and the board opens with the one the day is about. Tags filter; subtasks hang under their parent and are counted; a task can repeat on the days you name. Schema 8.",
   },
   {
-    area: "Habits, streaks, anniversaries",
+    area: "Habits and streaks",
+    state: "done",
+    detail:
+      "Seven dots a habit, filled where it was kept, a streak beside it, and a tap on the row ticks today. The streak forgives today \u2014 an unticked habit is not broken until the day ends.",
+  },
+  {
+    area: "Anniversaries",
     state: "next",
-    detail: "Next in line once the four above are done. Only birthdays are modelled so far.",
+    detail:
+      "The columns and the model are in; the row that would read \u201c12 March \u00b7 34 years married\u201d is not written yet.",
   },
   {
     area: "Cloud sync",
@@ -121,7 +129,7 @@ export default function Status() {
             <span className="italic text-muted">without the polish.</span>
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
-            {count("done")} of {ROWS.length} areas are shipped as of v0.14.0. The rest are listed as they are: {count("next")} not
+            {count("done")} of {ROWS.length} areas are shipped as of v0.15.0. The rest are listed as they are: {count("next")} not
             started, and one thing that is not going to happen.
           </p>
         </div>

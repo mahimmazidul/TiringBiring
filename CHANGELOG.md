@@ -8,6 +8,37 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [0.15.0] — 2026-12-28
+
+### Added
+- **Projects.** A project is a box a few tasks live in, and the Tasks board opens with the one
+  the day is really about: its name, a five-pixel rule, and "3 of 7 done · 2 subtasks left".
+  A task joins a project from its own screen, and a project can be invented from there.
+- **Tags.** A tag is a word you put on tasks — Home, Work, Health. The board has a row of them,
+  choosing one filters the list, and a chip on the task's screen decides which words it wears.
+- **Subtasks.** A task can hang off another one. Children are drawn under their parent, indented,
+  with their own boxes; the parent says how many are left. They are not draggable and not
+  swipeable, because they belong to the row above them.
+- **Repeat days.** A task can come back on Monday and Friday and says so on its row, with a
+  glyph, in the phone's own words for the days.
+- **Habits.** Today carries the long arcs: each habit is seven dots, filled where it was kept,
+  and a streak beside it. Tapping a row ticks today. The streak counts back from today but
+  forgives today — a habit you have not ticked yet is not broken until the day is over.
+- `people` now carries an anniversary date beside the birthday. Nothing reads it yet: the
+  columns and the model are in, the row that would show "12 March · 34 years married" is not.
+
+### Changed
+- **The palette and the type now come from the drawing itself.** Paper is `#f3ede1` and night is
+  `#14130f` exactly, the faint greys are the drawing's rather than near-misses, the hero drops
+  from 40 to 32 to sit at the drawing's 30px, quotes and card numbers are upright Newsreader
+  (italic is for an aside, not for a passage), row names are Bricolage Medium 15 instead of
+  semibold 16, the meta line is 12, and the ring's count splits into what is done and what the
+  day holds.
+
+### Fixed
+- A metadata pill was being given twelve pixels of width and stacking its text one letter per
+  line; chips are one line now and a row's meta flows onto a second row when it needs to.
+
 ## [0.14.0] — 2026-12-28
 
 ### Changed
