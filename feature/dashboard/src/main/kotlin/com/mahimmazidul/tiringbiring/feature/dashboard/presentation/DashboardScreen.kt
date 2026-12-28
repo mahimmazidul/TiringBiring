@@ -210,6 +210,15 @@ private fun DashboardContent(
 
         Spacer(modifier = Modifier.height(spacing.xxl))
     }
+
+    if (habitsOpen) {
+        HabitSheet(
+            habits = state.habits,
+            onAdd = onAddHabit,
+            onRemove = onRemoveHabit,
+            onDismiss = { habitsOpen = false },
+        )
+    }
 }
 
 /** What comes after the day's arithmetic: the long arcs, the marriage, and the quote. */

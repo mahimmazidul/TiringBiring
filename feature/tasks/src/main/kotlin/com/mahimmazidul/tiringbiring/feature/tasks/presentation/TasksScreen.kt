@@ -10,6 +10,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -109,36 +110,14 @@ fun TasksScreen(
             }
         }
 
-        PillButton(
-            onClick = { onIntent(TasksIntent.OpenEditor) },
-            style = PillStyle.Accent,
-            size = PillSize.Large,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(spacing.screenGutter)
-                .padding(bottom = Clearances.BAR),
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.Add,
-                contentDescription = null,
-                tint = colors.onAccent,
-            )
-            Text(text = stringResource(R.string.tasks_add))
-        }
+        AddTaskButton(onAdd = { onIntent(TasksIntent.OpenEditor) })
 
-        if (manageOpen) {
-            BoardManageSheet(
-                tags = uiState.tags,
-                projects = uiState.projects,
-                onRenameTag = onManage.renameTag,
-                onDeleteTag = onManage.deleteTag,
-                onCreateTag = onManage.createTag,
-                onRenameProject = onManage.renameProject,
-                onDeleteProject = onManage.deleteProject,
-                onCreateProject = onManage.createProject,
-                onDismiss = { manageOpen = false },
-            )
-        }
+        ManageDrawer(
+            state = uiState,
+            isOpen = manageOpen,
+            onDismiss = { manageOpen = false },
+            onManage = onManage,
+        )
 
         UndoBar(
             visible = uiState.pendingUndo.isNotEmpty(),
@@ -187,6 +166,50 @@ private fun TasksTop(
         onOpenField = { onIntent(TasksIntent.OpenTagField) },
         onCreate = { name -> onIntent(TasksIntent.CreateTag(name)) },
         onManage = onOpenManage,
+    )
+}
+
+/** The one way to add a task, sitting where the thumb already is. */
+@Composable
+private fun AddTaskButton(onAdd: () -> Unit) {
+    PillButton(
+        onClick = onAdd,
+        style = PillStyle.Accent,
+        size = PillSize.Large,
+        modifier = Modifier
+            .align(Alignment.BottomEnd)
+            .padding(TiringTheme.spacing.screenGutter)
+            .padding(bottom = Clearances.BAR),
+    ) {
+        Icon(
+            imageVector = Icons.Rounded.Add,
+            contentDescription = null,
+            tint = TiringTheme.colors.onAccent,
+        )
+        Text(text = stringResource(R.string.tasks_add))
+    }
+}
+
+/** The drawer behind Manage: only built while it is open, so nothing is measured behind it. */
+@Composable
+private fun BoxScope.ManageDrawer(
+    state: TasksUiState,
+    isOpen: Boolean,
+    onDismiss: () -> Unit,
+    onManage: TasksManageHandler,
+) {
+    if (!isOpen) return
+
+    BoardManageSheet(
+        tags = state.tags,
+        projects = state.projects,
+        onRenameTag = onManage.renameTag,
+        onDeleteTag = onManage.deleteTag,
+        onCreateTag = onManage.createTag,
+        onRenameProject = onManage.renameProject,
+        onDeleteProject = onManage.deleteProject,
+        onCreateProject = onManage.createProject,
+        onDismiss = onDismiss,
     )
 }
 
