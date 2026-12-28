@@ -12,6 +12,9 @@ fun PersonEntity.toDomain(): Person = Person(
     relationship = relationship,
     birthday = toMonthDay(birthdayMonth, birthdayDay),
     birthYear = birthYear,
+    anniversary = monthDayOf(anniversaryMonth, anniversaryDay),
+    anniversaryYear = anniversaryYear,
+    anniversaryLabel = anniversaryLabel,
     lastContactedAt = lastContactedAt?.let(Instant::ofEpochMilli),
     contactCadenceDays = contactCadenceDays,
     accent = PersonAccent.valueOf(accent),
@@ -29,6 +32,10 @@ fun Person.toEntity(): PersonEntity = PersonEntity(
     birthdayMonth = birthday?.monthValue,
     birthdayDay = birthday?.dayOfMonth,
     birthYear = birthYear,
+    anniversaryMonth = anniversary?.monthValue,
+    anniversaryDay = anniversary?.dayOfMonth,
+    anniversaryYear = anniversaryYear,
+    anniversaryLabel = anniversaryLabel,
     lastContactedAt = lastContactedAt?.toEpochMilli(),
     contactCadenceDays = contactCadenceDays,
     accent = accent.name,
@@ -40,6 +47,12 @@ fun Person.toEntity(): PersonEntity = PersonEntity(
 )
 
 private fun toMonthDay(month: Int?, day: Int?): MonthDay? {
+    if (month == null || day == null) return null
+    return runCatching { MonthDay.of(month, day) }.getOrNull()
+}
+
+/** Two nullable columns, one nullable date — invalid halves are simply not a date. */
+private fun monthDayOf(month: Int?, day: Int?): MonthDay? {
     if (month == null || day == null) return null
     return runCatching { MonthDay.of(month, day) }.getOrNull()
 }

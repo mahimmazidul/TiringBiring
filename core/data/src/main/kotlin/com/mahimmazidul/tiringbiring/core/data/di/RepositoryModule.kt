@@ -2,19 +2,25 @@ package com.mahimmazidul.tiringbiring.core.data.di
 
 import com.mahimmazidul.tiringbiring.core.data.preferences.UserSettingsRepository
 import com.mahimmazidul.tiringbiring.core.data.backup.BackupRepositoryImpl
+import com.mahimmazidul.tiringbiring.core.data.repository.HabitRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.PersonMomentRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.PersonRepositoryImpl
+import com.mahimmazidul.tiringbiring.core.data.repository.ProjectRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.QuoteRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.ReminderRepositoryImpl
+import com.mahimmazidul.tiringbiring.core.data.repository.TagRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.TaskRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.TimerRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.VoiceNoteRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.domain.backup.BackupRepository
 import com.mahimmazidul.tiringbiring.core.domain.preferences.SettingsRepository
+import com.mahimmazidul.tiringbiring.core.domain.repository.HabitRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.PersonMomentRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.PersonRepository
+import com.mahimmazidul.tiringbiring.core.domain.repository.ProjectRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.QuoteRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.ReminderRepository
+import com.mahimmazidul.tiringbiring.core.domain.repository.TagRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TaskRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TimerRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.VoiceNoteRepository
@@ -63,4 +69,16 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindVoiceNoteRepository(impl: VoiceNoteRepositoryImpl): VoiceNoteRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindProjectRepository(impl: ProjectRepositoryImpl): ProjectRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTagRepository(impl: TagRepositoryImpl): TagRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindHabitRepository(impl: HabitRepositoryImpl): HabitRepository
 }

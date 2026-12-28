@@ -14,6 +14,11 @@ data class Person(
     val relationship: String? = null,
     val birthday: MonthDay? = null,
     val birthYear: Int? = null,
+    /** The day they married you, or met you — a second date worth a row on the calendar. */
+    val anniversary: MonthDay? = null,
+    val anniversaryYear: Int? = null,
+    /** What the anniversary is called: "married", "met", "started". */
+    val anniversaryLabel: String? = null,
     val lastContactedAt: Instant? = null,
     val contactCadenceDays: Int? = null,
     val accent: PersonAccent = PersonAccent.SAGE,

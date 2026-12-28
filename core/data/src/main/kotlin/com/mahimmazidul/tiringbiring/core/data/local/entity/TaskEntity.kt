@@ -42,6 +42,9 @@ data class TaskEntity(
     val spentMillis: Long = 0,
     @ColumnInfo(name = "streak_count")
     val streakCount: Int,
+    /** ISO day-of-week numbers, comma separated: "1,5" is Mondays and Fridays. Empty is one-off. */
+    @ColumnInfo(name = "repeat_days", defaultValue = "''")
+    val repeatDays: String = "",
     @ColumnInfo(name = "created_at")
     val createdAt: Long,
     @ColumnInfo(name = "updated_at")

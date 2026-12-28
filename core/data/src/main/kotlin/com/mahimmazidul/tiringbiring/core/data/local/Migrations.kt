@@ -9,6 +9,7 @@ private const val SCHEMA_V4 = 4
 private const val SCHEMA_V5 = 5
 private const val SCHEMA_V6 = 6
 private const val SCHEMA_V7 = 7
+private const val SCHEMA_V8 = 8
 
 val MIGRATION_1_2 = object : Migration(1, SCHEMA_V2) {
     override fun migrate(db: SupportSQLiteDatabase) {
@@ -151,5 +152,84 @@ val MIGRATION_6_7 = object : Migration(SCHEMA_V6, SCHEMA_V7) {
     override fun migrate(db: SupportSQLiteDatabase) {
         // Time the timer books against a task. Existing rows start at zero, which is the truth.
         db.execSQL("ALTER TABLE `tasks` ADD COLUMN `spent_millis` INTEGER NOT NULL DEFAULT 0")
+    }
+}
+
+val MIGRATION_7_8 = object : Migration(SCHEMA_V7, SCHEMA_V8) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        // A box a few tasks live in.
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `projects` (" +
+                "`id` TEXT NOT NULL, " +
+                "`name` TEXT NOT NULL, " +
+                "`tint` INTEGER NOT NULL DEFAULT 0, " +
+                "`sort_index` REAL NOT NULL, " +
+                "`created_at` INTEGER NOT NULL, " +
+                "`updated_at` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`))",
+        )
+
+        // Words you put on tasks, and the rows that attach them.
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `tags` (" +
+                "`id` TEXT NOT NULL, " +
+                "`name` TEXT NOT NULL, " +
+                "`tint` INTEGER NOT NULL DEFAULT 0, " +
+                "`sort_index` REAL NOT NULL, " +
+                "`created_at` INTEGER NOT NULL, " +
+                "`updated_at` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`))",
+        )
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `task_tags` (" +
+                "`task_id` TEXT NOT NULL, " +
+                "`tag_id` TEXT NOT NULL, " +
+                "PRIMARY KEY(`task_id`, `tag_id`), " +
+                "FOREIGN KEY(`task_id`) REFERENCES `tasks`(`id`) " +
+                "ON UPDATE NO ACTION ON DELETE CASCADE , " +
+                "FOREIGN KEY(`tag_id`) REFERENCES `tags`(`id`) " +
+                "ON UPDATE NO ACTION ON DELETE CASCADE )",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_task_tags_tag_id` ON `task_tags` (`tag_id`)",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_task_tags_task_id` ON `task_tags` (`task_id`)",
+        )
+
+        // Days a task comes back on. Existing tasks come back never, which is the truth.
+        db.execSQL("ALTER TABLE `tasks` ADD COLUMN `repeat_days` TEXT NOT NULL DEFAULT ''")
+
+        // Things done most days, and the ticks that say so.
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `habits` (" +
+                "`id` TEXT NOT NULL, " +
+                "`name` TEXT NOT NULL, " +
+                "`sort_index` REAL NOT NULL, " +
+                "`is_archived` INTEGER NOT NULL, " +
+                "`created_at` INTEGER NOT NULL, " +
+                "`updated_at` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`))",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_habits_is_archived` ON `habits` (`is_archived`)",
+        )
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `habit_checks` (" +
+                "`habit_id` TEXT NOT NULL, " +
+                "`day` TEXT NOT NULL, " +
+                "PRIMARY KEY(`habit_id`, `day`), " +
+                "FOREIGN KEY(`habit_id`) REFERENCES `habits`(`id`) " +
+                "ON UPDATE NO ACTION ON DELETE CASCADE )",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_habit_checks_day` ON `habit_checks` (`day`)",
+        )
+
+        // A second date worth remembering about a person.
+        db.execSQL("ALTER TABLE `people` ADD COLUMN `anniversary_month` INTEGER")
+        db.execSQL("ALTER TABLE `people` ADD COLUMN `anniversary_day` INTEGER")
+        db.execSQL("ALTER TABLE `people` ADD COLUMN `anniversary_year` INTEGER")
+        db.execSQL("ALTER TABLE `people` ADD COLUMN `anniversary_label` TEXT")
     }
 }

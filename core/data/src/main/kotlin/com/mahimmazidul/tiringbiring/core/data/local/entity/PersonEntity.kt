@@ -25,6 +25,14 @@ data class PersonEntity(
     val birthdayDay: Int?,
     @ColumnInfo(name = "birth_year")
     val birthYear: Int?,
+    @ColumnInfo(name = "anniversary_month")
+    val anniversaryMonth: Int? = null,
+    @ColumnInfo(name = "anniversary_day")
+    val anniversaryDay: Int? = null,
+    @ColumnInfo(name = "anniversary_year")
+    val anniversaryYear: Int? = null,
+    @ColumnInfo(name = "anniversary_label")
+    val anniversaryLabel: String? = null,
     @ColumnInfo(name = "last_contacted_at")
     val lastContactedAt: Long?,
     @ColumnInfo(name = "contact_cadence_days")
