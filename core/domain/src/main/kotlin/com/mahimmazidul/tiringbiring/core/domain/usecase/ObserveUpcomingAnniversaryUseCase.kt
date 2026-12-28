@@ -6,6 +6,7 @@ import com.mahimmazidul.tiringbiring.core.domain.repository.PersonRepository
 import com.mahimmazidul.tiringbiring.core.domain.time.BirthdayEngine
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import java.time.LocalDate
+import java.time.temporal.ChronoUnit
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -34,7 +35,7 @@ class ObserveUpcomingAnniversaryUseCase @Inject constructor(
         return UpcomingAnniversary(
             person = this,
             date = date,
-            daysAway = today.until(date).toDays(),
+            daysAway = ChronoUnit.DAYS.between(today, date),
             years = anniversaryYear?.let { year -> date.year - year },
         )
     }
