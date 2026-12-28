@@ -96,9 +96,9 @@ const ROWS: { area: string; state: State; detail: string }[] = [
   },
   {
     area: "Anniversaries",
-    state: "next",
+    state: "done",
     detail:
-      "The columns and the model are in; the row that would read \u201c12 March \u00b7 34 years married\u201d is not written yet.",
+      "Today carries the next one: the years as one upright number in sage, both names, and \u201c12 March \u00b7 34 years married\u201d beneath. A day already gone this year rolls to next year.",
   },
   {
     area: "Cloud sync",
@@ -129,7 +129,7 @@ export default function Status() {
             <span className="italic text-muted">without the polish.</span>
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
-            {count("done")} of {ROWS.length} areas are shipped as of v0.15.0. The rest are listed as they are: {count("next")} not
+            {count("done")} of {ROWS.length} areas are shipped as of v0.16.0. The rest are listed as they are: {count("next")} not
             started, and one thing that is not going to happen.
           </p>
         </div>

@@ -8,6 +8,19 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [0.16.0] — 2026-12-28
+
+### Added
+- **Anniversaries.** Today carries a marriage the way the drawing does: the years as one upright
+  number in sage, the two names beside it, and "12 March · 34 years married" under them. The next
+  one is whichever comes round soonest, whichever year it falls in — a day already gone this year
+  rolls to next year, and a day that is today counts as today. The person editor takes the date
+  and the year it started, read as leniently as a birthday.
+
+### Changed
+- The two people reads behind Today — whose birthday is next, which anniversary is next — are one
+  reader now, and the tail of Today is one composable. Nothing moves on screen.
+
 ## [0.15.0] — 2026-12-28
 
 ### Added
@@ -24,8 +37,7 @@ Nothing yet.
 - **Habits.** Today carries the long arcs: each habit is seven dots, filled where it was kept,
   and a streak beside it. Tapping a row ticks today. The streak counts back from today but
   forgives today — a habit you have not ticked yet is not broken until the day is over.
-- `people` now carries an anniversary date beside the birthday. Nothing reads it yet: the
-  columns and the model are in, the row that would show "12 March · 34 years married" is not.
+- `people` now carries an anniversary date beside the birthday.
 
 ### Changed
 - **The palette and the type now come from the drawing itself.** Paper is `#f3ede1` and night is

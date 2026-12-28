@@ -141,8 +141,7 @@ their density come from the drawing, not from the theme. The other four rooms ha
 the mock, so they keep their own arrangement on the same paper, type, radii and easing. The mock's
 third phone — projects, tags, subtasks, recurrence and habits — is labelled *next, not built yet*
 on its own page, and is now built: the project card, the tag row that filters, the indented
-subtasks, the repeat glyph and the week's dots all come from that drawing. Anniversaries are the
-one thing on it that has its columns in the database and no row on any screen yet.
+subtasks, the repeat glyph, the week's dots and the anniversary row all come from that drawing.
 
 Screenshots of all of them, rendered by `:screenshots` from the real composables, are in
 `screenshots/` and `docs/screenshots/`.
