@@ -39,6 +39,27 @@ class ManageBoardUseCase @Inject constructor(
 
     suspend fun deleteHabit(habitId: String) = habitRepository.delete(habitId)
 
+    suspend fun renameHabit(habit: Habit, name: String) {
+        val trimmed = name.trim()
+        if (trimmed.isEmpty()) return
+
+        habitRepository.upsert(habit.copy(name = trimmed, updatedAt = clockProvider.now()))
+    }
+
+    /** Putting a habit away keeps its ticks; it only stops appearing in the week. */
+    suspend fun archiveHabit(habit: Habit) {
+        habitRepository.upsert(habit.copy(isArchived = true, updatedAt = clockProvider.now()))
+    }
+
+    /** The order the week is drawn in is the order the habits are written, one row each. */
+    suspend fun reorderHabits(ordered: List<Habit>) {
+        val now = clockProvider.now()
+        ordered.forEachIndexed { index, habit ->
+            if (habit.sortIndex == index.toDouble()) return@forEachIndexed
+            habitRepository.upsert(habit.copy(sortIndex = index.toDouble(), updatedAt = now))
+        }
+    }
+
     suspend fun renameTag(tag: Tag, name: String) {
         val trimmed = name.trim()
         if (trimmed.isEmpty()) return

@@ -8,6 +8,7 @@ fun HabitEntity.toDomain(): Habit = Habit(
     id = id,
     name = name,
     sortIndex = sortIndex,
+    isArchived = isArchived,
     createdAt = Instant.ofEpochMilli(createdAt),
     updatedAt = Instant.ofEpochMilli(updatedAt),
 )
@@ -16,7 +17,7 @@ fun Habit.toEntity(): HabitEntity = HabitEntity(
     id = id,
     name = name,
     sortIndex = sortIndex,
-    isArchived = false,
+    isArchived = isArchived,
     createdAt = createdAt.toEpochMilli(),
     updatedAt = updatedAt.toEpochMilli(),
 )

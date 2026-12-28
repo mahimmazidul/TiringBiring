@@ -63,6 +63,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mahimmazidul.tiringbiring.core.domain.model.Habit
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Quote
 import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
@@ -110,6 +111,9 @@ fun DashboardScreen(
     onToggleHabit: (String, Boolean) -> Unit = { _, _ -> },
     onAddHabit: (String) -> Unit = {},
     onRemoveHabit: (String) -> Unit = {},
+    onRenameHabit: (Habit, String) -> Unit = { _, _ -> },
+    onArchiveHabit: (Habit) -> Unit = {},
+    onMoveHabit: (Habit, Int) -> Unit = { _, _ -> },
 ) {
     val colors = TiringTheme.colors
 
@@ -134,6 +138,9 @@ fun DashboardScreen(
                     onToggleHabit = onToggleHabit,
                     onAddHabit = onAddHabit,
                     onRemoveHabit = onRemoveHabit,
+                    onRenameHabit = onRenameHabit,
+                    onArchiveHabit = onArchiveHabit,
+                    onMoveHabit = onMoveHabit,
                 )
             }
         }
@@ -151,6 +158,9 @@ private fun DashboardContent(
     onToggleHabit: (String, Boolean) -> Unit,
     onAddHabit: (String) -> Unit,
     onRemoveHabit: (String) -> Unit,
+    onRenameHabit: (Habit, String) -> Unit,
+    onArchiveHabit: (Habit) -> Unit,
+    onMoveHabit: (Habit, Int) -> Unit,
 ) {
     var habitsOpen by rememberSaveable { mutableStateOf(false) }
 
@@ -169,7 +179,10 @@ private fun DashboardContent(
         HabitSheet(
             habits = state.habits,
             onAdd = onAddHabit,
+            onRename = onRenameHabit,
+            onArchive = onArchiveHabit,
             onRemove = onRemoveHabit,
+            onMove = onMoveHabit,
             onDismiss = { habitsOpen = false },
         )
     }

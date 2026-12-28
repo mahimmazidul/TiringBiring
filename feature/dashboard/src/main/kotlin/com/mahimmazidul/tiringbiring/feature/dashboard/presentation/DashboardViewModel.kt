@@ -2,6 +2,7 @@ package com.mahimmazidul.tiringbiring.feature.dashboard.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mahimmazidul.tiringbiring.core.domain.model.Habit
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhaseResolver
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
@@ -61,6 +62,29 @@ class DashboardViewModel @Inject constructor(
 
     fun onRemoveHabit(habitId: String) {
         viewModelScope.launch { board.deleteHabit(habitId) }
+    }
+
+    fun onRenameHabit(habit: Habit, name: String) {
+        viewModelScope.launch { board.renameHabit(habit = habit, name = name) }
+    }
+
+    /** Put away, not erased: the ticks stay, the row leaves the week. */
+    fun onArchiveHabit(habit: Habit) {
+        viewModelScope.launch { board.archiveHabit(habit) }
+    }
+
+    /** The drawer's arrows rewrite the order once, from the list as it is on screen. */
+    fun onMoveHabit(habit: Habit, delta: Int) {
+        val weeks = (uiState.value as? DashboardUiState.Ready)?.habits ?: return
+        val habits = weeks.map { week -> week.habit }
+        val from = habits.indexOfFirst { candidate -> candidate.id == habit.id }
+        if (from < 0) return
+
+        val to = from + delta
+        if (to !in habits.indices) return
+
+        val reordered = habits.toMutableList().apply { add(to, removeAt(from)) }
+        viewModelScope.launch { board.reorderHabits(reordered) }
     }
 
     /** The quick-add line writes a task straight into the list it sits above. */

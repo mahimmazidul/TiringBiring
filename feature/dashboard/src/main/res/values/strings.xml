@@ -97,6 +97,13 @@
     <string name="dashboard_habit_sheet_hint">Read twenty pages</string>
     <string name="dashboard_habit_add">Add the habit</string>
     <string name="dashboard_habit_remove">Remove %1$s</string>
+    <string name="dashboard_habit_save">Save</string>
+    <string name="dashboard_habit_forget">Forget it</string>
+    <string name="dashboard_habit_cancel">Cancel</string>
+    <string name="dashboard_habit_rename">Rename %1$s</string>
+    <string name="dashboard_habit_archive">Put away %1$s</string>
+    <string name="dashboard_habit_move_up">Move %1$s up</string>
+    <string name="dashboard_habit_move_down">Move %1$s down</string>
     <plurals name="dashboard_anniversary_years">
         <item quantity="one">%1$d year married</item>
         <item quantity="other">%1$d years married</item>

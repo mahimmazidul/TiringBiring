@@ -12,6 +12,8 @@ data class Habit(
     val id: String,
     val name: String,
     val sortIndex: Double = 0.0,
+    /** A habit you stopped keeping is put away, not erased: its week stays readable. */
+    val isArchived: Boolean = false,
     val createdAt: Instant,
     val updatedAt: Instant,
 )

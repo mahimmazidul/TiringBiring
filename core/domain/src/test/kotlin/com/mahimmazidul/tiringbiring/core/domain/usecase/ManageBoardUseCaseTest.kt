@@ -123,6 +123,65 @@ class ManageBoardUseCaseTest {
         coVerify(exactly = 0) { projectRepository.upsert(any()) }
     }
 
+    @Test
+    fun `renaming a habit trims the word and keeps its place in the week`() = runTest {
+        val saved = slot<Habit>()
+
+        useCase.renameHabit(habit(sortIndex = 3.0), "  Walk  ")
+
+        coVerify { habitRepository.upsert(capture(saved)) }
+        assertThat(saved.captured.name).isEqualTo("Walk")
+        assertThat(saved.captured.sortIndex).isEqualTo(3.0)
+        assertThat(saved.captured.updatedAt).isEqualTo(fixedInstant)
+    }
+
+    @Test
+    fun `a blank habit rename writes nothing at all`() = runTest {
+        useCase.renameHabit(habit(), "   ")
+
+        coVerify(exactly = 0) { habitRepository.upsert(any()) }
+    }
+
+    @Test
+    fun `putting a habit away keeps the row and sets the flag`() = runTest {
+        val saved = slot<Habit>()
+
+        useCase.archiveHabit(habit())
+
+        coVerify { habitRepository.upsert(capture(saved)) }
+        assertThat(saved.captured.isArchived).isTrue()
+        assertThat(saved.captured.id).isEqualTo(HABIT_ID)
+        assertThat(saved.captured.updatedAt).isEqualTo(fixedInstant)
+    }
+
+    @Test
+    fun `reordering writes only the rows that actually moved`() = runTest {
+        useCase.reorderHabits(
+            listOf(
+                habit(id = "a", sortIndex = 0.0),
+                habit(id = "b", sortIndex = 2.0),
+                habit(id = "c", sortIndex = 5.0),
+            ),
+        )
+
+        coVerify(exactly = 1) { habitRepository.upsert(match { saved -> saved.id == "b" }) }
+        coVerify(exactly = 1) { habitRepository.upsert(match { saved -> saved.sortIndex == 1.0 }) }
+        coVerify(exactly = 0) { habitRepository.upsert(match { saved -> saved.id == "a" }) }
+
+        val written = mutableListOf<Habit>()
+        coVerify { habitRepository.upsert(capture(written)) }
+        assertThat(written.map { habit -> habit.id }).containsExactly("b", "c").inOrder()
+        assertThat(written.map { habit -> habit.sortIndex }).containsExactly(1.0, 2.0).inOrder()
+    }
+
+    private fun habit(id: String = HABIT_ID, sortIndex: Double = 0.0): Habit = Habit(
+        id = id,
+        name = "Walk",
+        sortIndex = sortIndex,
+        createdAt = fixedInstant,
+        updatedAt = fixedInstant,
+    )
+
     private fun tag(): Tag = Tag(
         id = TAG_ID,
         name = "Work",

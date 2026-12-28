@@ -27,5 +27,8 @@ fun DashboardRoute(
         onToggleHabit = viewModel::onToggleHabit,
         onAddHabit = viewModel::onAddHabit,
         onRemoveHabit = viewModel::onRemoveHabit,
+        onRenameHabit = viewModel::onRenameHabit,
+        onArchiveHabit = viewModel::onArchiveHabit,
+        onMoveHabit = viewModel::onMoveHabit,
     )
 }
