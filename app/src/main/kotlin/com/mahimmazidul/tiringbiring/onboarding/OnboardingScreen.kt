@@ -165,7 +165,7 @@ private fun PurposePage() {
 
 @Composable
 private fun PageKicker(text: String) {
-    Kicker(text = text, dotColor = TiringTheme.colors.accent)
+    Kicker(text = text)
 }
 
 @Composable

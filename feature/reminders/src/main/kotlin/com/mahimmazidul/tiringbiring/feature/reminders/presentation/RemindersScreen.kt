@@ -105,7 +105,6 @@ private fun SmartInput(
     PaperCard(modifier = Modifier.fillMaxWidth()) {
         Kicker(
             text = stringResource(R.string.reminders_input_label),
-            dotColor = colors.accent,
         )
 
         Spacer(modifier = Modifier.height(10.dp))
@@ -268,7 +267,7 @@ private fun SectionKicker(text: String, count: Int? = null, danger: Boolean = fa
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Kicker(text = text, dotColor = if (danger) colors.tomato else colors.accent)
+        Kicker(text = text, color = if (danger) colors.tomato else colors.faint)
         if (count != null) {
             PillChip(text = count.toString())
         }

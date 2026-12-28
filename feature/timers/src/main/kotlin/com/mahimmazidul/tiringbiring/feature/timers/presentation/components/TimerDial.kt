@@ -47,67 +47,91 @@ fun TimerDial(
     modifier: Modifier = Modifier,
     isBreak: Boolean = false,
 ) {
+    Box(modifier = modifier.size(DIAL_SIZE), contentAlignment = Alignment.Center) {
+        DialHalo()
+        DialRing(progress = progress)
+        DialTime(
+            clock = clock,
+            phaseLabel = phaseLabel,
+            stateLabel = stateLabel,
+            isRunning = isRunning,
+            isBreak = isBreak,
+        )
+    }
+}
+
+/** The two strokes: a 2dp track the whole way round, and the sage minutes on top of it. */
+@Composable
+private fun DialRing(progress: Float) {
     val colors = TiringTheme.colors
-    val type = TiringTheme.type
     val sweep by animateFloatAsState(
         targetValue = progress,
         animationSpec = TiringTween.standard(),
         label = "dialSweep",
     )
 
-    Box(modifier = modifier.size(DIAL_SIZE), contentAlignment = Alignment.Center) {
-        DialHalo()
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        val track = TRACK_WIDTH.toPx()
+        val arc = ARC_WIDTH.toPx()
+        val diameter = size.minDimension - track
+        val topLeft = Offset(
+            x = (size.width - diameter) / HALF_DIVISOR,
+            y = (size.height - diameter) / HALF_DIVISOR,
+        )
+        val arcSize = Size(diameter, diameter)
 
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val track = TRACK_WIDTH.toPx()
-            val arc = ARC_WIDTH.toPx()
-            val diameter = size.minDimension - track
-            val topLeft = Offset(
-                x = (size.width - diameter) / HALF_DIVISOR,
-                y = (size.height - diameter) / HALF_DIVISOR,
-            )
-            val arcSize = Size(diameter, diameter)
+        drawArc(
+            color = colors.line,
+            startAngle = START_ANGLE,
+            sweepAngle = FULL_SWEEP,
+            useCenter = false,
+            topLeft = topLeft,
+            size = arcSize,
+            style = Stroke(width = track),
+        )
 
+        if (sweep > MIN_VISIBLE_SWEEP) {
             drawArc(
-                color = colors.line,
+                color = colors.accent,
                 startAngle = START_ANGLE,
-                sweepAngle = FULL_SWEEP,
+                sweepAngle = FULL_SWEEP * sweep,
                 useCenter = false,
                 topLeft = topLeft,
                 size = arcSize,
-                style = Stroke(width = track),
+                style = Stroke(width = arc, cap = StrokeCap.Round),
             )
-
-            if (sweep > MIN_VISIBLE_SWEEP) {
-                drawArc(
-                    color = colors.accent,
-                    startAngle = START_ANGLE,
-                    sweepAngle = FULL_SWEEP * sweep,
-                    useCenter = false,
-                    topLeft = topLeft,
-                    size = arcSize,
-                    style = Stroke(width = arc, cap = StrokeCap.Round),
-                )
-            }
         }
+    }
+}
 
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(SPACING_TIGHT),
-        ) {
-            if (isBreak) {
-                Text(text = phaseLabel.uppercase(), style = type.kicker, color = colors.faint)
-            }
-            Text(
-                text = clock,
-                style = type.dial.copy(fontSize = DIAL_FONT_SIZE, letterSpacing = DIAL_TRACKING),
-                color = colors.ink,
-            )
-            if (isRunning) {
-                Kicker(text = RUNNING_LABEL, dotColor = colors.ember, color = colors.faint)
-            } else {
-                Text(text = stateLabel.uppercase(), style = type.kicker, color = colors.faint)
-            }
+/** What the ring holds: the phase when it is a break, the clock, and one word for the state. */
+@Composable
+private fun DialTime(
+    clock: String,
+    phaseLabel: String,
+    stateLabel: String,
+    isRunning: Boolean,
+    isBreak: Boolean,
+) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(SPACING_TIGHT),
+    ) {
+        if (isBreak) {
+            Text(text = phaseLabel.uppercase(), style = type.kicker, color = colors.faint)
+        }
+        Text(
+            text = clock,
+            style = type.dial.copy(fontSize = DIAL_FONT_SIZE, letterSpacing = DIAL_TRACKING),
+            color = colors.ink,
+        )
+        if (isRunning) {
+            Kicker(text = RUNNING_LABEL, dotColor = colors.ember, color = colors.faint)
+        } else {
+            Text(text = stateLabel.uppercase(), style = type.kicker, color = colors.faint)
         }
     }
 }
@@ -160,8 +184,9 @@ private val TRACK_WIDTH = 2.dp
 private val ARC_WIDTH = 2.8.dp
 private val HALO_INSET = 22.dp
 private val DIAL_FONT_SIZE = 56.sp
-private val DIAL_TRACKING = (-1.7).sp
+private val DIAL_TRACKING = TRACKING_EM.sp
 private val SPACING_TIGHT = 6.dp
+private const val TRACKING_EM = -1.7f
 private const val START_ANGLE = -90f
 private const val FULL_SWEEP = 360f
 private const val HALF_DIVISOR = 2f

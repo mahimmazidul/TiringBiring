@@ -69,7 +69,6 @@ fun PersonEditorSheet(
                 text = stringResource(
                     if (editor.isEditing) R.string.people_editor_edit else R.string.people_editor_new,
                 ),
-                dotColor = colors.accent,
             )
 
             Text(

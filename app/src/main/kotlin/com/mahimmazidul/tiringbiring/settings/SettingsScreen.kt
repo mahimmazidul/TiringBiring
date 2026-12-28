@@ -129,7 +129,7 @@ private fun SettingsHeader(onBack: () -> Unit) {
             tint = colors.ink,
             background = colors.card,
         )
-        Kicker(text = stringResource(R.string.settings_kicker), dotColor = colors.accent)
+        Kicker(text = stringResource(R.string.settings_kicker))
     }
 }
 

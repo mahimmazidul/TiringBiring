@@ -11,6 +11,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -515,7 +516,7 @@ private fun SectionHeading(title: String, action: String, onAction: () -> Unit) 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Kicker(text = title, dotColor = colors.accent)
+        Kicker(text = title)
         Row(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -621,11 +622,7 @@ private fun TodayTaskRow(task: Task, today: LocalDate, onToggle: () -> Unit, onO
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
-                    Box(
-                        modifier = Modifier
-                            .size(PRIORITY_DOT)
-                            .background(priorityColor(task.priority), CircleShape),
-                    )
+                    PriorityDot(priority = task.priority)
                     Text(
                         text = taskMeta(task = task, today = today),
                         style = type.meta,
@@ -812,15 +809,29 @@ private fun priorityLabel(priority: Priority): Int = when (priority) {
     Priority.P4 -> R.string.dashboard_priority_none
 }
 
+/**
+ * The dot beside a row, drawn the way the mock draws it: ember when it is loud, a hollow ring when
+ * it is medium, a pale slate when it is low, and a hairline when it carries no priority.
+ */
 @Composable
-private fun priorityColor(priority: Priority): Color {
+private fun PriorityDot(priority: Priority) {
     val colors = TiringTheme.colors
-    return when (priority) {
+    val hollow = priority == Priority.P2
+    val fill = when (priority) {
         Priority.P1 -> colors.ember
-        Priority.P2 -> colors.sun
-        Priority.P3 -> colors.leaf
-        Priority.P4 -> colors.faint
+        Priority.P2 -> colors.sunk
+        Priority.P3 -> colors.tintSlate
+        Priority.P4 -> colors.line
     }
+
+    Box(
+        modifier = Modifier
+            .size(PRIORITY_DOT)
+            .background(fill, CircleShape)
+            .then(
+                if (hollow) Modifier.border(Edges.hairline, colors.lineStrong, CircleShape) else Modifier,
+            ),
+    )
 }
 
 /** "THURSDAY, 25 DECEMBER" — the date, in the app's own shouting, upper-cased by the kicker. */
@@ -836,8 +847,8 @@ private fun clockLabel(epochMillis: Long): String = java.time.Instant.ofEpochMil
 private fun dayLabel(day: LocalDate): String =
     day.format(DateTimeFormatter.ofPattern("d MMM", Locale.getDefault()))
 
-private val RING_SIZE = 62.dp
-private val RING_STROKE = 6.dp
+private val RING_SIZE = 58.dp
+private val RING_STROKE = 3.4.dp
 private val PRIORITY_DOT = 6.dp
 private val QUICK_ADD_MARK = 26.dp
 private val QUICK_ADD_GLYPH = 16.dp

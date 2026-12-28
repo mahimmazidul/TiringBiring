@@ -70,12 +70,14 @@
     <string name="tasks_project_progress">%1$d of %2$d done</string>
     <string name="tasks_project_subtasks">%1$d subtasks left</string>
     <string name="tasks_tags_kicker">Tags</string>
-    <string name="tasks_tag_add">+ tag</string>
+    <string name="tasks_tag_add">tag</string>
     <string name="tasks_tag_hint">Name the tag</string>
     <string name="tasks_tag_create">Add tag</string>
     <string name="tasks_repeat">repeats · %1$s</string>
     <string name="tasks_repeat_never">never</string>
     <string name="tasks_subtasks_left">%1$d left</string>
+    <string name="tasks_done">done</string>
+    <string name="tasks_done_at">done %1$s</string>
     <string name="tasks_fact_project">Project</string>
     <string name="tasks_fact_tags">Tags</string>
     <string name="tasks_fact_repeats">Repeats</string>

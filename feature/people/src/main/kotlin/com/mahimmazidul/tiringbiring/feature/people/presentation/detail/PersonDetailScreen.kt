@@ -135,7 +135,7 @@ private fun DetailTopBar(
             background = colors.card,
         )
 
-        Kicker(text = stringResource(R.string.people_detail_kicker), dotColor = colors.accent)
+        Kicker(text = stringResource(R.string.people_detail_kicker))
 
         Spacer(modifier = Modifier.weight(FILL_WEIGHT))
 
@@ -233,7 +233,7 @@ private fun LazyListScope.birthdayItem(birthday: UpcomingBirthday?) {
         val type = TiringTheme.type
 
         PaperCard(modifier = Modifier.fillMaxWidth(), fill = colors.rose.copy(alpha = BIRTHDAY_FILL)) {
-            Kicker(text = stringResource(R.string.people_detail_birthday), dotColor = colors.rose)
+            Kicker(text = stringResource(R.string.people_detail_birthday))
             Spacer(modifier = Modifier.height(6.dp))
             Text(
                 text = birthday.date.format(birthdayFormat),
@@ -278,7 +278,6 @@ private fun LazyListScope.timelineItem(momentCount: Int) {
     item {
         Kicker(
             text = stringResource(R.string.people_detail_timeline),
-            dotColor = TiringTheme.colors.accent,
             modifier = Modifier.padding(top = 6.dp),
         )
 
@@ -400,7 +399,7 @@ private fun MomentComposerPanel(
     val colors = TiringTheme.colors
 
     PaperCard(modifier = Modifier.fillMaxWidth()) {
-        Kicker(text = stringResource(R.string.people_detail_new_moment), dotColor = colors.accent)
+        Kicker(text = stringResource(R.string.people_detail_new_moment))
 
         Spacer(modifier = Modifier.height(10.dp))
 

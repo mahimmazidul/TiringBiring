@@ -74,7 +74,7 @@ fun LicencesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
                 tint = colors.ink,
                 background = colors.card,
             )
-            Kicker(text = stringResource(R.string.settings_licences), dotColor = colors.accent)
+            Kicker(text = stringResource(R.string.settings_licences))
         }
 
         LazyColumn(

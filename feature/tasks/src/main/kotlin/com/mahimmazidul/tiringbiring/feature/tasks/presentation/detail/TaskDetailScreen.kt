@@ -3,7 +3,6 @@ package com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -11,9 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.DeleteOutline
@@ -52,6 +49,7 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.transition.sharedElementBounds
 import com.mahimmazidul.tiringbiring.feature.tasks.R
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.PriorityDot
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.priorityColor
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.priorityLabel
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.taskTitleKey
@@ -142,7 +140,7 @@ private fun DetailTopBar(onBack: () -> Unit) {
             tint = colors.ink,
             background = colors.card,
         )
-        Kicker(text = stringResource(R.string.task_detail_kicker), dotColor = colors.accent)
+        Kicker(text = stringResource(R.string.task_detail_kicker))
     }
 }
 
@@ -240,7 +238,6 @@ private fun VoiceNoteCard(
     PaperCard(modifier = Modifier.fillMaxWidth()) {
         Kicker(
             text = stringResource(R.string.task_detail_voice),
-            dotColor = TiringTheme.colors.accent,
         )
 
         Spacer(modifier = Modifier.height(10.dp))
@@ -451,13 +448,7 @@ private fun DetailMeta(task: Task) {
             text = priorityLabel(task.priority),
             fill = priorityColor(task.priority).copy(alpha = CHIP_ALPHA),
             textColor = colors.ink,
-            leading = {
-                Box(
-                    modifier = Modifier
-                        .size(PRIORITY_DOT)
-                        .background(priorityColor(task.priority), CircleShape),
-                )
-            },
+            leading = { PriorityDot(task.priority) },
         )
 
         PillChip(
@@ -554,7 +545,6 @@ private fun DetailLoading() {
     }
 }
 
-private val PRIORITY_DOT = 8.dp
 private val LOADING_TITLE_HEIGHT = 64.dp
 private val LOADING_BODY_HEIGHT = 120.dp
 private const val CHIP_ALPHA = 0.28f

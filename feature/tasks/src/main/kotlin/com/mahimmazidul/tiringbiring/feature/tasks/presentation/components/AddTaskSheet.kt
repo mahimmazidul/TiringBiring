@@ -106,7 +106,7 @@ fun AddTaskSheet(
                 .padding(bottom = spacing.xxl),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            Kicker(text = stringResource(R.string.tasks_editor_kicker), dotColor = colors.accent)
+            Kicker(text = stringResource(R.string.tasks_editor_kicker))
 
             Text(
                 text = stringResource(R.string.tasks_editor_title),

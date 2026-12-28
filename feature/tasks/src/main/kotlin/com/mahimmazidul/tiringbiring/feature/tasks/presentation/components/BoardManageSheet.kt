@@ -62,7 +62,7 @@ fun BoardManageSheet(
                 .padding(bottom = spacing.xl),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Kicker(text = stringResource(R.string.tasks_manage_tags), dotColor = colors.accent)
+            Kicker(text = stringResource(R.string.tasks_manage_tags))
 
             tags.forEach { tag ->
                 NamedRow(
@@ -77,7 +77,7 @@ fun BoardManageSheet(
             AddField(hint = stringResource(R.string.tasks_manage_new_tag), onAdd = onCreateTag)
 
             Row(modifier = Modifier.fillMaxWidth()) {
-                Kicker(text = stringResource(R.string.tasks_manage_projects), dotColor = colors.accent)
+                Kicker(text = stringResource(R.string.tasks_manage_projects))
             }
 
             projects.forEach { project ->

@@ -45,7 +45,7 @@ fun PageIntro(
             modifier = Modifier.weight(WEIGHT_FILL),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Kicker(text = kicker, dotColor = colors.accent)
+            Kicker(text = kicker)
 
             Text(
                 text = buildAnnotatedString {

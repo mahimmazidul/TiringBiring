@@ -36,7 +36,7 @@ internal fun ScreenshotSample() {
         )
 
         PaperCard {
-            Kicker(text = "Paper, not glass", dotColor = TiringTheme.colors.accent)
+            Kicker(text = "Paper, not glass")
             Text(text = "A card with a drawn edge.", color = TiringTheme.colors.ink)
         }
 

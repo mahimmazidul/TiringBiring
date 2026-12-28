@@ -185,7 +185,6 @@ private fun DailyCard(quote: Quote?, onIntent: (QuotesIntent) -> Unit, onShare: 
         Kicker(
             text = stringResource(R.string.quotes_today),
             color = colors.onLake.copy(alpha = KICKER_ALPHA),
-            dotColor = colors.onLake,
         )
 
         Spacer(modifier = Modifier.height(12.dp))

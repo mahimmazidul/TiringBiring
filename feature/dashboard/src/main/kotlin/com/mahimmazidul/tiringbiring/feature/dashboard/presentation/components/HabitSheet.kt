@@ -59,7 +59,7 @@ fun HabitSheet(
                 .padding(bottom = spacing.xl),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Kicker(text = stringResource(R.string.dashboard_habit_sheet_title), dotColor = colors.accent)
+            Kicker(text = stringResource(R.string.dashboard_habit_sheet_title))
 
             Text(
                 text = stringResource(R.string.dashboard_habit_sheet_heading),

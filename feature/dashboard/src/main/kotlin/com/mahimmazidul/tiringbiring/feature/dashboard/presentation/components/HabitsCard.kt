@@ -52,7 +52,7 @@ fun HabitsCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Kicker(text = stringResource(R.string.dashboard_habits_title), dotColor = colors.accent)
+            Kicker(text = stringResource(R.string.dashboard_habits_title))
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),

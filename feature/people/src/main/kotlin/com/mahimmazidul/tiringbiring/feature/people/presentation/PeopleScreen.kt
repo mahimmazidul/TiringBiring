@@ -168,7 +168,6 @@ private fun ReachOutBand(cards: List<PersonCardUi>, onIntent: (PeopleIntent) -> 
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Kicker(
             text = stringResource(R.string.people_section_reach_out),
-            dotColor = TiringTheme.colors.accent,
             modifier = Modifier.padding(top = 4.dp, bottom = 2.dp),
         )
 
