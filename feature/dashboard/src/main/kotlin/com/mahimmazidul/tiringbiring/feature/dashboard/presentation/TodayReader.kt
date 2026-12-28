@@ -6,6 +6,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveDailyQuoteUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveDoneTodayUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveOpenTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTaskSummaryUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTimerHistoryUseCase
@@ -26,6 +27,7 @@ class TodayReader @Inject constructor(
     observeTaskSummary: ObserveTaskSummaryUseCase,
     observeDailyQuote: ObserveDailyQuoteUseCase,
     observeOpenTasks: ObserveOpenTasksUseCase,
+    observeDoneToday: ObserveDoneTodayUseCase,
     observeUpcomingReminders: ObserveUpcomingRemindersUseCase,
     observeTimerHistory: ObserveTimerHistoryUseCase,
     observeUpcomingBirthdays: ObserveUpcomingBirthdaysUseCase,
@@ -36,14 +38,15 @@ class TodayReader @Inject constructor(
             observeUserSettings(),
             observeTaskSummary(),
             observeDailyQuote(),
-            observeOpenTasks(),
+            combine(observeOpenTasks(), observeDoneToday(), ::Queue),
             observeUpcomingReminders(),
-        ) { settings, summary, quote, openTasks, reminders ->
+        ) { settings, summary, quote, queue, reminders ->
             Plan(
                 displayName = settings.displayName,
                 summary = summary,
                 quote = quote,
-                openTasks = openTasks,
+                openTasks = queue.open,
+                doneTasks = queue.done,
                 nextReminder = reminders.firstOrNull(),
             )
         },
@@ -55,6 +58,7 @@ class TodayReader @Inject constructor(
             summary = plan.summary,
             quote = plan.quote,
             openTasks = plan.openTasks,
+            doneTasks = plan.doneTasks,
             nextReminder = plan.nextReminder,
             focusMillisToday = sessions.sumOf { session -> session.actual.toMillis() },
             focusSessionsToday = sessions.size,
@@ -68,7 +72,14 @@ class TodayReader @Inject constructor(
         val summary: TaskSummary,
         val quote: Quote?,
         val openTasks: List<Task>,
+        val doneTasks: List<Task>,
         val nextReminder: Reminder?,
+    )
+
+    /** The two halves of the same list: still to do, and already ticked off today. */
+    private data class Queue(
+        val open: List<Task>,
+        val done: List<Task>,
     )
 }
 
@@ -78,6 +89,7 @@ data class TodaySnapshot(
     val summary: TaskSummary,
     val quote: Quote?,
     val openTasks: List<Task>,
+    val doneTasks: List<Task>,
     val nextReminder: Reminder?,
     val focusMillisToday: Long,
     val focusSessionsToday: Int,

@@ -21,6 +21,8 @@ sealed interface DashboardUiState {
         val date: LocalDate = LocalDate.now(),
         /** Still open, in the order the day was arranged. The screen shows the first few. */
         val openTasks: List<Task> = emptyList(),
+        /** Ticked off today, newest first. The screen prints the last couple, struck through. */
+        val doneTasks: List<Task> = emptyList(),
         val nextReminder: Reminder? = null,
         /** Focused milliseconds booked against tasks today, from the timer's own history. */
         val focusMillisToday: Long = 0L,

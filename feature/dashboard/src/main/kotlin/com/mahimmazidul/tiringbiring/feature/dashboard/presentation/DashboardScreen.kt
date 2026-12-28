@@ -53,6 +53,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Quote
@@ -169,6 +170,7 @@ private fun DashboardContent(
         StaggeredEntrance(index = 3) {
             TodayTasks(
                 tasks = state.openTasks,
+                doneTasks = state.doneTasks,
                 today = state.date,
                 onOpenTasks = onOpenTasks,
                 onToggleTask = onToggleTask,
@@ -419,21 +421,27 @@ private fun SectionHeading(title: String, action: String, onAction: () -> Unit) 
     }
 }
 
-/** What is still open, in the order you put it in. Ticking a row off is one tap, not a trip. */
+/**
+ * What is still open, in the order you put it in, with the last couple of finished rows left in
+ * place underneath. Ticking a row off is one tap, not a trip: the line stays where it was and
+ * crosses itself out, so the work done today is visible rather than only counted.
+ */
 @Composable
 private fun TodayTasks(
     tasks: List<Task>,
+    doneTasks: List<Task>,
     today: LocalDate,
     onOpenTasks: () -> Unit,
     onToggleTask: (String) -> Unit,
 ) {
     val colors = TiringTheme.colors
+    val rows = tasks.take(MAX_TODAY_ROWS) + doneTasks.take(MAX_DONE_ROWS)
 
     PaperCard(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = PaddingValues(vertical = 4.dp),
     ) {
-        if (tasks.isEmpty()) {
+        if (rows.isEmpty()) {
             Text(
                 text = stringResource(R.string.dashboard_list_empty),
                 style = TiringTheme.type.body,
@@ -446,7 +454,7 @@ private fun TodayTasks(
             return@PaperCard
         }
 
-        tasks.take(MAX_TODAY_ROWS).forEachIndexed { index, task ->
+        rows.forEachIndexed { index, task ->
             if (index > 0) {
                 Box(
                     modifier = Modifier
@@ -485,25 +493,43 @@ private fun TodayTaskRow(task: Task, today: LocalDate, onToggle: () -> Unit, onO
         )
 
         Column(modifier = Modifier.weight(WEIGHT_FILL), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-            Text(text = task.title, style = type.subtitle, color = colors.ink)
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .size(PRIORITY_DOT)
-                        .background(priorityColor(task.priority), CircleShape),
-                )
+            Text(
+                text = task.title,
+                style = type.subtitle,
+                color = if (task.isCompleted) colors.soft else colors.ink,
+                textDecoration = if (task.isCompleted) TextDecoration.LineThrough else null,
+            )
+            if (task.isCompleted) {
                 Text(
-                    text = taskMeta(task = task, today = today),
+                    text = doneMeta(task),
                     style = type.meta,
                     color = colors.faint,
                 )
+            } else {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(PRIORITY_DOT)
+                            .background(priorityColor(task.priority), CircleShape),
+                    )
+                    Text(
+                        text = taskMeta(task = task, today = today),
+                        style = type.meta,
+                        color = colors.faint,
+                    )
+                }
             }
         }
     }
 }
+
+/** "done 11:20" — when it was ticked, because that is the only fact a finished row still has. */
+@Composable
+private fun doneMeta(task: Task): String =
+    stringResource(R.string.dashboard_done_at, clockLabel(task.completedAt?.toEpochMilli() ?: 0L))
 
 /** "high · due today" — the two facts a row can carry without becoming a table. */
 @Composable
@@ -723,6 +749,7 @@ private val QUICK_ADD_GLYPH = 16.dp
 private val SETTINGS_GLYPH = 13.dp
 private const val MARK_ALPHA = 0.16f
 private const val MAX_TODAY_ROWS = 4
+private const val MAX_DONE_ROWS = 2
 private const val WEIGHT_FILL = 1f
 private const val CONTENT_ENTRY_SCALE = 0.98f
 private const val MIN_GLOW = 0.25f

@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -369,6 +370,8 @@ private const val EMPTY_PROGRESS = 0f
 private const val HISTORY_LIMIT = 6
 private const val WEIGHT_FILL = 1f
 private val BOTTOM_SPACE = 120.dp
+private val BOOKED_DOT = 7.dp
+private const val BOOKED_ALPHA = 0.22f
 
 @Preview(name = "Timers — pomodoro", showBackground = true)
 @Composable

@@ -36,6 +36,7 @@ class DashboardViewModel @Inject constructor(
             dailyQuote = day.quote,
             date = clockProvider.today(),
             openTasks = day.openTasks,
+            doneTasks = day.doneTasks,
             nextReminder = day.nextReminder,
             focusMillisToday = day.focusMillisToday,
             focusSessionsToday = day.focusSessionsToday,

@@ -55,6 +55,7 @@
     <string name="dashboard_task_done">Tick off %1$s</string>
     <string name="dashboard_list_empty">Nothing on today. Add one thing above.</string>
     <string name="dashboard_due_today">due today</string>
+    <string name="dashboard_done_at">done %1$s</string>
     <string name="dashboard_priority_high">high</string>
     <string name="dashboard_priority_medium">medium</string>
     <string name="dashboard_priority_low">low</string>

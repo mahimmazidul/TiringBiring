@@ -174,7 +174,7 @@ class ScreenGalleryTest {
                         completedFocusSessions = 2,
                         focusTaskId = "d2",
                         focusTaskTitle = "Water the plants",
-                        openTasks = DASHBOARD_TASKS,
+                        openTasks = DASHBOARD_TASKS.filterNot(Task::isCompleted),
                         config = PomodoroConfig(focusMinutes = 25, shortBreakMinutes = 5),
                         history = listOf(
                             TimerSession(
@@ -407,6 +407,8 @@ private val DASHBOARD_TASKS = listOf(
         id = "d3",
         title = "Call the dentist",
         priority = Priority.P3,
+        isCompleted = true,
+        completedAt = Instant.parse("2026-12-25T11:20:00Z"),
         sortIndex = 2.0,
         createdAt = DASHBOARD_NOW,
         updatedAt = DASHBOARD_NOW,
@@ -461,7 +463,8 @@ private fun DashboardFixture(themeMode: ThemeMode, monochrome: Boolean = false) 
                     category = "Stoicism",
                 ),
                 date = LocalDate.of(2026, 12, 25),
-                openTasks = DASHBOARD_TASKS,
+                openTasks = DASHBOARD_TASKS.filterNot(Task::isCompleted),
+                doneTasks = DASHBOARD_TASKS.filter(Task::isCompleted),
                 nextReminder = DASHBOARD_REMINDER,
                 focusMillisToday = 80 * 60_000L,
                 focusSessionsToday = 3,
