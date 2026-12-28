@@ -8,6 +8,16 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [0.18.0] — 2026-12-28
+
+### Changed
+- **The board wears the drawing's words.** Kicker "The four, then habits", hero "Growing,
+  *slowly*.", sub "The four that come first, then the long arcs." — the third phone's own copy,
+  rather than the "Get it out of your head." the screen had been titled with.
+- **`line-strong` and `raised` are shipped.** They were the last two tokens in the drawing's
+  palette we had never emitted. `line-strong` is now the edge of an unfilled week dot and of every
+  field, which is where the drawing puts it; the dots had been drawn on the softer hairline.
+
 ## [0.17.0] — 2026-12-28
 
 ### Added
