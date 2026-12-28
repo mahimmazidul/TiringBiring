@@ -155,7 +155,7 @@ class ScreenGalleryTest {
                 section = TiringSection.TASKS,
             ) {
                 TasksScreen(
-                    uiState = TASKS_BOARD,
+                    uiState = tasksBoard,
                     onIntent = {},
                     onOpenTask = {},
                 )
@@ -389,7 +389,7 @@ class ScreenGalleryTest {
         )
     }
 
-    private val TASKS_BOARD = TasksUiState(
+    private val tasksBoard = TasksUiState(
         isLoading = false,
         tasks = TASKS,
         project = ProjectSummary(
