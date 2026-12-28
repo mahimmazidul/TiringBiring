@@ -31,6 +31,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -58,6 +59,7 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddTaskSheet
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.BoardManageSheet
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.ProjectCard
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.SubtaskRow
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.SwipeableTaskRow
@@ -71,9 +73,11 @@ fun TasksScreen(
     onIntent: (TasksIntent) -> Unit,
     onOpenTask: (String) -> Unit,
     modifier: Modifier = Modifier,
+    onManage: TasksManageHandler = TasksManageHandler.Empty,
 ) {
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
+    var manageOpen by rememberSaveable { mutableStateOf(false) }
 
     Box(
         modifier = modifier
@@ -87,7 +91,11 @@ fun TasksScreen(
         ) {
             Spacer(modifier = Modifier.height(spacing.sm))
 
-            TasksTop(state = uiState, onIntent = onIntent)
+            TasksTop(
+                state = uiState,
+                onIntent = onIntent,
+                onOpenManage = { manageOpen = true },
+            )
             Spacer(modifier = Modifier.height(spacing.lg))
 
             when {
@@ -118,6 +126,20 @@ fun TasksScreen(
             Text(text = stringResource(R.string.tasks_add))
         }
 
+        if (manageOpen) {
+            BoardManageSheet(
+                tags = uiState.tags,
+                projects = uiState.projects,
+                onRenameTag = onManage.renameTag,
+                onDeleteTag = onManage.deleteTag,
+                onCreateTag = onManage.createTag,
+                onRenameProject = onManage.renameProject,
+                onDeleteProject = onManage.deleteProject,
+                onCreateProject = onManage.createProject,
+                onDismiss = { manageOpen = false },
+            )
+        }
+
         UndoBar(
             visible = uiState.pendingUndo.isNotEmpty(),
             onUndo = { onIntent(TasksIntent.UndoDelete) },
@@ -139,7 +161,11 @@ fun TasksScreen(
 
 /** The page's head: who this board is for, the box the work is in, and the words it wears. */
 @Composable
-private fun TasksTop(state: TasksUiState, onIntent: (TasksIntent) -> Unit) {
+private fun TasksTop(
+    state: TasksUiState,
+    onIntent: (TasksIntent) -> Unit,
+    onOpenManage: () -> Unit,
+) {
     val spacing = TiringTheme.spacing
 
     TasksHeader(tasks = state.tasks, showRing = state.project == null)
@@ -160,6 +186,7 @@ private fun TasksTop(state: TasksUiState, onIntent: (TasksIntent) -> Unit) {
         onSelect = { tagId -> onIntent(TasksIntent.SelectTag(tagId)) },
         onOpenField = { onIntent(TasksIntent.OpenTagField) },
         onCreate = { name -> onIntent(TasksIntent.CreateTag(name)) },
+        onManage = onOpenManage,
     )
 }
 

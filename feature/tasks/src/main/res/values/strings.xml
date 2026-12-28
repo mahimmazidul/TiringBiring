@@ -83,4 +83,13 @@
     <string name="tasks_fact_new_project">New project…</string>
     <string name="tasks_fact_add_project">Add the project</string>
     <string name="tasks_fact_no_tags">No tags yet — add one on the Tasks screen.</string>
+    <string name="tasks_manage">Manage</string>
+    <string name="tasks_manage_title">Words and boxes</string>
+    <string name="tasks_manage_tags">Tags</string>
+    <string name="tasks_manage_projects">Projects</string>
+    <string name="tasks_manage_rename">Rename</string>
+    <string name="tasks_manage_new_tag">A new word</string>
+    <string name="tasks_manage_new_project">A new box</string>
+    <string name="tasks_manage_remove_tag">Delete the tag %1$s</string>
+    <string name="tasks_manage_remove_project">Delete the project %1$s</string>
 </resources>

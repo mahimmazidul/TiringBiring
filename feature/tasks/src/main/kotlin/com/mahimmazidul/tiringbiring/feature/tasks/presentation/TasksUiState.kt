@@ -11,6 +11,7 @@ data class TasksUiState(
     val pendingUndo: List<Task> = emptyList(),
     /** The project the card at the top speaks for: the one with the most work still open. */
     val project: ProjectSummary? = null,
+    val projects: List<Project> = emptyList(),
     val tags: List<Tag> = emptyList(),
     /** Which tags each task wears, so a row can show them without a second read. */
     val tagsByTask: Map<String, List<Tag>> = emptyMap(),

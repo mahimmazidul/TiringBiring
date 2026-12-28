@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhaseResolver
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ManageBoardUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleHabitCheckUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleTaskCompletionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -27,6 +28,7 @@ class DashboardViewModel @Inject constructor(
     private val createTask: CreateTaskUseCase,
     private val toggleTask: ToggleTaskCompletionUseCase,
     private val toggleHabit: ToggleHabitCheckUseCase,
+    private val board: ManageBoardUseCase,
     private val clockProvider: ClockProvider,
 ) : ViewModel() {
 
@@ -51,6 +53,15 @@ class DashboardViewModel @Inject constructor(
         started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS),
         initialValue = DashboardUiState.Loading,
     )
+
+    /** A habit is made on this screen, because this is the screen that draws the week. */
+    fun onAddHabit(name: String) {
+        viewModelScope.launch { board.createHabit(name) }
+    }
+
+    fun onRemoveHabit(habitId: String) {
+        viewModelScope.launch { board.deleteHabit(habitId) }
+    }
 
     /** The quick-add line writes a task straight into the list it sits above. */
     fun onCreateTask(title: String) {

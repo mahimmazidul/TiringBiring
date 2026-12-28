@@ -40,6 +40,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -81,6 +82,7 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringEasing
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.AnniversaryCard
+import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.HabitSheet
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.HabitsCard
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.dashboard.R
@@ -105,6 +107,8 @@ fun DashboardScreen(
     onCreateTask: (String) -> Unit = {},
     onToggleTask: (String) -> Unit = {},
     onToggleHabit: (String, Boolean) -> Unit = { _, _ -> },
+    onAddHabit: (String) -> Unit = {},
+    onRemoveHabit: (String) -> Unit = {},
 ) {
     val colors = TiringTheme.colors
 
@@ -127,6 +131,8 @@ fun DashboardScreen(
                     onCreateTask = onCreateTask,
                     onToggleTask = onToggleTask,
                     onToggleHabit = onToggleHabit,
+                    onAddHabit = onAddHabit,
+                    onRemoveHabit = onRemoveHabit,
                 )
             }
         }
@@ -142,9 +148,12 @@ private fun DashboardContent(
     onCreateTask: (String) -> Unit,
     onToggleTask: (String) -> Unit,
     onToggleHabit: (String, Boolean) -> Unit,
+    onAddHabit: (String) -> Unit,
+    onRemoveHabit: (String) -> Unit,
 ) {
     val spacing = TiringTheme.spacing
     val scroll = rememberScrollState()
+    var habitsOpen by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -192,7 +201,12 @@ private fun DashboardContent(
             UtilityCards(state = state)
         }
 
-        LaterCards(state = state, onToggleHabit = onToggleHabit, onOpenQuotes = onOpenQuotes)
+        LaterCards(
+            state = state,
+            onToggleHabit = onToggleHabit,
+            onManageHabits = { habitsOpen = true },
+            onOpenQuotes = onOpenQuotes,
+        )
 
         Spacer(modifier = Modifier.height(spacing.xxl))
     }
@@ -203,12 +217,15 @@ private fun DashboardContent(
 private fun LaterCards(
     state: DashboardUiState.Ready,
     onToggleHabit: (String, Boolean) -> Unit,
+    onManageHabits: () -> Unit,
     onOpenQuotes: () -> Unit,
 ) {
-    if (state.habits.isNotEmpty()) {
-        StaggeredEntrance(index = 5) {
-            HabitsCard(habits = state.habits, onToggle = onToggleHabit)
-        }
+    StaggeredEntrance(index = 5) {
+        HabitsCard(
+            habits = state.habits,
+            onToggle = onToggleHabit,
+            onManage = onManageHabits,
+        )
     }
 
     state.nextAnniversary?.let { anniversary ->

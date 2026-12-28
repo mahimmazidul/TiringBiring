@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -22,6 +24,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.HabitWeek
+import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
@@ -37,6 +40,7 @@ import java.time.LocalDate
 fun HabitsCard(
     habits: List<HabitWeek>,
     onToggle: (String, Boolean) -> Unit,
+    onManage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -49,11 +53,23 @@ fun HabitsCard(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Kicker(text = stringResource(R.string.dashboard_habits_title), dotColor = colors.accent)
-            Text(
-                text = stringResource(R.string.dashboard_habits_week),
-                style = type.meta,
-                color = colors.faint,
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    text = stringResource(R.string.dashboard_habits_week),
+                    style = type.meta,
+                    color = colors.faint,
+                )
+                IconAction(
+                    icon = Icons.Rounded.Add,
+                    contentDescription = stringResource(R.string.dashboard_habits_manage),
+                    onClick = onManage,
+                    tint = colors.faint,
+                    size = 28.dp,
+                )
+            }
         }
 
         PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(vertical = 4.dp)) {
@@ -62,7 +78,10 @@ fun HabitsCard(
                     text = stringResource(R.string.dashboard_habits_empty),
                     style = type.meta,
                     color = colors.faint,
-                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 14.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = onManage)
+                        .padding(horizontal = 14.dp, vertical = 14.dp),
                 )
             }
             habits.forEach { habit ->

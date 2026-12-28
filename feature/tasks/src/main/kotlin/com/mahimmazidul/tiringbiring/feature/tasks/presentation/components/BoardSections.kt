@@ -30,6 +30,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
@@ -136,10 +137,25 @@ fun TagsRow(
     onSelect: (String?) -> Unit,
     onOpenField: () -> Unit,
     onCreate: (String) -> Unit,
+    onManage: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(GAP)) {
-        Kicker(text = stringResource(R.string.tasks_tags_kicker))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Kicker(text = stringResource(R.string.tasks_tags_kicker))
+            Text(
+                text = stringResource(R.string.tasks_manage),
+                style = TiringTheme.type.meta,
+                color = TiringTheme.colors.faint,
+                modifier = Modifier
+                    .clickable(role = Role.Button, onClick = onManage)
+                    .padding(horizontal = 4.dp, vertical = 2.dp),
+            )
+        }
         TagChips(
             tags = tags,
             activeTagId = activeTagId,

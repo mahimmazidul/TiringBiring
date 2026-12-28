@@ -84,13 +84,19 @@
     <string name="dashboard_reminder_next">next reminder at %1$s</string>
     <string name="dashboard_habits_title">Habits</string>
     <string name="dashboard_habits_week">This week</string>
-    <string name="dashboard_habits_empty">No habits yet. Open Tasks and add one.</string>
+    <string name="dashboard_habits_empty">Nothing kept yet. Add the first one.</string>
     <string name="dashboard_habit_tick">Tick %1$s for today</string>
     <plurals name="dashboard_habit_streak">
         <item quantity="zero">not yet</item>
         <item quantity="one">%1$d day</item>
         <item quantity="other">%1$d days</item>
     </plurals>
+    <string name="dashboard_habits_manage">Add or remove a habit</string>
+    <string name="dashboard_habit_sheet_title">Habits</string>
+    <string name="dashboard_habit_sheet_heading">The long arcs</string>
+    <string name="dashboard_habit_sheet_hint">Read twenty pages</string>
+    <string name="dashboard_habit_add">Add the habit</string>
+    <string name="dashboard_habit_remove">Remove %1$s</string>
     <plurals name="dashboard_anniversary_years">
         <item quantity="one">%1$d year married</item>
         <item quantity="other">%1$d years married</item>
