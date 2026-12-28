@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.dp
+import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
@@ -31,6 +32,8 @@ fun SwipeableTaskRow(
     onDelete: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
+    tags: List<Tag> = emptyList(),
+    subtasksLeft: Int = 0,
 ) {
     val state = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
@@ -62,6 +65,8 @@ fun SwipeableTaskRow(
             onToggle = onComplete,
             onDelete = onDelete,
             onOpen = onOpen,
+            tags = tags,
+            subtasksLeft = subtasksLeft,
         )
     }
 }

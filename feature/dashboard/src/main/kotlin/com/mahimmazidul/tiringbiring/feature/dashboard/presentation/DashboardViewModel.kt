@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhaseResolver
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleHabitCheckUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleTaskCompletionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -25,6 +26,7 @@ class DashboardViewModel @Inject constructor(
     reader: TodayReader,
     private val createTask: CreateTaskUseCase,
     private val toggleTask: ToggleTaskCompletionUseCase,
+    private val toggleHabit: ToggleHabitCheckUseCase,
     private val clockProvider: ClockProvider,
 ) : ViewModel() {
 
@@ -41,6 +43,7 @@ class DashboardViewModel @Inject constructor(
             focusMillisToday = day.focusMillisToday,
             focusSessionsToday = day.focusSessionsToday,
             nextBirthday = day.nextBirthday,
+            habits = day.habits,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -55,6 +58,11 @@ class DashboardViewModel @Inject constructor(
 
     fun onToggleTask(taskId: String) {
         viewModelScope.launch { toggleTask(taskId) }
+    }
+
+    /** Ticking a habit's dot for today is the smallest write in the app. */
+    fun onToggleHabit(habitId: String, checkedToday: Boolean) {
+        viewModelScope.launch { toggleHabit(habitId = habitId, checkedToday = checkedToday) }
     }
 
     private companion object {

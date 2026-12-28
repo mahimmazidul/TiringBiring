@@ -24,4 +24,14 @@ sealed interface TasksIntent {
     data object UndoDelete : TasksIntent
 
     data object DismissUndo : TasksIntent
+
+    /** Opens and closes the inline "+ tag" field. */
+    data object OpenTagField : TasksIntent
+
+    data object DismissTagField : TasksIntent
+
+    data class CreateTag(val name: String) : TasksIntent
+
+    /** Null clears the filter and shows every task again. */
+    data class SelectTag(val tagId: String?) : TasksIntent
 }

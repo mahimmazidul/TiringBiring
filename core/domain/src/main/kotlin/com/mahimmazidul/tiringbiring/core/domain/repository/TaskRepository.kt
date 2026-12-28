@@ -8,6 +8,9 @@ interface TaskRepository {
 
     fun observeTasks(): Flow<List<Task>>
 
+    /** The tasks that hang off another one, as flat rows; the screen does the grouping. */
+    fun observeSubtasks(): Flow<List<Task>>
+
     fun observeTask(taskId: String): Flow<Task?>
 
     suspend fun findTask(taskId: String): Task?

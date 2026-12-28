@@ -12,8 +12,20 @@ interface TaskDao {
     @Query("SELECT * FROM tasks WHERE parent_task_id IS NULL ORDER BY is_completed ASC, sort_index ASC")
     fun observeAll(): Flow<List<TaskEntity>>
 
+    @Query(
+        "SELECT * FROM tasks WHERE parent_task_id IS NOT NULL " +
+            "ORDER BY is_completed ASC, sort_index ASC",
+    )
+    fun observeSubtasks(): Flow<List<TaskEntity>>
+
     @Query("SELECT * FROM tasks WHERE id = :taskId")
     fun observeById(taskId: String): Flow<TaskEntity?>
+
+    @Query(
+        "SELECT * FROM tasks WHERE parent_task_id IS NOT NULL " +
+            "ORDER BY is_completed ASC, sort_index ASC",
+    )
+    fun observeSubtasks(): Flow<List<TaskEntity>>
 
     @Query("SELECT * FROM tasks WHERE id = :taskId")
     suspend fun findById(taskId: String): TaskEntity?

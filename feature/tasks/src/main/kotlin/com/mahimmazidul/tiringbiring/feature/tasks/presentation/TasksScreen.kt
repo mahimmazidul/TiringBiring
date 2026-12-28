@@ -58,7 +58,10 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddTaskSheet
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.ProjectCard
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.SubtaskRow
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.SwipeableTaskRow
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.TagsRow
 import java.time.Instant
 import kotlin.math.roundToInt
 
@@ -84,14 +87,29 @@ fun TasksScreen(
         ) {
             Spacer(modifier = Modifier.height(spacing.sm))
 
-            TasksHeader(tasks = uiState.tasks)
+            TasksHeader(tasks = uiState.tasks, showRing = uiState.project == null)
+            uiState.project?.let { summary ->
+                Spacer(modifier = Modifier.height(spacing.md))
+                ProjectCard(summary = summary)
+            }
+            if (uiState.tags.isNotEmpty() || uiState.isTagFieldOpen) {
+                Spacer(modifier = Modifier.height(spacing.md))
+            }
+            TagsRow(
+                tags = uiState.tags,
+                activeTagId = uiState.activeTagId,
+                isFieldOpen = uiState.isTagFieldOpen,
+                onSelect = { tagId -> onIntent(TasksIntent.SelectTag(tagId)) },
+                onOpenField = { onIntent(TasksIntent.OpenTagField) },
+                onCreate = { name -> onIntent(TasksIntent.CreateTag(name)) },
+            )
             Spacer(modifier = Modifier.height(spacing.lg))
 
             when {
                 uiState.isLoading -> TasksLoading()
                 uiState.isEmpty -> TasksEmpty(onAdd = { onIntent(TasksIntent.OpenEditor) })
                 else -> TaskList(
-                    tasks = uiState.tasks,
+                    state = uiState,
                     onIntent = onIntent,
                     onOpenTask = onOpenTask,
                 )
@@ -140,7 +158,7 @@ private object Clearances {
 }
 
 @Composable
-private fun TasksHeader(tasks: List<Task>) {
+private fun TasksHeader(tasks: List<Task>, showRing: Boolean) {
     val done = tasks.count { it.isCompleted }
     val open = tasks.size - done
 
@@ -151,6 +169,8 @@ private fun TasksHeader(tasks: List<Task>) {
             accent = stringResource(R.string.tasks_heading_accent),
             description = stringResource(R.string.tasks_heading_sub),
         )
+
+        if (!showRing) return@Column
 
         PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(14.dp)) {
             Row(
@@ -188,12 +208,13 @@ private fun TasksHeader(tasks: List<Task>) {
 
 @Composable
 private fun TaskList(
-    tasks: List<Task>,
+    state: TasksUiState,
     onIntent: (TasksIntent) -> Unit,
     onOpenTask: (String) -> Unit,
 ) {
     val handle = TaskListHandle(
-        tasks = tasks,
+        state = state,
+        tasks = state.visibleTasks,
         listState = rememberLazyListState(),
         drag = rememberTaskDrag(),
         onIntent = onIntent,
@@ -214,6 +235,9 @@ private fun TaskList(
                 handle = handle,
                 index = index,
                 task = task,
+                tags = handle.state.tagsOf(task),
+                subtasks = handle.state.subtasksOf(task),
+                onIntent = onIntent,
                 modifier = Modifier.animateItem(),
             )
         }
@@ -225,6 +249,9 @@ private fun TaskListItem(
     handle: TaskListHandle,
     index: Int,
     task: Task,
+    tags: List<com.mahimmazidul.tiringbiring.core.domain.model.Tag>,
+    subtasks: List<Task>,
+    onIntent: (TasksIntent) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val haptics = LocalHapticFeedback.current
@@ -253,12 +280,22 @@ private fun TaskListItem(
                 onDragCancel = handle.drag::clear,
             ),
     ) {
-        SwipeableTaskRow(
-            task = task,
-            onComplete = { handle.onIntent(TasksIntent.ToggleCompletion(task.id)) },
-            onDelete = { handle.onIntent(TasksIntent.Delete(task.id)) },
-            onOpen = { handle.onOpenTask(task.id) },
-        )
+        Column {
+            SwipeableTaskRow(
+                task = task,
+                onComplete = { handle.onIntent(TasksIntent.ToggleCompletion(task.id)) },
+                onDelete = { handle.onIntent(TasksIntent.Delete(task.id)) },
+                onOpen = { handle.onOpenTask(task.id) },
+                tags = tags,
+                subtasksLeft = subtasks.count { subtask -> !subtask.isCompleted },
+            )
+            subtasks.forEach { subtask ->
+                SubtaskRow(
+                    task = subtask,
+                    onToggle = { onIntent(TasksIntent.ToggleCompletion(subtask.id)) },
+                )
+            }
+        }
     }
 }
 
@@ -348,6 +385,7 @@ private fun UndoBar(visible: Boolean, onUndo: () -> Unit, modifier: Modifier = M
 }
 
 private class TaskListHandle(
+    val state: TasksUiState,
     val tasks: List<Task>,
     val listState: LazyListState,
     val drag: TaskDrag,

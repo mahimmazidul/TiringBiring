@@ -24,5 +24,6 @@ fun DashboardRoute(
         modifier = modifier,
         onCreateTask = viewModel::onCreateTask,
         onToggleTask = viewModel::onToggleTask,
+        onToggleHabit = viewModel::onToggleHabit,
     )
 }

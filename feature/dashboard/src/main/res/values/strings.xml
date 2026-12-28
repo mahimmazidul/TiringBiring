@@ -82,4 +82,13 @@
     </plurals>
 
     <string name="dashboard_reminder_next">next reminder at %1$s</string>
+    <string name="dashboard_habits_title">Habits</string>
+    <string name="dashboard_habits_week">This week</string>
+    <string name="dashboard_habits_empty">No habits yet. Open Tasks and add one.</string>
+    <string name="dashboard_habit_tick">Tick %1$s for today</string>
+    <plurals name="dashboard_habit_streak">
+        <item quantity="zero">not yet</item>
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
 </resources>

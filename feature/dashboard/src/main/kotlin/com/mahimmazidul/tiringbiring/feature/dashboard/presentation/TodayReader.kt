@@ -1,5 +1,6 @@
 package com.mahimmazidul.tiringbiring.feature.dashboard.presentation
 
+import com.mahimmazidul.tiringbiring.core.domain.model.HabitWeek
 import com.mahimmazidul.tiringbiring.core.domain.model.Quote
 import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
@@ -7,6 +8,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveDailyQuoteUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveDoneTodayUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveHabitWeekUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveOpenTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTaskSummaryUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTimerHistoryUseCase
@@ -31,6 +33,7 @@ class TodayReader @Inject constructor(
     observeUpcomingReminders: ObserveUpcomingRemindersUseCase,
     observeTimerHistory: ObserveTimerHistoryUseCase,
     observeUpcomingBirthdays: ObserveUpcomingBirthdaysUseCase,
+    observeHabitWeeks: ObserveHabitWeekUseCase,
 ) {
 
     val day: Flow<TodaySnapshot> = combine(
@@ -52,7 +55,8 @@ class TodayReader @Inject constructor(
         },
         observeTimerHistory.focusSessionsToday(),
         observeUpcomingBirthdays(),
-    ) { plan, sessions, birthdays ->
+        observeHabitWeeks(),
+    ) { plan, sessions, birthdays, habits ->
         TodaySnapshot(
             displayName = plan.displayName,
             summary = plan.summary,
@@ -63,6 +67,7 @@ class TodayReader @Inject constructor(
             focusMillisToday = sessions.sumOf { session -> session.actual.toMillis() },
             focusSessionsToday = sessions.size,
             nextBirthday = birthdays.firstOrNull(),
+            habits = habits,
         )
     }
 
@@ -94,4 +99,5 @@ data class TodaySnapshot(
     val focusMillisToday: Long,
     val focusSessionsToday: Int,
     val nextBirthday: UpcomingBirthday?,
+    val habits: List<HabitWeek>,
 )

@@ -12,6 +12,8 @@ import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.runtime.Composable
 import app.cash.paparazzi.DeviceConfig
 import app.cash.paparazzi.Paparazzi
+import com.mahimmazidul.tiringbiring.core.domain.model.Habit
+import com.mahimmazidul.tiringbiring.core.domain.model.HabitWeek
 import com.mahimmazidul.tiringbiring.core.domain.model.Person
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonAccent
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroConfig
@@ -415,6 +417,31 @@ private val DASHBOARD_TASKS = listOf(
     ),
 )
 
+private val DASHBOARD_HABITS = listOf(
+    HabitWeek(
+        habit = Habit(
+            id = "h1",
+            name = "Read 20 pages",
+            createdAt = DASHBOARD_NOW,
+            updatedAt = DASHBOARD_NOW,
+        ),
+        days = (0..6L).map { back -> LocalDate.of(2026, 12, 25).minusDays(6 - back) },
+        checked = listOf(0L, 1L, 3L, 4L, 5L).map { back -> LocalDate.of(2026, 12, 25).minusDays(back) }.toSet(),
+        streak = 12,
+    ),
+    HabitWeek(
+        habit = Habit(
+            id = "h2",
+            name = "Walk after dinner",
+            createdAt = DASHBOARD_NOW,
+            updatedAt = DASHBOARD_NOW,
+        ),
+        days = (0..6L).map { back -> LocalDate.of(2026, 12, 25).minusDays(6 - back) },
+        checked = listOf(4L, 5L, 6L).map { back -> LocalDate.of(2026, 12, 25).minusDays(back) }.toSet(),
+        streak = 3,
+    ),
+)
+
 private val DASHBOARD_REMINDER = Reminder(
     id = "r1",
     title = "Stand up and walk",
@@ -469,6 +496,7 @@ private fun DashboardFixture(themeMode: ThemeMode, monochrome: Boolean = false) 
                 focusMillisToday = 80 * 60_000L,
                 focusSessionsToday = 3,
                 nextBirthday = DASHBOARD_BIRTHDAY,
+                habits = DASHBOARD_HABITS,
             ),
             onOpenTasks = {},
             onOpenSettings = {},

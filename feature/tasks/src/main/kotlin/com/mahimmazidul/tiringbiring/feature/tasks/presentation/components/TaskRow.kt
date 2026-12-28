@@ -23,6 +23,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
+import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedCheckbox
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
@@ -48,6 +49,8 @@ fun TaskRow(
     onDelete: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
+    tags: List<Tag> = emptyList(),
+    subtasksLeft: Int = 0,
 ) {
     val colors = TiringTheme.colors
     val type = TiringTheme.type
@@ -84,7 +87,7 @@ fun TaskRow(
                 modifier = Modifier.sharedElementBounds(taskTitleKey(task.id)),
             )
 
-            TaskMeta(task = task)
+            TaskMeta(task = task, tags = tags, subtasksLeft = subtasksLeft)
         }
 
         IconAction(
@@ -98,7 +101,7 @@ fun TaskRow(
 }
 
 @Composable
-private fun TaskMeta(task: Task) {
+private fun TaskMeta(task: Task, tags: List<Tag>, subtasksLeft: Int) {
     val colors = TiringTheme.colors
     val due = task.dueAt
 
@@ -134,6 +137,27 @@ private fun TaskMeta(task: Task) {
 
         if (task.streakCount > 0) {
             PillChip(text = "${task.streakCount}× done", fill = colors.leaf.copy(alpha = TODAY_ALPHA))
+        }
+
+        tags.forEach { tag ->
+            PillChip(text = tag.name, fill = colors.tintSage, textColor = colors.soft)
+        }
+
+        if (task.repeatDays.isNotEmpty()) {
+            PillChip(
+                text = stringResource(R.string.tasks_repeat, repeatLabel(task.repeatDays)),
+                fill = colors.ink.copy(alpha = CHIP_ALPHA),
+                textColor = colors.soft,
+                leading = { RepeatGlyph() },
+            )
+        }
+
+        if (subtasksLeft > 0) {
+            PillChip(
+                text = stringResource(R.string.tasks_subtasks_left, subtasksLeft),
+                fill = colors.ink.copy(alpha = CHIP_ALPHA),
+                textColor = colors.faint,
+            )
         }
     }
 }

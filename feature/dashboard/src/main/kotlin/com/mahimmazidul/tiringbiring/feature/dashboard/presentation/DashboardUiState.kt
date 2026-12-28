@@ -1,5 +1,6 @@
 package com.mahimmazidul.tiringbiring.feature.dashboard.presentation
 
+import com.mahimmazidul.tiringbiring.core.domain.model.HabitWeek
 import com.mahimmazidul.tiringbiring.core.domain.model.Quote
 import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
@@ -28,5 +29,7 @@ sealed interface DashboardUiState {
         val focusMillisToday: Long = 0L,
         val focusSessionsToday: Int = 0,
         val nextBirthday: UpcomingBirthday? = null,
+        /** The habits and their last seven days, newest last. Empty when nothing is kept yet. */
+        val habits: List<HabitWeek> = emptyList(),
     ) : DashboardUiState
 }

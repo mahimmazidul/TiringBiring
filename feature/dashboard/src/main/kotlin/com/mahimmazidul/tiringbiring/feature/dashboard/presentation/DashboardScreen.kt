@@ -80,6 +80,7 @@ import com.mahimmazidul.tiringbiring.core.ui.format.formatTrackedTime
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringEasing
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
+import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.HabitsCard
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.dashboard.R
 import java.time.LocalDate
@@ -102,6 +103,7 @@ fun DashboardScreen(
     modifier: Modifier = Modifier,
     onCreateTask: (String) -> Unit = {},
     onToggleTask: (String) -> Unit = {},
+    onToggleHabit: (String, Boolean) -> Unit = { _, _ -> },
 ) {
     val colors = TiringTheme.colors
 
@@ -185,6 +187,15 @@ private fun DashboardContent(
 
         StaggeredEntrance(index = 4) {
             UtilityCards(state = state)
+        }
+
+        if (state.habits.isNotEmpty()) {
+            StaggeredEntrance(index = 5) {
+                HabitsCard(
+                    habits = state.habits,
+                    onToggle = onToggleHabit,
+                )
+            }
         }
 
         state.dailyQuote?.let { quote ->
