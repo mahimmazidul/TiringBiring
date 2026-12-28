@@ -18,6 +18,8 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Person
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonAccent
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroConfig
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroPhase
+import com.mahimmazidul.tiringbiring.core.domain.model.Project
+import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Quote
 import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
@@ -49,7 +51,9 @@ import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksScreen
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksUiState
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersScreen
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersUiState
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.ProjectSummary
 import java.time.Duration
+import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.MonthDay
@@ -151,7 +155,51 @@ class ScreenGalleryTest {
                 section = TiringSection.TASKS,
             ) {
                 TasksScreen(
-                    uiState = TasksUiState(isLoading = false, tasks = TASKS),
+                    uiState = TasksUiState(
+                        isLoading = false,
+                        tasks = TASKS,
+                        project = ProjectSummary(
+                            project = Project(
+                                id = "p1",
+                                name = "Q1 planning",
+                                createdAt = NOW,
+                                updatedAt = NOW,
+                            ),
+                            done = 3,
+                            total = 7,
+                            subtasksLeft = 2,
+                        ),
+                        tags = listOf(
+                            Tag(id = "g1", name = "Home", createdAt = NOW, updatedAt = NOW),
+                            Tag(id = "g2", name = "Work", tint = 1, createdAt = NOW, updatedAt = NOW),
+                            Tag(id = "g3", name = "Health", tint = 2, createdAt = NOW, updatedAt = NOW),
+                        ),
+                        tagsByTask = mapOf(
+                            "t2" to listOf(Tag(id = "g2", name = "Work", tint = 1, createdAt = NOW, updatedAt = NOW)),
+                        ),
+                        subtasksByParent = mapOf(
+                            "t2" to listOf(
+                                Task(
+                                    id = "t2a",
+                                    title = "List the three outcomes",
+                                    parentTaskId = "t2",
+                                    sortIndex = 0.0,
+                                    createdAt = NOW,
+                                    updatedAt = NOW,
+                                ),
+                                Task(
+                                    id = "t2b",
+                                    title = "Ask Rumi for the numbers",
+                                    parentTaskId = "t2",
+                                    isCompleted = true,
+                                    completedAt = NOW,
+                                    sortIndex = 1.0,
+                                    createdAt = NOW,
+                                    updatedAt = NOW,
+                                ),
+                            ),
+                        ),
+                    ),
                     onIntent = {},
                     onOpenTask = {},
                 )
@@ -325,8 +373,10 @@ class ScreenGalleryTest {
                 id = "t2",
                 title = "Draft the Q1 plan",
                 priority = Priority.P2,
+                projectId = "p1",
                 spentMillis = 80 * 60_000L,
                 sortIndex = 1.0,
+                repeatDays = setOf(DayOfWeek.MONDAY, DayOfWeek.FRIDAY),
                 createdAt = NOW,
                 updatedAt = NOW,
             ),
