@@ -8,6 +8,23 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [0.19.0] — 2026-12-28
+
+### Changed
+- **All four palettes are now photographed across the app**, not just today: Tasks, People and
+  Focus each have their paper and night plates, and their hue-free twins. Sixteen snapshots where
+  there were ten. The theme has always had four palettes — paper, night, and a grey twin of each,
+  chosen by MODE (system/light/dark) × PALETTE (colour/monochrome) — but only Today had ever been
+  rendered in more than one.
+
+### Fixed
+- **A monogram could smuggle a hue into a hue-free theme.** `BlobAvatar`'s fallback colour came
+  from a private list of five raw hexes rather than from the palette, so any avatar drawn without
+  an explicit fill would have kept its colour with monochrome on. It reads the palette's five
+  accents now, which are five greys when the hues are gone.
+- Four of the gallery's snapshots were never actually run: they had no `@Test`, so JUnit skipped
+  them and only the ten annotated ones recorded.
+
 ## [0.18.0] — 2026-12-28
 
 ### Changed

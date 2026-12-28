@@ -158,6 +158,16 @@ class ScreenGalleryTest {
     }
 
     @Test
+    fun tasksLight() {
+        paparazzi.snapshot { TasksFixture(themeMode = ThemeMode.LIGHT) }
+    }
+
+    @Test
+    fun tasksMonoLight() {
+        paparazzi.snapshot { TasksFixture(themeMode = ThemeMode.LIGHT, monochrome = true) }
+    }
+
+    @Test
     fun timers() {
         paparazzi.snapshot { TimersFixture(themeMode = ThemeMode.DARK) }
     }
@@ -165,6 +175,16 @@ class ScreenGalleryTest {
     @Test
     fun timersMonoLight() {
         paparazzi.snapshot { TimersFixture(themeMode = ThemeMode.LIGHT, monochrome = true) }
+    }
+
+    @Test
+    fun timersMono() {
+        paparazzi.snapshot { TimersFixture(themeMode = ThemeMode.DARK, monochrome = true) }
+    }
+
+    @Test
+    fun timersLight() {
+        paparazzi.snapshot { TimersFixture(themeMode = ThemeMode.LIGHT) }
     }
 
     @Test
@@ -180,6 +200,11 @@ class ScreenGalleryTest {
     @Test
     fun peopleMonoLight() {
         paparazzi.snapshot { PeopleFixture(themeMode = ThemeMode.LIGHT, monochrome = true) }
+    }
+
+    @Test
+    fun peopleLight() {
+        paparazzi.snapshot { PeopleFixture(themeMode = ThemeMode.LIGHT) }
     }
 
     @Test
