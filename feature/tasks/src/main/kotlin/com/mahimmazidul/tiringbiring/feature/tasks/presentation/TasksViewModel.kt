@@ -2,15 +2,10 @@ package com.mahimmazidul.tiringbiring.feature.tasks.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mahimmazidul.tiringbiring.core.domain.model.Project
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTagUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.DeleteTasksUseCase
-import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveOpenTasksUseCase
-import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveProjectsUseCase
-import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveSubtasksUseCase
-import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTagsUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ReorderTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.RestoreTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleTaskCompletionUseCase
@@ -25,10 +20,7 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class TasksViewModel @Inject constructor(
-    observeOpenTasks: ObserveOpenTasksUseCase,
-    observeSubtasks: ObserveSubtasksUseCase,
-    observeProjects: ObserveProjectsUseCase,
-    observeTags: ObserveTagsUseCase,
+    reader: TasksBoardReader,
     private val createTask: CreateTaskUseCase,
     private val createTag: CreateTagUseCase,
     private val toggleCompletion: ToggleTaskCompletionUseCase,
@@ -43,12 +35,7 @@ class TasksViewModel @Inject constructor(
     private val activeTagId = MutableStateFlow<String?>(null)
 
     val uiState: StateFlow<TasksUiState> = combine(
-        combine(
-            observeOpenTasks(),
-            observeSubtasks(),
-            observeProjects(),
-        ) { tasks, subtasks, projects -> Board(tasks, subtasks, projects) },
-        observeTags(),
+        reader.board,
         combine(editorVisible, pendingUndo, tagFieldOpen, activeTagId) { editor, undo, tagOpen, tagId ->
             Draft(
                 isEditorVisible = editor,
@@ -57,15 +44,15 @@ class TasksViewModel @Inject constructor(
                 activeTagId = tagId,
             )
         },
-    ) { board, tags, draft ->
+    ) { board, draft ->
         TasksUiState(
             isLoading = false,
             tasks = board.tasks,
             isEditorVisible = draft.isEditorVisible,
             pendingUndo = draft.pendingUndo,
             project = summaryOf(board),
-            tags = tags.tags,
-            tagsByTask = tags.byTask,
+            tags = board.tags.tags,
+            tagsByTask = board.tags.byTask,
             subtasksByParent = board.subtasks.groupBy { subtask -> subtask.parentTaskId.orEmpty() },
             activeTagId = draft.activeTagId,
             isTagFieldOpen = draft.isTagFieldOpen,
@@ -133,7 +120,7 @@ class TasksViewModel @Inject constructor(
     }
 
     /** The card speaks for the project with the most work left in it; a bare count is no card. */
-    private fun summaryOf(board: Board): ProjectSummary? {
+    private fun summaryOf(board: TasksBoardReader.Board): ProjectSummary? {
         val open = board.tasks.filterNot { it.isCompleted }
         val subtasksLeft = board.subtasks.count { subtask -> !subtask.isCompleted }
         return board.projects
@@ -152,13 +139,6 @@ class TasksViewModel @Inject constructor(
             .filter { summary -> summary.total > 0 }
             .maxByOrNull { summary -> summary.total - summary.done }
     }
-
-    /** The three reads that make a board, before the tags and the transient state join. */
-    private data class Board(
-        val tasks: List<Task>,
-        val subtasks: List<Task>,
-        val projects: List<Project>,
-    )
 
     /** The four things the reader can change without touching a task. */
     private data class Draft(

@@ -17,6 +17,6 @@ class ObserveTagsUseCase @Inject constructor(
 }
 
 data class TagsSnapshot(
-    val tags: List<Tag>,
-    val byTask: Map<String, List<Tag>>,
+    val tags: List<Tag> = emptyList(),
+    val byTask: Map<String, List<Tag>> = emptyMap(),
 )

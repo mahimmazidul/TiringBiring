@@ -87,22 +87,7 @@ fun TasksScreen(
         ) {
             Spacer(modifier = Modifier.height(spacing.sm))
 
-            TasksHeader(tasks = uiState.tasks, showRing = uiState.project == null)
-            uiState.project?.let { summary ->
-                Spacer(modifier = Modifier.height(spacing.md))
-                ProjectCard(summary = summary)
-            }
-            if (uiState.tags.isNotEmpty() || uiState.isTagFieldOpen) {
-                Spacer(modifier = Modifier.height(spacing.md))
-            }
-            TagsRow(
-                tags = uiState.tags,
-                activeTagId = uiState.activeTagId,
-                isFieldOpen = uiState.isTagFieldOpen,
-                onSelect = { tagId -> onIntent(TasksIntent.SelectTag(tagId)) },
-                onOpenField = { onIntent(TasksIntent.OpenTagField) },
-                onCreate = { name -> onIntent(TasksIntent.CreateTag(name)) },
-            )
+            TasksTop(state = uiState, onIntent = onIntent)
             Spacer(modifier = Modifier.height(spacing.lg))
 
             when {
@@ -150,6 +135,32 @@ fun TasksScreen(
             },
         )
     }
+}
+
+/** The page's head: who this board is for, the box the work is in, and the words it wears. */
+@Composable
+private fun TasksTop(state: TasksUiState, onIntent: (TasksIntent) -> Unit) {
+    val spacing = TiringTheme.spacing
+
+    TasksHeader(tasks = state.tasks, showRing = state.project == null)
+
+    state.project?.let { summary ->
+        Spacer(modifier = Modifier.height(spacing.md))
+        ProjectCard(summary = summary)
+    }
+
+    if (state.tags.isNotEmpty() || state.isTagFieldOpen) {
+        Spacer(modifier = Modifier.height(spacing.md))
+    }
+
+    TagsRow(
+        tags = state.tags,
+        activeTagId = state.activeTagId,
+        isFieldOpen = state.isTagFieldOpen,
+        onSelect = { tagId -> onIntent(TasksIntent.SelectTag(tagId)) },
+        onOpenField = { onIntent(TasksIntent.OpenTagField) },
+        onCreate = { name -> onIntent(TasksIntent.CreateTag(name)) },
+    )
 }
 
 private object Clearances {

@@ -105,6 +105,25 @@ fun TaskDetailScreen(
     }
 }
 
+/** What the task is about, in the words it was written in. */
+@Composable
+private fun NotesCard(task: Task) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+    val blank = task.description.isNullOrBlank()
+
+    PaperCard(modifier = Modifier.fillMaxWidth()) {
+        Kicker(text = stringResource(R.string.task_detail_notes))
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = task.description?.takeIf { description -> description.isNotBlank() }
+                ?: stringResource(R.string.task_detail_no_description),
+            style = type.body,
+            color = if (blank) colors.faint else colors.ink,
+        )
+    }
+}
+
 @Composable
 private fun DetailTopBar(onBack: () -> Unit) {
     val colors = TiringTheme.colors
@@ -170,16 +189,7 @@ private fun DetailContent(
             )
         }
 
-        PaperCard(modifier = Modifier.fillMaxWidth()) {
-            Kicker(text = stringResource(R.string.task_detail_notes))
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = task.description?.takeIf { it.isNotBlank() }
-                    ?: stringResource(R.string.task_detail_no_description),
-                style = type.body,
-                color = if (task.description.isNullOrBlank()) colors.faint else colors.ink,
-            )
-        }
+        NotesCard(task = task)
 
         TaskFactsCard(
             projects = state.projects,
