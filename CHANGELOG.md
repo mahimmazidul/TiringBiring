@@ -8,6 +8,37 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [0.21.0] — 2026-12-28
+
+### Changed
+- **A task is one surface, not a card per row.** The board draws each task as a single rounded
+  surface with its subtasks inside it and hairlines between the parent, each subtask and the
+  `+ subtask` line — the shape the drawing uses. Swiping still works on the parent row.
+- **A habit can ask for some days.** Habits carry the days they mean to happen, Monday first,
+  and nothing picked still means every day. A dot on a day the habit never asked for is drawn as
+  a rest rather than a miss, today says *resting today* instead of a streak, and the streak walks
+  the scheduled days only — a Tuesday skipped by a Mon-Wed-Fri habit does not break it.
+- **The habit drawer does more than add.** Rename in place, move a habit up or down the week, and
+  put one away without losing a tick. The archive flag was already a column; the mapper never
+  carried it, so every habit came back unarchived. Forgetting a habit outright still exists,
+  inside the edit state.
+- **Backup format 2.** A backup now carries projects, tags, the tags on each task, habits and
+  every tick, as well as what version 1 already held. Version 1 files still import, with the new
+  lists empty.
+- **The anniversary card is on the board too.** It left the dashboard module for `core/ui` and
+  takes its words from the caller, so Today keeps its plural and Tasks draws the same card under
+  its tags.
+- The weekday chips are one control in `core/ui`; the task detail and the habit drawer share it.
+
+### Added
+- Tests for `ManageBoardUseCase` (habits, tags, projects, trimming, blank names refused) and for
+  the habit week: the seven-day window, an unbroken run, the grace a day gets before it is over,
+  a skipped weekday stepped over, and what a rest day looks like.
+
+### Migrations
+- Database schema 9: `habits.days`, added empty by `MIGRATION_8_9`. Existing habits keep saying
+  every day.
+
 ## [0.20.0] — 2026-12-28
 
 ### Changed

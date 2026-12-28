@@ -86,13 +86,13 @@ const ROWS: { area: string; state: State; detail: string }[] = [
     area: "Tags, projects, subtasks, recurrence",
     state: "done",
     detail:
-      "A project is a box a few tasks live in, and the board opens with the one the day is about. Tags filter; subtasks hang under their parent and are counted; a task can repeat on the days you name. Schema 8.",
+      "A project is a box a few tasks live in, and the board opens with the one the day is about. Tags filter; subtasks sit inside their parent's surface and are counted; a task can repeat on the days you name. Schema 9.",
   },
   {
     area: "Habits and streaks",
     state: "done",
     detail:
-      "Seven dots a habit, filled where it was kept, a streak beside it, and a tap on the row ticks today. The streak forgives today \u2014 an unticked habit is not broken until the day ends. Habits are made and removed from Today itself.",
+      "Seven dots a habit, filled where it was kept, a streak beside it, and a tap on the row ticks today. A habit can be renamed, moved up or down the week, put away without losing a tick, or given the days it asks for \u2014 a day it never asked for is drawn as a rest, and the streak walks only its own days. The streak forgives today \u2014 an unticked habit is not broken until the day ends.",
   },
   {
     area: "Anniversaries",
@@ -129,7 +129,7 @@ export default function Status() {
             <span className="italic text-muted">without the polish.</span>
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
-            {count("done")} of {ROWS.length} areas are shipped as of v0.20.0. The rest are listed as they are: {count("next")} not
+            {count("done")} of {ROWS.length} areas are shipped as of v0.21.0. The rest are listed as they are: {count("next")} not
             started, and one thing that is not going to happen.
           </p>
         </div>
