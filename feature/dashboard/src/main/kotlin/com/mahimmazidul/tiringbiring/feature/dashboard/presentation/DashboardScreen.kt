@@ -151,9 +151,67 @@ private fun DashboardContent(
     onAddHabit: (String) -> Unit,
     onRemoveHabit: (String) -> Unit,
 ) {
+    var habitsOpen by rememberSaveable { mutableStateOf(false) }
+
+    TodayBody(
+        state = state,
+        onOpenSettings = onOpenSettings,
+        onOpenQuotes = onOpenQuotes,
+        onOpenTasks = onOpenTasks,
+        onCreateTask = onCreateTask,
+        onToggleTask = onToggleTask,
+        onToggleHabit = onToggleHabit,
+        onManageHabits = { habitsOpen = true },
+    )
+
+    if (habitsOpen) {
+        HabitSheet(
+            habits = state.habits,
+            onAdd = onAddHabit,
+            onRemove = onRemoveHabit,
+            onDismiss = { habitsOpen = false },
+        )
+    }
+}
+
+
+/** The greeting, the ring, and the line you add the day's first thing to. */
+@Composable
+private fun TodayTop(
+    state: DashboardUiState.Ready,
+    onOpenSettings: () -> Unit,
+    onCreateTask: (String) -> Unit,
+) {
+    StaggeredEntrance(index = 0) {
+        TodayHeader(
+            displayName = state.displayName,
+            dayPhase = state.dayPhase,
+            date = state.date,
+            summary = state.taskSummary,
+            nextReminder = state.nextReminder,
+            onOpenSettings = onOpenSettings,
+        )
+    }
+
+    StaggeredEntrance(index = 1) {
+        QuickAddRow(onCreateTask = onCreateTask)
+    }
+}
+
+/** Everything Today scrolls through, in the order the drawing sets it. */
+@Composable
+private fun TodayBody(
+    state: DashboardUiState.Ready,
+    onOpenSettings: () -> Unit,
+    onOpenQuotes: () -> Unit,
+    onOpenTasks: () -> Unit,
+    onCreateTask: (String) -> Unit,
+    onToggleTask: (String) -> Unit,
+    onToggleHabit: (String, Boolean) -> Unit,
+    onManageHabits: () -> Unit,
+) {
     val spacing = TiringTheme.spacing
     val scroll = rememberScrollState()
-    var habitsOpen by rememberSaveable { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -164,20 +222,11 @@ private fun DashboardContent(
     ) {
         Spacer(modifier = Modifier.height(spacing.sm))
 
-        StaggeredEntrance(index = 0) {
-            TodayHeader(
-                displayName = state.displayName,
-                dayPhase = state.dayPhase,
-                date = state.date,
-                summary = state.taskSummary,
-                nextReminder = state.nextReminder,
-                onOpenSettings = onOpenSettings,
-            )
-        }
-
-        StaggeredEntrance(index = 1) {
-            QuickAddRow(onCreateTask = onCreateTask)
-        }
+        TodayTop(
+            state = state,
+            onOpenSettings = onOpenSettings,
+            onCreateTask = onCreateTask,
+        )
 
         StaggeredEntrance(index = 2) {
             SectionHeading(
@@ -201,23 +250,9 @@ private fun DashboardContent(
             UtilityCards(state = state)
         }
 
-        LaterCards(
-            state = state,
-            onToggleHabit = onToggleHabit,
-            onManageHabits = { habitsOpen = true },
-            onOpenQuotes = onOpenQuotes,
-        )
+        LaterCards(state, onToggleHabit, onManageHabits, onOpenQuotes)
 
         Spacer(modifier = Modifier.height(spacing.xxl))
-    }
-
-    if (habitsOpen) {
-        HabitSheet(
-            habits = state.habits,
-            onAdd = onAddHabit,
-            onRemove = onRemoveHabit,
-            onDismiss = { habitsOpen = false },
-        )
     }
 }
 
