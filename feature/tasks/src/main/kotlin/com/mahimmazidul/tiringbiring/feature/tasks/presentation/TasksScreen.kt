@@ -5,6 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
@@ -38,6 +39,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
@@ -48,6 +51,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
+import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingAnniversary
 import com.mahimmazidul.tiringbiring.core.ui.components.AnniversaryCard
@@ -64,7 +68,6 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.RowShape
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.tasks.R
-import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddSubtaskRow
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddTaskSheet
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.BoardManageSheet
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.ProjectCard
@@ -336,7 +339,7 @@ private fun TaskListItem(
     handle: TaskListHandle,
     index: Int,
     task: Task,
-    tags: List<com.mahimmazidul.tiringbiring.core.domain.model.Tag>,
+    tags: List<Tag>,
     subtasks: List<Task>,
     onIntent: (TasksIntent) -> Unit,
     modifier: Modifier = Modifier,
@@ -386,7 +389,7 @@ private fun TaskListItem(
 private fun TaskGroup(
     handle: TaskListHandle,
     task: Task,
-    tags: List<com.mahimmazidul.tiringbiring.core.domain.model.Tag>,
+    tags: List<Tag>,
     subtasks: List<Task>,
     onIntent: (TasksIntent) -> Unit,
 ) {
@@ -409,32 +412,35 @@ private fun TaskGroup(
         )
 
         subtasks.forEach { subtask ->
-            RowRule()
+            DashedRule()
             SubtaskRow(
                 task = subtask,
                 onToggle = { onIntent(TasksIntent.ToggleCompletion(subtask.id)) },
             )
         }
-
-        if (subtasks.isNotEmpty()) {
-            RowRule()
-            AddSubtaskRow(
-                onAdd = { title -> onIntent(TasksIntent.CreateSubtask(task.id, title)) },
-                modifier = Modifier.padding(bottom = 6.dp),
-            )
-        }
     }
 }
 
-/** The hairline the mock puts between two rows of the same surface. */
+/** The line the mock puts between a parent and its subtasks: hairline, and dashed. */
 @Composable
-private fun RowRule() {
-    Box(
+private fun DashedRule() {
+    val color = TiringTheme.colors.line
+    val dash = 5.dp.toPx()
+    val gap = 4.dp.toPx()
+
+    Canvas(
         modifier = Modifier
             .fillMaxWidth()
-            .height(Edges.hairline)
-            .background(TiringTheme.colors.line),
-    )
+            .height(Edges.hairline),
+    ) {
+        drawLine(
+            color = color,
+            start = Offset(x = 0f, y = size.height / 2f),
+            end = Offset(x = size.width, y = size.height / 2f),
+            strokeWidth = size.height,
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, gap)),
+        )
+    }
 }
 
 @Composable

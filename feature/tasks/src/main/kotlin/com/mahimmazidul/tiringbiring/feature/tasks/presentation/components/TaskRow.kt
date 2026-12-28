@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -24,7 +22,6 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedCheckbox
-import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
 import com.mahimmazidul.tiringbiring.core.ui.format.formatTrackedTime
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
@@ -44,7 +41,6 @@ import java.util.Locale
 fun TaskRow(
     task: Task,
     onToggle: () -> Unit,
-    onDelete: () -> Unit,
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
     tags: List<Tag> = emptyList(),
@@ -97,14 +93,6 @@ fun TaskRow(
         if (task.repeatDays.isNotEmpty()) {
             RepeatGlyph()
         }
-
-        IconAction(
-            icon = Icons.Rounded.Close,
-            contentDescription = stringResource(R.string.tasks_delete_description, task.title),
-            onClick = onDelete,
-            tint = colors.faint,
-            size = 34.dp,
-        )
     }
 }
 
@@ -229,7 +217,6 @@ private fun TaskRowPreview() {
                 updatedAt = Instant.now(),
             ),
             onToggle = {},
-            onDelete = {},
             onOpen = {},
         )
     }

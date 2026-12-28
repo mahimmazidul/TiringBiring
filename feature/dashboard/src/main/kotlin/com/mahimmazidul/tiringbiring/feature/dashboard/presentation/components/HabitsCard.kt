@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -84,7 +85,15 @@ fun HabitsCard(
                         .padding(horizontal = 14.dp, vertical = 14.dp),
                 )
             }
-            habits.forEach { habit ->
+            habits.forEachIndexed { index, habit ->
+                if (index > 0) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(Edges.hairline)
+                            .background(colors.line),
+                    )
+                }
                 HabitRow(week = habit, onToggle = onToggle)
             }
         }

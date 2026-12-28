@@ -63,7 +63,6 @@ fun SwipeableTaskRow(
         TaskRow(
             task = task,
             onToggle = onComplete,
-            onDelete = onDelete,
             onOpen = onOpen,
             tags = tags,
             grouped = grouped,

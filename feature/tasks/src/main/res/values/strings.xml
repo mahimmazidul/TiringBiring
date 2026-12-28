@@ -30,7 +30,6 @@
     <string name="tasks_priority_p4">None</string>
 
     <string name="tasks_complete_description">Mark %1$s complete</string>
-    <string name="tasks_delete_description">Delete %1$s</string>
 
     <string name="tasks_deleted_one">Task deleted</string>
     <string name="tasks_undo">Undo</string>
@@ -75,7 +74,6 @@
     <string name="tasks_tag_create">Add tag</string>
     <string name="tasks_repeat">repeats · %1$s</string>
     <string name="tasks_repeat_never">never</string>
-    <string name="tasks_subtasks_left">%1$d left</string>
     <string name="tasks_done">done</string>
     <plurals name="tasks_anniversary_years">
         <item quantity="one">%1$d year married</item>
