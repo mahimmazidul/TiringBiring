@@ -26,6 +26,7 @@ fun PageIntro(
     title: String,
     modifier: Modifier = Modifier,
     accent: String? = null,
+    breakBeforeAccent: Boolean = false,
     description: String? = null,
     bar: String? = null,
     onBar: (() -> Unit)? = null,
@@ -50,7 +51,7 @@ fun PageIntro(
                 text = buildAnnotatedString {
                     append(title)
                     if (accent != null) {
-                        append(" ")
+                        append(if (breakBeforeAccent) "\n" else " ")
                         withStyle(SpanStyle(fontFamily = type.serif.fontFamily, fontStyle = type.serif.fontStyle)) {
                             append(accent)
                         }

@@ -48,6 +48,7 @@ data class TiringColors(
     val tintClay: Color,
     val tintSlate: Color,
     val tintMoss: Color,
+    val sageSoft: Color = sage,
 )
 
 /** Light: warm paper, sage accent, ember kept for live things only. */
@@ -75,6 +76,7 @@ private object Paper {
     val TintClay = Color(0xFFF1DBD1)
     val TintSlate = Color(0xFFD9E2E7)
     val TintMoss = Color(0xFFE4E2D0)
+    val SageSoft = Color(0xFFE3EAE2)
 
     val OnLake = Color(0xFF10161C)
     val InkOnLight = Color(0xFF211F19)
@@ -106,6 +108,7 @@ private object Night {
     val TintClay = Color(0xFF3C2A23)
     val TintSlate = Color(0xFF24313A)
     val TintMoss = Color(0xFF2F3126)
+    val SageSoft = Color(0xFF222D27)
 
     val OnLake = Color(0xFF10161C)
     val InkOnLight = Color(0xFF14130F)
@@ -130,6 +133,7 @@ private object Mono {
     val Tint3 = Color(0xFFD3D3D3)
     val Tint4 = Color(0xFFECECEC)
     val Tint5 = Color(0xFFCBCBCB)
+    val SageSoft = Color(0xFFE5E5E5)
 }
 
 /** Monochrome night: greys on near-black, every contrast step preserved. */
@@ -150,6 +154,7 @@ private object MonoNight {
     val Tint3 = Color(0xFF242424)
     val Tint4 = Color(0xFF3A3A3A)
     val Tint5 = Color(0xFF2E2E2E)
+    val SageSoft = Color(0xFF262626)
 }
 
 /** Which section of the app is on screen, and therefore which accent the chrome wears. */
@@ -189,6 +194,7 @@ val TiringLightColors: TiringColors = TiringColors(
     tintClay = Paper.TintClay,
     tintSlate = Paper.TintSlate,
     tintMoss = Paper.TintMoss,
+    sageSoft = Paper.SageSoft,
 )
 
 val TiringDarkColors: TiringColors = TiringColors(
@@ -218,6 +224,7 @@ val TiringDarkColors: TiringColors = TiringColors(
     tintClay = Night.TintClay,
     tintSlate = Night.TintSlate,
     tintMoss = Night.TintMoss,
+    sageSoft = Night.SageSoft,
 )
 
 val TiringMonoLightColors: TiringColors = TiringColors(
@@ -247,6 +254,7 @@ val TiringMonoLightColors: TiringColors = TiringColors(
     tintClay = Mono.Tint3,
     tintSlate = Mono.Tint4,
     tintMoss = Mono.Tint5,
+    sageSoft = Mono.SageSoft,
 )
 
 val TiringMonoDarkColors: TiringColors = TiringColors(
@@ -276,6 +284,7 @@ val TiringMonoDarkColors: TiringColors = TiringColors(
     tintClay = MonoNight.Tint3,
     tintSlate = MonoNight.Tint4,
     tintMoss = MonoNight.Tint5,
+    sageSoft = MonoNight.SageSoft,
 )
 
 /**

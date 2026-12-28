@@ -25,7 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroConfig
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroPhase
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerMode
@@ -38,12 +40,12 @@ import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
 import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
-import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
 import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
 import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.components.SegmentedPills
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
+import com.mahimmazidul.tiringbiring.core.ui.theme.PillShape
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.timers.R
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.components.SessionRow
@@ -72,10 +74,10 @@ fun TimersScreen(
         Spacer(modifier = Modifier.height(spacing.sm))
 
         PageIntro(
-            kicker = stringResource(R.string.timers_kicker),
+            kicker = focusKicker(uiState),
             title = stringResource(R.string.timers_heading),
             accent = stringResource(R.string.timers_heading_accent),
-            description = stringResource(R.string.timers_subtitle),
+            breakBeforeAccent = true,
         )
 
         val modeLabels = TimerMode.entries.map { mode -> mode to stringResource(modeLabel(mode)) }.toMap()
@@ -138,18 +140,7 @@ private fun BookedTask(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit)
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.Center,
             ) {
-                PillChip(
-                    text = chosen + bookedSuffix(uiState),
-                    fill = colors.sage.copy(alpha = BOOKED_ALPHA),
-                    textColor = colors.ink,
-                    leading = {
-                        Box(
-                            modifier = Modifier
-                                .size(BOOKED_DOT)
-                                .background(colors.ember, CircleShape),
-                        )
-                    },
-                )
+                BookedPill(title = chosen, suffix = bookedSuffix(uiState))
             }
         }
 
@@ -190,20 +181,24 @@ private fun DialBlock(uiState: TimersUiState) {
     ) {
         TimerDial(
             clock = clock,
-            phaseLabel = dialPhase(uiState),
+            phaseLabel = dialLabel(uiState),
+            stateLabel = dialPhase(uiState),
             progress = uiState.progress,
             isRunning = uiState.isRunning,
-            roundsDone = uiState.completedFocusSessions,
+            isBreak = uiState.phase != PomodoroPhase.FOCUS || uiState.flowBreakRemaining != null,
         )
     }
 }
 
-/** Start or pause is the loud one; everything else stays a small pill underneath. */
+/**
+ * Start or pause is the loud one; ending the session sits beside it, and the two moves that only
+ * matter mid-block — skip a phase, take the break flow has earned — stay small underneath.
+ */
 @Composable
 private fun DialControls(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(CONTROL_GAP),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         PillButton(
@@ -223,27 +218,56 @@ private fun DialControls(uiState: TimersUiState, onIntent: (TimersIntent) -> Uni
             )
         }
 
-        if (uiState.canTakeBreak) {
-            PillButton(onClick = { onIntent(TimersIntent.TakeBreak) }, style = PillStyle.Primary) {
-                Text(text = stringResource(R.string.timers_take_break))
-            }
+        PillButton(onClick = { onIntent(TimersIntent.Reset) }, style = PillStyle.Outline) {
+            Text(text = stringResource(R.string.timers_reset))
         }
     }
 
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        PillButton(
-            onClick = { onIntent(TimersIntent.Skip) },
-            style = PillStyle.Outline,
-            size = PillSize.Small,
-        ) {
-            Text(text = stringResource(R.string.timers_skip))
+    if (uiState.canTakeBreak || uiState.phase != PomodoroPhase.FOCUS) {
+        Row(horizontalArrangement = Arrangement.spacedBy(CONTROL_GAP)) {
+            if (uiState.canTakeBreak) {
+                PillButton(
+                    onClick = { onIntent(TimersIntent.TakeBreak) },
+                    style = PillStyle.Outline,
+                    size = PillSize.Small,
+                ) {
+                    Text(text = stringResource(R.string.timers_take_break))
+                }
+            }
+            PillButton(
+                onClick = { onIntent(TimersIntent.Skip) },
+                style = PillStyle.Outline,
+                size = PillSize.Small,
+            ) {
+                Text(text = stringResource(R.string.timers_skip))
+            }
         }
-        PillButton(
-            onClick = { onIntent(TimersIntent.Reset) },
-            style = PillStyle.Outline,
-            size = PillSize.Small,
-        ) {
-            Text(text = stringResource(R.string.timers_reset))
+    }
+}
+
+/** The booked task, drawn as the mock draws it: a lifted surface pill with a priority dot. */
+@Composable
+private fun BookedPill(title: String, suffix: String) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+
+    Row(
+        modifier = Modifier
+            .shadow(elevation = BOOKED_LIFT, shape = PillShape, clip = false)
+            .background(colors.card, PillShape)
+            .border(Edges.hairline, colors.lineStrong, PillShape)
+            .padding(horizontal = 13.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .size(BOOKED_DOT)
+                .background(colors.ember, CircleShape),
+        )
+        Text(text = title, style = type.meta.copy(fontSize = BOOKED_TEXT), color = colors.ink)
+        if (suffix.isNotEmpty()) {
+            Text(text = suffix, style = type.meta.copy(fontSize = BOOKED_SUFFIX_TEXT), color = colors.faint)
         }
     }
 }
@@ -283,8 +307,11 @@ private fun BudgetLine(uiState: TimersUiState) {
             formatMinutes(uiState.flowBreakRemaining),
         )
 
-        uiState.isFlow -> stringResource(R.string.timers_flow_budget, formatMinutes(uiState.flowBudget))
-        else -> stringResource(R.string.timers_flow_hint)
+        uiState.isFlow && uiState.isRunning ->
+            stringResource(R.string.timers_flow_budget, formatMinutes(uiState.flowBudget))
+
+        uiState.isFlow -> stringResource(R.string.timers_flow_hint)
+        else -> stringResource(R.string.timers_note)
     }
 
     Text(
@@ -341,15 +368,20 @@ private fun bookedSuffix(uiState: TimersUiState): String =
     if (uiState.total.isZero) "" else stringResource(R.string.timers_booked, uiState.total.toMinutes())
 
 @Composable
-private fun dialPhase(uiState: TimersUiState): String =
-    if (uiState.progress > EMPTY_PROGRESS) phaseCaption(uiState) else dialLabel(uiState)
-
-@Composable
-private fun phaseCaption(uiState: TimersUiState): String = when {
+private fun dialPhase(uiState: TimersUiState): String = when {
     uiState.isRunning -> stringResource(R.string.timers_running)
     uiState.progress > EMPTY_PROGRESS -> stringResource(R.string.timers_paused)
     else -> stringResource(R.string.timers_ready)
 }
+
+/** "Focus · pomodoro 25" — the section, the mode, and the length of the block you are in. */
+@Composable
+private fun focusKicker(uiState: TimersUiState): String =
+    if (uiState.isFlow) {
+        stringResource(R.string.timers_kicker_flow)
+    } else {
+        stringResource(R.string.timers_kicker_pomodoro, uiState.config.focusMinutes)
+    }
 
 @Composable
 private fun phaseLabel(phase: PomodoroPhase): String = stringResource(
@@ -383,7 +415,10 @@ private val BOTTOM_SPACE = 120.dp
 private val PILL_GAP = 8.dp
 private const val WORK_PILL_LIMIT = 6
 private val BOOKED_DOT = 7.dp
-private const val BOOKED_ALPHA = 0.22f
+private val BOOKED_LIFT = 6.dp
+private val BOOKED_TEXT = 12.5.sp
+private val BOOKED_SUFFIX_TEXT = 11.5.sp
+private val CONTROL_GAP = 9.dp
 
 @Preview(name = "Timers — pomodoro", showBackground = true)
 @Composable

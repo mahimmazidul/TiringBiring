@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="timers_title">Focus</string>
-    <string name="timers_kicker">Pomodoro · flow</string>
-    <string name="timers_heading">Focus,</string>
-    <string name="timers_heading_accent">right now.</string>
+    <string name="timers_kicker_pomodoro">Focus · pomodoro %1$d</string>
+    <string name="timers_kicker_flow">Focus · flow</string>
+    <string name="timers_heading">One thing,</string>
+    <string name="timers_heading_accent">then a breath.</string>
     <string name="timers_running">running</string>
     <string name="timers_paused">paused</string>
     <string name="timers_ready">ready when you are</string>
-    <string name="timers_subtitle">One block at a time. Breaks are part of the work.</string>
+    <string name="timers_note">Breaks book nothing. Only the minutes you sit with the task land on it.</string>
 
     <string name="timers_phase_focus">Focus</string>
     <string name="timers_phase_break">Break</string>
@@ -18,7 +19,7 @@
     <string name="timers_resume">Resume</string>
     <string name="timers_pause">Pause</string>
     <string name="timers_skip">Skip</string>
-    <string name="timers_reset">Reset</string>
+    <string name="timers_reset">End session</string>
 
     <string name="timers_mode_pomodoro">Pomodoro</string>
     <string name="timers_mode_flow">Flow</string>
@@ -36,7 +37,7 @@
         <item quantity="other">%1$d focus blocks completed</item>
     </plurals>
     <string name="timers_profile_chip">%1$d min</string>
-    <string name="timers_booked">· booked %1$d min</string>
+    <string name="timers_booked">· booked %1$dm</string>
     <string name="timers_focus_kicker">Focusing on</string>
     <string name="timers_focus_none">Nothing in particular</string>
     <string name="timers_focus_clear">Just the timer</string>

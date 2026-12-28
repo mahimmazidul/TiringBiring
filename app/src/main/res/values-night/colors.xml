@@ -2,5 +2,6 @@
 <resources>
     <!-- Night ink, so a launch in dark mode does not flash cream. -->
     <color name="window_background">#14130F</color>
-    <color name="ic_launcher_background">#14130F</color>
+    <!-- The same tomato: a brand icon that changed colour at night would be two icons. -->
+    <color name="ic_launcher_background">#E2522D</color>
 </resources>

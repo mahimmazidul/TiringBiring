@@ -89,7 +89,7 @@ fun ChoicePill(
     active: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    fill: Color = TiringTheme.colors.accent,
+    fill: Color = TiringTheme.colors.sageSoft,
 ) {
     val colors = TiringTheme.colors
     Row(
@@ -98,7 +98,7 @@ fun ChoicePill(
             .clip(PillShape)
             .then(
                 if (active) {
-                    Modifier.background(fill, PillShape).border(Edges.hairline, colors.ink, PillShape)
+                    Modifier.background(fill, PillShape).border(Edges.hairline, colors.sage, PillShape)
                 } else {
                     Modifier.border(Edges.hairline, colors.line, PillShape)
                 },
@@ -111,7 +111,7 @@ fun ChoicePill(
         Text(
             text = text,
             style = TiringTheme.typography.labelLarge,
-            color = if (active) colors.onAccent else colors.soft,
+            color = if (active) colors.sage else colors.soft,
             maxLines = 1,
         )
     }
