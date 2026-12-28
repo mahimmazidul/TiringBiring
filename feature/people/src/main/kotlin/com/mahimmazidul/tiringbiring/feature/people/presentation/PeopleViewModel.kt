@@ -62,18 +62,28 @@ class PeopleViewModel @Inject constructor(
             PeopleIntent.AddPerson -> editor.value = PersonEditor()
             is PeopleIntent.EditPerson -> editPerson(intent.personId)
             PeopleIntent.CloseEditor -> editor.value = null
+            PeopleIntent.Save -> save()
+            is PeopleIntent.MarkContacted -> contact(intent.personId)
+            is PeopleIntent.Archive -> archive(intent.personId)
+            else -> onFieldIntent(intent)
+        }
+    }
+
+    /** Everything the editor's own fields can say. */
+    private fun onFieldIntent(intent: PeopleIntent) {
+        when (intent) {
             is PeopleIntent.NameChanged -> updateEditor { it.copy(name = intent.value) }
-            is PeopleIntent.RelationshipChanged -> updateEditor { it.copy(relationship = intent.value) }
+            is PeopleIntent.RelationshipChanged ->
+                updateEditor { it.copy(relationship = intent.value) }
             is PeopleIntent.BirthdayChanged -> updateEditor { it.copy(birthdayText = intent.value) }
-            is PeopleIntent.AnniversaryChanged -> updateEditor { it.copy(anniversaryText = intent.value) }
+            is PeopleIntent.AnniversaryChanged ->
+                updateEditor { it.copy(anniversaryText = intent.value) }
             is PeopleIntent.AnniversaryYearChanged ->
                 updateEditor { it.copy(anniversaryYearText = intent.value) }
             is PeopleIntent.CadenceChanged -> updateEditor { it.copy(cadenceDays = intent.days) }
             is PeopleIntent.AccentChanged -> updateEditor { it.copy(accent = intent.accent) }
             is PeopleIntent.PhotoChanged -> updateEditor { it.copy(photoPath = intent.photoPath) }
-            PeopleIntent.Save -> save()
-            is PeopleIntent.MarkContacted -> contact(intent.personId)
-            is PeopleIntent.Archive -> archive(intent.personId)
+            else -> Unit
         }
     }
 

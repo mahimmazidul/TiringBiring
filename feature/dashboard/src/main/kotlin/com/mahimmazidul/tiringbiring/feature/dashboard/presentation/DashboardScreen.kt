@@ -192,28 +192,35 @@ private fun DashboardContent(
             UtilityCards(state = state)
         }
 
-        if (state.habits.isNotEmpty()) {
-            StaggeredEntrance(index = 5) {
-                HabitsCard(
-                    habits = state.habits,
-                    onToggle = onToggleHabit,
-                )
-            }
-        }
-
-        state.nextAnniversary?.let { anniversary ->
-            StaggeredEntrance(index = 6) {
-                AnniversaryCard(anniversary = anniversary)
-            }
-        }
-
-        state.dailyQuote?.let { quote ->
-            StaggeredEntrance(index = 5) {
-                DailyQuoteCard(quote = quote, onOpenQuotes = onOpenQuotes)
-            }
-        }
+        LaterCards(state = state, onToggleHabit = onToggleHabit, onOpenQuotes = onOpenQuotes)
 
         Spacer(modifier = Modifier.height(spacing.xxl))
+    }
+}
+
+/** What comes after the day's arithmetic: the long arcs, the marriage, and the quote. */
+@Composable
+private fun LaterCards(
+    state: DashboardUiState.Ready,
+    onToggleHabit: (String) -> Unit,
+    onOpenQuotes: () -> Unit,
+) {
+    if (state.habits.isNotEmpty()) {
+        StaggeredEntrance(index = 5) {
+            HabitsCard(habits = state.habits, onToggle = onToggleHabit)
+        }
+    }
+
+    state.nextAnniversary?.let { anniversary ->
+        StaggeredEntrance(index = 6) {
+            AnniversaryCard(anniversary = anniversary)
+        }
+    }
+
+    state.dailyQuote?.let { quote ->
+        StaggeredEntrance(index = 7) {
+            DailyQuoteCard(quote = quote, onOpenQuotes = onOpenQuotes)
+        }
     }
 }
 

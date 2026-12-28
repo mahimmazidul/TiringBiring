@@ -13,8 +13,6 @@ import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveHabitWeekUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveOpenTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTaskSummaryUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTimerHistoryUseCase
-import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUpcomingAnniversaryUseCase
-import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUpcomingBirthdaysUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUpcomingRemindersUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUserSettingsUseCase
 import javax.inject.Inject
@@ -34,9 +32,8 @@ class TodayReader @Inject constructor(
     observeDoneToday: ObserveDoneTodayUseCase,
     observeUpcomingReminders: ObserveUpcomingRemindersUseCase,
     observeTimerHistory: ObserveTimerHistoryUseCase,
-    observeUpcomingBirthdays: ObserveUpcomingBirthdaysUseCase,
     observeHabitWeeks: ObserveHabitWeekUseCase,
-    observeUpcomingAnniversary: ObserveUpcomingAnniversaryUseCase,
+    observeCelebrations: CelebrationsReader,
 ) {
 
     val day: Flow<TodaySnapshot> = combine(
@@ -57,10 +54,9 @@ class TodayReader @Inject constructor(
             )
         },
         observeTimerHistory.focusSessionsToday(),
-        observeUpcomingBirthdays(),
         observeHabitWeeks(),
-        observeUpcomingAnniversary(),
-    ) { plan, sessions, birthdays, habits, anniversary ->
+        observeCelebrations.celebrations,
+    ) { plan, sessions, celebrations, habits ->
         TodaySnapshot(
             displayName = plan.displayName,
             summary = plan.summary,
@@ -70,9 +66,9 @@ class TodayReader @Inject constructor(
             nextReminder = plan.nextReminder,
             focusMillisToday = sessions.sumOf { session -> session.actual.toMillis() },
             focusSessionsToday = sessions.size,
-            nextBirthday = birthdays.firstOrNull(),
+            nextBirthday = celebrations.nextBirthday,
             habits = habits,
-            nextAnniversary = anniversary,
+            nextAnniversary = celebrations.nextAnniversary,
         )
     }
 

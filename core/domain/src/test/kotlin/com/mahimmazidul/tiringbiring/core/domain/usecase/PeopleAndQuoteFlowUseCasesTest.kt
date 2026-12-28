@@ -177,16 +177,8 @@ class PeopleAndQuoteFlowUseCasesTest {
     fun `the next anniversary is whichever comes round soonest, and today counts`() = runTest {
         every { personRepository.observePeople() } returns flowOf(
             listOf(
-                person(
-                    id = "later",
-                    anniversary = LocalDate.of(1993, 6, 2),
-                    anniversaryYear = 1993,
-                ),
-                person(
-                    id = "soon",
-                    anniversary = LocalDate.of(1992, 12, 25),
-                    anniversaryYear = 1992,
-                ),
+                person(id = "later", anniversary = LocalDate.of(1993, 6, 2)),
+                person(id = "soon", anniversary = LocalDate.of(1992, 12, 25)),
                 person(id = "none"),
             ),
         )
@@ -204,7 +196,7 @@ class PeopleAndQuoteFlowUseCasesTest {
     @Test
     fun `an anniversary already gone this year rolls to next year`() = runTest {
         every { personRepository.observePeople() } returns flowOf(
-            listOf(person(id = "amma", anniversary = LocalDate.of(1993, 3, 12), anniversaryYear = 1993)),
+            listOf(person(id = "amma", anniversary = LocalDate.of(1993, 3, 12))),
         )
 
         ObserveUpcomingAnniversaryUseCase(personRepository, clockProvider)().test {
@@ -223,13 +215,12 @@ class PeopleAndQuoteFlowUseCasesTest {
         archived: Boolean = false,
         birthday: LocalDate? = null,
         anniversary: LocalDate? = null,
-        anniversaryYear: Int? = null,
     ): Person = Person(
         id = id,
         name = name,
         birthday = birthday?.let { MonthDay.of(it.monthValue, it.dayOfMonth) },
         anniversary = anniversary?.let { MonthDay.of(it.monthValue, it.dayOfMonth) },
-        anniversaryYear = anniversaryYear,
+        anniversaryYear = anniversary?.year,
         lastContactedAt = lastContact?.atTime(9, 0)?.atZone(zone)?.toInstant(),
         contactCadenceDays = cadence,
         isArchived = archived,
