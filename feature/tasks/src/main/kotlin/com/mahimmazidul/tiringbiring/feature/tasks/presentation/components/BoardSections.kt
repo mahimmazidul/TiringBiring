@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -267,7 +266,6 @@ fun SubtaskRow(task: Task, onToggle: () -> Unit, modifier: Modifier = Modifier) 
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        Box(modifier = Modifier.width(HAIRLINE).height(ROW_RULE).background(colors.line))
         AnimatedCheckbox(
             checked = task.isCompleted,
             onCheckedChange = { onToggle() },
@@ -367,8 +365,6 @@ private fun tintFill(tint: Int) = when (tint) {
 
 private val GAP = 8.dp
 private val GLYPH = 11.dp
-private val HAIRLINE = 1.dp
 private val BAR_HEIGHT = 5.dp
-private val ROW_RULE = 14.dp
 private val SUBTASK_INDENT = 26.dp
 private const val WEIGHT_FILL = 1f
