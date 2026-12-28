@@ -196,7 +196,7 @@ private fun RepeatDayToggles(repeatDays: Set<DayOfWeek>, onRepeatDay: (DayOfWeek
         DayOfWeek.entries.forEach { day ->
             val active = day in repeatDays
             PillChip(
-                text = day.getDisplayName(TextStyle.SHORT, Locale.getDefault()),
+                text = shortDayName(day),
                 fill = if (active) colors.tintSand else colors.sunk,
                 textColor = if (active) colors.ink else colors.soft,
                 onClick = { onRepeatDay(day) },
@@ -204,6 +204,10 @@ private fun RepeatDayToggles(repeatDays: Set<DayOfWeek>, onRepeatDay: (DayOfWeek
         }
     }
 }
+
+/** The phone's own three letters for a weekday. Asked outside composition, so it can be read. */
+private fun shortDayName(day: DayOfWeek): String =
+    day.getDisplayName(TextStyle.SHORT, Locale.getDefault())
 
 private val CHIP_GAP = 8.dp
 private val GLYPH = 12.dp
