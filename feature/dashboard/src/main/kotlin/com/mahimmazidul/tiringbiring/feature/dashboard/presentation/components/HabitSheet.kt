@@ -80,42 +80,17 @@ fun HabitSheet(
                 color = colors.ink,
             )
 
-            PaperTextField(
-                value = draft,
-                onValueChange = { draft = it },
-                placeholder = stringResource(R.string.dashboard_habit_sheet_hint),
-            )
-
-            DayOfWeekChips(
-                selected = days,
-                onToggle = { day ->
-                    days = if (day in days) days - day else days + day
-                },
-            )
-
-            Text(
-                text = stringResource(
-                    if (days.isEmpty()) {
-                        R.string.dashboard_habit_every_day
-                    } else {
-                        R.string.dashboard_habit_some_days
-                    },
-                ),
-                style = TiringTheme.type.meta,
-                color = colors.faint,
-            )
-
-            PillButton(
-                onClick = {
+            NewHabitFields(
+                draft = draft,
+                onDraft = { typed -> draft = typed },
+                days = days,
+                onToggleDay = { day -> days = if (day in days) days - day else days + day },
+                onAdd = {
                     onAdd(draft, days)
                     draft = ""
                     days = emptySet()
                 },
-                enabled = draft.isNotBlank(),
-                size = PillSize.Medium,
-            ) {
-                Text(text = stringResource(R.string.dashboard_habit_add))
-            }
+            )
 
             habits.forEachIndexed { index, week ->
                 ManagedHabitRow(
@@ -128,6 +103,44 @@ fun HabitSheet(
                     onMove = onMove,
                 )
             }
+        }
+    }
+}
+
+/** The line that makes a habit: what it is called, and which days it is asking for. */
+@Composable
+private fun NewHabitFields(
+    draft: String,
+    onDraft: (String) -> Unit,
+    days: Set<DayOfWeek>,
+    onToggleDay: (DayOfWeek) -> Unit,
+    onAdd: () -> Unit,
+) {
+    val colors = TiringTheme.colors
+
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        PaperTextField(
+            value = draft,
+            onValueChange = onDraft,
+            placeholder = stringResource(R.string.dashboard_habit_sheet_hint),
+        )
+
+        DayOfWeekChips(selected = days, onToggle = onToggleDay)
+
+        Text(
+            text = stringResource(
+                if (days.isEmpty()) {
+                    R.string.dashboard_habit_every_day
+                } else {
+                    R.string.dashboard_habit_some_days
+                },
+            ),
+            style = TiringTheme.type.meta,
+            color = colors.faint,
+        )
+
+        PillButton(onClick = onAdd, enabled = draft.isNotBlank(), size = PillSize.Medium) {
+            Text(text = stringResource(R.string.dashboard_habit_add))
         }
     }
 }
