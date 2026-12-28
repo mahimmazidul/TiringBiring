@@ -4,6 +4,12 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mahimmazidul.tiringbiring.core.domain.model.VoiceNote
+import com.mahimmazidul.tiringbiring.core.domain.repository.ProjectRepository
+import com.mahimmazidul.tiringbiring.core.domain.repository.TagRepository
+import com.mahimmazidul.tiringbiring.core.domain.repository.TaskRepository
+import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateProjectUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveProjectsUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTagsUseCase
 import com.mahimmazidul.tiringbiring.core.domain.repository.VoiceNoteRepository
 import com.mahimmazidul.tiringbiring.core.domain.usecase.DeleteTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTaskUseCase
@@ -26,6 +32,12 @@ class TaskDetailViewModel @Inject constructor(
     private val toggleCompletion: ToggleTaskCompletionUseCase,
     private val deleteTasks: DeleteTasksUseCase,
     private val voiceNotes: VoiceNoteRepository,
+    observeProjects: ObserveProjectsUseCase,
+    observeTags: ObserveTagsUseCase,
+    private val tagRepository: TagRepository,
+    private val projectRepository: ProjectRepository,
+    private val taskRepository: TaskRepository,
+    private val createProject: CreateProjectUseCase,
     private val clock: com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider,
 ) : ViewModel() {
 
@@ -37,9 +49,18 @@ class TaskDetailViewModel @Inject constructor(
     val uiState: StateFlow<TaskDetailUiState> = combine(
         observeTask(taskId),
         voiceNotes.observeForTask(taskId),
-    ) { task, notes ->
-        task?.let { ready -> TaskDetailUiState.Ready(task = ready, voiceNotes = notes) }
-            ?: TaskDetailUiState.Loading
+        observeProjects(),
+        observeTags(),
+    ) { task, notes, projects, tagLibrary ->
+        task?.let { ready ->
+            TaskDetailUiState.Ready(
+                task = ready,
+                voiceNotes = notes,
+                projects = projects,
+                tags = tagLibrary.tags,
+                tagIds = tagLibrary.byTask[ready.id].orEmpty().map { tag -> tag.id }.toSet(),
+            )
+        } ?: TaskDetailUiState.Loading
     }
         .stateIn(
             scope = viewModelScope,
@@ -68,6 +89,36 @@ class TaskDetailViewModel @Inject constructor(
             voiceNotes.delete(note.id)
             // The row is the only pointer to the file, so the file goes with it.
             java.io.File(note.filePath).delete()
+        }
+    }
+
+    fun onTag(tagId: String) {
+        val ready = uiState.value as? TaskDetailUiState.Ready ?: return
+        val next = if (tagId in ready.tagIds) ready.tagIds - tagId else ready.tagIds + tagId
+        viewModelScope.launch { tagRepository.setTaskTags(taskId, next.toList()) }
+    }
+
+    fun onProject(projectId: String) {
+        val ready = uiState.value as? TaskDetailUiState.Ready ?: return
+        // Choosing the box it is already in takes it out again.
+        val next = if (ready.task.projectId == projectId) null else projectId
+        viewModelScope.launch { taskRepository.upsert(ready.task.copy(projectId = next)) }
+    }
+
+    fun onRepeatDay(day: java.time.DayOfWeek) {
+        val ready = uiState.value as? TaskDetailUiState.Ready ?: return
+        val current = ready.task.repeatDays
+        val next = if (day in current) current - day else current + day
+        viewModelScope.launch { taskRepository.upsert(ready.task.copy(repeatDays = next)) }
+    }
+
+    /** A new project made from the task's own screen is a project this task is in. */
+    fun onCreateProject(name: String) {
+        val ready = uiState.value as? TaskDetailUiState.Ready ?: return
+        viewModelScope.launch {
+            createProject(name)?.let { projectId ->
+                taskRepository.upsert(ready.task.copy(projectId = projectId))
+            }
         }
     }
 

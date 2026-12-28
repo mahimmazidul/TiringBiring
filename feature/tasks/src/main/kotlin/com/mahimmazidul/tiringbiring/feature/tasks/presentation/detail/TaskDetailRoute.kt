@@ -26,6 +26,10 @@ fun TaskDetailRoute(
         onDelete = viewModel::onDelete,
         onVoiceNoteRecorded = viewModel::onVoiceNoteRecorded,
         onVoiceNoteDeleted = viewModel::onVoiceNoteDeleted,
+        onTag = viewModel::onTag,
+        onProject = viewModel::onProject,
+        onRepeatDay = viewModel::onRepeatDay,
+        onCreateProject = viewModel::onCreateProject,
         modifier = modifier,
     )
 }

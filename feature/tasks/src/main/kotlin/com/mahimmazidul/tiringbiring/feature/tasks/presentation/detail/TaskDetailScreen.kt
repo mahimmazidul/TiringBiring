@@ -57,6 +57,7 @@ import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.prior
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.taskTitleKey
 import java.time.Instant
 import java.time.ZoneId
+import java.time.DayOfWeek
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlinx.coroutines.delay
@@ -69,6 +70,10 @@ fun TaskDetailScreen(
     onDelete: () -> Unit,
     onVoiceNoteRecorded: (filePath: String, durationMillis: Long) -> Unit = { _, _ -> },
     onVoiceNoteDeleted: (VoiceNote) -> Unit = {},
+    onTag: (String) -> Unit = {},
+    onProject: (String) -> Unit = {},
+    onRepeatDay: (DayOfWeek) -> Unit = {},
+    onCreateProject: (String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -86,12 +91,15 @@ fun TaskDetailScreen(
         when (uiState) {
             TaskDetailUiState.Loading -> DetailLoading()
             is TaskDetailUiState.Ready -> DetailContent(
-                task = uiState.task,
-                voiceNotes = uiState.voiceNotes,
+                state = uiState,
                 onToggleCompletion = onToggleCompletion,
                 onDelete = onDelete,
                 onVoiceNoteRecorded = onVoiceNoteRecorded,
                 onVoiceNoteDeleted = onVoiceNoteDeleted,
+                onTag = onTag,
+                onProject = onProject,
+                onRepeatDay = onRepeatDay,
+                onCreateProject = onCreateProject,
             )
         }
     }
@@ -121,13 +129,18 @@ private fun DetailTopBar(onBack: () -> Unit) {
 
 @Composable
 private fun DetailContent(
-    task: Task,
-    voiceNotes: List<VoiceNote>,
+    state: TaskDetailUiState.Ready,
     onToggleCompletion: () -> Unit,
     onDelete: () -> Unit,
     onVoiceNoteRecorded: (filePath: String, durationMillis: Long) -> Unit,
     onVoiceNoteDeleted: (VoiceNote) -> Unit,
+    onTag: (String) -> Unit,
+    onProject: (String) -> Unit,
+    onRepeatDay: (DayOfWeek) -> Unit,
+    onCreateProject: (String) -> Unit,
 ) {
+    val task = state.task
+    val voiceNotes = state.voiceNotes
     val colors = TiringTheme.colors
     val type = TiringTheme.type
     val spacing = TiringTheme.spacing
@@ -167,6 +180,18 @@ private fun DetailContent(
                 color = if (task.description.isNullOrBlank()) colors.faint else colors.ink,
             )
         }
+
+        TaskFactsCard(
+            projects = state.projects,
+            tags = state.tags,
+            projectId = task.projectId,
+            tagIds = state.tagIds,
+            repeatDays = task.repeatDays,
+            onProject = onProject,
+            onTag = onTag,
+            onRepeatDay = onRepeatDay,
+            onCreateProject = onCreateProject,
+        )
 
         VoiceNoteCard(
             notes = voiceNotes,

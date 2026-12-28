@@ -76,4 +76,11 @@
     <string name="tasks_repeat">repeats · %1$s</string>
     <string name="tasks_repeat_never">never</string>
     <string name="tasks_subtasks_left">%1$d left</string>
+    <string name="tasks_fact_project">Project</string>
+    <string name="tasks_fact_tags">Tags</string>
+    <string name="tasks_fact_repeats">Repeats</string>
+    <string name="tasks_fact_hint">Tap a chip to change it. Nothing here is required.</string>
+    <string name="tasks_fact_new_project">New project…</string>
+    <string name="tasks_fact_add_project">Add the project</string>
+    <string name="tasks_fact_no_tags">No tags yet — add one on the Tasks screen.</string>
 </resources>

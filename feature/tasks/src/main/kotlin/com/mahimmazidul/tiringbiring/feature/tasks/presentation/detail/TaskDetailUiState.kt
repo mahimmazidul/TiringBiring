@@ -1,5 +1,7 @@
 package com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail
 
+import com.mahimmazidul.tiringbiring.core.domain.model.Project
+import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.VoiceNote
 
@@ -10,6 +12,11 @@ sealed interface TaskDetailUiState {
     data class Ready(
         val task: Task,
         val voiceNotes: List<VoiceNote> = emptyList(),
+        /** Every box a task could live in, and every word it could wear. */
+        val projects: List<Project> = emptyList(),
+        val tags: List<Tag> = emptyList(),
+        /** The tags this task actually wears. */
+        val tagIds: Set<String> = emptySet(),
     ) : TaskDetailUiState
 }
 

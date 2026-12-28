@@ -177,7 +177,14 @@ private fun TagChips(
                 fill = if (active) tintFill(tag.tint) else colors.sunk,
                 textColor = if (active) colors.ink else colors.soft,
                 leading = if (active) {
-                    { Icon(Icons.Rounded.Check, contentDescription = null, tint = colors.ink, modifier = Modifier.size(GLYPH)) }
+                    {
+                        Icon(
+                            imageVector = Icons.Rounded.Check,
+                            contentDescription = null,
+                            tint = colors.ink,
+                            modifier = Modifier.size(GLYPH),
+                        )
+                    }
                 } else {
                     null
                 },
