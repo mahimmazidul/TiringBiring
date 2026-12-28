@@ -73,7 +73,7 @@ d.text((128, 862), "No account, no cloud, no trackers.", font=body, fill=SOFT)
 # ── footer strip ──
 mono = font("jb_mono_regular.ttf", 32)
 x = 128
-for part in ("GPL-3.0", "V0.13.0", "MIN SDK 26", "NO INTERNET PERMISSION"):
+for part in ("GPL-3.0", "V0.14.0", "MIN SDK 26", "NO INTERNET PERMISSION"):
     x = centred(d, (x, 1046), part, mono, FAINT, spacing=4) + 56
 
 # ── the phone: a paper edge, then the CI screenshot itself ──

@@ -6,6 +6,10 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.14.0] — 2026-12-28
+
 ### Changed
 - **Focus is the drawing too.** The dial was a card with a mode chip beside it and the presets
   above it — the old arrangement in the new palette. It is now the ring drawn straight on the paper
