@@ -65,7 +65,7 @@ fun AnimatedCheckbox(
             ),
     ) {
         drawCircle(
-            color = if (checked) color else colors.line,
+            color = if (checked) color else colors.faint,
             radius = size.minDimension / 2f - edgePx(),
             style = Stroke(width = edgePx()),
         )

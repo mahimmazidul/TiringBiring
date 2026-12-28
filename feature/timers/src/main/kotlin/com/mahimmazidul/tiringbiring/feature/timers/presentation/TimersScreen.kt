@@ -3,10 +3,11 @@ package com.mahimmazidul.tiringbiring.feature.timers.presentation
 import androidx.compose.foundation.background
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.border
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -117,6 +118,7 @@ fun TimersScreen(
  * avoiding, so the chosen task is booked with the minutes when the phase ends. One pill says
  * which task; the row underneath changes it.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun BookedTask(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit) {
     val colors = TiringTheme.colors
@@ -152,18 +154,17 @@ private fun BookedTask(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit)
         }
 
         if (uiState.openTasks.isNotEmpty()) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(PILL_GAP, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.spacedBy(PILL_GAP),
             ) {
                 ChoicePill(
                     text = stringResource(R.string.timers_focus_clear),
                     active = uiState.focusTaskId == null,
                     onClick = { onIntent(TimersIntent.FocusOn(null)) },
                 )
-                uiState.openTasks.forEach { task ->
+                uiState.openTasks.take(WORK_PILL_LIMIT).forEach { task ->
                     ChoicePill(
                         text = task.title,
                         active = task.id == uiState.focusTaskId,
@@ -375,6 +376,8 @@ private const val EMPTY_PROGRESS = 0f
 private const val HISTORY_LIMIT = 6
 private const val WEIGHT_FILL = 1f
 private val BOTTOM_SPACE = 120.dp
+private val PILL_GAP = 8.dp
+private const val WORK_PILL_LIMIT = 6
 private val BOOKED_DOT = 7.dp
 private const val BOOKED_ALPHA = 0.22f
 
