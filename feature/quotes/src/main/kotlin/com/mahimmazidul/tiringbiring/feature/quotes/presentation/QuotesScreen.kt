@@ -180,7 +180,7 @@ private fun DailyCard(quote: Quote?, onIntent: (QuotesIntent) -> Unit, onShare: 
         fill = colors.lake,
         border = colors.ink,
         borderWidth = Edges.strong,
-        hardShadow = Shadows.hero,
+        lift = Shadows.hero,
     ) {
         Kicker(
             text = stringResource(R.string.quotes_today),

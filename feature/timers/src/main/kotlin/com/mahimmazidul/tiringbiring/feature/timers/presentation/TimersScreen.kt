@@ -18,6 +18,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Pause
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -207,6 +211,11 @@ private fun DialControls(uiState: TimersUiState, onIntent: (TimersIntent) -> Uni
             size = PillSize.Large,
             modifier = Modifier.weight(WEIGHT_FILL),
         ) {
+            Icon(
+                imageVector = if (uiState.isRunning) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                contentDescription = null,
+                modifier = Modifier.size(CONTROL_ICON),
+            )
             Text(
                 text = stringResource(
                     when {
@@ -415,10 +424,11 @@ private val BOTTOM_SPACE = 120.dp
 private val PILL_GAP = 8.dp
 private const val WORK_PILL_LIMIT = 6
 private val BOOKED_DOT = 7.dp
-private val BOOKED_LIFT = 6.dp
+private val BOOKED_LIFT = 2.dp
 private val BOOKED_TEXT = 12.5.sp
 private val BOOKED_SUFFIX_TEXT = 11.5.sp
 private val CONTROL_GAP = 9.dp
+private val CONTROL_ICON = 16.dp
 
 @Preview(name = "Timers — pomodoro", showBackground = true)
 @Composable

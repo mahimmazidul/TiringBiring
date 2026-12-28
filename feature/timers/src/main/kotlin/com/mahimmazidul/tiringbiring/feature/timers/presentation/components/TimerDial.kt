@@ -7,14 +7,12 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -156,7 +154,7 @@ private fun DialHalo() {
     )
     val wave = if (reduceMotion) HELD_SWELL else swell
 
-    Box(
+    Canvas(
         modifier = Modifier
             .padding(HALO_INSET)
             .fillMaxSize()
@@ -165,17 +163,21 @@ private fun DialHalo() {
                 val scale = MIN_HALO_SCALE + (MAX_HALO_SCALE - MIN_HALO_SCALE) * wave
                 scaleX = scale
                 scaleY = scale
-            }
-            .background(
-                brush = Brush.radialGradient(
-                    colorStops = arrayOf(
-                        0f to colors.sageSoft,
-                        HALO_FADE_STOP to colors.sageSoft.copy(alpha = 0f),
-                    ),
+            },
+    ) {
+        val radius = size.minDimension / HALF_DIVISOR
+        drawCircle(
+            brush = Brush.radialGradient(
+                colorStops = arrayOf(
+                    HALO_CORE_STOP to colors.sageSoft,
+                    HALO_FADE_STOP to colors.sageSoft.copy(alpha = 0f),
                 ),
-                shape = CircleShape,
+                center = center,
+                radius = radius,
             ),
-    )
+            radius = radius,
+        )
+    }
 }
 
 /** 236 of the mock's 362-wide phone is 65% of the width; 393dp × 0.65 lands here. */
@@ -199,6 +201,7 @@ private const val MIN_HALO_ALPHA = 0.55f
 private const val MAX_HALO_ALPHA = 1f
 private const val MIN_HALO_SCALE = 0.94f
 private const val MAX_HALO_SCALE = 1.04f
+private const val HALO_CORE_STOP = 0f
 private const val HALO_FADE_STOP = 0.72f
 
 /** The one word the dial says on its own; the screen supplies the phase above it. */

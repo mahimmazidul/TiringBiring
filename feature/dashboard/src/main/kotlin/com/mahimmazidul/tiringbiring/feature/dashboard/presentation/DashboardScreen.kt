@@ -466,7 +466,7 @@ private fun QuickAddMark() {
     Box(
         modifier = Modifier
             .size(QUICK_ADD_MARK)
-            .background(colors.sage.copy(alpha = MARK_ALPHA), CircleShape),
+            .background(colors.sageSoft, CircleShape),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -850,11 +850,10 @@ private fun dayLabel(day: LocalDate): String =
 private val RING_SIZE = 58.dp
 private val RING_STROKE = 3.4.dp
 private val PRIORITY_DOT = 6.dp
-private val QUICK_ADD_MARK = 26.dp
+private val QUICK_ADD_MARK = 24.dp
 private val QUICK_ADD_GLYPH = 16.dp
 private val SETTINGS_GLYPH = 13.dp
 private val ACTION_GLYPH = 12.dp
-private const val MARK_ALPHA = 0.16f
 private const val MAX_TODAY_ROWS = 4
 private const val MAX_DONE_ROWS = 2
 private const val WEIGHT_FILL = 1f

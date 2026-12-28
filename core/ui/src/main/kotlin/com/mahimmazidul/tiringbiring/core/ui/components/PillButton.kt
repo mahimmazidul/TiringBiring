@@ -1,11 +1,9 @@
 package com.mahimmazidul.tiringbiring.core.ui.components
 
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -18,15 +16,10 @@ import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
@@ -34,7 +27,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.PillShape
-import com.mahimmazidul.tiringbiring.core.ui.theme.Shadows
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringColors
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
@@ -58,12 +50,12 @@ enum class PillStyle {
 enum class PillSize(internal val height: Dp, internal val horizontal: Dp) {
     Small(32.dp, 14.dp),
     Medium(40.dp, 18.dp),
-    Large(52.dp, 28.dp),
+    Large(44.dp, 20.dp),
 }
 
 /**
- * The button from the design: a pill with a 1.5dp edge and a hard shadow that grows on hover and
- * collapses on press. Nothing blurs, nothing ripples.
+ * The button from the design: a pill with a hairline edge and no drop shadow to speak of. Nothing
+ * blurs, nothing ripples — the fill is what carries the weight.
  */
 @Composable
 fun PillButton(
@@ -77,30 +69,10 @@ fun PillButton(
     val colors = TiringTheme.colors
     val skin = pillSkin(style, colors)
     val interactionSource = remember { MutableInteractionSource() }
-    val pressed by interactionSource.collectIsPressedAsState()
-    val lift by animateDpAsState(
-        targetValue = if (pressed) PRESSED_LIFT else Shadows.button,
-        label = "pillShadow",
-    )
 
     Row(
         modifier = modifier
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
-            .padding(
-                end = if (skin.hardShadow) lift else 0.dp,
-                bottom = if (skin.hardShadow) lift else 0.dp,
-            )
-            .drawBehind {
-                if (skin.hardShadow) {
-                    val offset = lift.toPx()
-                    drawRoundRect(
-                        color = colors.ink,
-                        topLeft = Offset(offset, offset),
-                        size = Size(this.size.width, this.size.height),
-                        cornerRadius = CornerRadius(this.size.height / 2f, this.size.height / 2f),
-                    )
-                }
-            }
             .heightIn(min = size.height)
             .defaultMinSize(minHeight = size.height)
             .background(skin.fill, PillShape)
@@ -130,16 +102,15 @@ private data class PillSkin(
     val fill: Color,
     val border: Color,
     val text: Color,
-    val hardShadow: Boolean,
 )
 
 @Composable
 private fun pillSkin(style: PillStyle, colors: TiringColors): PillSkin = when (style) {
-    PillStyle.Primary -> PillSkin(colors.ink, colors.ink, colors.paper, hardShadow = true)
-    PillStyle.Accent -> PillSkin(colors.accent, colors.ink, colors.onAccent, hardShadow = true)
-    PillStyle.Outline -> PillSkin(Color.Transparent, colors.line, colors.ink, hardShadow = false)
-    PillStyle.Ghost -> PillSkin(Color.Transparent, Color.Transparent, colors.soft, hardShadow = false)
-    PillStyle.Danger -> PillSkin(Color.Transparent, Color.Transparent, colors.danger, hardShadow = false)
+    PillStyle.Primary -> PillSkin(colors.ink, colors.ink, colors.paper)
+    PillStyle.Accent -> PillSkin(colors.accent, colors.accent, colors.onAccent)
+    PillStyle.Outline -> PillSkin(Color.Transparent, colors.lineStrong, colors.soft)
+    PillStyle.Ghost -> PillSkin(Color.Transparent, Color.Transparent, colors.soft)
+    PillStyle.Danger -> PillSkin(Color.Transparent, Color.Transparent, colors.danger)
 }
 
 @Composable
@@ -158,5 +129,4 @@ fun PillLabel(text: String, modifier: Modifier = Modifier) {
 }
 
 private val VERTICAL_PADDING = 6.dp
-private val PRESSED_LIFT = 1.dp
 private const val DISABLED_ALPHA = 0.45f
