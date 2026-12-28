@@ -471,7 +471,7 @@ private fun dropTarget(
     return target.takeIf { it != fromIndex }
 }
 
-private val LIST_BOTTOM_PADDING = 168.dp
+private val LIST_BOTTOM_PADDING = 200.dp
 private const val SHIMMER_ROWS = 4
 private const val WEIGHT_FILL = 1f
 private const val DRAGGING_ELEVATION = 4f

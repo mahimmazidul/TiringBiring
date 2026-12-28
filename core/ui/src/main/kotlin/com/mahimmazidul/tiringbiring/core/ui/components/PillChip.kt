@@ -36,7 +36,13 @@ fun PillChip(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         leading?.invoke()
-        Text(text = text, style = TiringTheme.type.kicker, color = textColor)
+        Text(
+            text = text,
+            style = TiringTheme.type.kicker,
+            color = textColor,
+            maxLines = 1,
+            softWrap = false,
+        )
     }
 }
 
