@@ -8,11 +8,13 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTagUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ManageBoardUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
+import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.usecase.DeleteTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ReorderTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.RestoreTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleTaskCompletionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.Instant
 import javax.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -72,8 +74,8 @@ class TasksViewModel @Inject constructor(
         when (intent) {
             is TasksIntent.ToggleCompletion -> toggle(intent.taskId)
             is TasksIntent.Delete -> delete(intent.taskId)
-            is TasksIntent.Create -> create(intent)
-            is TasksIntent.CreateSubtask -> createSubtask(intent)
+            is TasksIntent.Create -> create(intent.title, intent.priority, intent.dueAt, null)
+            is TasksIntent.CreateSubtask -> create(intent.title, Priority.P4, null, intent.parentId)
             is TasksIntent.Move -> move(intent)
             TasksIntent.OpenEditor -> editorVisible.value = true
             TasksIntent.DismissEditor -> editorVisible.value = false
@@ -96,22 +98,14 @@ class TasksViewModel @Inject constructor(
         viewModelScope.launch { deleteTasks(listOf(task)) }
     }
 
-    private fun create(intent: TasksIntent.Create) {
+    private fun create(title: String, priority: Priority, dueAt: Instant?, parentId: String?) {
         viewModelScope.launch {
             createTask(
-                title = intent.title,
-                priority = intent.priority,
-                dueAt = intent.dueAt,
+                title = title,
+                priority = priority,
+                dueAt = dueAt,
+                parentTaskId = parentId,
             ).onSuccess { editorVisible.value = false }
-        }
-    }
-
-    private fun createSubtask(intent: TasksIntent.CreateSubtask) {
-        viewModelScope.launch {
-            createTask(
-                title = intent.title,
-                parentTaskId = intent.parentId,
-            )
         }
     }
 
