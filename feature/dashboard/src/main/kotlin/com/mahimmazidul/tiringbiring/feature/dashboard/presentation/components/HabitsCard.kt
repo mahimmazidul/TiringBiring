@@ -22,7 +22,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.HabitWeek
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
@@ -131,7 +130,10 @@ private fun HabitRow(week: HabitWeek, onToggle: (String, Boolean) -> Unit) {
     }
 }
 
-/** Seven dots, oldest on the left, today on the right. Today's is the one that can be ticked. */
+/**
+ * Seven dots, oldest on the left, today on the right. Filled is kept, a ring is missed, and a day
+ * the habit never asked for is a small pale bead: nothing was expected of it, so it is not a ring.
+ */
 @Composable
 private fun WeekDots(week: HabitWeek, today: LocalDate?) {
     val colors = TiringTheme.colors
@@ -139,30 +141,29 @@ private fun WeekDots(week: HabitWeek, today: LocalDate?) {
     Row(horizontalArrangement = Arrangement.spacedBy(DOT_GAP)) {
         week.days.forEach { day ->
             val on = week.isOn(day)
-            // A day the habit never asked for is a rest, and a dot with no fill says so.
             val rest = week.isRestDay(day)
-            val fill = when {
-                on -> colors.accent
-                rest -> Color.Transparent
-                else -> colors.sunk
+            if (rest && !on) {
+                Box(
+                    modifier = Modifier
+                        .size(DOT)
+                        .padding(REST_BEAD)
+                        .background(colors.lineStrong.copy(alpha = REST_ALPHA), CircleShape),
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(DOT)
+                        .background(if (on) colors.accent else colors.sunk, CircleShape)
+                        .border(Edges.hairline, if (on) colors.accent else colors.lineStrong, CircleShape)
+                        .then(
+                            if (day == today) {
+                                Modifier.border(DOT_TODAY, colors.ink.copy(alpha = TODAY_ALPHA), CircleShape)
+                            } else {
+                                Modifier
+                            },
+                        ),
+                )
             }
-            Box(
-                modifier = Modifier
-                    .size(DOT)
-                    .background(fill, CircleShape)
-                    .border(
-                        Edges.hairline,
-                        if (on) colors.accent else colors.lineStrong.copy(alpha = if (rest) REST_ALPHA else 1f),
-                        CircleShape,
-                    )
-                    .then(
-                        if (day == today) {
-                            Modifier.border(DOT_TODAY, colors.ink.copy(alpha = TODAY_ALPHA), CircleShape)
-                        } else {
-                            Modifier
-                        },
-                    ),
-            )
         }
     }
 }
@@ -171,5 +172,6 @@ private val DOT = 8.dp
 private val DOT_GAP = 4.dp
 private val DOT_TODAY = 1.dp
 private const val TODAY_ALPHA = 0.35f
-private const val REST_ALPHA = 0.5f
+private const val REST_ALPHA = 0.6f
+private val REST_BEAD = 2.dp
 private const val WEIGHT_FILL = 1f

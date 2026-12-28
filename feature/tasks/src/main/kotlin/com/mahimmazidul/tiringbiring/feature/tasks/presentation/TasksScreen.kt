@@ -405,7 +405,6 @@ private fun TaskGroup(
             onDelete = { handle.onIntent(TasksIntent.Delete(task.id)) },
             onOpen = { handle.onOpenTask(task.id) },
             tags = tags,
-            subtasksLeft = subtasks.count { subtask -> !subtask.isCompleted },
             grouped = true,
         )
 

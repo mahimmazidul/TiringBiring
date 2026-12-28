@@ -33,7 +33,6 @@ fun SwipeableTaskRow(
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
     tags: List<Tag> = emptyList(),
-    subtasksLeft: Int = 0,
     grouped: Boolean = false,
 ) {
     val state = rememberSwipeToDismissBoxState(
@@ -67,7 +66,6 @@ fun SwipeableTaskRow(
             onDelete = onDelete,
             onOpen = onOpen,
             tags = tags,
-            subtasksLeft = subtasksLeft,
             grouped = grouped,
         )
     }

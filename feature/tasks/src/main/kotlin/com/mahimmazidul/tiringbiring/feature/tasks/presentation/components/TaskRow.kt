@@ -48,7 +48,6 @@ fun TaskRow(
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
     tags: List<Tag> = emptyList(),
-    subtasksLeft: Int = 0,
     grouped: Boolean = false,
 ) {
     val colors = TiringTheme.colors
@@ -92,7 +91,7 @@ fun TaskRow(
                 modifier = Modifier.sharedElementBounds(taskTitleKey(task.id)),
             )
 
-            TaskMeta(task = task, tags = tags, subtasksLeft = subtasksLeft)
+            TaskMeta(task = task, tags = tags)
         }
 
         if (task.repeatDays.isNotEmpty()) {
@@ -115,9 +114,9 @@ fun TaskRow(
  * time, a repeat, a count of what is left. Pills stay for tags; everything else is words.
  */
 @Composable
-private fun TaskMeta(task: Task, tags: List<Tag>, subtasksLeft: Int) {
+private fun TaskMeta(task: Task, tags: List<Tag>) {
     val colors = TiringTheme.colors
-    val facts = metaFacts(task = task, subtasksLeft = subtasksLeft)
+    val facts = metaFacts(task = task)
     val overdue = task.dueAt?.let { !task.isCompleted && it.isBefore(Instant.now()) } ?: false
 
     Row(
@@ -150,16 +149,18 @@ private fun TaskMeta(task: Task, tags: List<Tag>, subtasksLeft: Int) {
     }
 }
 
+/**
+ * The facts the drawing puts on a row, in its order: when it is due, how long was tracked on it,
+ * and when it repeats. The subtask count is deliberately absent — the subtasks are inside this
+ * surface now, and the project card above already counts what is left.
+ */
 @Composable
-private fun metaFacts(task: Task, subtasksLeft: Int): List<String> = buildList {
+private fun metaFacts(task: Task): List<String> = buildList {
     task.dueAt?.let { instant -> add(DueFormatter.format(instant)) }
     val tracked = formatTrackedTime(task.spentMillis)
     if (tracked.isNotEmpty()) add(tracked)
     if (task.repeatDays.isNotEmpty()) {
         add(stringResource(R.string.tasks_repeat, repeatLabel(task.repeatDays)))
-    }
-    if (subtasksLeft > 0) {
-        add(stringResource(R.string.tasks_subtasks_left, subtasksLeft))
     }
 }
 
