@@ -152,6 +152,7 @@ class ScreenGalleryTest {
         paparazzi.snapshot { TasksFixture(themeMode = ThemeMode.DARK) }
     }
 
+    @Test
     fun tasksMono() {
         paparazzi.snapshot { TasksFixture(themeMode = ThemeMode.DARK, monochrome = true) }
     }
@@ -161,6 +162,7 @@ class ScreenGalleryTest {
         paparazzi.snapshot { TimersFixture(themeMode = ThemeMode.DARK) }
     }
 
+    @Test
     fun timersMonoLight() {
         paparazzi.snapshot { TimersFixture(themeMode = ThemeMode.LIGHT, monochrome = true) }
     }
@@ -170,10 +172,12 @@ class ScreenGalleryTest {
         paparazzi.snapshot { PeopleFixture(themeMode = ThemeMode.DARK) }
     }
 
+    @Test
     fun peopleMono() {
         paparazzi.snapshot { PeopleFixture(themeMode = ThemeMode.DARK, monochrome = true) }
     }
 
+    @Test
     fun peopleMonoLight() {
         paparazzi.snapshot { PeopleFixture(themeMode = ThemeMode.LIGHT, monochrome = true) }
     }
