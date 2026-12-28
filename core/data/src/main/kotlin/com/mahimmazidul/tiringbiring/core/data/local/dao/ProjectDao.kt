@@ -12,8 +12,14 @@ interface ProjectDao {
     @Query("SELECT * FROM projects ORDER BY sort_index ASC, created_at ASC")
     fun observeAll(): Flow<List<ProjectEntity>>
 
+    @Query("SELECT * FROM projects")
+    suspend fun listAll(): List<ProjectEntity>
+
     @Upsert
     suspend fun upsert(entity: ProjectEntity)
+
+    @Upsert
+    suspend fun upsertAll(entities: List<ProjectEntity>)
 
     @Query("DELETE FROM projects WHERE id = :projectId")
     suspend fun deleteById(projectId: String)

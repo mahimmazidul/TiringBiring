@@ -2,10 +2,12 @@ package com.mahimmazidul.tiringbiring.feature.tasks.presentation
 
 import com.mahimmazidul.tiringbiring.core.domain.model.Project
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingAnniversary
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveOpenTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveProjectsUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveSubtasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTagsUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUpcomingAnniversaryUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.TagsSnapshot
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
@@ -20,6 +22,7 @@ class TasksBoardReader @Inject constructor(
     observeSubtasks: ObserveSubtasksUseCase,
     observeProjects: ObserveProjectsUseCase,
     observeTags: ObserveTagsUseCase,
+    observeUpcomingAnniversary: ObserveUpcomingAnniversaryUseCase,
 ) {
 
     val board: Flow<Board> = combine(
@@ -28,13 +31,17 @@ class TasksBoardReader @Inject constructor(
             observeSubtasks(),
             observeProjects(),
         ) { tasks, subtasks, projects -> Board(tasks, subtasks, projects, TagsSnapshot()) },
-        observeTags(),
-    ) { partial, tags -> partial.copy(tags = tags) }
+        combine(observeTags(), observeUpcomingAnniversary()) { tags, anniversary ->
+            Board(tags = tags, anniversary = anniversary)
+        },
+    ) { partial, extra -> partial.copy(tags = extra.tags, anniversary = extra.anniversary) }
 
     data class Board(
         val tasks: List<Task> = emptyList(),
         val subtasks: List<Task> = emptyList(),
         val projects: List<Project> = emptyList(),
         val tags: TagsSnapshot = TagsSnapshot(),
+        /** The next marriage worth marking, so the board can count it without asking Today. */
+        val anniversary: UpcomingAnniversary? = null,
     )
 }

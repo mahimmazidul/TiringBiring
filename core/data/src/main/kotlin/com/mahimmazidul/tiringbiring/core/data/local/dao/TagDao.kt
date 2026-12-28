@@ -16,8 +16,17 @@ interface TagDao {
     @Query("SELECT * FROM task_tags")
     fun observeLinks(): Flow<List<TaskTagEntity>>
 
+    @Query("SELECT * FROM tags")
+    suspend fun listAll(): List<TagEntity>
+
+    @Query("SELECT * FROM task_tags")
+    suspend fun listAllLinks(): List<TaskTagEntity>
+
     @Upsert
     suspend fun upsert(entity: TagEntity)
+
+    @Upsert
+    suspend fun upsertAll(entities: List<TagEntity>)
 
     @Query("DELETE FROM tags WHERE id = :tagId")
     suspend fun deleteById(tagId: String)

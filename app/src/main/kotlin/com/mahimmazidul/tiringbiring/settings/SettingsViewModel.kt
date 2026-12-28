@@ -89,10 +89,10 @@ class SettingsViewModel @Inject constructor(
     }
 
     private fun BackupSummary.exportMessage(): String =
-        "Export wrote $total rows (${tasks} tasks, ${people} people, ${reminders} reminders)."
+        "Export wrote $total rows ($tasks tasks, $projects projects, $tags tags, $habits habits)."
 
     private fun BackupSummary.importMessage(): String =
-        "Import merged $total rows (${tasks} tasks, ${people} people, ${reminders} reminders)."
+        "Import merged $total rows ($tasks tasks, $projects projects, $tags tags, $habits habits)."
 
     private suspend fun setDisplayName(value: String) {
         if (value.length <= MAX_NAME_LENGTH) settingsRepository.setDisplayName(value)

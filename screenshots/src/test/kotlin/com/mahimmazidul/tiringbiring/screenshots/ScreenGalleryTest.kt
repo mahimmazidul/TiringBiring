@@ -431,7 +431,8 @@ class ScreenGalleryTest {
                 ),
             ),
         ),
-        )
+        nextAnniversary = DASHBOARD_ANNIVERSARY,
+    )
 
     @Composable
     private fun TasksFixture(themeMode: ThemeMode, monochrome: Boolean = false) {

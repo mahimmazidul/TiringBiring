@@ -16,8 +16,20 @@ interface HabitDao {
     @Query("SELECT * FROM habit_checks WHERE day >= :since")
     fun observeChecks(since: String): Flow<List<HabitCheckEntity>>
 
+    @Query("SELECT * FROM habits")
+    suspend fun listAll(): List<HabitEntity>
+
+    @Query("SELECT * FROM habit_checks")
+    suspend fun listAllChecks(): List<HabitCheckEntity>
+
     @Upsert
     suspend fun upsert(entity: HabitEntity)
+
+    @Upsert
+    suspend fun upsertAll(entities: List<HabitEntity>)
+
+    @Upsert
+    suspend fun upsertAllChecks(entities: List<HabitCheckEntity>)
 
     @Query("DELETE FROM habits WHERE id = :habitId")
     suspend fun deleteById(habitId: String)

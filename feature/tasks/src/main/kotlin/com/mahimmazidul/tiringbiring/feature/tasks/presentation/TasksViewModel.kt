@@ -63,6 +63,7 @@ class TasksViewModel @Inject constructor(
             subtasksByParent = board.subtasks.groupBy { subtask -> subtask.parentTaskId.orEmpty() },
             activeTagId = draft.activeTagId,
             isTagFieldOpen = draft.isTagFieldOpen,
+            nextAnniversary = board.anniversary,
         )
     }.stateIn(
         scope = viewModelScope,

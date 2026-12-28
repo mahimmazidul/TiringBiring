@@ -37,16 +37,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingAnniversary
+import com.mahimmazidul.tiringbiring.core.ui.components.AnniversaryCard
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
 import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
@@ -56,6 +60,7 @@ import com.mahimmazidul.tiringbiring.core.ui.components.ProgressRing
 import com.mahimmazidul.tiringbiring.core.ui.components.StaggeredEntrance
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
+import com.mahimmazidul.tiringbiring.core.ui.theme.RowShape
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.tasks.R
@@ -67,6 +72,7 @@ import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.Subta
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.SwipeableTaskRow
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.TagsRow
 import java.time.Instant
+import java.time.format.DateTimeFormatter
 import kotlin.math.roundToInt
 
 @Composable
@@ -168,6 +174,25 @@ private fun TasksTop(
         onCreate = { name -> onIntent(TasksIntent.CreateTag(name)) },
         onManage = onOpenManage,
     )
+
+    state.nextAnniversary?.let { anniversary ->
+        Spacer(modifier = Modifier.height(spacing.md))
+        AnniversaryCard(
+            title = anniversary.person.name,
+            line = anniversaryLine(anniversary),
+            years = anniversary.years,
+        )
+    }
+}
+
+/** "12 March · 34 years married" — the board's own words for the years. */
+@Composable
+private fun anniversaryLine(anniversary: UpcomingAnniversary): String {
+    val date = anniversary.date.format(DateTimeFormatter.ofPattern("d MMMM"))
+    val years = anniversary.years ?: return date
+
+    val married = pluralStringResource(R.plurals.tasks_anniversary_years, years, years)
+    return "$date · $married"
 }
 
 /** The one way to add a task, sitting where the thumb already is. */
@@ -342,26 +367,75 @@ private fun TaskListItem(
                 onDragCancel = handle.drag::clear,
             ),
     ) {
-        Column {
-            SwipeableTaskRow(
-                task = task,
-                onComplete = { handle.onIntent(TasksIntent.ToggleCompletion(task.id)) },
-                onDelete = { handle.onIntent(TasksIntent.Delete(task.id)) },
-                onOpen = { handle.onOpenTask(task.id) },
-                tags = tags,
-                subtasksLeft = subtasks.count { subtask -> !subtask.isCompleted },
+        TaskGroup(
+            handle = handle,
+            task = task,
+            tags = tags,
+            subtasks = subtasks,
+            onIntent = onIntent,
+        )
+    }
+}
+
+/**
+ * One task and everything that hangs off it, drawn as the mock's list does: a single surface with
+ * a hairline between rows, not a card per row. A task with subtasks is one block, so the children
+ * cannot drift away from their parent while the list scrolls.
+ */
+@Composable
+private fun TaskGroup(
+    handle: TaskListHandle,
+    task: Task,
+    tags: List<com.mahimmazidul.tiringbiring.core.domain.model.Tag>,
+    subtasks: List<Task>,
+    onIntent: (TasksIntent) -> Unit,
+) {
+    val colors = TiringTheme.colors
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RowShape)
+            .background(if (task.isCompleted) colors.sunk else colors.card)
+            .border(Edges.hairline, colors.line, RowShape),
+    ) {
+        SwipeableTaskRow(
+            task = task,
+            onComplete = { handle.onIntent(TasksIntent.ToggleCompletion(task.id)) },
+            onDelete = { handle.onIntent(TasksIntent.Delete(task.id)) },
+            onOpen = { handle.onOpenTask(task.id) },
+            tags = tags,
+            subtasksLeft = subtasks.count { subtask -> !subtask.isCompleted },
+            grouped = true,
+        )
+
+        subtasks.forEach { subtask ->
+            RowRule()
+            SubtaskRow(
+                task = subtask,
+                onToggle = { onIntent(TasksIntent.ToggleCompletion(subtask.id)) },
             )
-            subtasks.forEach { subtask ->
-                SubtaskRow(
-                    task = subtask,
-                    onToggle = { onIntent(TasksIntent.ToggleCompletion(subtask.id)) },
-                )
-            }
-            if (subtasks.isNotEmpty()) {
-                AddSubtaskRow(onAdd = { title -> onIntent(TasksIntent.CreateSubtask(task.id, title)) })
-            }
+        }
+
+        if (subtasks.isNotEmpty()) {
+            RowRule()
+            AddSubtaskRow(
+                onAdd = { title -> onIntent(TasksIntent.CreateSubtask(task.id, title)) },
+                modifier = Modifier.padding(bottom = 6.dp),
+            )
         }
     }
+}
+
+/** The hairline the mock puts between two rows of the same surface. */
+@Composable
+private fun RowRule() {
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(Edges.hairline)
+            .background(TiringTheme.colors.line),
+    )
 }
 
 @Composable

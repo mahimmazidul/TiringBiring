@@ -77,6 +77,10 @@
     <string name="tasks_repeat_never">never</string>
     <string name="tasks_subtasks_left">%1$d left</string>
     <string name="tasks_done">done</string>
+    <plurals name="tasks_anniversary_years">
+        <item quantity="one">%1$d year married</item>
+        <item quantity="other">%1$d years married</item>
+    </plurals>
     <string name="tasks_subtask_add">subtask</string>
     <string name="tasks_subtask_hint">What has to happen first?</string>
     <string name="tasks_done_at">done %1$s</string>

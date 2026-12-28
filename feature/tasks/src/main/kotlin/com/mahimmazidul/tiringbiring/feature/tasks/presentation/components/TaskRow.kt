@@ -49,6 +49,7 @@ fun TaskRow(
     modifier: Modifier = Modifier,
     tags: List<Tag> = emptyList(),
     subtasksLeft: Int = 0,
+    grouped: Boolean = false,
 ) {
     val colors = TiringTheme.colors
     val type = TiringTheme.type
@@ -57,8 +58,15 @@ fun TaskRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(if (done) colors.sunk else colors.card, RowShape)
-            .border(Edges.hairline, if (done) colors.line else colors.line, RowShape)
+            .then(
+                if (grouped) {
+                    Modifier
+                } else {
+                    Modifier
+                        .background(if (done) colors.sunk else colors.card, RowShape)
+                        .border(Edges.hairline, colors.line, RowShape)
+                },
+            )
             .clickable(onClick = onOpen)
             .padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,

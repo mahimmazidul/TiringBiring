@@ -2,12 +2,6 @@ package com.mahimmazidul.tiringbiring.core.data.backup
 
 import android.content.Context
 import android.net.Uri
-import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonDao
-import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonMomentDao
-import com.mahimmazidul.tiringbiring.core.data.local.dao.QuoteDao
-import com.mahimmazidul.tiringbiring.core.data.local.dao.ReminderDao
-import com.mahimmazidul.tiringbiring.core.data.local.dao.TaskDao
-import com.mahimmazidul.tiringbiring.core.data.local.dao.TimerSessionDao
 import com.mahimmazidul.tiringbiring.core.data.local.seed.QuoteSeeder
 import com.mahimmazidul.tiringbiring.core.domain.backup.BackupRepository
 import com.mahimmazidul.tiringbiring.core.domain.model.BackupSummary
@@ -22,12 +16,7 @@ import kotlinx.serialization.json.Json
 @Singleton
 class BackupRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val taskDao: TaskDao,
-    private val personDao: PersonDao,
-    private val personMomentDao: PersonMomentDao,
-    private val reminderDao: ReminderDao,
-    private val timerSessionDao: TimerSessionDao,
-    private val quoteDao: QuoteDao,
+    private val tables: BackupTables,
     private val quoteSeeder: QuoteSeeder,
     private val clockProvider: ClockProvider,
 ) : BackupRepository {
@@ -36,16 +25,7 @@ class BackupRepositoryImpl @Inject constructor(
         withContext(Dispatchers.IO) {
             quoteSeeder.ensureSeeded()
 
-            val file = BackupFile(
-                exportedAt = clockProvider.now().toString(),
-                tasks = taskDao.listAll(),
-                people = personDao.listAll(),
-                moments = personMomentDao.listAll(),
-                reminders = reminderDao.listAll(),
-                timerSessions = timerSessionDao.listAll(),
-                quotes = quoteDao.listAll(),
-            )
-
+            val file = tables.read(exportedAt = clockProvider.now().toString())
             val payload = json.encodeToString(BackupFile.serializer(), file)
             context.contentResolver.openOutputStream(Uri.parse(uri))?.use { stream ->
                 stream.write(payload.toByteArray())
@@ -66,20 +46,16 @@ class BackupRepositoryImpl @Inject constructor(
                 "This backup comes from a newer version of TiringBiring"
             }
 
-            // Upsert by id, so importing twice is harmless and a merge never duplicates a row.
-            taskDao.upsertAll(file.tasks)
-            personDao.upsertAll(file.people)
-            personMomentDao.upsertAll(file.moments)
-            reminderDao.upsertAll(file.reminders)
-            timerSessionDao.upsertAll(file.timerSessions)
-            quoteDao.upsertAll(file.quotes)
-
+            tables.write(file)
             file.toSummary()
         }
     }
 
     private fun BackupFile.toSummary(): BackupSummary = BackupSummary(
         tasks = tasks.size,
+        projects = projects.size,
+        tags = tags.size,
+        habits = habits.size,
         people = people.size,
         moments = moments.size,
         reminders = reminders.size,

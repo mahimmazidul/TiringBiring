@@ -1,10 +1,15 @@
 package com.mahimmazidul.tiringbiring.core.data.backup
 
+import com.mahimmazidul.tiringbiring.core.data.local.entity.HabitCheckEntity
+import com.mahimmazidul.tiringbiring.core.data.local.entity.HabitEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.PersonEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.PersonMomentEntity
+import com.mahimmazidul.tiringbiring.core.data.local.entity.ProjectEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.QuoteEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.ReminderEntity
+import com.mahimmazidul.tiringbiring.core.data.local.entity.TagEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskEntity
+import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskTagEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TimerSessionEntity
 import kotlinx.serialization.Serializable
 
@@ -13,22 +18,30 @@ import kotlinx.serialization.Serializable
  * and import honest: an import restores exactly what a matching export wrote.
  *
  * [version] is here so a future format change can refuse an old file instead of half-reading it.
+ * Version 2 adds the board a task lives on — projects, tags and the links between them — and the
+ * habits with their ticks. A version 1 file still imports: the new lists simply arrive empty.
  */
 @Serializable
 data class BackupFile(
     val version: Int = CURRENT_VERSION,
     val exportedAt: String,
     val tasks: List<TaskEntity> = emptyList(),
+    val projects: List<ProjectEntity> = emptyList(),
+    val tags: List<TagEntity> = emptyList(),
+    val taskTags: List<TaskTagEntity> = emptyList(),
+    val habits: List<HabitEntity> = emptyList(),
+    val habitChecks: List<HabitCheckEntity> = emptyList(),
     val people: List<PersonEntity> = emptyList(),
     val moments: List<PersonMomentEntity> = emptyList(),
     val reminders: List<ReminderEntity> = emptyList(),
     val timerSessions: List<TimerSessionEntity> = emptyList(),
     val quotes: List<QuoteEntity> = emptyList(),
 ) {
-    val summary: Int get() = tasks.size + people.size + moments.size + reminders.size +
+    val summary: Int get() = tasks.size + projects.size + tags.size + taskTags.size +
+        habits.size + habitChecks.size + people.size + moments.size + reminders.size +
         timerSessions.size + quotes.size
 
     companion object {
-        const val CURRENT_VERSION = 1
+        const val CURRENT_VERSION = 2
     }
 }
