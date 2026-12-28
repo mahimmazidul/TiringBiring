@@ -25,6 +25,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Project
 import com.mahimmazidul.tiringbiring.core.domain.model.Tag
+import com.mahimmazidul.tiringbiring.core.ui.components.DayOfWeekChips
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
@@ -32,8 +33,6 @@ import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 import java.time.DayOfWeek
-import java.time.format.TextStyle
-import java.util.Locale
 
 /**
  * The three facts a task can carry besides its title: which box it lives in, which words you would
@@ -69,7 +68,7 @@ fun TaskFactsCard(
                 TagToggles(tags = tags, tagIds = tagIds, onTag = onTag)
             }
             FactRow(label = stringResource(R.string.tasks_fact_repeats)) {
-                RepeatDayToggles(repeatDays = repeatDays, onRepeatDay = onRepeatDay)
+                DayOfWeekChips(selected = repeatDays, onToggle = onRepeatDay)
             }
         }
         Text(
@@ -182,32 +181,6 @@ private fun TagToggles(tags: List<Tag>, tagIds: Set<String>, onTag: (String) -> 
         }
     }
 }
-
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun RepeatDayToggles(repeatDays: Set<DayOfWeek>, onRepeatDay: (DayOfWeek) -> Unit) {
-    val colors = TiringTheme.colors
-
-    FlowRow(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(CHIP_GAP),
-        verticalArrangement = Arrangement.spacedBy(CHIP_GAP),
-    ) {
-        DayOfWeek.entries.forEach { day ->
-            val active = day in repeatDays
-            PillChip(
-                text = shortDayName(day),
-                fill = if (active) colors.tintSand else colors.sunk,
-                textColor = if (active) colors.ink else colors.soft,
-                onClick = { onRepeatDay(day) },
-            )
-        }
-    }
-}
-
-/** The phone's own three letters for a weekday. Asked outside composition, so it can be read. */
-private fun shortDayName(day: DayOfWeek): String =
-    day.getDisplayName(TextStyle.SHORT, Locale.getDefault())
 
 private val CHIP_GAP = 8.dp
 private val GLYPH = 12.dp

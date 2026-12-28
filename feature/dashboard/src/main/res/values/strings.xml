@@ -96,6 +96,9 @@
     <string name="dashboard_habit_sheet_heading">The long arcs</string>
     <string name="dashboard_habit_sheet_hint">Read twenty pages</string>
     <string name="dashboard_habit_add">Add the habit</string>
+    <string name="dashboard_habit_resting">resting today</string>
+    <string name="dashboard_habit_every_day">No day picked means every day.</string>
+    <string name="dashboard_habit_some_days">Only on the days you picked.</string>
     <string name="dashboard_habit_remove">Remove %1$s</string>
     <string name="dashboard_habit_save">Save</string>
     <string name="dashboard_habit_forget">Forget it</string>

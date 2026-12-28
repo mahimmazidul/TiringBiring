@@ -21,6 +21,9 @@ data class HabitEntity(
     val sortIndex: Double,
     @ColumnInfo(name = "is_archived")
     val isArchived: Boolean,
+    /** ISO day-of-week numbers, comma separated: "1,5" is Mondays and Fridays. Empty is every day. */
+    @ColumnInfo(name = "days", defaultValue = "''")
+    val days: String = "",
     @ColumnInfo(name = "created_at")
     val createdAt: Long,
     @ColumnInfo(name = "updated_at")

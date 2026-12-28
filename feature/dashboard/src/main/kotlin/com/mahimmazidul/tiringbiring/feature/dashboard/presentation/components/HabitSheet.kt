@@ -28,6 +28,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Habit
 import com.mahimmazidul.tiringbiring.core.domain.model.HabitWeek
+import com.mahimmazidul.tiringbiring.core.ui.components.DayOfWeekChips
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
@@ -36,6 +37,7 @@ import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
 import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.dashboard.R
+import java.time.DayOfWeek
 
 /**
  * Habits are made, renamed, reordered and put away here and nowhere else. The week's dots stay on
@@ -45,7 +47,7 @@ import com.mahimmazidul.tiringbiring.feature.dashboard.R
 @Composable
 fun HabitSheet(
     habits: List<HabitWeek>,
-    onAdd: (String) -> Unit,
+    onAdd: (String, Set<DayOfWeek>) -> Unit,
     onRename: (Habit, String) -> Unit,
     onArchive: (Habit) -> Unit,
     onRemove: (String) -> Unit,
@@ -56,6 +58,7 @@ fun HabitSheet(
     val spacing = TiringTheme.spacing
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var draft by remember { mutableStateOf("") }
+    var days by remember { mutableStateOf(emptySet<DayOfWeek>()) }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -83,10 +86,30 @@ fun HabitSheet(
                 placeholder = stringResource(R.string.dashboard_habit_sheet_hint),
             )
 
+            DayOfWeekChips(
+                selected = days,
+                onToggle = { day ->
+                    days = if (day in days) days - day else days + day
+                },
+            )
+
+            Text(
+                text = stringResource(
+                    if (days.isEmpty()) {
+                        R.string.dashboard_habit_every_day
+                    } else {
+                        R.string.dashboard_habit_some_days
+                    },
+                ),
+                style = TiringTheme.type.meta,
+                color = colors.faint,
+            )
+
             PillButton(
                 onClick = {
-                    onAdd(draft)
+                    onAdd(draft, days)
                     draft = ""
+                    days = emptySet()
                 },
                 enabled = draft.isNotBlank(),
                 size = PillSize.Medium,
@@ -109,7 +132,7 @@ fun HabitSheet(
     }
 }
 
-/** One habit in the drawer: its word, a way to change it, and the two moves that are not a drag. */
+/** One habit in the drawer: its word, or the field that changes it. */
 @Composable
 private fun ManagedHabitRow(
     habit: Habit,
@@ -120,91 +143,119 @@ private fun ManagedHabitRow(
     onRemove: (String) -> Unit,
     onMove: (Habit, Int) -> Unit,
 ) {
-    val colors = TiringTheme.colors
     var editing by remember(habit.id) { mutableStateOf(false) }
     var name by remember(habit.id, habit.name) { mutableStateOf(habit.name) }
 
-    fun commit() {
-        onRename(habit, name)
-        editing = false
+    if (editing) {
+        HabitEditRow(
+            name = name,
+            onName = { typed -> name = typed },
+            onSave = {
+                onRename(habit, name)
+                editing = false
+            },
+            onCancel = {
+                name = habit.name
+                editing = false
+            },
+            onRemove = { onRemove(habit.id) },
+        )
+    } else {
+        HabitDisplayRow(
+            habit = habit,
+            isFirst = isFirst,
+            isLast = isLast,
+            onEdit = { editing = true },
+            onArchive = { onArchive(habit) },
+            onMove = onMove,
+        )
     }
+}
 
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (editing) {
-            PaperTextField(
-                value = name,
-                onValueChange = { name = it },
-                placeholder = stringResource(R.string.dashboard_habit_sheet_hint),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { commit() }),
+@Composable
+private fun HabitDisplayRow(
+    habit: Habit,
+    isFirst: Boolean,
+    isLast: Boolean,
+    onEdit: () -> Unit,
+    onArchive: () -> Unit,
+    onMove: (Habit, Int) -> Unit,
+) {
+    val colors = TiringTheme.colors
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(GAP),
+    ) {
+        Text(
+            text = habit.name,
+            style = TiringTheme.type.body,
+            color = colors.ink,
+            modifier = Modifier.weight(WEIGHT_FILL),
+        )
+
+        if (!isFirst) {
+            IconAction(
+                icon = Icons.Rounded.ArrowUpward,
+                contentDescription = stringResource(R.string.dashboard_habit_move_up, habit.name),
+                onClick = { onMove(habit, MOVE_UP) },
+                tint = colors.faint,
+                size = ICON,
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(GAP)) {
-                PillButton(onClick = { commit() }, size = PillSize.Small) {
-                    Text(text = stringResource(R.string.dashboard_habit_save))
-                }
-                PillButton(
-                    onClick = {
-                        name = habit.name
-                        editing = false
-                    },
-                    size = PillSize.Small,
-                    style = PillStyle.Ghost,
-                ) {
-                    Text(text = stringResource(R.string.dashboard_habit_cancel))
-                }
-                PillButton(
-                    onClick = { onRemove(habit.id) },
-                    size = PillSize.Small,
-                    style = PillStyle.Danger,
-                ) {
-                    Text(text = stringResource(R.string.dashboard_habit_forget))
-                }
-            }
-        } else {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(GAP),
-            ) {
-                Text(
-                    text = habit.name,
-                    style = TiringTheme.type.body,
-                    color = colors.ink,
-                    modifier = Modifier.weight(WEIGHT_FILL),
-                )
+        }
+        if (!isLast) {
+            IconAction(
+                icon = Icons.Rounded.ArrowDownward,
+                contentDescription = stringResource(R.string.dashboard_habit_move_down, habit.name),
+                onClick = { onMove(habit, MOVE_DOWN) },
+                tint = colors.faint,
+                size = ICON,
+            )
+        }
+        IconAction(
+            icon = Icons.Rounded.Edit,
+            contentDescription = stringResource(R.string.dashboard_habit_rename, habit.name),
+            onClick = onEdit,
+            tint = colors.faint,
+            size = ICON,
+        )
+        IconAction(
+            icon = Icons.Rounded.Archive,
+            contentDescription = stringResource(R.string.dashboard_habit_archive, habit.name),
+            onClick = onArchive,
+            tint = colors.faint,
+            size = ICON,
+        )
+    }
+}
 
-                if (!isFirst) {
-                    IconAction(
-                        icon = Icons.Rounded.ArrowUpward,
-                        contentDescription = stringResource(R.string.dashboard_habit_move_up, habit.name),
-                        onClick = { onMove(habit, MOVE_UP) },
-                        tint = colors.faint,
-                        size = ICON,
-                    )
-                }
-                if (!isLast) {
-                    IconAction(
-                        icon = Icons.Rounded.ArrowDownward,
-                        contentDescription = stringResource(R.string.dashboard_habit_move_down, habit.name),
-                        onClick = { onMove(habit, MOVE_DOWN) },
-                        tint = colors.faint,
-                        size = ICON,
-                    )
-                }
-                IconAction(
-                    icon = Icons.Rounded.Edit,
-                    contentDescription = stringResource(R.string.dashboard_habit_rename, habit.name),
-                    onClick = { editing = true },
-                    tint = colors.faint,
-                    size = ICON,
-                )
-                IconAction(
-                    icon = Icons.Rounded.Archive,
-                    contentDescription = stringResource(R.string.dashboard_habit_archive, habit.name),
-                    onClick = { onArchive(habit) },
-                    tint = colors.faint,
-                    size = ICON,
-                )
+/** The same row, open: a field, a way to keep the change, and a way to forget the habit. */
+@Composable
+private fun HabitEditRow(
+    name: String,
+    onName: (String) -> Unit,
+    onSave: () -> Unit,
+    onCancel: () -> Unit,
+    onRemove: () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        PaperTextField(
+            value = name,
+            onValueChange = onName,
+            placeholder = stringResource(R.string.dashboard_habit_sheet_hint),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+            keyboardActions = KeyboardActions(onDone = { onSave() }),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(GAP)) {
+            PillButton(onClick = onSave, size = PillSize.Small) {
+                Text(text = stringResource(R.string.dashboard_habit_save))
+            }
+            PillButton(onClick = onCancel, size = PillSize.Small, style = PillStyle.Ghost) {
+                Text(text = stringResource(R.string.dashboard_habit_cancel))
+            }
+            PillButton(onClick = onRemove, size = PillSize.Small, style = PillStyle.Danger) {
+                Text(text = stringResource(R.string.dashboard_habit_forget))
             }
         }
     }

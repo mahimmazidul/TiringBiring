@@ -10,6 +10,7 @@ private const val SCHEMA_V5 = 5
 private const val SCHEMA_V6 = 6
 private const val SCHEMA_V7 = 7
 private const val SCHEMA_V8 = 8
+private const val SCHEMA_V9 = 9
 
 val MIGRATION_1_2 = object : Migration(1, SCHEMA_V2) {
     override fun migrate(db: SupportSQLiteDatabase) {
@@ -232,6 +233,13 @@ private fun createHabits(db: SupportSQLiteDatabase) {
             "ON UPDATE NO ACTION ON DELETE CASCADE )",
     )
     db.execSQL("CREATE INDEX IF NOT EXISTS `index_habit_checks_day` ON `habit_checks` (`day`)")
+}
+
+/** Habits that only ask for some days of the week. Empty means every day, as before. */
+val MIGRATION_8_9 = object : Migration(SCHEMA_V8, SCHEMA_V9) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `habits` ADD COLUMN `days` TEXT NOT NULL DEFAULT ''")
+    }
 }
 
 /** A second date worth remembering about a person. */

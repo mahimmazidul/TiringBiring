@@ -7,6 +7,7 @@ import com.mahimmazidul.tiringbiring.core.domain.repository.HabitRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.ProjectRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TagRepository
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
+import java.time.DayOfWeek
 import java.util.UUID
 import javax.inject.Inject
 
@@ -22,7 +23,7 @@ class ManageBoardUseCase @Inject constructor(
 ) {
 
     /** A blank name is not a habit; the sheet gets null back and stays open. */
-    suspend fun createHabit(name: String): String? {
+    suspend fun createHabit(name: String, days: Set<DayOfWeek> = emptySet()): String? {
         val trimmed = name.trim()
         if (trimmed.isEmpty()) return null
 
@@ -30,6 +31,7 @@ class ManageBoardUseCase @Inject constructor(
         val habit = Habit(
             id = UUID.randomUUID().toString(),
             name = trimmed,
+            days = days,
             createdAt = now,
             updatedAt = now,
         )

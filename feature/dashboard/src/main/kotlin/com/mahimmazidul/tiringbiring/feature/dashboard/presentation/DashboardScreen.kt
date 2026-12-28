@@ -88,6 +88,7 @@ import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.H
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.HabitsCard
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.dashboard.R
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -109,7 +110,7 @@ fun DashboardScreen(
     onCreateTask: (String) -> Unit = {},
     onToggleTask: (String) -> Unit = {},
     onToggleHabit: (String, Boolean) -> Unit = { _, _ -> },
-    onAddHabit: (String) -> Unit = {},
+    onAddHabit: (String, Set<DayOfWeek>) -> Unit = { _, _ -> },
     onRemoveHabit: (String) -> Unit = {},
     onRenameHabit: (Habit, String) -> Unit = { _, _ -> },
     onArchiveHabit: (Habit) -> Unit = {},
@@ -156,7 +157,7 @@ private fun DashboardContent(
     onCreateTask: (String) -> Unit,
     onToggleTask: (String) -> Unit,
     onToggleHabit: (String, Boolean) -> Unit,
-    onAddHabit: (String) -> Unit,
+    onAddHabit: (String, Set<DayOfWeek>) -> Unit,
     onRemoveHabit: (String) -> Unit,
     onRenameHabit: (Habit, String) -> Unit,
     onArchiveHabit: (Habit) -> Unit,

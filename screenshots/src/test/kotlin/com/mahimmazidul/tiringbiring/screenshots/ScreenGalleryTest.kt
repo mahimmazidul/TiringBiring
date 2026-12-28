@@ -53,8 +53,8 @@ import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksUiState
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersScreen
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersUiState
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.ProjectSummary
-import java.time.Duration
 import java.time.DayOfWeek
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.MonthDay
@@ -547,6 +547,18 @@ private val DASHBOARD_HABITS = listOf(
         days = (0..6L).map { back -> LocalDate.of(2026, 12, 25).minusDays(6 - back) },
         checked = listOf(4L, 5L, 6L).map { back -> LocalDate.of(2026, 12, 25).minusDays(back) }.toSet(),
         streak = 3,
+    ),
+    HabitWeek(
+        habit = Habit(
+            id = "h3",
+            name = "Water the plants",
+            days = setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY),
+            createdAt = DASHBOARD_NOW,
+            updatedAt = DASHBOARD_NOW,
+        ),
+        days = (0..6L).map { back -> LocalDate.of(2026, 12, 25).minusDays(6 - back) },
+        checked = listOf(2L, 4L).map { back -> LocalDate.of(2026, 12, 25).minusDays(back) }.toSet(),
+        streak = 2,
     ),
 )
 

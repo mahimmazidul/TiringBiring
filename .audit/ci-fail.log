@@ -1,0 +1,1420 @@
+﻿2026-12-28T19:32:51.3077053Z Current runner version: '2.338.2'
+2026-12-28T19:32:51.3098686Z ##[group]Runner Image Provisioner
+2026-12-28T19:32:51.3099451Z Hosted Compute Agent
+2026-12-28T19:32:51.3099911Z Version: 20261207.648
+2026-12-28T19:32:51.3100477Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-28T19:32:51.3101095Z Build Date: 2026-12-07T12:11:09Z
+2026-12-28T19:32:51.3101679Z Worker ID: {f17904a2-8ace-4777-bf4e-9bd52d7c1a10}
+2026-12-28T19:32:51.3102265Z Region: westus2
+2026-12-28T19:32:51.3102705Z Cloud: Azure
+2026-12-28T19:32:51.3103181Z ##[endgroup]
+2026-12-28T19:32:51.3104311Z ##[group]Operating System
+2026-12-28T19:32:51.3104806Z Ubuntu
+2026-12-28T19:32:51.3105343Z 26.04.1
+2026-12-28T19:32:51.3105761Z LTS
+2026-12-28T19:32:51.3106218Z ##[endgroup]
+2026-12-28T19:32:51.3106716Z ##[group]Runner Image
+2026-12-28T19:32:51.3107344Z Image: ubuntu-26.04
+2026-12-28T19:32:51.3107867Z Version: 20261214.36.1
+2026-12-28T19:32:51.3108880Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-28T19:32:51.3110166Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-28T19:32:51.3110924Z ##[endgroup]
+2026-12-28T19:32:51.3111885Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T19:32:51.3113407Z Contents: read
+2026-12-28T19:32:51.3114059Z Metadata: read
+2026-12-28T19:32:51.3114530Z ##[endgroup]
+2026-12-28T19:32:51.3116628Z Secret source: Actions
+2026-12-28T19:32:51.3117756Z Cache mode: write
+2026-12-28T19:32:51.3118407Z Prepare workflow directory
+2026-12-28T19:32:51.3383011Z Prepare all required actions
+2026-12-28T19:32:51.3441726Z Getting action download info
+2026-12-28T19:32:51.7940055Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-28T19:32:51.9055702Z Download action repository 'actions/setup-java@v4' (SHA:cf277c60eb25467037889841efdb72551f06f6c3)
+2026-12-28T19:32:52.1927461Z Download action repository 'gradle/actions@v4' (SHA:ed408507eac070d1f99cc633dbcf757c94c7933a)
+2026-12-28T19:32:52.9722637Z Download action repository 'actions/cache@v4' (SHA:0057852bfaa89a56745cba8c7296529d2fc39830)
+2026-12-28T19:32:53.0643446Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-28T19:32:53.3285069Z Complete job name: Lint, static analysis, unit tests, assembleDebug
+2026-12-28T19:32:53.4229891Z ##[group]Run actions/checkout@v4
+2026-12-28T19:32:53.4231001Z with:
+2026-12-28T19:32:53.4231753Z   repository: mahimmazidul/TiringBiring
+2026-12-28T19:32:53.4238528Z   token: ***
+2026-12-28T19:32:53.4239256Z   ssh-strict: true
+2026-12-28T19:32:53.4240013Z   ssh-user: git
+2026-12-28T19:32:53.4240760Z   persist-credentials: true
+2026-12-28T19:32:53.4241586Z   clean: true
+2026-12-28T19:32:53.4242340Z   sparse-checkout-cone-mode: true
+2026-12-28T19:32:53.4243211Z   fetch-depth: 1
+2026-12-28T19:32:53.4243924Z   fetch-tags: false
+2026-12-28T19:32:53.4244656Z   show-progress: true
+2026-12-28T19:32:53.4245391Z   lfs: false
+2026-12-28T19:32:53.4246101Z   submodules: false
+2026-12-28T19:32:53.4246863Z   set-safe-directory: true
+2026-12-28T19:32:53.4247821Z   allow-unsafe-pr-checkout: false
+2026-12-28T19:32:53.4248942Z ##[endgroup]
+2026-12-28T19:32:53.5124628Z Syncing repository: mahimmazidul/TiringBiring
+2026-12-28T19:32:53.5127052Z ##[group]Getting Git version info
+2026-12-28T19:32:53.5128822Z Working directory is '/home/runner/work/TiringBiring/TiringBiring'
+2026-12-28T19:32:53.5134504Z [command]/usr/bin/git version
+2026-12-28T19:32:53.5178264Z git version 2.56.1
+2026-12-28T19:32:53.5183231Z ##[endgroup]
+2026-12-28T19:32:53.5191415Z Temporarily overriding HOME='/home/runner/work/_temp/28362fdc-1472-4b4e-b840-59a089a02518' before making global git config changes
+2026-12-28T19:32:53.5193829Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T19:32:53.5196903Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/TiringBiring/TiringBiring
+2026-12-28T19:32:53.5266589Z Deleting the contents of '/home/runner/work/TiringBiring/TiringBiring'
+2026-12-28T19:32:53.5270170Z ##[group]Initializing the repository
+2026-12-28T19:32:53.5273636Z [command]/usr/bin/git init /home/runner/work/TiringBiring/TiringBiring
+2026-12-28T19:32:53.5971077Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T19:32:53.5974855Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T19:32:53.5976470Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T19:32:53.5977964Z hint: call:
+2026-12-28T19:32:53.5978681Z hint:
+2026-12-28T19:32:53.5979569Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T19:32:53.5980603Z hint:
+2026-12-28T19:32:53.5981593Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T19:32:53.5983122Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T19:32:53.5984509Z hint:
+2026-12-28T19:32:53.5985504Z hint: 	git branch -m <name>
+2026-12-28T19:32:53.5986363Z hint:
+2026-12-28T19:32:53.5987645Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T19:32:53.5990298Z Initialized empty Git repository in /home/runner/work/TiringBiring/TiringBiring/.git/
+2026-12-28T19:32:53.5995928Z [command]/usr/bin/git remote add origin https://github.com/mahimmazidul/TiringBiring
+2026-12-28T19:32:53.6045181Z ##[endgroup]
+2026-12-28T19:32:53.6046627Z ##[group]Disabling automatic garbage collection
+2026-12-28T19:32:53.6048314Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T19:32:53.6082141Z ##[endgroup]
+2026-12-28T19:32:53.6083942Z ##[group]Setting up auth
+2026-12-28T19:32:53.6088063Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T19:32:53.6118985Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T19:32:53.6499190Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T19:32:53.6528814Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T19:32:53.6762366Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T19:32:53.6794202Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T19:32:53.7035563Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T19:32:53.7071862Z ##[endgroup]
+2026-12-28T19:32:53.7079355Z ##[group]Fetching the repository
+2026-12-28T19:32:53.7081653Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +ef59180e8a1e677fb27358e6b1370a2fce1d7ba5:refs/remotes/origin/dev
+2026-12-28T19:32:54.1305625Z From https://github.com/mahimmazidul/TiringBiring
+2026-12-28T19:32:54.1306615Z  * [new ref]         ef59180e8a1e677fb27358e6b1370a2fce1d7ba5 -> origin/dev
+2026-12-28T19:32:54.1309853Z ##[endgroup]
+2026-12-28T19:32:54.1310344Z ##[group]Determining the checkout info
+2026-12-28T19:32:54.1312240Z ##[endgroup]
+2026-12-28T19:32:54.1316893Z [command]/usr/bin/git sparse-checkout disable
+2026-12-28T19:32:54.1365696Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-28T19:32:54.1393063Z ##[group]Checking out the ref
+2026-12-28T19:32:54.1433480Z [command]/usr/bin/git checkout --progress --force -B dev refs/remotes/origin/dev
+2026-12-28T19:32:54.1816201Z Switched to a new branch 'dev'
+2026-12-28T19:32:54.1820702Z branch 'dev' set up to track 'origin/dev'.
+2026-12-28T19:32:54.1827357Z ##[endgroup]
+2026-12-28T19:32:54.1872621Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T19:32:54.1898976Z ef59180e8a1e677fb27358e6b1370a2fce1d7ba5
+2026-12-28T19:32:54.2138860Z ##[group]Run actions/setup-java@v4
+2026-12-28T19:32:54.2139102Z with:
+2026-12-28T19:32:54.2139279Z   distribution: temurin
+2026-12-28T19:32:54.2139470Z   java-version: 21
+2026-12-28T19:32:54.2139653Z   java-package: jdk
+2026-12-28T19:32:54.2139835Z   check-latest: false
+2026-12-28T19:32:54.2140016Z   server-id: github
+2026-12-28T19:32:54.2140204Z   server-username: GITHUB_ACTOR
+2026-12-28T19:32:54.2140424Z   server-password: GITHUB_TOKEN
+2026-12-28T19:32:54.2140632Z   overwrite-settings: true
+2026-12-28T19:32:54.2140833Z   job-status: success
+2026-12-28T19:32:54.2142719Z   token: ***
+2026-12-28T19:32:54.2142908Z ##[endgroup]
+2026-12-28T19:32:54.3526251Z ##[warning]setup-java v4 is deprecated and will no longer receive updates. Please migrate to actions/setup-java@v5.
+2026-12-28T19:32:54.3532946Z ##[group]Installed distributions
+2026-12-28T19:32:54.3561430Z Resolved Java 21.0.13+2 from tool-cache
+2026-12-28T19:32:54.3561869Z Setting Java 21.0.13+2 as the default
+2026-12-28T19:32:54.3570556Z (node:2664) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T19:32:54.3571289Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T19:32:54.3573059Z Creating toolchains.xml for JDK version 21 from temurin
+2026-12-28T19:32:54.3627070Z Writing to /home/runner/.m2/toolchains.xml
+2026-12-28T19:32:54.3627568Z 
+2026-12-28T19:32:54.3627941Z Java configuration:
+2026-12-28T19:32:54.3628280Z   Distribution: temurin
+2026-12-28T19:32:54.3628593Z   Version: 21.0.13+2
+2026-12-28T19:32:54.3629042Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:32:54.3629425Z 
+2026-12-28T19:32:54.3629908Z ##[endgroup]
+2026-12-28T19:32:54.3644135Z Creating settings.xml with server-id: github
+2026-12-28T19:32:54.3665997Z Writing to /home/runner/.m2/settings.xml
+2026-12-28T19:32:54.3981171Z ##[group]Run gradle/actions/setup-gradle@v4
+2026-12-28T19:32:54.3981577Z with:
+2026-12-28T19:32:54.3981849Z   cache-disabled: false
+2026-12-28T19:32:54.3982129Z   cache-read-only: false
+2026-12-28T19:32:54.3982442Z   cache-write-only: false
+2026-12-28T19:32:54.3982753Z   cache-overwrite-existing: false
+2026-12-28T19:32:54.3983081Z   cache-cleanup: on-success
+2026-12-28T19:32:54.3983441Z   gradle-home-cache-includes: caches
+notifications
+
+2026-12-28T19:32:54.3983829Z   add-job-summary: always
+2026-12-28T19:32:54.3984137Z   add-job-summary-as-pr-comment: never
+2026-12-28T19:32:54.3984486Z   dependency-graph: disabled
+2026-12-28T19:32:54.3984872Z   dependency-graph-report-dir: dependency-graph-reports
+2026-12-28T19:32:54.3985313Z   dependency-graph-continue-on-failure: true
+2026-12-28T19:32:54.3985687Z   build-scan-publish: false
+2026-12-28T19:32:54.3985991Z   validate-wrappers: true
+2026-12-28T19:32:54.3986308Z   allow-snapshot-wrappers: false
+2026-12-28T19:32:54.3986705Z   gradle-home-cache-strict-match: false
+2026-12-28T19:32:54.3987057Z   workflow-job-context: null
+2026-12-28T19:32:54.3990719Z   github-token: ***
+2026-12-28T19:32:54.3990997Z env:
+2026-12-28T19:32:54.3991381Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:32:54.3992008Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:32:54.3992444Z ##[endgroup]
+2026-12-28T19:32:54.8430362Z Merged default JDK locations into /home/runner/.m2/toolchains.xml
+2026-12-28T19:32:54.8432325Z Preparing cache for cleanup.
+2026-12-28T19:32:54.8436032Z ##[group]Restore Gradle state from cache
+2026-12-28T19:32:55.0784551Z Cache hit for restore-key: gradle-home-v1|Linux-X64|build[b8a35c2f917259958c9abe8f2ff1b5ff]-f8652c495dc7af7bdfa7fdc3126a2eaf548f3674
+2026-12-28T19:32:56.3798855Z Received 33554432 of 66955667 (50.1%), 32.0 MBs/sec
+2026-12-28T19:32:56.6113113Z Received 66955667 of 66955667 (100.0%), 51.8 MBs/sec
+2026-12-28T19:32:56.6115569Z Cache Size: ~64 MB (66955667 B)
+2026-12-28T19:32:56.6238564Z [command]/usr/bin/tar -xf /home/runner/work/_temp/39fc2803-7611-44ef-b48f-b414d6e232fc/cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --use-compress-program unzstd
+2026-12-28T19:32:57.0537955Z Cache restored successfully
+2026-12-28T19:32:57.0569575Z Restored cache entry with key gradle-home-v1|Linux-X64|build[b8a35c2f917259958c9abe8f2ff1b5ff]-ef59180e8a1e677fb27358e6b1370a2fce1d7ba5 to /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 2212ms
+2026-12-28T19:32:57.3056988Z Cache hit for: gradle-wrapper-zips-v1-d66ca9ed62c02faccd154fac15917352
+2026-12-28T19:32:57.3114645Z Cache hit for: gradle-kotlin-dsl-v1-f912ba62af72d7a456735a1145b6c3b5
+2026-12-28T19:32:57.3157760Z Cache hit for: gradle-instrumented-jars-v1-192b62f180ec4a53e131f42b2c7ac194
+2026-12-28T19:32:57.3173216Z Cache hit for: gradle-transforms-v1-feb5d9f84d6432bbebf76d3f2889a433
+2026-12-28T19:32:57.3187341Z Cache hit for: gradle-groovy-dsl-v1-31a9dd62aa7155203a87f3c2d8f8add8
+2026-12-28T19:32:57.3201313Z Cache hit for: gradle-generated-gradle-jars-v1-17a19f2c81c308e6469d4947d2674735
+2026-12-28T19:32:57.3253425Z Cache hit for: gradle-dependencies-v1-f71b130b1e508054f27f8dbe136c6398
+2026-12-28T19:32:57.9660379Z Received 70433 of 70433 (100.0%), 0.2 MBs/sec
+2026-12-28T19:32:57.9660906Z Cache Size: ~0 MB (70433 B)
+2026-12-28T19:32:57.9676586Z [command]/usr/bin/tar -xf /home/runner/work/_temp/59457817-7bcd-402e-acfc-4ca8ca340beb/cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --use-compress-program unzstd
+2026-12-28T19:32:57.9803258Z Cache restored successfully
+2026-12-28T19:32:57.9804810Z Restored cache entry with key gradle-instrumented-jars-v1-192b62f180ec4a53e131f42b2c7ac194 to /home/runner/.gradle/caches/jars-*/*/ in 922ms
+2026-12-28T19:32:58.1290866Z Received 123485 of 123485 (100.0%), 0.2 MBs/sec
+2026-12-28T19:32:58.1291411Z Cache Size: ~0 MB (123485 B)
+2026-12-28T19:32:58.1316450Z [command]/usr/bin/tar -xf /home/runner/work/_temp/3e377dc5-6cdf-4b70-bc67-7f1336ae5fda/cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --use-compress-program unzstd
+2026-12-28T19:32:58.1587473Z Cache restored successfully
+2026-12-28T19:32:58.1593723Z Restored cache entry with key gradle-groovy-dsl-v1-31a9dd62aa7155203a87f3c2d8f8add8 to /home/runner/.gradle/caches/*/groovy-dsl/*/ in 1100ms
+2026-12-28T19:32:58.5822702Z Received 33554432 of 2044648726 (1.6%), 31.9 MBs/sec
+2026-12-28T19:32:58.5982447Z Received 0 of 139930742 (0.0%), 0.0 MBs/sec
+2026-12-28T19:32:58.6103703Z Received 4194304 of 848136435 (0.5%), 4.0 MBs/sec
+2026-12-28T19:32:58.6208828Z Received 0 of 2596690 (0.0%), 0.0 MBs/sec
+2026-12-28T19:32:58.6280426Z Received 4194304 of 42165988 (9.9%), 4.0 MBs/sec
+2026-12-28T19:32:58.7221644Z Received 2596690 of 2596690 (100.0%), 2.2 MBs/sec
+2026-12-28T19:32:58.7223197Z Cache Size: ~2 MB (2596690 B)
+2026-12-28T19:32:58.7285872Z [command]/usr/bin/tar -xf /home/runner/work/_temp/27c499f5-f908-404e-9cfd-309dd3bab57e/cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --use-compress-program unzstd
+2026-12-28T19:32:59.0794018Z Received 42165988 of 42165988 (100.0%), 27.6 MBs/sec
+2026-12-28T19:32:59.0794936Z Cache Size: ~40 MB (42165988 B)
+2026-12-28T19:32:59.1256005Z [command]/usr/bin/tar -xf /home/runner/work/_temp/7d966386-341c-4f41-a695-06c9f80883ce/cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --use-compress-program unzstd
+2026-12-28T19:32:59.5686947Z Cache restored successfully
+2026-12-28T19:32:59.5837026Z Received 159383552 of 2044648726 (7.8%), 75.8 MBs/sec
+2026-12-28T19:32:59.5839272Z Restored cache entry with key gradle-generated-gradle-jars-v1-17a19f2c81c308e6469d4947d2674735 to /home/runner/.gradle/caches/9.6.0/generated-gradle-jars/gradle-api-9.6.0.jar in 2526ms
+2026-12-28T19:32:59.6007614Z Received 88080384 of 139930742 (62.9%), 41.9 MBs/sec
+2026-12-28T19:32:59.6103162Z Received 130023424 of 848136435 (15.3%), 62.0 MBs/sec
+2026-12-28T19:32:59.6973528Z Cache restored successfully
+2026-12-28T19:32:59.6994976Z Restored cache entry with key gradle-kotlin-dsl-v1-f912ba62af72d7a456735a1145b6c3b5 to /home/runner/.gradle/caches/*/kotlin-dsl/accessors/*/,/home/runner/.gradle/caches/*/kotlin-dsl/scripts/*/ in 2641ms
+2026-12-28T19:33:00.0774355Z Received 139930742 of 139930742 (100.0%), 53.8 MBs/sec
+2026-12-28T19:33:00.0847832Z Cache Size: ~133 MB (139930742 B)
+2026-12-28T19:33:00.0946510Z [command]/usr/bin/tar -xf /home/runner/work/_temp/8717a0f6-5200-4302-bbf8-5fc4730f55f2/cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --use-compress-program unzstd
+2026-12-28T19:33:00.3648396Z Cache restored successfully
+2026-12-28T19:33:00.3753889Z Restored cache entry with key gradle-wrapper-zips-v1-d66ca9ed62c02faccd154fac15917352 to /home/runner/.gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s in 3316ms
+2026-12-28T19:33:00.5843063Z Received 268435456 of 2044648726 (13.1%), 85.2 MBs/sec
+2026-12-28T19:33:00.6099882Z Received 251658240 of 848136435 (29.7%), 80.0 MBs/sec
+2026-12-28T19:33:01.5848131Z Received 406847488 of 2044648726 (19.9%), 96.9 MBs/sec
+2026-12-28T19:33:01.6103086Z Received 402653184 of 848136435 (47.5%), 96.0 MBs/sec
+2026-12-28T19:33:02.6016782Z Received 557842432 of 2044648726 (27.3%), 105.9 MBs/sec
+2026-12-28T19:33:02.6189297Z Received 570425344 of 848136435 (67.3%), 108.6 MBs/sec
+2026-12-28T19:33:03.6021498Z Received 687865856 of 2044648726 (33.6%), 108.9 MBs/sec
+2026-12-28T19:33:03.6242227Z Received 775946240 of 848136435 (91.5%), 123.1 MBs/sec
+2026-12-28T19:33:04.0824981Z Received 848136435 of 848136435 (100.0%), 125.0 MBs/sec
+2026-12-28T19:33:04.0826096Z Cache Size: ~809 MB (848136435 B)
+2026-12-28T19:33:04.1169848Z [command]/usr/bin/tar -xf /home/runner/work/_temp/dd039ab7-30af-4d8d-b1f5-74b1d547f28e/cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --use-compress-program unzstd
+2026-12-28T19:33:04.6033516Z Received 830472192 of 2044648726 (40.6%), 112.7 MBs/sec
+2026-12-28T19:33:06.2048185Z Received 939524096 of 2044648726 (46.0%), 103.9 MBs/sec
+2026-12-28T19:33:07.3036900Z Received 1069547520 of 2044648726 (52.3%), 106.0 MBs/sec
+2026-12-28T19:33:08.2029755Z Received 1073741824 of 2044648726 (52.5%), 96.4 MBs/sec
+2026-12-28T19:33:08.5799386Z Cache restored successfully
+2026-12-28T19:33:08.7851583Z Restored cache entry with key gradle-dependencies-v1-f71b130b1e508054f27f8dbe136c6398 to /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 11726ms
+2026-12-28T19:33:09.2013632Z Received 1207959552 of 2044648726 (59.1%), 99.1 MBs/sec
+2026-12-28T19:33:10.2014927Z Received 1342177280 of 2044648726 (65.6%), 101.4 MBs/sec
+2026-12-28T19:33:11.2298076Z Received 1476395008 of 2044648726 (72.2%), 103.2 MBs/sec
+2026-12-28T19:33:12.2257356Z Received 1610612736 of 2044648726 (78.8%), 104.9 MBs/sec
+2026-12-28T19:33:13.2261377Z Received 1744830464 of 2044648726 (85.3%), 106.3 MBs/sec
+2026-12-28T19:33:14.2296357Z Received 1879048192 of 2044648726 (91.9%), 107.6 MBs/sec
+2026-12-28T19:33:15.2298875Z Received 2009071616 of 2044648726 (98.3%), 108.5 MBs/sec
+2026-12-28T19:33:15.7918510Z Received 2044648726 of 2044648726 (100.0%), 107.1 MBs/sec
+2026-12-28T19:33:15.7920558Z Cache Size: ~1950 MB (2044648726 B)
+2026-12-28T19:33:15.8049903Z [command]/usr/bin/tar -xf /home/runner/work/_temp/b59dd3d0-8b27-4764-8857-ace104730258/cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --use-compress-program unzstd
+2026-12-28T19:33:55.6266237Z Cache restored successfully
+2026-12-28T19:33:55.7052301Z Restored cache entry with key gradle-transforms-v1-feb5d9f84d6432bbebf76d3f2889a433 to /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 58645ms
+2026-12-28T19:33:55.7249794Z ##[endgroup]
+2026-12-28T19:33:55.7371356Z ##[group]All Gradle Wrapper jars are valid
+2026-12-28T19:33:55.7372356Z ✓ Found known Gradle Wrapper JAR files:
+2026-12-28T19:33:55.7372844Z   497c8c2a7e5031f6aa847f88104aa80a93532ec32ee17bdb8d1d2f67a194a9c7 gradle/wrapper/gradle-wrapper.jar
+2026-12-28T19:33:55.7373440Z ##[endgroup]
+2026-12-28T19:33:55.8894004Z ##[group]Run actions/cache@v4
+2026-12-28T19:33:55.8894297Z with:
+2026-12-28T19:33:55.8894527Z   path: ~/.gradle/caches
+~/.gradle/wrapper
+
+2026-12-28T19:33:55.8894984Z   key: gradle-Linux-05fff50798def63bdba5c259e474a0ba81de0812366ea75b327a5ee51775a06c
+2026-12-28T19:33:55.8895562Z   restore-keys: gradle-Linux-
+2026-12-28T19:33:55.8895828Z   enableCrossOsArchive: false
+2026-12-28T19:33:55.8896073Z   fail-on-cache-miss: false
+2026-12-28T19:33:55.8896317Z   lookup-only: false
+2026-12-28T19:33:55.8896539Z   save-always: false
+2026-12-28T19:33:55.8896754Z env:
+2026-12-28T19:33:55.8897037Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:33:55.8897751Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:33:55.8898132Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-28T19:33:55.8898428Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-28T19:33:55.8898710Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-28T19:33:55.8899050Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-28T19:33:55.8899452Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-28T19:33:55.8899865Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-28T19:33:55.8900188Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-28T19:33:55.8900451Z ##[endgroup]
+2026-12-28T19:33:56.1500068Z (node:2787) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T19:33:56.1500945Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T19:33:56.3924004Z Cache hit for: gradle-Linux-05fff50798def63bdba5c259e474a0ba81de0812366ea75b327a5ee51775a06c
+2026-12-28T19:33:56.4050797Z (node:2787) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T19:33:57.6764159Z Received 25165824 of 4666313236 (0.5%), 24.0 MBs/sec
+2026-12-28T19:33:58.6766203Z Received 176160768 of 4666313236 (3.8%), 84.0 MBs/sec
+2026-12-28T19:33:59.6835922Z Received 390070272 of 4666313236 (8.4%), 123.8 MBs/sec
+2026-12-28T19:34:00.6846447Z Received 553648128 of 4666313236 (11.9%), 131.7 MBs/sec
+2026-12-28T19:34:01.6852618Z Received 734003200 of 4666313236 (15.7%), 139.7 MBs/sec
+2026-12-28T19:34:02.6855545Z Received 931135488 of 4666313236 (20.0%), 147.8 MBs/sec
+2026-12-28T19:34:03.6857044Z Received 1107296256 of 4666313236 (23.7%), 150.6 MBs/sec
+2026-12-28T19:34:04.6864044Z Received 1317011456 of 4666313236 (28.2%), 156.8 MBs/sec
+2026-12-28T19:34:05.6868309Z Received 1488977920 of 4666313236 (31.9%), 157.6 MBs/sec
+2026-12-28T19:34:06.6870934Z Received 1681915904 of 4666313236 (36.0%), 160.2 MBs/sec
+2026-12-28T19:34:07.6874384Z Received 1807745024 of 4666313236 (38.7%), 156.6 MBs/sec
+2026-12-28T19:34:08.6880700Z Received 1996488704 of 4666313236 (42.8%), 158.5 MBs/sec
+2026-12-28T19:34:09.6888439Z Received 2147483648 of 4666313236 (46.0%), 157.4 MBs/sec
+2026-12-28T19:34:10.6893658Z Received 2332033024 of 4666313236 (50.0%), 158.7 MBs/sec
+2026-12-28T19:34:11.6895236Z Received 2516582400 of 4666313236 (53.9%), 159.9 MBs/sec
+2026-12-28T19:34:12.6907895Z Received 2684354560 of 4666313236 (57.5%), 159.9 MBs/sec
+2026-12-28T19:34:13.6912435Z Received 2822766592 of 4666313236 (60.5%), 158.2 MBs/sec
+2026-12-28T19:34:14.6919303Z Received 3019898880 of 4666313236 (64.7%), 159.9 MBs/sec
+2026-12-28T19:34:15.6927437Z Received 3217031168 of 4666313236 (68.9%), 161.3 MBs/sec
+2026-12-28T19:34:16.6935248Z Received 3355443200 of 4666313236 (71.9%), 159.9 MBs/sec
+2026-12-28T19:34:17.6934405Z Received 3523215360 of 4666313236 (75.5%), 159.9 MBs/sec
+2026-12-28T19:34:18.6933093Z Received 3711959040 of 4666313236 (79.5%), 160.8 MBs/sec
+2026-12-28T19:34:19.6931698Z Received 3867148288 of 4666313236 (82.9%), 160.2 MBs/sec
+2026-12-28T19:34:20.6934112Z Received 4022337536 of 4666313236 (86.2%), 159.7 MBs/sec
+2026-12-28T19:34:21.6935878Z Received 4160749568 of 4666313236 (89.2%), 158.6 MBs/sec
+2026-12-28T19:34:22.6953070Z Received 4324327424 of 4666313236 (92.7%), 158.5 MBs/sec
+2026-12-28T19:34:23.6958341Z Received 4492099584 of 4666313236 (96.3%), 158.5 MBs/sec
+2026-12-28T19:34:24.6688613Z Received 4666313236 of 4666313236 (100.0%), 159.0 MBs/sec
+2026-12-28T19:34:24.6689515Z Cache Size: ~4450 MB (4666313236 B)
+2026-12-28T19:34:24.7971113Z [command]/usr/bin/tar -xf /home/runner/work/_temp/97086e95-54d4-4022-bd77-cae74cdbe500/cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --use-compress-program unzstd
+2026-12-28T19:35:37.1092930Z Cache restored successfully
+2026-12-28T19:35:37.7562714Z Cache restored from key: gradle-Linux-05fff50798def63bdba5c259e474a0ba81de0812366ea75b327a5ee51775a06c
+2026-12-28T19:35:37.8873627Z ##[group]Run ./gradlew assembleDebug --stacktrace
+2026-12-28T19:35:37.8874056Z [36;1m./gradlew assembleDebug --stacktrace[0m
+2026-12-28T19:35:38.0466191Z shell: /usr/bin/bash -e {0}
+2026-12-28T19:35:38.0466489Z env:
+2026-12-28T19:35:38.0466814Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:35:38.0467544Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:35:38.0467943Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-28T19:35:38.0468260Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-28T19:35:38.0468552Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-28T19:35:38.0468836Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-28T19:35:38.0469244Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-28T19:35:38.0469665Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-28T19:35:38.0469971Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-28T19:35:38.0470289Z ##[endgroup]
+2026-12-28T19:35:39.4158925Z Starting a Gradle Daemon (subsequent builds will be faster)
+2026-12-28T19:35:42.5142210Z Calculating task graph as no cached configuration is available for tasks: assembleDebug
+2026-12-28T19:35:44.8141915Z Type-safe project accessors is an incubating feature.
+2026-12-28T19:35:47.8176783Z > Task :build-logic:convention:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-28T19:35:48.1141081Z > Task :build-logic:convention:compileKotlin FROM-CACHE
+2026-12-28T19:35:48.1142019Z > Task :build-logic:convention:compileJava NO-SOURCE
+2026-12-28T19:35:48.1142917Z > Task :build-logic:convention:pluginDescriptors
+2026-12-28T19:35:48.1143632Z > Task :build-logic:convention:processResources
+2026-12-28T19:35:48.1144239Z > Task :build-logic:convention:classes
+2026-12-28T19:35:48.2142301Z > Task :build-logic:convention:jar
+2026-12-28T19:35:49.5142695Z 
+2026-12-28T19:35:49.5147923Z > Configure project :app
+2026-12-28T19:35:49.5149299Z No release signing key found; signing the release build with the debug key. Installs signed this way cannot be updated in place by a properly signed build.
+2026-12-28T19:35:56.0148434Z 
+2026-12-28T19:35:56.0168686Z > Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-28T19:35:56.0191571Z > Task :app:preBuild UP-TO-DATE
+2026-12-28T19:35:56.0218611Z > Task :app:preDebugBuild UP-TO-DATE
+2026-12-28T19:35:56.0239688Z > Task :core:domain:processResources NO-SOURCE
+2026-12-28T19:35:56.0256859Z > Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+2026-12-28T19:35:56.0277915Z > Task :core:ui:preBuild UP-TO-DATE
+2026-12-28T19:35:56.0307811Z > Task :core:ui:preDebugBuild UP-TO-DATE
+2026-12-28T19:35:56.0328185Z > Task :core:data:preBuild UP-TO-DATE
+2026-12-28T19:35:56.0357900Z > Task :core:data:preDebugBuild UP-TO-DATE
+2026-12-28T19:35:56.0377986Z > Task :core:data:processDebugNavigationResources FROM-CACHE
+2026-12-28T19:35:56.0387696Z > Task :feature:dashboard:preBuild UP-TO-DATE
+2026-12-28T19:35:56.0418242Z > Task :feature:dashboard:preDebugBuild UP-TO-DATE
+2026-12-28T19:35:56.0437819Z > Task :app:generateDebugResources FROM-CACHE
+2026-12-28T19:35:56.0468096Z > Task :core:ui:processDebugNavigationResources FROM-CACHE
+2026-12-28T19:35:56.0487902Z > Task :feature:people:preBuild UP-TO-DATE
+2026-12-28T19:35:56.0499435Z > Task :feature:people:preDebugBuild UP-TO-DATE
+2026-12-28T19:35:56.0538509Z > Task :feature:people:processDebugNavigationResources FROM-CACHE
+2026-12-28T19:35:56.0558002Z > Task :app:packageDebugResources FROM-CACHE
+2026-12-28T19:35:56.0558644Z > Task :feature:quotes:preBuild UP-TO-DATE
+2026-12-28T19:35:56.0559119Z > Task :feature:quotes:preDebugBuild UP-TO-DATE
+2026-12-28T19:35:56.0559561Z > Task :feature:reminders:preBuild UP-TO-DATE
+2026-12-28T19:35:56.0559876Z > Task :feature:reminders:preDebugBuild UP-TO-DATE
+2026-12-28T19:35:56.1141993Z > Task :feature:reminders:processDebugNavigationResources FROM-CACHE
+2026-12-28T19:35:56.1167787Z > Task :feature:tasks:preBuild UP-TO-DATE
+2026-12-28T19:35:56.1169190Z > Task :feature:tasks:preDebugBuild UP-TO-DATE
+2026-12-28T19:35:56.1169997Z > Task :feature:quotes:processDebugNavigationResources FROM-CACHE
+2026-12-28T19:35:56.1170772Z > Task :feature:timers:preBuild UP-TO-DATE
+2026-12-28T19:35:56.1171364Z > Task :feature:timers:preDebugBuild UP-TO-DATE
+2026-12-28T19:35:56.1171971Z > Task :feature:tasks:processDebugNavigationResources FROM-CACHE
+2026-12-28T19:35:56.1172696Z > Task :feature:dashboard:processDebugNavigationResources
+2026-12-28T19:35:56.1173470Z > Task :feature:timers:processDebugNavigationResources FROM-CACHE
+2026-12-28T19:35:56.1174183Z > Task :core:data:generateDebugResources FROM-CACHE
+2026-12-28T19:35:56.1174823Z > Task :core:data:packageDebugResources FROM-CACHE
+2026-12-28T19:35:56.1175440Z > Task :core:data:javaPreCompileDebug FROM-CACHE
+2026-12-28T19:35:56.1176064Z > Task :core:ui:generateDebugResources FROM-CACHE
+2026-12-28T19:35:59.6179153Z > Task :core:ui:packageDebugResources FROM-CACHE
+2026-12-28T19:36:00.3168336Z > Task :core:data:parseDebugLocalResources FROM-CACHE
+2026-12-28T19:36:00.3197827Z > Task :core:data:generateDebugRFile FROM-CACHE
+2026-12-28T19:36:00.3227718Z > Task :core:ui:javaPreCompileDebug FROM-CACHE
+2026-12-28T19:36:00.3251983Z > Task :feature:dashboard:generateDebugResources
+2026-12-28T19:36:00.3252582Z > Task :core:ui:parseDebugLocalResources FROM-CACHE
+2026-12-28T19:36:00.3294721Z > Task :core:ui:generateDebugRFile FROM-CACHE
+2026-12-28T19:36:00.4141837Z > Task :feature:dashboard:javaPreCompileDebug FROM-CACHE
+2026-12-28T19:36:00.4149529Z > Task :feature:people:generateDebugResources FROM-CACHE
+2026-12-28T19:36:00.5150812Z > Task :feature:people:packageDebugResources FROM-CACHE
+2026-12-28T19:36:00.5162169Z > Task :feature:people:parseDebugLocalResources FROM-CACHE
+2026-12-28T19:36:00.5168121Z > Task :feature:people:generateDebugRFile FROM-CACHE
+2026-12-28T19:36:00.5199183Z > Task :feature:people:javaPreCompileDebug FROM-CACHE
+2026-12-28T19:36:00.5229227Z > Task :feature:quotes:generateDebugResources FROM-CACHE
+2026-12-28T19:36:00.5236305Z > Task :feature:quotes:packageDebugResources FROM-CACHE
+2026-12-28T19:36:00.5295187Z > Task :feature:quotes:parseDebugLocalResources FROM-CACHE
+2026-12-28T19:36:00.6153601Z > Task :feature:quotes:generateDebugRFile FROM-CACHE
+2026-12-28T19:36:00.6158449Z > Task :feature:quotes:javaPreCompileDebug FROM-CACHE
+2026-12-28T19:36:00.6212041Z > Task :feature:reminders:generateDebugResources FROM-CACHE
+2026-12-28T19:36:00.6228186Z > Task :feature:reminders:packageDebugResources FROM-CACHE
+2026-12-28T19:36:00.6229055Z > Task :feature:reminders:parseDebugLocalResources FROM-CACHE
+2026-12-28T19:36:00.6229772Z > Task :feature:reminders:generateDebugRFile FROM-CACHE
+2026-12-28T19:36:00.6230450Z > Task :feature:reminders:javaPreCompileDebug FROM-CACHE
+2026-12-28T19:36:00.6231117Z > Task :feature:tasks:generateDebugResources FROM-CACHE
+2026-12-28T19:36:00.6231731Z > Task :feature:tasks:packageDebugResources FROM-CACHE
+2026-12-28T19:36:00.6232319Z > Task :feature:tasks:parseDebugLocalResources FROM-CACHE
+2026-12-28T19:36:00.7190099Z > Task :feature:tasks:generateDebugRFile FROM-CACHE
+2026-12-28T19:36:00.7248298Z > Task :feature:tasks:javaPreCompileDebug FROM-CACHE
+2026-12-28T19:36:00.7281398Z > Task :feature:timers:generateDebugResources FROM-CACHE
+2026-12-28T19:36:00.7298254Z > Task :feature:timers:packageDebugResources FROM-CACHE
+2026-12-28T19:36:00.7304118Z > Task :feature:timers:parseDebugLocalResources FROM-CACHE
+2026-12-28T19:36:00.7339125Z > Task :feature:timers:generateDebugRFile FROM-CACHE
+2026-12-28T19:36:00.7342954Z > Task :feature:timers:javaPreCompileDebug FROM-CACHE
+2026-12-28T19:36:00.7344039Z > Task :feature:dashboard:packageDebugResources
+2026-12-28T19:36:00.7344676Z > Task :app:javaPreCompileDebug FROM-CACHE
+2026-12-28T19:36:00.7345299Z > Task :app:generateDebugAssets UP-TO-DATE
+2026-12-28T19:36:00.7345917Z > Task :core:data:generateDebugAssets UP-TO-DATE
+2026-12-28T19:36:00.7346576Z > Task :app:processDebugNavigationResources FROM-CACHE
+2026-12-28T19:36:00.7347939Z > Task :app:parseDebugLocalResources FROM-CACHE
+2026-12-28T19:36:00.8140993Z > Task :core:data:mergeDebugAssets
+2026-12-28T19:36:00.8182611Z > Task :core:ui:generateDebugAssets UP-TO-DATE
+2026-12-28T19:36:00.8232766Z > Task :app:generateDebugRFile FROM-CACHE
+2026-12-28T19:36:00.8239508Z > Task :feature:dashboard:generateDebugAssets UP-TO-DATE
+2026-12-28T19:36:00.8240515Z > Task :feature:dashboard:mergeDebugAssets
+2026-12-28T19:36:00.8241186Z > Task :feature:people:generateDebugAssets UP-TO-DATE
+2026-12-28T19:36:00.8242072Z > Task :core:ui:mergeDebugAssets
+2026-12-28T19:36:00.8242698Z > Task :feature:quotes:generateDebugAssets UP-TO-DATE
+2026-12-28T19:36:00.8243346Z > Task :feature:people:mergeDebugAssets
+2026-12-28T19:36:00.8243994Z > Task :feature:reminders:generateDebugAssets UP-TO-DATE
+2026-12-28T19:36:00.8244640Z > Task :feature:quotes:mergeDebugAssets
+2026-12-28T19:36:00.8245274Z > Task :feature:tasks:generateDebugAssets UP-TO-DATE
+2026-12-28T19:36:00.8245889Z > Task :feature:reminders:mergeDebugAssets
+2026-12-28T19:36:00.8246561Z > Task :feature:timers:generateDebugAssets UP-TO-DATE
+2026-12-28T19:36:00.8247330Z > Task :feature:tasks:mergeDebugAssets
+2026-12-28T19:36:00.9148828Z > Task :feature:timers:mergeDebugAssets
+2026-12-28T19:36:00.9198226Z > Task :app:generateDebugGlobalSynthetics FROM-CACHE
+2026-12-28T19:36:00.9199172Z > Task :feature:dashboard:parseDebugLocalResources
+2026-12-28T19:36:01.0193000Z > Task :app:mergeDebugAssets
+2026-12-28T19:36:01.0238071Z > Task :app:compressDebugAssets FROM-CACHE
+2026-12-28T19:36:01.1149265Z > Task :feature:dashboard:generateDebugRFile
+2026-12-28T19:36:01.1167838Z > Task :app:desugarDebugFileDependencies FROM-CACHE
+2026-12-28T19:36:01.1187928Z > Task :core:data:writeDebugAarMetadata
+2026-12-28T19:36:01.1227756Z > Task :core:ui:writeDebugAarMetadata
+2026-12-28T19:36:01.1228572Z > Task :feature:people:writeDebugAarMetadata
+2026-12-28T19:36:01.1257820Z > Task :feature:dashboard:writeDebugAarMetadata
+2026-12-28T19:36:01.1287881Z > Task :feature:quotes:writeDebugAarMetadata
+2026-12-28T19:36:01.1289543Z > Task :feature:reminders:writeDebugAarMetadata
+2026-12-28T19:36:01.1317841Z > Task :feature:tasks:writeDebugAarMetadata
+2026-12-28T19:36:01.1345431Z > Task :feature:timers:writeDebugAarMetadata
+2026-12-28T19:36:01.1377891Z > Task :app:mapDebugSourceSetPaths
+2026-12-28T19:36:01.1378718Z > Task :app:compileDebugNavigationResources FROM-CACHE
+2026-12-28T19:36:01.4148351Z > Task :app:checkDebugAarMetadata
+2026-12-28T19:36:01.5189592Z > Task :app:createDebugCompatibleScreenManifests
+2026-12-28T19:36:01.5228077Z > Task :app:extractDeepLinksDebug FROM-CACHE
+2026-12-28T19:36:01.5255793Z > Task :core:data:extractDeepLinksDebug FROM-CACHE
+2026-12-28T19:36:01.5267962Z > Task :app:checkDebugDuplicateClasses
+2026-12-28T19:36:01.6146592Z > Task :core:data:processDebugManifest FROM-CACHE
+2026-12-28T19:36:01.6194407Z > Task :core:ui:extractDeepLinksDebug FROM-CACHE
+2026-12-28T19:36:01.6233388Z > Task :core:ui:processDebugManifest FROM-CACHE
+2026-12-28T19:36:01.6269868Z > Task :feature:dashboard:extractDeepLinksDebug FROM-CACHE
+2026-12-28T19:36:01.6323414Z > Task :feature:dashboard:processDebugManifest FROM-CACHE
+2026-12-28T19:36:01.6324365Z > Task :feature:people:extractDeepLinksDebug FROM-CACHE
+2026-12-28T19:36:01.7148160Z > Task :feature:people:processDebugManifest FROM-CACHE
+2026-12-28T19:36:01.7180333Z > Task :feature:quotes:extractDeepLinksDebug FROM-CACHE
+2026-12-28T19:36:01.7235751Z > Task :feature:quotes:processDebugManifest FROM-CACHE
+2026-12-28T19:36:01.7283085Z > Task :feature:reminders:extractDeepLinksDebug FROM-CACHE
+2026-12-28T19:36:01.7284034Z > Task :feature:reminders:processDebugManifest FROM-CACHE
+2026-12-28T19:36:01.7313237Z > Task :feature:tasks:extractDeepLinksDebug FROM-CACHE
+2026-12-28T19:36:01.8193695Z > Task :feature:tasks:processDebugManifest FROM-CACHE
+2026-12-28T19:36:01.8278241Z > Task :feature:timers:extractDeepLinksDebug FROM-CACHE
+2026-12-28T19:36:01.8310065Z > Task :feature:timers:processDebugManifest FROM-CACHE
+2026-12-28T19:36:02.1155786Z > Task :app:processDebugMainManifest FROM-CACHE
+2026-12-28T19:36:02.1208793Z > Task :app:processDebugManifest FROM-CACHE
+2026-12-28T19:36:02.1250632Z > Task :app:processDebugManifestForPackage FROM-CACHE
+2026-12-28T19:36:02.2168392Z > Task :core:data:mapDebugSourceSetPaths
+2026-12-28T19:36:02.2238232Z > Task :core:data:compileDebugLibraryResources FROM-CACHE
+2026-12-28T19:36:02.2267916Z > Task :core:ui:mapDebugSourceSetPaths
+2026-12-28T19:36:02.2298095Z > Task :core:ui:compileDebugLibraryResources FROM-CACHE
+2026-12-28T19:36:02.2327920Z > Task :feature:dashboard:mapDebugSourceSetPaths
+2026-12-28T19:36:02.6157081Z > Task :app:mergeExtDexDebug FROM-CACHE
+2026-12-28T19:36:02.6164824Z > Task :feature:dashboard:compileDebugLibraryResources
+2026-12-28T19:36:02.6213329Z > Task :feature:quotes:mapDebugSourceSetPaths
+2026-12-28T19:36:02.6254601Z > Task :feature:people:mapDebugSourceSetPaths
+2026-12-28T19:36:02.6309136Z > Task :feature:quotes:compileDebugLibraryResources FROM-CACHE
+2026-12-28T19:36:02.6364409Z > Task :feature:people:compileDebugLibraryResources FROM-CACHE
+2026-12-28T19:36:02.6388086Z > Task :feature:reminders:mapDebugSourceSetPaths
+2026-12-28T19:36:02.6498923Z > Task :feature:reminders:compileDebugLibraryResources FROM-CACHE
+2026-12-28T19:36:02.7148592Z > Task :feature:tasks:mapDebugSourceSetPaths
+2026-12-28T19:36:02.7158115Z > Task :feature:timers:mapDebugSourceSetPaths
+2026-12-28T19:36:02.7187757Z > Task :feature:tasks:compileDebugLibraryResources FROM-CACHE
+2026-12-28T19:36:02.7218290Z > Task :feature:timers:compileDebugLibraryResources FROM-CACHE
+2026-12-28T19:36:02.7229323Z > Task :app:mergeDebugJniLibFolders
+2026-12-28T19:36:02.7258303Z > Task :core:data:mergeDebugJniLibFolders
+2026-12-28T19:36:02.7287772Z > Task :core:data:mergeDebugNativeLibs NO-SOURCE
+2026-12-28T19:36:02.7313239Z > Task :core:ui:mergeDebugJniLibFolders
+2026-12-28T19:36:02.7337722Z > Task :core:ui:mergeDebugNativeLibs NO-SOURCE
+2026-12-28T19:36:02.7367984Z > Task :core:ui:copyDebugJniLibsProjectOnly
+2026-12-28T19:36:02.7368724Z > Task :core:data:copyDebugJniLibsProjectOnly
+2026-12-28T19:36:02.7398137Z > Task :feature:dashboard:mergeDebugJniLibFolders
+2026-12-28T19:36:02.7429741Z > Task :feature:people:mergeDebugJniLibFolders
+2026-12-28T19:36:02.7458113Z > Task :feature:people:mergeDebugNativeLibs NO-SOURCE
+2026-12-28T19:36:02.7475746Z > Task :feature:dashboard:mergeDebugNativeLibs NO-SOURCE
+2026-12-28T19:36:02.7501769Z > Task :feature:dashboard:copyDebugJniLibsProjectOnly
+2026-12-28T19:36:02.7517770Z > Task :feature:people:copyDebugJniLibsProjectOnly
+2026-12-28T19:36:02.8188578Z > Task :feature:quotes:mergeDebugJniLibFolders
+2026-12-28T19:36:02.8198047Z > Task :feature:reminders:mergeDebugJniLibFolders
+2026-12-28T19:36:02.8248517Z > Task :feature:quotes:mergeDebugNativeLibs NO-SOURCE
+2026-12-28T19:36:02.8278157Z > Task :feature:reminders:mergeDebugNativeLibs NO-SOURCE
+2026-12-28T19:36:02.8307882Z > Task :feature:quotes:copyDebugJniLibsProjectOnly
+2026-12-28T19:36:02.8328120Z > Task :feature:reminders:copyDebugJniLibsProjectOnly
+2026-12-28T19:36:02.8337801Z > Task :feature:tasks:mergeDebugJniLibFolders
+2026-12-28T19:36:02.8367955Z > Task :feature:tasks:mergeDebugNativeLibs NO-SOURCE
+2026-12-28T19:36:02.8397865Z > Task :feature:timers:mergeDebugJniLibFolders
+2026-12-28T19:36:02.8427755Z > Task :feature:tasks:copyDebugJniLibsProjectOnly
+2026-12-28T19:36:02.8428625Z > Task :feature:timers:mergeDebugNativeLibs NO-SOURCE
+2026-12-28T19:36:02.8457820Z > Task :feature:timers:copyDebugJniLibsProjectOnly
+2026-12-28T19:36:02.8488010Z > Task :app:writeDebugAppMetadata
+2026-12-28T19:36:02.9178853Z > Task :app:writeDebugSigningConfigVersions
+2026-12-28T19:36:02.9188091Z > Task :screenshots:preBuild UP-TO-DATE
+2026-12-28T19:36:02.9236895Z > Task :screenshots:preDebugBuild UP-TO-DATE
+2026-12-28T19:36:03.0158780Z > Task :screenshots:checkDebugAarMetadata
+2026-12-28T19:36:03.0167785Z > Task :screenshots:mergeDebugJniLibFolders
+2026-12-28T19:36:03.0197826Z > Task :screenshots:mergeDebugNativeLibs NO-SOURCE
+2026-12-28T19:36:03.0228007Z > Task :screenshots:stripDebugDebugSymbols NO-SOURCE
+2026-12-28T19:36:03.0229161Z > Task :screenshots:copyDebugJniLibsProjectAndLocalJars
+2026-12-28T19:36:03.0257796Z > Task :screenshots:generateDebugResources FROM-CACHE
+2026-12-28T19:36:03.0287726Z > Task :screenshots:packageDebugResources FROM-CACHE
+2026-12-28T19:36:03.0317878Z > Task :screenshots:processDebugNavigationResources FROM-CACHE
+2026-12-28T19:36:03.0318685Z > Task :screenshots:parseDebugLocalResources FROM-CACHE
+2026-12-28T19:36:03.0347908Z > Task :screenshots:generateDebugRFile FROM-CACHE
+2026-12-28T19:36:03.0377947Z > Task :screenshots:extractDeepLinksForAarDebug FROM-CACHE
+2026-12-28T19:36:03.0398044Z > Task :screenshots:generateDebugAssets UP-TO-DATE
+2026-12-28T19:36:03.1198477Z > Task :screenshots:mergeDebugAssets
+2026-12-28T19:36:03.1228265Z > Task :screenshots:javaPreCompileDebug FROM-CACHE
+2026-12-28T19:36:03.1245955Z > Task :screenshots:prepareDebugArtProfile
+2026-12-28T19:36:03.1257769Z > Task :screenshots:prepareLintJarForPublish
+2026-12-28T19:36:03.1288090Z > Task :screenshots:processDebugManifest FROM-CACHE
+2026-12-28T19:36:03.1307819Z > Task :screenshots:writeDebugAarMetadata
+2026-12-28T19:36:03.2158754Z > Task :core:data:checkDebugAarMetadata
+2026-12-28T19:36:03.2183053Z > Task :core:data:stripDebugDebugSymbols NO-SOURCE
+2026-12-28T19:36:03.2230335Z > Task :core:data:copyDebugJniLibsProjectAndLocalJars
+2026-12-28T19:36:03.2271512Z > Task :core:data:extractDeepLinksForAarDebug FROM-CACHE
+2026-12-28T19:36:03.2358293Z > Task :core:data:prepareDebugArtProfile
+2026-12-28T19:36:03.3202499Z > Task :core:data:prepareLintJarForPublish
+2026-12-28T19:36:03.3207732Z > Task :core:ui:checkDebugAarMetadata
+2026-12-28T19:36:03.3258232Z > Task :core:ui:stripDebugDebugSymbols NO-SOURCE
+2026-12-28T19:36:03.3271485Z > Task :core:ui:copyDebugJniLibsProjectAndLocalJars
+2026-12-28T19:36:03.4218754Z > Task :core:ui:extractDeepLinksForAarDebug FROM-CACHE
+2026-12-28T19:36:03.4220808Z > Task :core:ui:prepareDebugArtProfile
+2026-12-28T19:36:03.4221542Z > Task :core:ui:prepareLintJarForPublish
+2026-12-28T19:36:04.6145049Z > Task :feature:dashboard:checkDebugAarMetadata
+2026-12-28T19:36:04.6168541Z > Task :feature:dashboard:stripDebugDebugSymbols NO-SOURCE
+2026-12-28T19:36:04.7141924Z > Task :feature:dashboard:copyDebugJniLibsProjectAndLocalJars
+2026-12-28T19:36:04.7168260Z > Task :feature:dashboard:extractDeepLinksForAarDebug FROM-CACHE
+2026-12-28T19:36:04.7168917Z > Task :feature:dashboard:prepareDebugArtProfile
+2026-12-28T19:36:04.7180157Z > Task :feature:dashboard:prepareLintJarForPublish
+2026-12-28T19:36:04.7208443Z > Task :feature:people:checkDebugAarMetadata
+2026-12-28T19:36:04.7209205Z > Task :feature:people:stripDebugDebugSymbols NO-SOURCE
+2026-12-28T19:36:04.7209995Z > Task :feature:people:copyDebugJniLibsProjectAndLocalJars
+2026-12-28T19:36:04.8168802Z > Task :feature:people:extractDeepLinksForAarDebug FROM-CACHE
+2026-12-28T19:36:04.8188496Z > Task :feature:people:prepareDebugArtProfile
+2026-12-28T19:36:04.8198279Z > Task :feature:people:prepareLintJarForPublish
+2026-12-28T19:36:04.8228149Z > Task :app:validateSigningDebug
+2026-12-28T19:36:04.8258103Z > Task :feature:quotes:stripDebugDebugSymbols NO-SOURCE
+2026-12-28T19:36:04.8277902Z > Task :feature:quotes:copyDebugJniLibsProjectAndLocalJars
+2026-12-28T19:36:04.8298025Z > Task :feature:quotes:extractDeepLinksForAarDebug FROM-CACHE
+2026-12-28T19:36:04.8338011Z > Task :feature:quotes:prepareDebugArtProfile
+2026-12-28T19:36:04.8338885Z > Task :feature:quotes:prepareLintJarForPublish
+2026-12-28T19:36:04.8368249Z > Task :feature:quotes:checkDebugAarMetadata
+2026-12-28T19:36:04.8387921Z > Task :feature:reminders:stripDebugDebugSymbols NO-SOURCE
+2026-12-28T19:36:04.9148987Z > Task :feature:reminders:copyDebugJniLibsProjectAndLocalJars
+2026-12-28T19:36:04.9168406Z > Task :feature:reminders:checkDebugAarMetadata
+2026-12-28T19:36:04.9198085Z > Task :feature:reminders:prepareDebugArtProfile
+2026-12-28T19:36:04.9199076Z > Task :feature:reminders:extractDeepLinksForAarDebug FROM-CACHE
+2026-12-28T19:36:04.9228161Z > Task :feature:reminders:prepareLintJarForPublish
+2026-12-28T19:36:04.9258525Z > Task :feature:tasks:stripDebugDebugSymbols NO-SOURCE
+2026-12-28T19:36:04.9287890Z > Task :feature:tasks:copyDebugJniLibsProjectAndLocalJars
+2026-12-28T19:36:04.9288814Z > Task :feature:tasks:extractDeepLinksForAarDebug FROM-CACHE
+2026-12-28T19:36:04.9318261Z > Task :feature:tasks:prepareDebugArtProfile
+2026-12-28T19:36:04.9348100Z > Task :feature:tasks:prepareLintJarForPublish
+2026-12-28T19:36:04.9377868Z > Task :feature:tasks:checkDebugAarMetadata
+2026-12-28T19:36:04.9378776Z > Task :feature:timers:stripDebugDebugSymbols NO-SOURCE
+2026-12-28T19:36:04.9408069Z > Task :feature:timers:copyDebugJniLibsProjectAndLocalJars
+2026-12-28T19:36:04.9437934Z > Task :feature:timers:checkDebugAarMetadata
+2026-12-28T19:36:04.9467767Z > Task :feature:timers:prepareDebugArtProfile
+2026-12-28T19:36:04.9468660Z > Task :feature:timers:extractDeepLinksForAarDebug FROM-CACHE
+2026-12-28T19:36:04.9489842Z > Task :feature:timers:prepareLintJarForPublish
+2026-12-28T19:36:05.3208307Z > Task :app:mergeDebugResources
+2026-12-28T19:36:07.8158901Z > Task :app:processDebugResources
+2026-12-28T19:36:10.7168503Z > Task :core:domain:compileKotlin
+2026-12-28T19:36:10.7206374Z > Task :core:domain:compileJava NO-SOURCE
+2026-12-28T19:36:10.7226743Z > Task :core:domain:classes UP-TO-DATE
+2026-12-28T19:36:10.8155933Z > Task :core:domain:jar
+2026-12-28T19:36:11.0169608Z > Task :app:mergeDebugNativeLibs
+2026-12-28T19:36:11.1177822Z 
+2026-12-28T19:36:11.1208516Z > Task :app:stripDebugDebugSymbols
+2026-12-28T19:36:11.1268351Z Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libdatastore_shared_counter.so. Run with --info option to learn more.
+2026-12-28T19:36:12.7158054Z 
+2026-12-28T19:36:12.7172733Z > Task :core:ui:extractDebugAnnotations
+2026-12-28T19:36:23.6157776Z 
+2026-12-28T19:36:23.6188368Z > Task :core:ui:compileDebugKotlin
+2026-12-28T19:36:23.6250044Z w: file:///home/runner/work/TiringBiring/TiringBiring/core/ui/src/main/kotlin/com/mahimmazidul/tiringbiring/core/ui/components/PaperTextField.kt:119:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+2026-12-28T19:36:23.6318877Z w: file:///home/runner/work/TiringBiring/TiringBiring/core/ui/src/main/kotlin/com/mahimmazidul/tiringbiring/core/ui/components/PaperTextField.kt:123:64 Cast is redundant.
+2026-12-28T19:36:24.1179265Z 
+2026-12-28T19:36:24.1208715Z > Task :core:ui:compileDebugJavaWithJavac NO-SOURCE
+2026-12-28T19:36:24.1258171Z > Task :core:ui:compressDebugJavaRes FROM-CACHE
+2026-12-28T19:36:24.2145428Z > Task :core:ui:bundleLibRuntimeToDirDebug
+2026-12-28T19:36:24.2157727Z > Task :core:ui:bundleLibCompileToJarDebug
+2026-12-28T19:36:24.2188115Z > Task :core:ui:bundleLibRuntimeToJarDebug
+2026-12-28T19:36:28.3148752Z > Task :feature:dashboard:kspDebugKotlin
+2026-12-28T19:36:28.3198106Z > Task :feature:quotes:kspDebugKotlin
+2026-12-28T19:36:28.3228105Z > Task :feature:people:kspDebugKotlin
+2026-12-28T19:36:33.0183035Z 
+2026-12-28T19:36:33.0184969Z > Task :feature:quotes:compileDebugKotlin
+2026-12-28T19:36:33.0186979Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/quotes/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/quotes/presentation/QuotesRoute.kt:14:34 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:36:33.0196192Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/quotes/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/quotes/presentation/QuotesScreen.kt:160:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+2026-12-28T19:36:35.2139390Z 
+2026-12-28T19:36:35.2168473Z > Task :core:data:kspDebugKotlin
+2026-12-28T19:36:35.8198597Z 
+2026-12-28T19:36:35.8248471Z > Task :feature:dashboard:compileDebugKotlin
+2026-12-28T19:36:35.8329948Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/dashboard/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/dashboard/presentation/DashboardRoute.kt:15:37 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:36:35.8345921Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/dashboard/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/dashboard/presentation/DashboardScreen.kt:450:17 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+2026-12-28T19:36:35.8379176Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/dashboard/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/dashboard/presentation/DashboardScreen.kt:540:45 'val Icons.Rounded.ArrowForward: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.ArrowForward.
+2026-12-28T19:36:35.8399479Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/dashboard/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/dashboard/presentation/components/HabitSheet.kt:57:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-28T19:36:36.6141889Z 
+2026-12-28T19:36:36.6190012Z > Task :feature:people:compileDebugKotlin
+2026-12-28T19:36:36.6260054Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/people/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/people/presentation/PeopleRoute.kt:13:34 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:36:36.6279284Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/people/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/people/presentation/components/PersonEditorSheet.kt:54:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-28T19:36:36.6336356Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/people/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/people/presentation/detail/PersonDetailRoute.kt:14:40 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:36:37.0149342Z 
+2026-12-28T19:36:37.0188575Z > Task :feature:quotes:compileDebugJavaWithJavac
+2026-12-28T19:36:37.3148657Z > Task :feature:quotes:transformDebugClassesWithAsm
+2026-12-28T19:36:37.4178529Z > Task :feature:quotes:bundleLibCompileToJarDebug
+2026-12-28T19:36:37.4208774Z > Task :feature:dashboard:compileDebugJavaWithJavac
+2026-12-28T19:36:37.8188510Z > Task :feature:dashboard:transformDebugClassesWithAsm
+2026-12-28T19:36:37.9199826Z > Task :feature:dashboard:bundleLibCompileToJarDebug
+2026-12-28T19:36:38.1152818Z > Task :feature:people:compileDebugJavaWithJavac
+2026-12-28T19:36:38.5148567Z > Task :feature:people:transformDebugClassesWithAsm
+2026-12-28T19:36:38.6163482Z > Task :feature:people:bundleLibCompileToJarDebug
+2026-12-28T19:36:39.8178635Z > Task :feature:reminders:kspDebugKotlin
+2026-12-28T19:36:40.8158688Z > Task :feature:timers:kspDebugKotlin
+2026-12-28T19:36:41.8158558Z > Task :feature:tasks:kspDebugKotlin
+2026-12-28T19:36:42.7197922Z 
+2026-12-28T19:36:42.7208217Z > Task :feature:reminders:compileDebugKotlin
+2026-12-28T19:36:42.7239607Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/reminders/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/reminders/presentation/RemindersRoute.kt:12:37 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:36:42.7264486Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/reminders/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/reminders/presentation/RemindersScreen.kt:173:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+2026-12-28T19:36:44.0157919Z 
+2026-12-28T19:36:44.0188351Z > Task :feature:reminders:compileDebugJavaWithJavac
+2026-12-28T19:36:44.1148264Z > Task :feature:reminders:transformDebugClassesWithAsm
+2026-12-28T19:36:44.1158112Z > Task :feature:reminders:bundleLibCompileToJarDebug
+2026-12-28T19:36:44.1170521Z > Task :feature:dashboard:compressDebugJavaRes FROM-CACHE
+2026-12-28T19:36:44.1171536Z > Task :feature:people:compressDebugJavaRes FROM-CACHE
+2026-12-28T19:36:44.1172499Z > Task :feature:quotes:compressDebugJavaRes FROM-CACHE
+2026-12-28T19:36:44.2178632Z > Task :feature:reminders:compressDebugJavaRes FROM-CACHE
+2026-12-28T19:36:44.2204998Z > Task :feature:dashboard:bundleLibRuntimeToDirDebug
+2026-12-28T19:36:44.6167877Z 
+2026-12-28T19:36:44.6198535Z > Task :feature:timers:compileDebugKotlin
+2026-12-28T19:36:44.6214095Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/timers/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/timers/presentation/TimersRoute.kt:12:34 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:36:45.5139433Z 
+2026-12-28T19:36:45.5168295Z > Task :feature:timers:compileDebugJavaWithJavac
+2026-12-28T19:36:45.6228739Z > Task :feature:timers:transformDebugClassesWithAsm
+2026-12-28T19:36:45.6259928Z > Task :feature:timers:bundleLibCompileToJarDebug
+2026-12-28T19:36:45.7139945Z > Task :feature:timers:compressDebugJavaRes FROM-CACHE
+2026-12-28T19:36:45.8149568Z > Task :feature:timers:bundleLibRuntimeToDirDebug
+2026-12-28T19:36:45.9141533Z > Task :feature:people:bundleLibRuntimeToDirDebug
+2026-12-28T19:36:46.1188677Z > Task :feature:quotes:bundleLibRuntimeToDirDebug
+2026-12-28T19:36:46.2168872Z > Task :feature:reminders:bundleLibRuntimeToDirDebug
+2026-12-28T19:36:46.4140273Z > Task :feature:dashboard:bundleLibRuntimeToJarDebug
+2026-12-28T19:36:46.4158299Z > Task :feature:timers:bundleLibRuntimeToJarDebug
+2026-12-28T19:36:46.5139739Z > Task :feature:people:bundleLibRuntimeToJarDebug
+2026-12-28T19:36:46.5188154Z > Task :feature:quotes:bundleLibRuntimeToJarDebug
+2026-12-28T19:36:46.5228123Z > Task :feature:reminders:bundleLibRuntimeToJarDebug
+2026-12-28T19:36:46.5288032Z > Task :core:data:extractDebugAnnotations
+2026-12-28T19:36:46.5318029Z > Task :core:ui:mergeDebugGeneratedProguardFiles
+2026-12-28T19:36:46.5359113Z > Task :core:ui:mergeDebugConsumerProguardFiles
+2026-12-28T19:36:46.8139856Z > Task :core:ui:mergeDebugJavaResource
+2026-12-28T19:36:46.9141642Z > Task :core:ui:syncDebugLibJars FROM-CACHE
+2026-12-28T19:36:47.0148770Z > Task :core:ui:bundleDebugAar
+2026-12-28T19:36:47.0178135Z > Task :core:ui:assembleDebug
+2026-12-28T19:36:47.0187759Z > Task :feature:dashboard:extractDebugAnnotations
+2026-12-28T19:36:47.0218033Z > Task :feature:dashboard:mergeDebugGeneratedProguardFiles
+2026-12-28T19:36:47.0237851Z > Task :feature:dashboard:mergeDebugConsumerProguardFiles
+2026-12-28T19:36:47.0267675Z > Task :feature:dashboard:mergeDebugJavaResource
+2026-12-28T19:36:47.1139871Z > Task :feature:dashboard:syncDebugLibJars
+2026-12-28T19:36:47.1158335Z > Task :feature:dashboard:bundleDebugAar
+2026-12-28T19:36:47.1187747Z > Task :feature:dashboard:assembleDebug
+2026-12-28T19:36:47.2140229Z > Task :feature:people:extractDebugAnnotations
+2026-12-28T19:36:47.2157858Z > Task :feature:people:mergeDebugGeneratedProguardFiles
+2026-12-28T19:36:47.2197896Z > Task :feature:people:mergeDebugConsumerProguardFiles
+2026-12-28T19:36:47.2198916Z > Task :feature:people:mergeDebugJavaResource
+2026-12-28T19:36:47.2227768Z > Task :feature:people:syncDebugLibJars FROM-CACHE
+2026-12-28T19:36:47.2257871Z > Task :feature:quotes:extractDebugAnnotations
+2026-12-28T19:36:47.2258750Z > Task :feature:quotes:mergeDebugGeneratedProguardFiles
+2026-12-28T19:36:47.2287938Z > Task :feature:people:bundleDebugAar
+2026-12-28T19:36:47.3188246Z > Task :feature:people:assembleDebug
+2026-12-28T19:36:47.3218208Z > Task :feature:quotes:mergeDebugConsumerProguardFiles
+2026-12-28T19:36:47.3258569Z > Task :feature:quotes:mergeDebugJavaResource
+2026-12-28T19:36:47.3308129Z > Task :feature:quotes:syncDebugLibJars FROM-CACHE
+2026-12-28T19:36:47.3357972Z > Task :feature:reminders:extractDebugAnnotations
+2026-12-28T19:36:47.3397957Z > Task :feature:quotes:bundleDebugAar
+2026-12-28T19:36:47.3427763Z > Task :feature:quotes:assembleDebug
+2026-12-28T19:36:47.3475624Z > Task :feature:reminders:mergeDebugGeneratedProguardFiles
+2026-12-28T19:36:47.3548133Z > Task :feature:reminders:mergeDebugJavaResource
+2026-12-28T19:36:47.3548813Z > Task :feature:reminders:mergeDebugConsumerProguardFiles
+2026-12-28T19:36:47.3608376Z > Task :feature:reminders:syncDebugLibJars FROM-CACHE
+2026-12-28T19:36:47.3638204Z > Task :feature:reminders:bundleDebugAar
+2026-12-28T19:36:47.3661710Z > Task :feature:reminders:assembleDebug
+2026-12-28T19:36:47.3687712Z > Task :feature:tasks:extractDebugAnnotations
+2026-12-28T19:36:47.3697825Z > Task :feature:timers:mergeDebugGeneratedProguardFiles
+2026-12-28T19:36:47.3717888Z > Task :feature:timers:extractDebugAnnotations
+2026-12-28T19:36:47.3727916Z > Task :feature:timers:mergeDebugConsumerProguardFiles
+2026-12-28T19:36:47.3728628Z > Task :feature:timers:mergeDebugJavaResource
+2026-12-28T19:36:47.4158261Z > Task :feature:timers:syncDebugLibJars FROM-CACHE
+2026-12-28T19:36:47.4188285Z > Task :feature:timers:bundleDebugAar
+2026-12-28T19:36:47.4210586Z > Task :feature:timers:assembleDebug
+2026-12-28T19:36:47.9148492Z > Task :core:data:compileDebugKotlin
+2026-12-28T19:36:48.0148551Z > Task :core:data:compressDebugJavaRes FROM-CACHE
+2026-12-28T19:36:48.0168124Z > Task :core:data:mergeDebugJavaResource
+2026-12-28T19:36:48.6167851Z 
+2026-12-28T19:36:48.6238268Z > Task :feature:tasks:compileDebugKotlin
+2026-12-28T19:36:48.6289540Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/tasks/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/tasks/presentation/TasksRoute.kt:13:33 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:36:48.6349529Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/tasks/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/tasks/presentation/components/AddTaskSheet.kt:91:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-28T19:36:48.6410227Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/tasks/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/tasks/presentation/components/BoardManageSheet.kt:51:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-28T19:36:48.6501194Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/tasks/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/tasks/presentation/components/SwipeableTaskRow.kt:39:17 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+2026-12-28T19:36:48.6529647Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/tasks/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/tasks/presentation/detail/TaskDetailRoute.kt:14:38 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:36:49.0147826Z 
+2026-12-28T19:36:49.0188207Z > Task :core:data:compileDebugJavaWithJavac
+2026-12-28T19:36:49.1140353Z > Task :feature:tasks:compressDebugJavaRes FROM-CACHE
+2026-12-28T19:36:49.1140923Z > Task :feature:tasks:mergeDebugJavaResource
+2026-12-28T19:36:49.2143600Z > Task :core:data:transformDebugClassesWithAsm
+2026-12-28T19:36:49.3139715Z > Task :core:data:bundleLibCompileToJarDebug
+2026-12-28T19:36:49.3146134Z > Task :core:data:bundleLibRuntimeToJarDebug
+2026-12-28T19:36:49.3187643Z > Task :core:data:mergeDebugGeneratedProguardFiles
+2026-12-28T19:36:49.3221817Z > Task :core:data:mergeDebugConsumerProguardFiles
+2026-12-28T19:36:49.3248445Z > Task :core:data:bundleLibRuntimeToDirDebug
+2026-12-28T19:36:49.4148827Z > Task :core:data:syncDebugLibJars
+2026-12-28T19:36:49.4168033Z > Task :core:data:bundleDebugAar
+2026-12-28T19:36:49.4173258Z > Task :core:data:assembleDebug
+2026-12-28T19:36:49.5169103Z > Task :feature:tasks:compileDebugJavaWithJavac
+2026-12-28T19:36:49.6148849Z > Task :feature:tasks:transformDebugClassesWithAsm
+2026-12-28T19:36:49.6159209Z > Task :feature:tasks:bundleLibCompileToJarDebug
+2026-12-28T19:36:49.6195790Z > Task :feature:tasks:bundleLibRuntimeToJarDebug
+2026-12-28T19:36:49.6196373Z > Task :feature:tasks:bundleLibRuntimeToDirDebug
+2026-12-28T19:36:49.7148850Z > Task :screenshots:compileDebugKotlin NO-SOURCE
+2026-12-28T19:36:49.7168205Z > Task :screenshots:compileDebugJavaWithJavac NO-SOURCE
+2026-12-28T19:36:49.7168882Z > Task :screenshots:mergeDebugGeneratedProguardFiles
+2026-12-28T19:36:49.7169451Z > Task :screenshots:mergeDebugConsumerProguardFiles
+2026-12-28T19:36:49.7170061Z > Task :screenshots:compressDebugJavaRes NO-SOURCE
+2026-12-28T19:36:49.7170586Z > Task :screenshots:mergeDebugJavaResource
+2026-12-28T19:36:49.7171157Z > Task :feature:tasks:mergeDebugGeneratedProguardFiles
+2026-12-28T19:36:49.7171901Z > Task :feature:tasks:mergeDebugConsumerProguardFiles
+2026-12-28T19:36:49.8148434Z > Task :screenshots:extractDebugAnnotations
+2026-12-28T19:36:49.8150911Z > Task :feature:tasks:syncDebugLibJars FROM-CACHE
+2026-12-28T19:36:49.8152513Z > Task :screenshots:syncDebugLibJars FROM-CACHE
+2026-12-28T19:36:49.8161274Z > Task :screenshots:bundleDebugAar
+2026-12-28T19:36:49.8161879Z > Task :screenshots:assembleDebug
+2026-12-28T19:36:49.8162399Z > Task :feature:tasks:bundleDebugAar
+2026-12-28T19:36:49.8162890Z > Task :feature:tasks:assembleDebug
+2026-12-28T19:36:51.8181043Z > Task :app:kspDebugKotlin
+2026-12-28T19:36:52.6158352Z > Task :app:mergeLibDexDebug
+2026-12-28T19:36:55.9139950Z 
+2026-12-28T19:36:55.9158806Z > Task :app:compileDebugKotlin
+2026-12-28T19:36:55.9190057Z w: file:///home/runner/work/TiringBiring/TiringBiring/app/src/main/kotlin/com/mahimmazidul/tiringbiring/MainActivity.kt:41:48 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:36:55.9219322Z w: file:///home/runner/work/TiringBiring/TiringBiring/app/src/main/kotlin/com/mahimmazidul/tiringbiring/onboarding/OnboardingRoute.kt:14:38 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:36:55.9242165Z w: file:///home/runner/work/TiringBiring/TiringBiring/app/src/main/kotlin/com/mahimmazidul/tiringbiring/settings/SettingsRoute.kt:16:36 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:36:56.1139577Z 
+2026-12-28T19:36:56.1140529Z > Task :app:compressDebugJavaRes FROM-CACHE
+2026-12-28T19:36:56.3160324Z > Task :app:mergeDebugJavaResource
+2026-12-28T19:36:56.5140810Z > Task :app:compileDebugJavaWithJavac
+2026-12-28T19:36:56.5141465Z > Task :app:hiltCollectClassesDebug
+2026-12-28T19:36:56.6140219Z > Task :app:hiltAggregateDepsDebug FROM-CACHE
+2026-12-28T19:36:59.3148443Z > Task :app:hiltJavaCompileDebug
+2026-12-28T19:36:59.5150012Z > Task :app:transformDebugClassesWithAsm
+2026-12-28T19:37:00.4168304Z > Task :app:dexBuilderDebug
+2026-12-28T19:37:00.6168443Z > Task :app:mergeProjectDexDebug
+2026-12-28T19:37:03.2140402Z > Task :app:packageDebug
+2026-12-28T19:37:03.2141237Z > Task :app:assembleDebug
+2026-12-28T19:37:03.2141930Z > Task :app:createDebugApkListingFileRedirect
+2026-12-28T19:37:03.2142735Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798486543489.json
+2026-12-28T19:37:03.2143294Z 
+2026-12-28T19:37:03.2143896Z [Incubating] Problems report is available at: file:///home/runner/work/TiringBiring/TiringBiring/build/reports/problems/problems-report.html
+2026-12-28T19:37:03.2144555Z 
+2026-12-28T19:37:03.2144890Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-28T19:37:03.2145334Z 
+2026-12-28T19:37:03.2145854Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-28T19:37:03.2146465Z 
+2026-12-28T19:37:03.2147072Z For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-28T19:37:03.2147903Z 
+2026-12-28T19:37:03.2148056Z BUILD SUCCESSFUL in 1m 25s
+2026-12-28T19:37:03.2148446Z 329 actionable tasks: 214 executed, 115 from cache
+2026-12-28T19:37:03.2644497Z Configuration cache entry stored.
+2026-12-28T19:37:03.5920787Z ##[group]Run ./gradlew detekt --stacktrace
+2026-12-28T19:37:03.5921146Z [36;1m./gradlew detekt --stacktrace[0m
+2026-12-28T19:37:03.5954509Z shell: /usr/bin/bash -e {0}
+2026-12-28T19:37:03.5954785Z env:
+2026-12-28T19:37:03.5955099Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:37:03.5955549Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:37:03.5955956Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-28T19:37:03.5956258Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-28T19:37:03.5956713Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-28T19:37:03.5957019Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-28T19:37:03.5957709Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-28T19:37:03.5958154Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-28T19:37:03.5958468Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-28T19:37:03.5958795Z ##[endgroup]
+2026-12-28T19:37:04.3253352Z Calculating task graph as no cached configuration is available for tasks: detekt
+2026-12-28T19:37:04.4258760Z Type-safe project accessors is an incubating feature.
+2026-12-28T19:37:04.8228533Z > Task :build-logic:convention:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-28T19:37:04.8238157Z > Task :build-logic:convention:compileKotlin UP-TO-DATE
+2026-12-28T19:37:04.9228557Z > Task :build-logic:convention:compileJava NO-SOURCE
+2026-12-28T19:37:04.9258405Z > Task :build-logic:convention:pluginDescriptors UP-TO-DATE
+2026-12-28T19:37:04.9259186Z > Task :build-logic:convention:processResources UP-TO-DATE
+2026-12-28T19:37:04.9278278Z > Task :build-logic:convention:classes UP-TO-DATE
+2026-12-28T19:37:04.9328084Z > Task :build-logic:convention:jar UP-TO-DATE
+2026-12-28T19:37:05.0308296Z 
+2026-12-28T19:37:05.0378317Z > Configure project :app
+2026-12-28T19:37:05.0379344Z No release signing key found; signing the release build with the debug key. Installs signed this way cannot be updated in place by a properly signed build.
+2026-12-28T19:37:06.0257635Z 
+2026-12-28T19:37:06.0288184Z > Task :core:detekt NO-SOURCE
+2026-12-28T19:37:06.0348085Z > Task :feature:detekt NO-SOURCE
+2026-12-28T19:37:06.0408080Z > Task :detekt NO-SOURCE
+2026-12-28T19:37:06.0437829Z > Task :screenshots:detekt FROM-CACHE
+2026-12-28T19:37:06.0467744Z > Task :app:detekt FROM-CACHE
+2026-12-28T19:37:06.0478005Z > Task :core:ui:detekt FROM-CACHE
+2026-12-28T19:37:06.0497787Z > Task :feature:people:detekt FROM-CACHE
+2026-12-28T19:37:06.1248545Z > Task :feature:quotes:detekt FROM-CACHE
+2026-12-28T19:37:06.1288684Z > Task :feature:reminders:detekt FROM-CACHE
+2026-12-28T19:37:06.1318288Z > Task :feature:tasks:detekt FROM-CACHE
+2026-12-28T19:37:06.1347856Z > Task :feature:timers:detekt FROM-CACHE
+2026-12-28T19:37:09.4230495Z > Task :core:data:detekt
+2026-12-28T19:37:09.4248122Z > Task :core:domain:detekt
+2026-12-28T19:37:09.4287565Z 
+2026-12-28T19:37:09.4318049Z > Task :feature:dashboard:detekt
+2026-12-28T19:37:09.4331800Z /home/runner/work/TiringBiring/TiringBiring/feature/dashboard/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/dashboard/presentation/components/HabitSheet.kt:114:13: The function ManagedHabitRow is too long (83). The maximum length is 60. [LongMethod]
+2026-12-28T19:37:09.4377408Z 
+2026-12-28T19:37:09.5228566Z 
+2026-12-28T19:37:09.5229143Z 
+2026-12-28T19:37:09.5229725Z > Task :feature:dashboard:detekt FAILED
+2026-12-28T19:37:09.5258274Z FAILURE: Build failed with an exception.
+2026-12-28T19:37:09.5259152Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798486624267.json
+2026-12-28T19:37:09.5288109Z 
+2026-12-28T19:37:09.5288129Z 
+2026-12-28T19:37:09.5309902Z * What went wrong:
+2026-12-28T19:37:09.5310799Z [Incubating] Problems report is available at: file:///home/runner/work/TiringBiring/TiringBiring/build/reports/problems/problems-report.html
+2026-12-28T19:37:09.5319739Z Execution failed for task ':feature:dashboard:detekt' (registered by plugin 'io.gitlab.arturbosch.detekt').
+2026-12-28T19:37:09.5352309Z > Analysis failed with 2 weighted issues.
+2026-12-28T19:37:09.5352641Z 
+2026-12-28T19:37:09.5360754Z 
+2026-12-28T19:37:09.5361197Z * Try:
+2026-12-28T19:37:09.5361834Z > Run with --info or --debug option to get more log output.
+2026-12-28T19:37:09.5362642Z > Run with --scan to get full insights from a Build Scan (powered by Develocity).
+2026-12-28T19:37:09.5363402Z > Get more help at https://help.gradle.org.
+2026-12-28T19:37:09.5363846Z 
+2026-12-28T19:37:09.5364104Z * Exception is:
+2026-12-28T19:37:09.5365451Z org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':feature:dashboard:detekt' (registered by plugin 'io.gitlab.arturbosch.detekt').
+2026-12-28T19:37:09.5367014Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+2026-12-28T19:37:09.5368396Z 	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+2026-12-28T19:37:09.5369522Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+2026-12-28T19:37:09.5370944Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+2026-12-28T19:37:09.5372467Z 	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+2026-12-28T19:37:09.5373984Z 	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+2026-12-28T19:37:09.5375112Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-28T19:37:09.5376323Z 	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+2026-12-28T19:37:09.5377940Z 	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+2026-12-28T19:37:09.5379346Z 	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+2026-12-28T19:37:09.5380687Z 	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+2026-12-28T19:37:09.5382058Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+2026-12-28T19:37:09.5383368Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+2026-12-28T19:37:09.5384631Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+2026-12-28T19:37:09.5386067Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+2026-12-28T19:37:09.5387869Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+2026-12-28T19:37:09.5409078Z 
+2026-12-28T19:37:09.5409924Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T19:37:09.5438287Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T19:37:09.5439543Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-28T19:37:09.5468252Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T19:37:09.5469036Z 
+2026-12-28T19:37:09.5479200Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T19:37:09.5480591Z For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-28T19:37:09.5482474Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+2026-12-28T19:37:09.5483795Z 	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+2026-12-28T19:37:09.5485055Z 	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+2026-12-28T19:37:09.5486168Z 	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+2026-12-28T19:37:09.5487571Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+2026-12-28T19:37:09.5489725Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+2026-12-28T19:37:09.5491303Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+2026-12-28T19:37:09.5492728Z 	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+2026-12-28T19:37:09.5494117Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+2026-12-28T19:37:09.5495762Z 	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+2026-12-28T19:37:09.5497309Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+2026-12-28T19:37:09.5498151Z 15 actionable tasks: 3 executed, 8 from cache, 4 up-to-date
+2026-12-28T19:37:09.5499102Z 	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+2026-12-28T19:37:09.5500309Z 	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+2026-12-28T19:37:09.5501512Z 	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+2026-12-28T19:37:09.5502596Z Caused by: org.gradle.api.GradleException: Analysis failed with 2 weighted issues.
+2026-12-28T19:37:09.5503647Z 	at io.gitlab.arturbosch.detekt.invoke.DefaultCliInvoker.invokeCli(DetektInvoker.kt:102)
+2026-12-28T19:37:09.5507633Z 	at io.gitlab.arturbosch.detekt.Detekt.check(Detekt.kt:269)
+2026-12-28T19:37:09.5508829Z 	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+2026-12-28T19:37:09.5509906Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+2026-12-28T19:37:09.5517763Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+2026-12-28T19:37:09.5519075Z 	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+2026-12-28T19:37:09.5520201Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:259)
+2026-12-28T19:37:09.5521371Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:30)
+2026-12-28T19:37:09.5522624Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:27)
+2026-12-28T19:37:09.5523896Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T19:37:09.5525121Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T19:37:09.5526375Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T19:37:09.5527729Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T19:37:09.5528525Z Configuration cache entry stored.
+2026-12-28T19:37:09.5529758Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:48)
+2026-12-28T19:37:09.5531319Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:244)
+2026-12-28T19:37:09.5532505Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:227)
+2026-12-28T19:37:09.5533804Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:210)
+2026-12-28T19:37:09.5535053Z 	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:176)
+2026-12-28T19:37:09.5536299Z 	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:167)
+2026-12-28T19:37:09.5537721Z 	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:47)
+2026-12-28T19:37:09.5538725Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:137)
+2026-12-28T19:37:09.5539679Z 	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:134)
+2026-12-28T19:37:09.5540990Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:210)
+2026-12-28T19:37:09.5542622Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:205)
+2026-12-28T19:37:09.5544100Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:67)
+2026-12-28T19:37:09.5545403Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T19:37:09.5546710Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:167)
+2026-12-28T19:37:09.5548185Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:60)
+2026-12-28T19:37:09.5556261Z 	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:54)
+2026-12-28T19:37:09.5557616Z 	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:134)
+2026-12-28T19:37:09.5558687Z 	at org.gradle.internal.execution.steps.ExecuteStep$Mutable.execute(ExecuteStep.java:80)
+2026-12-28T19:37:09.5559799Z 	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+2026-12-28T19:37:09.5560954Z 	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+2026-12-28T19:37:09.5562032Z 	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+2026-12-28T19:37:09.5563173Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:51)
+2026-12-28T19:37:09.5564502Z 	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:29)
+2026-12-28T19:37:09.5565880Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:67)
+2026-12-28T19:37:09.5567368Z 	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.executeMutable(RemovePreviousOutputsStep.java:39)
+2026-12-28T19:37:09.5568613Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T19:37:09.5569819Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:42)
+2026-12-28T19:37:09.5571203Z 	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:24)
+2026-12-28T19:37:09.5572674Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+2026-12-28T19:37:09.5574225Z 	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+2026-12-28T19:37:09.5575585Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:39)
+2026-12-28T19:37:09.5580756Z 	at org.gradle.internal.execution.steps.ResolveInputChangesStep.executeMutable(ResolveInputChangesStep.java:28)
+2026-12-28T19:37:09.5582242Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T19:37:09.5583362Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+2026-12-28T19:37:09.5584622Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeAndStoreInCache(BuildCacheStep.java:145)
+2026-12-28T19:37:09.5585854Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$4(BuildCacheStep.java:104)
+2026-12-28T19:37:09.5587078Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$executeWithCache$5(BuildCacheStep.java:104)
+2026-12-28T19:37:09.5588460Z 	at org.gradle.internal.Try$Success.map(Try.java:170)
+2026-12-28T19:37:09.5589374Z 	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithCache(BuildCacheStep.java:88)
+2026-12-28T19:37:09.5590515Z 	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$0(BuildCacheStep.java:75)
+2026-12-28T19:37:09.5591427Z 	at org.gradle.internal.Either$Left.fold(Either.java:116)
+2026-12-28T19:37:09.5592278Z 	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+2026-12-28T19:37:09.5593283Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:74)
+2026-12-28T19:37:09.5594301Z 	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:49)
+2026-12-28T19:37:09.5595500Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:46)
+2026-12-28T19:37:09.5596852Z 	at org.gradle.internal.execution.steps.StoreExecutionStateStep.executeMutable(StoreExecutionStateStep.java:35)
+2026-12-28T19:37:09.5598242Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T19:37:09.5599325Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+2026-12-28T19:37:09.5600492Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+2026-12-28T19:37:09.5601618Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+2026-12-28T19:37:09.5602682Z 	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+2026-12-28T19:37:09.5604077Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+2026-12-28T19:37:09.5605743Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+2026-12-28T19:37:09.5607400Z 	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:70)
+2026-12-28T19:37:09.5608900Z 	at org.gradle.internal.execution.steps.ResolveMutableCachingStateStep.executeDelegate(ResolveMutableCachingStateStep.java:32)
+2026-12-28T19:37:09.5610410Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:69)
+2026-12-28T19:37:09.5611910Z 	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:37)
+2026-12-28T19:37:09.5613300Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:63)
+2026-12-28T19:37:09.5623820Z 	at org.gradle.internal.execution.steps.ResolveChangesStep.executeMutable(ResolveChangesStep.java:34)
+2026-12-28T19:37:09.5624939Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T19:37:09.5626031Z 	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:79)
+2026-12-28T19:37:09.5641373Z 	at org.gradle.internal.execution.steps.ValidateStep$Mutable.executeDelegate(ValidateStep.java:65)
+2026-12-28T19:37:09.5643667Z 	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:105)
+2026-12-28T19:37:09.5644702Z 	at org.gradle.internal.execution.steps.ValidateStep$Mutable.execute(ValidateStep.java:65)
+2026-12-28T19:37:09.5646276Z 	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.executeMutable(CaptureMutableStateBeforeExecutionStep.java:86)
+2026-12-28T19:37:09.5648165Z 	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:65)
+2026-12-28T19:37:09.5649665Z 	at org.gradle.internal.execution.steps.CaptureMutableStateBeforeExecutionStep.execute(CaptureMutableStateBeforeExecutionStep.java:45)
+2026-12-28T19:37:09.5651111Z 	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeWithNonEmptySources(SkipEmptyMutableWorkStep.java:210)
+2026-12-28T19:37:09.5652634Z 	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:90)
+2026-12-28T19:37:09.5653874Z 	at org.gradle.internal.execution.steps.SkipEmptyMutableWorkStep.executeMutable(SkipEmptyMutableWorkStep.java:53)
+2026-12-28T19:37:09.5654933Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T19:37:09.5656139Z 	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+2026-12-28T19:37:09.5657849Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:36)
+2026-12-28T19:37:09.5659348Z 	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.executeMutable(LoadPreviousExecutionStateStep.java:23)
+2026-12-28T19:37:09.5660552Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T19:37:09.5661650Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:77)
+2026-12-28T19:37:09.5662915Z 	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.executeMutable(HandleStaleOutputsStep.java:43)
+2026-12-28T19:37:09.5664068Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T19:37:09.5665258Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$executeMutable$0(AssignMutableWorkspaceStep.java:34)
+2026-12-28T19:37:09.5666541Z 	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:305)
+2026-12-28T19:37:09.5667976Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:30)
+2026-12-28T19:37:09.5669401Z 	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.executeMutable(AssignMutableWorkspaceStep.java:21)
+2026-12-28T19:37:09.5670630Z 	at org.gradle.internal.execution.steps.MutableStep.execute(MutableStep.java:26)
+2026-12-28T19:37:09.5671670Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+2026-12-28T19:37:09.5672858Z 	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+2026-12-28T19:37:09.5674152Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-28T19:37:09.5675779Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+2026-12-28T19:37:09.5677495Z 	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+2026-12-28T19:37:09.5678862Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+2026-12-28T19:37:09.5679995Z 	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+2026-12-28T19:37:09.5681071Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:56)
+2026-12-28T19:37:09.5682090Z 	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:38)
+2026-12-28T19:37:09.5683211Z 	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:68)
+2026-12-28T19:37:09.5684847Z 	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+2026-12-28T19:37:09.5685879Z 	... 30 more
+2026-12-28T19:37:09.5686430Z Caused by: java.lang.reflect.InvocationTargetException
+2026-12-28T19:37:09.5687489Z 	at io.gitlab.arturbosch.detekt.invoke.DefaultCliInvoker.invokeCli(DetektInvoker.kt:96)
+2026-12-28T19:37:09.5688282Z 	... 136 more
+2026-12-28T19:37:09.5688963Z Caused by: io.github.detekt.tooling.api.MaxIssuesReached: Analysis failed with 2 weighted issues.
+2026-12-28T19:37:09.5689951Z 	at io.gitlab.arturbosch.detekt.core.config.MaxIssueCheck.check(MaxIssueCheck.kt:36)
+2026-12-28T19:37:09.5691589Z 	at io.gitlab.arturbosch.detekt.core.tooling.AnalysisFacade.checkMaxIssuesReachedReturningErrors(AnalysisFacade.kt:66)
+2026-12-28T19:37:09.5692972Z 	at io.gitlab.arturbosch.detekt.core.tooling.AnalysisFacade.runAnalysis$lambda$8(AnalysisFacade.kt:52)
+2026-12-28T19:37:09.5694308Z 	at io.gitlab.arturbosch.detekt.core.tooling.ProcessingSpecSettingsBridgeKt.withSettings(ProcessingSpecSettingsBridge.kt:26)
+2026-12-28T19:37:09.5695717Z 	at io.gitlab.arturbosch.detekt.core.tooling.AnalysisFacade.runAnalysis$detekt_core(AnalysisFacade.kt:47)
+2026-12-28T19:37:09.5696894Z 	at io.gitlab.arturbosch.detekt.core.tooling.AnalysisFacade.run(AnalysisFacade.kt:25)
+2026-12-28T19:37:09.5698015Z 	at io.gitlab.arturbosch.detekt.cli.runners.Runner.call(Runner.kt:33)
+2026-12-28T19:37:09.5698823Z 	at io.gitlab.arturbosch.detekt.cli.runners.Runner.execute(Runner.kt:23)
+2026-12-28T19:37:09.5699581Z 	... 137 more
+2026-12-28T19:37:09.5699997Z 
+2026-12-28T19:37:09.5700126Z 
+2026-12-28T19:37:09.5700613Z BUILD FAILED in 5s
+2026-12-28T19:37:09.6440518Z ##[error]Process completed with exit code 1.
+2026-12-28T19:37:09.6502343Z ##[group]Run ./gradlew :screenshots:recordPaparazziDebug -Ppaparazzi.test.record=true --rerun-tasks --stacktrace
+2026-12-28T19:37:09.6503531Z [36;1m./gradlew :screenshots:recordPaparazziDebug -Ppaparazzi.test.record=true --rerun-tasks --stacktrace[0m
+2026-12-28T19:37:09.6552280Z shell: /usr/bin/bash -e {0}
+2026-12-28T19:37:09.6552700Z env:
+2026-12-28T19:37:09.6553151Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:37:09.6553884Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:37:09.6554454Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-28T19:37:09.6554881Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-28T19:37:09.6555293Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-28T19:37:09.6555744Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-28T19:37:09.6556364Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-28T19:37:09.6557422Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-28T19:37:09.6557942Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-28T19:37:09.6558356Z ##[endgroup]
+2026-12-28T19:37:10.5213841Z Calculating task graph as no cached configuration is available for tasks: :screenshots:recordPaparazziDebug
+2026-12-28T19:37:10.5248419Z Type-safe project accessors is an incubating feature.
+2026-12-28T19:37:10.7212633Z > Task :build-logic:convention:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-28T19:37:11.0203731Z > Task :build-logic:convention:pluginDescriptors
+2026-12-28T19:37:11.0204563Z > Task :build-logic:convention:processResources
+2026-12-28T19:37:17.0218490Z > Task :build-logic:convention:compileKotlin
+2026-12-28T19:37:17.0228391Z > Task :build-logic:convention:compileJava NO-SOURCE
+2026-12-28T19:37:17.0229295Z > Task :build-logic:convention:classes
+2026-12-28T19:37:17.1197295Z > Task :build-logic:convention:jar
+2026-12-28T19:37:17.1204110Z 
+2026-12-28T19:37:17.1204747Z > Configure project :app
+2026-12-28T19:37:17.1206115Z No release signing key found; signing the release build with the debug key. Installs signed this way cannot be updated in place by a properly signed build.
+2026-12-28T19:37:18.9208414Z 
+2026-12-28T19:37:18.9234074Z > Task :core:ui:preBuild UP-TO-DATE
+2026-12-28T19:37:18.9258859Z > Task :core:domain:checkKotlinGradlePluginConfigurationErrors SKIPPED
+2026-12-28T19:37:18.9288581Z > Task :core:ui:preDebugBuild UP-TO-DATE
+2026-12-28T19:37:18.9318545Z > Task :core:domain:processResources NO-SOURCE
+2026-12-28T19:37:18.9340562Z > Task :screenshots:preBuild UP-TO-DATE
+2026-12-28T19:37:18.9373202Z > Task :screenshots:preDebugBuild UP-TO-DATE
+2026-12-28T19:37:18.9381699Z > Task :core:ui:generateDebugResources
+2026-12-28T19:37:18.9383111Z > Task :core:ui:processDebugNavigationResources
+2026-12-28T19:37:18.9383980Z > Task :screenshots:generateDebugResources
+2026-12-28T19:37:18.9384702Z > Task :screenshots:processDebugNavigationResources
+2026-12-28T19:37:18.9385733Z > Task :screenshots:packageDebugResources
+2026-12-28T19:37:18.9386354Z > Task :core:ui:javaPreCompileDebug
+2026-12-28T19:37:18.9386950Z > Task :feature:dashboard:preBuild UP-TO-DATE
+2026-12-28T19:37:18.9387821Z > Task :feature:dashboard:preDebugBuild UP-TO-DATE
+2026-12-28T19:37:18.9388441Z > Task :feature:dashboard:generateDebugResources
+2026-12-28T19:37:19.0221102Z > Task :feature:dashboard:packageDebugResources
+2026-12-28T19:37:19.0271067Z > Task :screenshots:parseDebugLocalResources
+2026-12-28T19:37:19.0323121Z > Task :feature:dashboard:processDebugNavigationResources
+2026-12-28T19:37:19.0347957Z > Task :core:ui:packageDebugResources
+2026-12-28T19:37:19.0380544Z > Task :feature:dashboard:parseDebugLocalResources
+2026-12-28T19:37:19.0412573Z > Task :screenshots:generateDebugRFile
+2026-12-28T19:37:19.0468380Z > Task :feature:dashboard:generateDebugRFile
+2026-12-28T19:37:19.0518133Z > Task :feature:people:preBuild UP-TO-DATE
+2026-12-28T19:37:19.0578249Z > Task :feature:people:preDebugBuild UP-TO-DATE
+2026-12-28T19:37:19.0628451Z > Task :feature:dashboard:javaPreCompileDebug
+2026-12-28T19:37:19.0657946Z > Task :core:ui:parseDebugLocalResources
+2026-12-28T19:37:19.0687934Z > Task :feature:people:processDebugNavigationResources
+2026-12-28T19:37:19.0748467Z > Task :feature:people:generateDebugResources
+2026-12-28T19:37:19.0808280Z > Task :core:ui:generateDebugRFile
+2026-12-28T19:37:19.0823564Z > Task :feature:people:javaPreCompileDebug
+2026-12-28T19:37:19.0868326Z > Task :feature:quotes:preBuild UP-TO-DATE
+2026-12-28T19:37:19.0908031Z > Task :feature:reminders:preBuild UP-TO-DATE
+2026-12-28T19:37:19.0988371Z > Task :feature:quotes:preDebugBuild UP-TO-DATE
+2026-12-28T19:37:19.1018463Z > Task :feature:quotes:processDebugNavigationResources
+2026-12-28T19:37:19.1049964Z > Task :feature:quotes:generateDebugResources
+2026-12-28T19:37:19.1100915Z > Task :feature:people:packageDebugResources
+2026-12-28T19:37:19.1101897Z > Task :feature:quotes:javaPreCompileDebug
+2026-12-28T19:37:19.1158658Z > Task :feature:reminders:preDebugBuild UP-TO-DATE
+2026-12-28T19:37:19.1228180Z > Task :feature:reminders:generateDebugResources
+2026-12-28T19:37:19.1229100Z > Task :feature:quotes:packageDebugResources
+2026-12-28T19:37:19.1298605Z > Task :feature:people:parseDebugLocalResources
+2026-12-28T19:37:19.1359476Z > Task :feature:reminders:packageDebugResources
+2026-12-28T19:37:19.1418406Z > Task :feature:reminders:processDebugNavigationResources
+2026-12-28T19:37:19.1468357Z > Task :feature:quotes:parseDebugLocalResources
+2026-12-28T19:37:19.1498298Z > Task :feature:people:generateDebugRFile
+2026-12-28T19:37:19.1562109Z > Task :feature:reminders:javaPreCompileDebug
+2026-12-28T19:37:19.1607385Z > Task :feature:quotes:generateDebugRFile
+2026-12-28T19:37:19.1648214Z > Task :feature:reminders:parseDebugLocalResources
+2026-12-28T19:37:19.1648801Z > Task :feature:tasks:preBuild UP-TO-DATE
+2026-12-28T19:37:19.1698627Z > Task :feature:tasks:preDebugBuild UP-TO-DATE
+2026-12-28T19:37:19.1699981Z > Task :feature:timers:preBuild UP-TO-DATE
+2026-12-28T19:37:19.1731423Z > Task :feature:tasks:processDebugNavigationResources
+2026-12-28T19:37:19.1767973Z > Task :feature:tasks:generateDebugResources
+2026-12-28T19:37:19.1789055Z > Task :feature:reminders:generateDebugRFile
+2026-12-28T19:37:19.1868843Z > Task :feature:timers:preDebugBuild UP-TO-DATE
+2026-12-28T19:37:19.1918674Z > Task :feature:tasks:javaPreCompileDebug
+2026-12-28T19:37:19.1968183Z > Task :feature:timers:processDebugNavigationResources
+2026-12-28T19:37:19.2022610Z > Task :feature:timers:generateDebugResources
+2026-12-28T19:37:19.2028033Z > Task :feature:tasks:packageDebugResources
+2026-12-28T19:37:19.2077920Z > Task :feature:timers:javaPreCompileDebug
+2026-12-28T19:37:19.2114851Z > Task :screenshots:javaPreCompileDebug
+2026-12-28T19:37:19.2208273Z > Task :feature:timers:packageDebugResources
+2026-12-28T19:37:19.2240646Z > Task :feature:tasks:parseDebugLocalResources
+2026-12-28T19:37:19.2256847Z > Task :feature:tasks:generateDebugRFile
+2026-12-28T19:37:19.2275832Z > Task :screenshots:preDebugUnitTestBuild UP-TO-DATE
+2026-12-28T19:37:19.2318143Z > Task :feature:timers:parseDebugLocalResources
+2026-12-28T19:37:19.2339223Z > Task :screenshots:writeDebugAarMetadata
+2026-12-28T19:37:19.2398129Z > Task :core:ui:writeDebugAarMetadata
+2026-12-28T19:37:19.2448249Z > Task :feature:dashboard:writeDebugAarMetadata
+2026-12-28T19:37:19.2448919Z > Task :feature:people:writeDebugAarMetadata
+2026-12-28T19:37:19.2477909Z > Task :feature:timers:generateDebugRFile
+2026-12-28T19:37:19.2503420Z > Task :feature:reminders:writeDebugAarMetadata
+2026-12-28T19:37:19.2531876Z > Task :feature:quotes:writeDebugAarMetadata
+2026-12-28T19:37:19.2568087Z > Task :feature:tasks:writeDebugAarMetadata
+2026-12-28T19:37:19.2568579Z > Task :feature:timers:writeDebugAarMetadata
+2026-12-28T19:37:19.2569034Z > Task :screenshots:mapDebugSourceSetPaths
+2026-12-28T19:37:19.2569495Z > Task :screenshots:compileDebugLibraryResources
+2026-12-28T19:37:19.2569967Z > Task :screenshots:mapDebugUnitTestSourceSetPaths
+2026-12-28T19:37:19.2570472Z > Task :screenshots:checkDebugUnitTestAarMetadata
+2026-12-28T19:37:19.3248913Z > Task :screenshots:generateDebugUnitTestResources
+2026-12-28T19:37:19.3249580Z > Task :screenshots:extractDeepLinksDebug
+2026-12-28T19:37:19.4238490Z > Task :core:ui:extractDeepLinksDebug
+2026-12-28T19:37:19.5218426Z > Task :core:ui:processDebugManifest
+2026-12-28T19:37:19.5248596Z > Task :feature:dashboard:extractDeepLinksDebug
+2026-12-28T19:37:19.5278532Z > Task :screenshots:processDebugManifest
+2026-12-28T19:37:19.5318436Z > Task :feature:people:extractDeepLinksDebug
+2026-12-28T19:37:19.5319209Z > Task :feature:dashboard:processDebugManifest
+2026-12-28T19:37:19.5319806Z > Task :feature:quotes:extractDeepLinksDebug
+2026-12-28T19:37:19.6267529Z > Task :feature:quotes:processDebugManifest
+2026-12-28T19:37:19.6333684Z > Task :feature:reminders:extractDeepLinksDebug
+2026-12-28T19:37:19.6334560Z > Task :feature:people:processDebugManifest
+2026-12-28T19:37:19.6335208Z > Task :feature:reminders:processDebugManifest
+2026-12-28T19:37:19.6335866Z > Task :feature:tasks:extractDeepLinksDebug
+2026-12-28T19:37:19.6336474Z > Task :feature:timers:extractDeepLinksDebug
+2026-12-28T19:37:19.6337078Z > Task :feature:tasks:processDebugManifest
+2026-12-28T19:37:19.6378154Z > Task :core:ui:mapDebugSourceSetPaths
+2026-12-28T19:37:19.6438482Z > Task :feature:timers:processDebugManifest
+2026-12-28T19:37:19.8199113Z > Task :core:ui:compileDebugLibraryResources
+2026-12-28T19:37:19.8228102Z > Task :feature:dashboard:mapDebugSourceSetPaths
+2026-12-28T19:37:19.8231353Z > Task :feature:dashboard:compileDebugLibraryResources
+2026-12-28T19:37:19.8257790Z > Task :feature:people:mapDebugSourceSetPaths
+2026-12-28T19:37:19.8287872Z > Task :feature:people:compileDebugLibraryResources
+2026-12-28T19:37:19.8317996Z > Task :feature:quotes:mapDebugSourceSetPaths
+2026-12-28T19:37:19.8332165Z > Task :feature:quotes:compileDebugLibraryResources
+2026-12-28T19:37:19.8343821Z > Task :feature:reminders:mapDebugSourceSetPaths
+2026-12-28T19:37:19.8367835Z > Task :feature:reminders:compileDebugLibraryResources
+2026-12-28T19:37:19.8397955Z > Task :feature:tasks:mapDebugSourceSetPaths
+2026-12-28T19:37:19.8427874Z > Task :feature:tasks:compileDebugLibraryResources
+2026-12-28T19:37:19.8457713Z > Task :feature:timers:mapDebugSourceSetPaths
+2026-12-28T19:37:19.8458459Z > Task :feature:timers:compileDebugLibraryResources
+2026-12-28T19:37:19.8487900Z > Task :screenshots:generateDebugUnitTestAssets UP-TO-DATE
+2026-12-28T19:37:19.8502723Z > Task :screenshots:generateDebugAssets UP-TO-DATE
+2026-12-28T19:37:19.8517700Z > Task :screenshots:mergeDebugAssets
+2026-12-28T19:37:19.8547758Z > Task :core:ui:generateDebugAssets UP-TO-DATE
+2026-12-28T19:37:19.8577698Z > Task :core:ui:mergeDebugAssets
+2026-12-28T19:37:19.8597879Z > Task :feature:dashboard:generateDebugAssets UP-TO-DATE
+2026-12-28T19:37:19.8634751Z > Task :feature:dashboard:mergeDebugAssets
+2026-12-28T19:37:19.8657799Z > Task :feature:people:generateDebugAssets UP-TO-DATE
+2026-12-28T19:37:19.8687752Z > Task :feature:people:mergeDebugAssets
+2026-12-28T19:37:19.8717776Z > Task :feature:quotes:generateDebugAssets UP-TO-DATE
+2026-12-28T19:37:19.8735442Z > Task :feature:quotes:mergeDebugAssets
+2026-12-28T19:37:19.8770168Z > Task :feature:reminders:generateDebugAssets UP-TO-DATE
+2026-12-28T19:37:19.9228463Z > Task :feature:reminders:mergeDebugAssets
+2026-12-28T19:37:19.9239603Z > Task :feature:tasks:generateDebugAssets UP-TO-DATE
+2026-12-28T19:37:19.9239991Z > Task :feature:tasks:mergeDebugAssets
+2026-12-28T19:37:19.9240316Z > Task :feature:timers:generateDebugAssets UP-TO-DATE
+2026-12-28T19:37:19.9240626Z > Task :feature:timers:mergeDebugAssets
+2026-12-28T19:37:19.9240927Z > Task :screenshots:mergeDebugUnitTestAssets
+2026-12-28T19:37:20.0258399Z > Task :screenshots:mergeDebugUnitTestManifest
+2026-12-28T19:37:20.0348104Z > Task :screenshots:processDebugUnitTestManifest
+2026-12-28T19:37:20.0407806Z > Task :screenshots:javaPreCompileDebugUnitTest
+2026-12-28T19:37:20.2197793Z > Task :screenshots:preparePaparazziDebugResources
+2026-12-28T19:37:21.5198420Z > Task :screenshots:mergeDebugUnitTestResources
+2026-12-28T19:37:21.8197996Z > Task :core:domain:compileKotlin
+2026-12-28T19:37:21.8217899Z > Task :core:domain:compileJava NO-SOURCE
+2026-12-28T19:37:21.8238156Z > Task :core:domain:classes UP-TO-DATE
+2026-12-28T19:37:21.9227865Z > Task :core:domain:jar
+2026-12-28T19:37:22.1208929Z > Task :screenshots:processDebugUnitTestResources
+2026-12-28T19:37:22.1238105Z > Task :screenshots:packageDebugUnitTestForUnitTest
+2026-12-28T19:37:25.5196938Z 
+2026-12-28T19:37:25.5208489Z > Task :core:ui:compileDebugKotlin
+2026-12-28T19:37:25.5216364Z w: file:///home/runner/work/TiringBiring/TiringBiring/core/ui/src/main/kotlin/com/mahimmazidul/tiringbiring/core/ui/components/PaperTextField.kt:119:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+2026-12-28T19:37:25.5225281Z w: file:///home/runner/work/TiringBiring/TiringBiring/core/ui/src/main/kotlin/com/mahimmazidul/tiringbiring/core/ui/components/PaperTextField.kt:123:64 Cast is redundant.
+2026-12-28T19:37:25.7208401Z 
+2026-12-28T19:37:25.7230539Z > Task :core:ui:compileDebugJavaWithJavac NO-SOURCE
+2026-12-28T19:37:25.7231873Z > Task :core:ui:compressDebugJavaRes
+2026-12-28T19:37:25.7232466Z > Task :core:ui:bundleLibCompileToJarDebug
+2026-12-28T19:37:25.7233106Z > Task :core:ui:bundleLibRuntimeToJarDebug
+2026-12-28T19:37:28.4207980Z > Task :feature:reminders:kspDebugKotlin
+2026-12-28T19:37:28.8208476Z > Task :feature:dashboard:kspDebugKotlin
+2026-12-28T19:37:28.8268325Z > Task :feature:quotes:kspDebugKotlin
+2026-12-28T19:37:28.9198701Z > Task :feature:people:kspDebugKotlin
+2026-12-28T19:37:30.5198763Z 
+2026-12-28T19:37:30.5218414Z > Task :feature:reminders:compileDebugKotlin
+2026-12-28T19:37:30.5249449Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/reminders/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/reminders/presentation/RemindersRoute.kt:12:37 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:37:30.5257487Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/reminders/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/reminders/presentation/RemindersScreen.kt:173:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+2026-12-28T19:37:31.2198908Z 
+2026-12-28T19:37:31.2258130Z > Task :feature:quotes:compileDebugKotlin
+2026-12-28T19:37:31.2289210Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/quotes/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/quotes/presentation/QuotesRoute.kt:14:34 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:37:31.2354637Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/quotes/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/quotes/presentation/QuotesScreen.kt:160:13 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+2026-12-28T19:37:31.5247758Z 
+2026-12-28T19:37:31.5359641Z > Task :feature:reminders:compileDebugJavaWithJavac
+2026-12-28T19:37:31.7217375Z > Task :feature:reminders:transformDebugClassesWithAsm
+2026-12-28T19:37:31.7257665Z > Task :feature:reminders:bundleLibCompileToJarDebug
+2026-12-28T19:37:32.4204691Z > Task :feature:quotes:compileDebugJavaWithJavac
+2026-12-28T19:37:32.6248469Z > Task :feature:quotes:transformDebugClassesWithAsm
+2026-12-28T19:37:32.6308347Z > Task :feature:quotes:bundleLibCompileToJarDebug
+2026-12-28T19:37:33.3229934Z 
+2026-12-28T19:37:33.3288106Z > Task :feature:dashboard:compileDebugKotlin
+2026-12-28T19:37:33.3299628Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/dashboard/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/dashboard/presentation/DashboardRoute.kt:15:37 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:37:33.3344856Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/dashboard/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/dashboard/presentation/DashboardScreen.kt:450:17 'fun BasicTextField(value: String, onValueChange: (String) -> Unit, modifier: Modifier = ..., enabled: Boolean = ..., readOnly: Boolean = ..., textStyle: TextStyle = ..., keyboardOptions: KeyboardOptions = ..., keyboardActions: KeyboardActions = ..., singleLine: Boolean = ..., maxLines: Int = ..., minLines: Int = ..., visualTransformation: VisualTransformation = ..., onTextLayout: (TextLayoutResult) -> Unit = ..., interactionSource: MutableInteractionSource? = ..., cursorBrush: Brush = ..., decorationBox: ComposableFunction1<ComposableFunction0<Unit>, Unit> = ...): Unit' is deprecated. Use the BasicTextField(state: TextFieldState, ...) overload instead. To migrate: create a TextFieldState via rememberTextFieldState(initialText) in composition or TextFieldState(initialText) in a state holder; read text from state.text and update it programmatically via state.edit { ... } or state.setTextAndPlaceCursorAtEnd(text); observe text changes for side effects via snapshotFlow { state.text }.collect { ... }; and replace onValueChange input filtering with InputTransformation, visualTransformation with OutputTransformation (or BasicSecureTextField for passwords), singleLine/maxLines/minLines with TextFieldLineLimits, decorationBox with TextFieldDecorator, and keyboardActions with KeyboardActionHandler. See https://developer.android.com/develop/ui/compose/text/migrate-state-based for full migration guidance.
+2026-12-28T19:37:33.3389376Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/dashboard/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/dashboard/presentation/DashboardScreen.kt:540:45 'val Icons.Rounded.ArrowForward: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.ArrowForward.
+2026-12-28T19:37:33.3439539Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/dashboard/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/dashboard/presentation/components/HabitSheet.kt:57:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-28T19:37:33.6267910Z 
+2026-12-28T19:37:33.6308300Z > Task :feature:people:compileDebugKotlin
+2026-12-28T19:37:33.6310606Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/people/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/people/presentation/PeopleRoute.kt:13:34 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:37:33.6339789Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/people/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/people/presentation/components/PersonEditorSheet.kt:54:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-28T19:37:33.6363445Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/people/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/people/presentation/detail/PersonDetailRoute.kt:14:40 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:37:34.0207866Z 
+2026-12-28T19:37:34.0218322Z > Task :feature:people:compileDebugJavaWithJavac
+2026-12-28T19:37:34.0247899Z > Task :feature:dashboard:compileDebugJavaWithJavac
+2026-12-28T19:37:34.1199303Z > Task :feature:dashboard:transformDebugClassesWithAsm
+2026-12-28T19:37:34.1258195Z > Task :feature:people:transformDebugClassesWithAsm
+2026-12-28T19:37:34.1272078Z > Task :feature:dashboard:bundleLibCompileToJarDebug
+2026-12-28T19:37:34.1344694Z > Task :feature:people:bundleLibCompileToJarDebug
+2026-12-28T19:37:34.2228587Z > Task :feature:people:bundleLibRuntimeToJarDebug
+2026-12-28T19:37:34.2250854Z > Task :feature:dashboard:bundleLibRuntimeToJarDebug
+2026-12-28T19:37:34.2301062Z > Task :feature:quotes:bundleLibRuntimeToJarDebug
+2026-12-28T19:37:34.2338299Z > Task :feature:reminders:bundleLibRuntimeToJarDebug
+2026-12-28T19:37:34.2388332Z > Task :feature:dashboard:compressDebugJavaRes
+2026-12-28T19:37:34.3197900Z > Task :feature:people:compressDebugJavaRes
+2026-12-28T19:37:34.3198609Z > Task :feature:reminders:compressDebugJavaRes
+2026-12-28T19:37:34.3199459Z > Task :feature:quotes:compressDebugJavaRes
+2026-12-28T19:37:34.5211377Z > Task :feature:timers:kspDebugKotlin
+2026-12-28T19:37:34.6198877Z > Task :feature:tasks:kspDebugKotlin
+2026-12-28T19:37:36.5196190Z 
+2026-12-28T19:37:36.5196975Z > Task :feature:timers:compileDebugKotlin
+2026-12-28T19:37:36.5199089Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/timers/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/timers/presentation/TimersRoute.kt:12:34 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:37:37.0207852Z 
+2026-12-28T19:37:37.0228166Z > Task :feature:timers:compressDebugJavaRes
+2026-12-28T19:37:37.2218994Z > Task :feature:timers:compileDebugJavaWithJavac
+2026-12-28T19:37:37.4208411Z > Task :feature:timers:transformDebugClassesWithAsm
+2026-12-28T19:37:37.4237001Z > Task :feature:timers:bundleLibRuntimeToJarDebug
+2026-12-28T19:37:37.4241438Z > Task :feature:timers:bundleLibCompileToJarDebug
+2026-12-28T19:37:38.6199151Z 
+2026-12-28T19:37:38.6209348Z > Task :feature:tasks:compileDebugKotlin
+2026-12-28T19:37:38.6211399Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/tasks/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/tasks/presentation/TasksRoute.kt:13:33 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:37:38.6214897Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/tasks/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/tasks/presentation/components/AddTaskSheet.kt:91:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-28T19:37:38.6223995Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/tasks/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/tasks/presentation/components/BoardManageSheet.kt:51:22 'fun rememberModalBottomSheetState(skipPartiallyExpanded: Boolean = ..., confirmValueChange: (SheetValue) -> Boolean = ...): SheetState' is deprecated. Use rememberBottomSheetState with Hidden initial value.
+2026-12-28T19:37:38.6230044Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/tasks/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/tasks/presentation/components/SwipeableTaskRow.kt:39:17 'fun rememberSwipeToDismissBoxState(initialValue: SwipeToDismissBoxValue = ..., confirmValueChange: (SwipeToDismissBoxValue) -> Boolean = ..., positionalThreshold: (Float) -> Float = ...): SwipeToDismissBoxState' is deprecated. confirmValueChange is deprecated without replacement. Rather than relying on a callback to veto state changes, the anchor set should not include disallowed anchors. See androidx.compose.foundation.samples.AnchoredDraggableDynamicAnchorsSample for an example of using dynamic anchors over confirmValueChange.
+2026-12-28T19:37:38.6243284Z w: file:///home/runner/work/TiringBiring/TiringBiring/feature/tasks/src/main/kotlin/com/mahimmazidul/tiringbiring/feature/tasks/presentation/detail/TaskDetailRoute.kt:14:38 'fun <reified VM : ViewModel> hiltViewModel(viewModelStoreOwner: ViewModelStoreOwner = ..., key: String? = ...): VM' is deprecated. Moved to package: androidx.hilt.lifecycle.viewmodel.compose.
+2026-12-28T19:37:38.9196102Z 
+2026-12-28T19:37:38.9198179Z > Task :feature:tasks:compressDebugJavaRes
+2026-12-28T19:37:39.1197509Z > Task :feature:tasks:compileDebugJavaWithJavac
+2026-12-28T19:37:39.2200448Z > Task :feature:tasks:transformDebugClassesWithAsm
+2026-12-28T19:37:39.2209848Z > Task :feature:tasks:bundleLibRuntimeToJarDebug
+2026-12-28T19:37:39.2211439Z > Task :feature:tasks:bundleLibCompileToJarDebug
+2026-12-28T19:37:39.2212784Z > Task :screenshots:compileDebugKotlin NO-SOURCE
+2026-12-28T19:37:39.2214458Z > Task :screenshots:compileDebugJavaWithJavac NO-SOURCE
+2026-12-28T19:37:39.2216614Z > Task :screenshots:compressDebugJavaRes NO-SOURCE
+2026-12-28T19:37:39.2219376Z > Task :screenshots:bundleLibRuntimeToJarDebug
+2026-12-28T19:37:39.2220304Z > Task :screenshots:bundleLibCompileToJarDebug
+2026-12-28T19:37:40.7212520Z > Task :screenshots:compileDebugUnitTestKotlin
+2026-12-28T19:37:40.7213435Z > Task :screenshots:compileDebugUnitTestJavaWithJavac NO-SOURCE
+2026-12-28T19:37:40.7214070Z > Task :screenshots:compressDebugUnitTestJavaRes
+2026-12-28T19:37:40.7240366Z > Task :screenshots:extractDebugUnitTestJavaRes
+2026-12-28T19:37:40.7268523Z > Task :screenshots:generateDebugUnitTestConfig
+2026-12-28T19:37:40.7269306Z > Task :screenshots:transformDebugUnitTestClassesWithAsm
+2026-12-28T19:37:55.6196348Z 
+2026-12-28T19:37:55.6204659Z > Task :screenshots:testDebugUnitTest
+2026-12-28T19:37:55.6205858Z See the Paparazzi report at: file:///home/runner/work/TiringBiring/TiringBiring/screenshots/build/reports/paparazzi/debug/index.html
+2026-12-28T19:37:55.7747887Z 
+2026-12-28T19:37:55.7818149Z > Task :screenshots:recordPaparazziDebug
+2026-12-28T19:37:55.7828575Z gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1798486630431.json
+2026-12-28T19:37:55.7831522Z 
+2026-12-28T19:37:55.7832576Z [Incubating] Problems report is available at: file:///home/runner/work/TiringBiring/TiringBiring/build/reports/problems/problems-report.html
+2026-12-28T19:37:55.7833686Z 
+2026-12-28T19:37:55.7834229Z Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+2026-12-28T19:37:55.7834901Z 
+2026-12-28T19:37:55.7835626Z You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+2026-12-28T19:37:55.7836441Z 
+2026-12-28T19:37:55.7837429Z For more on this, please refer to https://docs.gradle.org/9.6.0/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+2026-12-28T19:37:55.7838297Z 
+2026-12-28T19:37:55.7838600Z BUILD SUCCESSFUL in 45s
+2026-12-28T19:37:55.7839141Z 167 actionable tasks: 167 executed
+2026-12-28T19:37:55.7839694Z Configuration cache entry stored.
+2026-12-28T19:37:55.8040860Z ##[group]Run actions/upload-artifact@v4
+2026-12-28T19:37:55.8041158Z with:
+2026-12-28T19:37:55.8041364Z   name: screenshots
+2026-12-28T19:37:55.8041963Z   path: screenshots/src/test/snapshots/**
+screenshots/build/reports/paparazzi/**
+screenshots/build/test-results/**
+
+2026-12-28T19:37:55.8042443Z   retention-days: 14
+2026-12-28T19:37:55.8042680Z   if-no-files-found: ignore
+2026-12-28T19:37:55.8042931Z   compression-level: 6
+2026-12-28T19:37:55.8043164Z   overwrite: false
+2026-12-28T19:37:55.8043389Z   include-hidden-files: false
+2026-12-28T19:37:55.8043637Z env:
+2026-12-28T19:37:55.8043942Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:37:55.8044527Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:37:55.8045028Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-28T19:37:55.8045553Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-28T19:37:55.8046128Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-28T19:37:55.8046540Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-28T19:37:55.8058251Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-28T19:37:55.8058837Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-28T19:37:55.8059151Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-28T19:37:55.8059428Z ##[endgroup]
+2026-12-28T19:37:56.0414146Z (node:3353) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T19:37:56.0415233Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T19:37:56.0580617Z Multiple search paths detected. Calculating the least common ancestor of all paths
+2026-12-28T19:37:56.0582924Z The least common ancestor is /home/runner/work/TiringBiring/TiringBiring/screenshots. This will be the root directory of the artifact
+2026-12-28T19:37:56.0583919Z With the provided path, there will be 76 files uploaded
+2026-12-28T19:37:56.0587378Z Artifact name is valid!
+2026-12-28T19:37:56.0588283Z Root directory input is valid!
+2026-12-28T19:37:56.4641162Z Beginning upload of artifact content to blob storage
+2026-12-28T19:37:56.6100606Z (node:3353) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T19:37:57.4405098Z Uploaded bytes 3390512
+2026-12-28T19:37:57.5181131Z Finished uploading artifact content to blob storage!
+2026-12-28T19:37:57.5182064Z SHA256 digest of uploaded artifact zip is 100431b17e26fd00a00ac753474a5a76517890efb5cfbd5e5568bc22ad9606dd
+2026-12-28T19:37:57.5183205Z Finalizing artifact upload
+2026-12-28T19:37:57.8887072Z Artifact screenshots.zip successfully finalized. Artifact ID 18081736431
+2026-12-28T19:37:57.8888113Z Artifact screenshots has been successfully uploaded! Final size is 3390512 bytes. Artifact ID is 18081736431
+2026-12-28T19:37:57.8893728Z Artifact download URL: https://github.com/mahimmazidul/TiringBiring/actions/runs/52369515547/artifacts/18081736431
+2026-12-28T19:37:57.9051893Z ##[group]Run actions/upload-artifact@v4
+2026-12-28T19:37:57.9052201Z with:
+2026-12-28T19:37:57.9052417Z   name: test-reports
+2026-12-28T19:37:57.9052798Z   path: **/build/reports/lint-results-*.html
+**/build/reports/detekt/**
+**/build/reports/tests/**
+
+2026-12-28T19:37:57.9053213Z   retention-days: 14
+2026-12-28T19:37:57.9053445Z   if-no-files-found: ignore
+2026-12-28T19:37:57.9053703Z   compression-level: 6
+2026-12-28T19:37:57.9053933Z   overwrite: false
+2026-12-28T19:37:57.9054165Z   include-hidden-files: false
+2026-12-28T19:37:57.9054412Z env:
+2026-12-28T19:37:57.9054717Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:37:57.9055152Z   JAVA_HOME_21_X64: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64
+2026-12-28T19:37:57.9055546Z   GRADLE_ACTION_ID: gradle/actions/setup-gradle
+2026-12-28T19:37:57.9055842Z   GRADLE_USER_HOME: /home/runner/.gradle
+2026-12-28T19:37:57.9056132Z   GRADLE_BUILD_ACTION_SETUP_COMPLETED: true
+2026-12-28T19:37:57.9056453Z   GRADLE_BUILD_ACTION_CACHE_RESTORED: true
+2026-12-28T19:37:57.9057058Z   DEVELOCITY_INJECTION_INIT_SCRIPT_NAME: gradle-actions.inject-develocity.init.gradle
+2026-12-28T19:37:57.9057809Z   DEVELOCITY_INJECTION_CUSTOM_VALUE: gradle-actions
+2026-12-28T19:37:57.9058117Z   GITHUB_DEPENDENCY_GRAPH_ENABLED: false
+2026-12-28T19:37:57.9058392Z ##[endgroup]
+2026-12-28T19:37:58.0422372Z (node:3366) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T19:37:58.0423363Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T19:37:58.7410864Z With the provided path, there will be 62 files uploaded
+2026-12-28T19:37:58.7415581Z Artifact name is valid!
+2026-12-28T19:37:58.7416094Z Root directory input is valid!
+2026-12-28T19:37:59.0958575Z Beginning upload of artifact content to blob storage
+2026-12-28T19:37:59.1608819Z (node:3366) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-28T19:37:59.6030161Z Uploaded bytes 209240
+2026-12-28T19:37:59.6750915Z Finished uploading artifact content to blob storage!
+2026-12-28T19:37:59.6752079Z SHA256 digest of uploaded artifact zip is aae1c02cf5e9d0852b870a4949d45f5950fce00eb964f75948ebdb86a0b6dbc4
+2026-12-28T19:37:59.6752970Z Finalizing artifact upload
+2026-12-28T19:38:00.0546234Z Artifact test-reports.zip successfully finalized. Artifact ID 18081931128
+2026-12-28T19:38:00.0547277Z Artifact test-reports has been successfully uploaded! Final size is 209240 bytes. Artifact ID is 18081931128
+2026-12-28T19:38:00.0552509Z Artifact download URL: https://github.com/mahimmazidul/TiringBiring/actions/runs/52369515547/artifacts/18081931128
+2026-12-28T19:38:00.1012553Z Post job cleanup.
+2026-12-28T19:38:00.3126985Z In post-action step
+2026-12-28T19:38:00.3137828Z ##[group]Stopping Gradle daemons
+2026-12-28T19:38:00.3138919Z Stopping Gradle daemons for /home/runner/.gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0
+2026-12-28T19:38:00.3151544Z [command]/home/runner/.gradle/wrapper/dists/gradle-9.6.0-bin/42k10rwplmzkhuboz9kdazi7s/gradle-9.6.0/bin/gradle --stop
+2026-12-28T19:38:00.8594017Z Stopping Daemon(s)
+2026-12-28T19:38:00.8594717Z 1 Daemon stopped
+2026-12-28T19:38:00.8719376Z ##[endgroup]
+2026-12-28T19:38:00.8720488Z Not performing cache-cleanup due to build failure
+2026-12-28T19:38:00.8721532Z ##[group]Caching Gradle state
+2026-12-28T19:38:00.9857793Z Not saving configuration-cache state, as no encryption key was provided
+2026-12-28T19:38:01.7813311Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --files-from manifest.txt --use-compress-program zstdmt
+2026-12-28T19:38:06.5168006Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --files-from manifest.txt --use-compress-program zstdmt
+2026-12-28T19:38:06.7654165Z Sent 77567 of 77567 (100.0%), 0.2 MBs/sec
+2026-12-28T19:38:07.0201963Z Saved cache entry with key gradle-instrumented-jars-v1-59fce325fafd4ce059b3a2d31e4676f6 from /home/runner/.gradle/caches/jars-*/*/ in 5261ms
+2026-12-28T19:38:07.1192831Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --files-from manifest.txt --use-compress-program zstdmt
+2026-12-28T19:38:07.9219464Z Sent 309225 of 309225 (100.0%), 0.5 MBs/sec
+2026-12-28T19:38:08.3225965Z Saved cache entry with key gradle-groovy-dsl-v1-611aae1b4ff5b986d7632a2cad2d18a8 from /home/runner/.gradle/caches/*/groovy-dsl/*/ in 1972ms
+2026-12-28T19:38:10.9440830Z Sent 0 of 1088198407 (0.0%), 0.0 MBs/sec
+2026-12-28T19:38:11.9442712Z Sent 0 of 1088198407 (0.0%), 0.0 MBs/sec
+2026-12-28T19:38:12.9448718Z Sent 536870912 of 1088198407 (49.3%), 170.7 MBs/sec
+2026-12-28T19:38:13.9438324Z Sent 1021089543 of 1088198407 (93.8%), 243.5 MBs/sec
+2026-12-28T19:38:14.0979223Z Sent 1088198407 of 1088198407 (100.0%), 249.9 MBs/sec
+2026-12-28T19:38:14.4424864Z Saved cache entry with key gradle-dependencies-v1-ee00379083148c45ee11981a33f9a681 from /home/runner/.gradle/caches/modules-*/files-*/*/*/*/* in 12703ms
+2026-12-28T19:38:18.5630374Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --files-from manifest.txt --use-compress-program zstdmt
+2026-12-28T19:39:14.4210864Z Sent 0 of 2045948915 (0.0%), 0.0 MBs/sec
+2026-12-28T19:39:15.4214353Z Sent 536870912 of 2045948915 (26.2%), 256.0 MBs/sec
+2026-12-28T19:39:16.4228707Z Sent 603979776 of 2045948915 (29.5%), 192.0 MBs/sec
+2026-12-28T19:39:17.4218559Z Sent 1073741824 of 2045948915 (52.5%), 256.0 MBs/sec
+2026-12-28T19:39:18.4223531Z Sent 1643295731 of 2045948915 (80.3%), 313.4 MBs/sec
+2026-12-28T19:39:19.2171100Z Sent 2045948915 of 2045948915 (100.0%), 336.7 MBs/sec
+2026-12-28T19:39:19.6519359Z Saved cache entry with key gradle-transforms-v1-fd52c16aa000aa599447cc59dd44f522 from /home/runner/.gradle/caches/transforms-4/*/,/home/runner/.gradle/caches/*/transforms/*/ in 66839ms
+2026-12-28T19:39:41.7786644Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/TiringBiring/TiringBiring --files-from manifest.txt --use-compress-program zstdmt
+2026-12-28T19:39:45.5108231Z Sent 0 of 1392171709 (0.0%), 0.0 MBs/sec
+2026-12-28T19:39:46.5128857Z Sent 402653184 of 1392171709 (28.9%), 191.9 MBs/sec
+2026-12-28T19:39:47.5094158Z Sent 671088640 of 1392171709 (48.2%), 213.3 MBs/sec
+2026-12-28T19:39:48.5118881Z Sent 1073741824 of 1392171709 (77.1%), 255.9 MBs/sec
+2026-12-28T19:39:49.0844158Z Sent 1392171709 of 1392171709 (100.0%), 290.1 MBs/sec
+2026-12-28T19:39:49.4364643Z Saved cache entry with key gradle-home-v1|Linux-X64|build[b8a35c2f917259958c9abe8f2ff1b5ff]-ef59180e8a1e677fb27358e6b1370a2fce1d7ba5 from /home/runner/.gradle/caches,/home/runner/.gradle/notifications,/home/runner/.gradle/.setup-gradle in 7671ms
+2026-12-28T19:39:49.4366562Z ##[endgroup]
+2026-12-28T19:39:49.4371003Z Generating Job Summary
+2026-12-28T19:39:49.4384136Z Completed post-action step
+2026-12-28T19:39:49.4795660Z Post job cleanup.
+2026-12-28T19:39:49.6699092Z (node:3568) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-28T19:39:49.6700527Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T19:39:49.6967840Z Post job cleanup.
+2026-12-28T19:39:49.7761036Z [command]/usr/bin/git version
+2026-12-28T19:39:49.7812420Z git version 2.56.1
+2026-12-28T19:39:49.7846487Z Temporarily overriding HOME='/home/runner/work/_temp/01980b45-3f23-4e34-be58-effdffa4a3cb' before making global git config changes
+2026-12-28T19:39:49.7847662Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T19:39:49.7851617Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/TiringBiring/TiringBiring
+2026-12-28T19:39:49.7889661Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T19:39:49.7921227Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T19:39:49.8287541Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T19:39:49.8318258Z http.https://github.com/.extraheader
+2026-12-28T19:39:49.8320362Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-28T19:39:49.8363662Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T19:39:49.8774082Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T19:39:49.8810824Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T19:39:49.9203604Z Cleaning up orphan processes
+2026-12-28T19:39:49.9583515Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/cache@v4, actions/checkout@v4, actions/setup-java@v4, actions/upload-artifact@v4, gradle/actions/setup-gradle@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

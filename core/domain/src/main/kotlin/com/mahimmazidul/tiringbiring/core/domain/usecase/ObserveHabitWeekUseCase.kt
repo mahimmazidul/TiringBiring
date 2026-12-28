@@ -1,5 +1,6 @@
 package com.mahimmazidul.tiringbiring.core.domain.usecase
 
+import com.mahimmazidul.tiringbiring.core.domain.model.Habit
 import com.mahimmazidul.tiringbiring.core.domain.model.HabitWeek
 import com.mahimmazidul.tiringbiring.core.domain.repository.HabitRepository
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
@@ -30,7 +31,7 @@ class ObserveHabitWeekUseCase @Inject constructor(
                     habit = habit,
                     days = window,
                     checked = checked,
-                    streak = streak(checked, today),
+                    streak = streak(habit, checked, today),
                 )
             }
         }
@@ -39,13 +40,23 @@ class ObserveHabitWeekUseCase @Inject constructor(
     private fun dates(today: LocalDate): List<LocalDate> =
         (DAYS_BACK downTo 0).map { back -> today.minusDays(back.toLong()) }
 
-    private fun streak(checked: Set<LocalDate>, today: LocalDate): Int {
-        val from = if (today in checked) today else today.minusDays(1)
+    /**
+     * Consecutive scheduled days kept, walking back from today (or yesterday, before the day is
+     * over). A day the habit never asked for is stepped over rather than counted.
+     */
+    private fun streak(habit: Habit, checked: Set<LocalDate>, today: LocalDate): Int {
         var count = 0
-        var day = from
-        while (day in checked) {
+        var day = if (today in checked) today else today.minusDays(1)
+        while (day !in checked && !habit.isScheduled(day)) {
+            day = day.minusDays(1)
+        }
+
+        while (habit.isScheduled(day) && day in checked) {
             count++
             day = day.minusDays(1)
+            while (!habit.isScheduled(day)) {
+                day = day.minusDays(1)
+            }
         }
         return count
     }

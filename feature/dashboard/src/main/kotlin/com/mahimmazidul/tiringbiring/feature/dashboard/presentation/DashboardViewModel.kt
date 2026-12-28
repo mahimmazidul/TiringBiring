@@ -3,6 +3,7 @@ package com.mahimmazidul.tiringbiring.feature.dashboard.presentation
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mahimmazidul.tiringbiring.core.domain.model.Habit
+import java.time.DayOfWeek
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhaseResolver
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
@@ -56,8 +57,8 @@ class DashboardViewModel @Inject constructor(
     )
 
     /** A habit is made on this screen, because this is the screen that draws the week. */
-    fun onAddHabit(name: String) {
-        viewModelScope.launch { board.createHabit(name) }
+    fun onAddHabit(name: String, days: Set<DayOfWeek>) {
+        viewModelScope.launch { board.createHabit(name = name, days = days) }
     }
 
     fun onRemoveHabit(habitId: String) {

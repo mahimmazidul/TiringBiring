@@ -22,6 +22,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.HabitWeek
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
@@ -118,7 +119,12 @@ private fun HabitRow(week: HabitWeek, onToggle: (String, Boolean) -> Unit) {
         WeekDots(week = week, today = today)
 
         Text(
-            text = pluralStringResource(R.plurals.dashboard_habit_streak, week.streak, week.streak),
+            // A habit that is not asking for today says so, rather than looking like a miss.
+            text = if (week.isRestingToday()) {
+                stringResource(R.string.dashboard_habit_resting)
+            } else {
+                pluralStringResource(R.plurals.dashboard_habit_streak, week.streak, week.streak)
+            },
             style = type.meta,
             color = colors.faint,
         )
@@ -133,11 +139,22 @@ private fun WeekDots(week: HabitWeek, today: LocalDate?) {
     Row(horizontalArrangement = Arrangement.spacedBy(DOT_GAP)) {
         week.days.forEach { day ->
             val on = week.isOn(day)
+            // A day the habit never asked for is a rest, and a dot with no fill says so.
+            val rest = week.isRestDay(day)
+            val fill = when {
+                on -> colors.accent
+                rest -> Color.Transparent
+                else -> colors.sunk
+            }
             Box(
                 modifier = Modifier
                     .size(DOT)
-                    .background(if (on) colors.accent else colors.sunk, CircleShape)
-                    .border(Edges.hairline, if (on) colors.accent else colors.lineStrong, CircleShape)
+                    .background(fill, CircleShape)
+                    .border(
+                        Edges.hairline,
+                        if (on) colors.accent else colors.lineStrong.copy(alpha = if (rest) REST_ALPHA else 1f),
+                        CircleShape,
+                    )
                     .then(
                         if (day == today) {
                             Modifier.border(DOT_TODAY, colors.ink.copy(alpha = TODAY_ALPHA), CircleShape)
@@ -154,4 +171,5 @@ private val DOT = 8.dp
 private val DOT_GAP = 4.dp
 private val DOT_TODAY = 1.dp
 private const val TODAY_ALPHA = 0.35f
+private const val REST_ALPHA = 0.5f
 private const val WEIGHT_FILL = 1f
