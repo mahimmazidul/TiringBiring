@@ -41,6 +41,8 @@ data class PersonEditor(
     val name: String = "",
     val relationship: String = "",
     val birthdayText: String = "",
+    val anniversaryText: String = "",
+    val anniversaryYearText: String = "",
     val cadenceDays: Int? = DEFAULT_CADENCE_DAYS,
     val accent: PersonAccent = PersonAccent.SAGE,
     /** Path in the app's own files directory, or null for the monogram. */
@@ -54,22 +56,24 @@ data class PersonEditor(
      * Accepts `M/D`, `MM/DD` or `MM-DD`. Anything else (including a half-typed date) is treated
      * as "no birthday", which is why the sheet never blocks on it.
      */
-    fun parsedBirthday(): MonthDay? {
-        val trimmed = birthdayText.trim()
-        if (trimmed.isEmpty()) return null
-
-        val parts = trimmed.split('/', '-').mapNotNull { it.trim().toIntOrNull() }
-        if (parts.size != MONTH_DAY_PARTS) return null
-
-        return runCatching { MonthDay.of(parts[0], parts[1]) }.getOrNull()
-    }
+    fun parsedBirthday(): MonthDay? = parseMonthDay(birthdayText)
 
     fun isBirthdayUnreadable(): Boolean = birthdayText.isNotBlank() && parsedBirthday() == null
+
+    /** The same lenient reading as the birthday: `12/3`, `12-03` or nothing at all. */
+    fun parsedAnniversary(): MonthDay? = parseMonthDay(anniversaryText)
+
+    fun isAnniversaryUnreadable(): Boolean =
+        anniversaryText.isNotBlank() && parsedAnniversary() == null
+
+    fun parsedAnniversaryYear(): Int? = anniversaryYearText.trim().toIntOrNull()
 
     fun toDraft(): PersonDraft = PersonDraft(
         name = name,
         relationship = relationship,
         birthday = parsedBirthday(),
+        anniversary = parsedAnniversary(),
+        anniversaryYear = parsedAnniversaryYear(),
         contactCadenceDays = cadenceDays,
         accent = accent,
         photoPath = photoPath,
@@ -79,6 +83,14 @@ data class PersonEditor(
         const val DEFAULT_CADENCE_DAYS = 30
 
         private const val MONTH_DAY_PARTS = 2
+
+        /** `M/D`, `MM/DD` or `MM-DD`; anything else, including a half-typed date, is nothing. */
+        private fun parseMonthDay(text: String): MonthDay? {
+            val parts = text.trim().split('/', '-').mapNotNull { it.trim().toIntOrNull() }
+            if (parts.size != MONTH_DAY_PARTS) return null
+
+            return runCatching { MonthDay.of(parts[0], parts[1]) }.getOrNull()
+        }
     }
 }
 
@@ -94,6 +106,10 @@ sealed interface PeopleIntent {
     data class RelationshipChanged(val value: String) : PeopleIntent
 
     data class BirthdayChanged(val value: String) : PeopleIntent
+
+    data class AnniversaryChanged(val value: String) : PeopleIntent
+
+    data class AnniversaryYearChanged(val value: String) : PeopleIntent
 
     data class CadenceChanged(val days: Int?) : PeopleIntent
 

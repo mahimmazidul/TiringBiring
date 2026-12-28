@@ -65,6 +65,9 @@ class PeopleViewModel @Inject constructor(
             is PeopleIntent.NameChanged -> updateEditor { it.copy(name = intent.value) }
             is PeopleIntent.RelationshipChanged -> updateEditor { it.copy(relationship = intent.value) }
             is PeopleIntent.BirthdayChanged -> updateEditor { it.copy(birthdayText = intent.value) }
+            is PeopleIntent.AnniversaryChanged -> updateEditor { it.copy(anniversaryText = intent.value) }
+            is PeopleIntent.AnniversaryYearChanged ->
+                updateEditor { it.copy(anniversaryYearText = intent.value) }
             is PeopleIntent.CadenceChanged -> updateEditor { it.copy(cadenceDays = intent.days) }
             is PeopleIntent.AccentChanged -> updateEditor { it.copy(accent = intent.accent) }
             is PeopleIntent.PhotoChanged -> updateEditor { it.copy(photoPath = intent.photoPath) }
@@ -88,6 +91,10 @@ class PeopleViewModel @Inject constructor(
                 name = person.name,
                 relationship = person.relationship.orEmpty(),
                 birthdayText = person.birthday?.let { "${it.monthValue}/${it.dayOfMonth}" }.orEmpty(),
+                anniversaryText = person.anniversary
+                    ?.let { "${it.monthValue}/${it.dayOfMonth}" }
+                    .orEmpty(),
+                anniversaryYearText = person.anniversaryYear?.toString().orEmpty(),
                 cadenceDays = person.contactCadenceDays,
                 accent = person.accent,
                 photoPath = person.photoPath,

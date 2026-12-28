@@ -26,6 +26,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
 import com.mahimmazidul.tiringbiring.core.domain.model.ReminderRepeat
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
+import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingAnniversary
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerSession
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
@@ -495,6 +496,21 @@ private val DASHBOARD_HABITS = listOf(
     ),
 )
 
+private val DASHBOARD_ANNIVERSARY = UpcomingAnniversary(
+    person = Person(
+        id = "p9",
+        name = "Amma & Abbu",
+        anniversary = MonthDay.of(3, 12),
+        anniversaryYear = 1993,
+        accent = PersonAccent.SAGE,
+        createdAt = DASHBOARD_NOW,
+        updatedAt = DASHBOARD_NOW,
+    ),
+    date = LocalDate.of(2027, 3, 12),
+    daysAway = 77,
+    years = 34,
+)
+
 private val DASHBOARD_REMINDER = Reminder(
     id = "r1",
     title = "Stand up and walk",
@@ -550,6 +566,7 @@ private fun DashboardFixture(themeMode: ThemeMode, monochrome: Boolean = false) 
                 focusSessionsToday = 3,
                 nextBirthday = DASHBOARD_BIRTHDAY,
                 habits = DASHBOARD_HABITS,
+                nextAnniversary = DASHBOARD_ANNIVERSARY,
             ),
             onOpenTasks = {},
             onOpenSettings = {},

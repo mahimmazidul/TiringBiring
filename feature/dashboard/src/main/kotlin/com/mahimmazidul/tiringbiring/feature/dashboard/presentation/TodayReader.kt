@@ -5,6 +5,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Quote
 import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
+import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingAnniversary
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveDailyQuoteUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveDoneTodayUseCase
@@ -12,6 +13,7 @@ import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveHabitWeekUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveOpenTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTaskSummaryUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTimerHistoryUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUpcomingAnniversaryUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUpcomingBirthdaysUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUpcomingRemindersUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUserSettingsUseCase
@@ -34,6 +36,7 @@ class TodayReader @Inject constructor(
     observeTimerHistory: ObserveTimerHistoryUseCase,
     observeUpcomingBirthdays: ObserveUpcomingBirthdaysUseCase,
     observeHabitWeeks: ObserveHabitWeekUseCase,
+    observeUpcomingAnniversary: ObserveUpcomingAnniversaryUseCase,
 ) {
 
     val day: Flow<TodaySnapshot> = combine(
@@ -56,7 +59,8 @@ class TodayReader @Inject constructor(
         observeTimerHistory.focusSessionsToday(),
         observeUpcomingBirthdays(),
         observeHabitWeeks(),
-    ) { plan, sessions, birthdays, habits ->
+        observeUpcomingAnniversary(),
+    ) { plan, sessions, birthdays, habits, anniversary ->
         TodaySnapshot(
             displayName = plan.displayName,
             summary = plan.summary,
@@ -68,6 +72,7 @@ class TodayReader @Inject constructor(
             focusSessionsToday = sessions.size,
             nextBirthday = birthdays.firstOrNull(),
             habits = habits,
+            nextAnniversary = anniversary,
         )
     }
 
@@ -100,4 +105,5 @@ data class TodaySnapshot(
     val focusSessionsToday: Int,
     val nextBirthday: UpcomingBirthday?,
     val habits: List<HabitWeek>,
+    val nextAnniversary: UpcomingAnniversary? = null,
 )

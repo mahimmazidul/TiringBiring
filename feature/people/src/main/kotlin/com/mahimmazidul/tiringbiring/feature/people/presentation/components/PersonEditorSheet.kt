@@ -193,6 +193,20 @@ private fun EditorFields(
         helper = stringResource(R.string.people_field_birthday_hint),
         isError = editor.isBirthdayUnreadable(),
     )
+
+    PaperTextField(
+        value = editor.anniversaryText,
+        onValueChange = { onIntent(PeopleIntent.AnniversaryChanged(it)) },
+        label = stringResource(R.string.people_field_anniversary),
+        helper = stringResource(R.string.people_field_anniversary_hint),
+        isError = editor.isAnniversaryUnreadable(),
+    )
+
+    PaperTextField(
+        value = editor.anniversaryYearText,
+        onValueChange = { onIntent(PeopleIntent.AnniversaryYearChanged(it)) },
+        label = stringResource(R.string.people_field_anniversary_year),
+    )
 }
 
 @Composable

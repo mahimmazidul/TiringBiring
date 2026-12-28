@@ -74,4 +74,7 @@
     <string name="people_photo_add">Add a photo</string>
     <string name="people_photo_change">Change photo</string>
     <string name="people_photo_remove">Remove photo</string>
+    <string name="people_field_anniversary">Married on</string>
+    <string name="people_field_anniversary_hint">Month and day, like 12/3</string>
+    <string name="people_field_anniversary_year">The year it started</string>
 </resources>

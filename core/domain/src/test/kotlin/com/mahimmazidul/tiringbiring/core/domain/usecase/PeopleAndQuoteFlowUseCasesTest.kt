@@ -173,6 +173,48 @@ class PeopleAndQuoteFlowUseCasesTest {
         coVerify { quoteRepository.setFavourite(quoteId = 2, favourite = true) }
     }
 
+    @Test
+    fun `the next anniversary is whichever comes round soonest, and today counts`() = runTest {
+        every { personRepository.observePeople() } returns flowOf(
+            listOf(
+                person(
+                    id = "later",
+                    anniversary = LocalDate.of(1993, 6, 2),
+                    anniversaryYear = 1993,
+                ),
+                person(
+                    id = "soon",
+                    anniversary = LocalDate.of(1992, 12, 25),
+                    anniversaryYear = 1992,
+                ),
+                person(id = "none"),
+            ),
+        )
+
+        ObserveUpcomingAnniversaryUseCase(personRepository, clockProvider)().test {
+            val next = awaitItem()
+            assertThat(next?.person?.id).isEqualTo("soon")
+            assertThat(next?.date).isEqualTo(LocalDate.of(2026, 12, 25))
+            assertThat(next?.daysAway).isEqualTo(0)
+            assertThat(next?.years).isEqualTo(34)
+            awaitComplete()
+        }
+    }
+
+    @Test
+    fun `an anniversary already gone this year rolls to next year`() = runTest {
+        every { personRepository.observePeople() } returns flowOf(
+            listOf(person(id = "amma", anniversary = LocalDate.of(1993, 3, 12), anniversaryYear = 1993)),
+        )
+
+        ObserveUpcomingAnniversaryUseCase(personRepository, clockProvider)().test {
+            val next = awaitItem()
+            assertThat(next?.date).isEqualTo(LocalDate.of(2027, 3, 12))
+            assertThat(next?.years).isEqualTo(34)
+            awaitComplete()
+        }
+    }
+
     private fun person(
         id: String,
         name: String = "Person $id",
@@ -180,10 +222,14 @@ class PeopleAndQuoteFlowUseCasesTest {
         lastContact: LocalDate? = null,
         archived: Boolean = false,
         birthday: LocalDate? = null,
+        anniversary: LocalDate? = null,
+        anniversaryYear: Int? = null,
     ): Person = Person(
         id = id,
         name = name,
         birthday = birthday?.let { MonthDay.of(it.monthValue, it.dayOfMonth) },
+        anniversary = anniversary?.let { MonthDay.of(it.monthValue, it.dayOfMonth) },
+        anniversaryYear = anniversaryYear,
         lastContactedAt = lastContact?.atTime(9, 0)?.atZone(zone)?.toInstant(),
         contactCadenceDays = cadence,
         isArchived = archived,

@@ -5,6 +5,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Quote
 import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
+import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingAnniversary
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhase
 import java.time.LocalDate
@@ -31,5 +32,6 @@ sealed interface DashboardUiState {
         val nextBirthday: UpcomingBirthday? = null,
         /** The habits and their last seven days, newest last. Empty when nothing is kept yet. */
         val habits: List<HabitWeek> = emptyList(),
+    val nextAnniversary: UpcomingAnniversary? = null,
     ) : DashboardUiState
 }

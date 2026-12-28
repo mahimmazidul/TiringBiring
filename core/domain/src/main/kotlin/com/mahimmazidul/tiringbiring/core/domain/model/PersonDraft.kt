@@ -12,6 +12,8 @@ data class PersonDraft(
     val relationship: String? = null,
     val birthday: MonthDay? = null,
     val birthYear: Int? = null,
+    val anniversary: MonthDay? = null,
+    val anniversaryYear: Int? = null,
     val contactCadenceDays: Int? = null,
     val accent: PersonAccent = PersonAccent.SAGE,
     val photoPath: String? = null,

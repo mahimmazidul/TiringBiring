@@ -80,6 +80,7 @@ import com.mahimmazidul.tiringbiring.core.ui.format.formatTrackedTime
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringEasing
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
+import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.AnniversaryCard
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.HabitsCard
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.dashboard.R
@@ -197,6 +198,12 @@ private fun DashboardContent(
                     habits = state.habits,
                     onToggle = onToggleHabit,
                 )
+            }
+        }
+
+        state.nextAnniversary?.let { anniversary ->
+            StaggeredEntrance(index = 6) {
+                AnniversaryCard(anniversary = anniversary)
             }
         }
 
