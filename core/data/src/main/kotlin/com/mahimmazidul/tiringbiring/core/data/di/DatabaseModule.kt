@@ -11,13 +11,10 @@ import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_6_7
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_7_8
 import com.mahimmazidul.tiringbiring.core.data.local.TiringBiringDatabase
 import com.mahimmazidul.tiringbiring.core.data.local.dao.AppMetaDao
-import com.mahimmazidul.tiringbiring.core.data.local.dao.HabitDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonMomentDao
-import com.mahimmazidul.tiringbiring.core.data.local.dao.ProjectDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.QuoteDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.ReminderDao
-import com.mahimmazidul.tiringbiring.core.data.local.dao.TagDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.TaskDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.TimerSessionDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.VoiceNoteDao
@@ -75,13 +72,4 @@ object DatabaseModule {
 
     @Provides
     fun provideVoiceNoteDao(database: TiringBiringDatabase): VoiceNoteDao = database.voiceNoteDao()
-
-    @Provides
-    fun provideProjectDao(database: TiringBiringDatabase): ProjectDao = database.projectDao()
-
-    @Provides
-    fun provideTagDao(database: TiringBiringDatabase): TagDao = database.tagDao()
-
-    @Provides
-    fun provideHabitDao(database: TiringBiringDatabase): HabitDao = database.habitDao()
 }
