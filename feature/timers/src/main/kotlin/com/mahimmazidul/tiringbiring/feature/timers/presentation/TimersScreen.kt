@@ -164,13 +164,16 @@ private fun BookedTask(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit)
                     active = uiState.focusTaskId == null,
                     onClick = { onIntent(TimersIntent.FocusOn(null)) },
                 )
-                uiState.openTasks.take(WORK_PILL_LIMIT).forEach { task ->
-                    ChoicePill(
-                        text = task.title,
-                        active = task.id == uiState.focusTaskId,
-                        onClick = { onIntent(TimersIntent.FocusOn(task.id)) },
-                    )
-                }
+                uiState.openTasks
+                    .filterNot { task -> task.id == uiState.focusTaskId }
+                    .take(WORK_PILL_LIMIT)
+                    .forEach { task ->
+                        ChoicePill(
+                            text = task.title,
+                            active = task.id == uiState.focusTaskId,
+                            onClick = { onIntent(TimersIntent.FocusOn(task.id)) },
+                        )
+                    }
             }
         }
     }
