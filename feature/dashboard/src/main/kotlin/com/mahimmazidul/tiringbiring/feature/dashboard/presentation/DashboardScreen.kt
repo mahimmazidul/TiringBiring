@@ -202,7 +202,7 @@ private fun DashboardContent(
 @Composable
 private fun LaterCards(
     state: DashboardUiState.Ready,
-    onToggleHabit: (String) -> Unit,
+    onToggleHabit: (String, Boolean) -> Unit,
     onOpenQuotes: () -> Unit,
 ) {
     if (state.habits.isNotEmpty()) {

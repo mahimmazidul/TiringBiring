@@ -56,7 +56,7 @@ class TodayReader @Inject constructor(
         observeTimerHistory.focusSessionsToday(),
         observeHabitWeeks(),
         observeCelebrations.celebrations,
-    ) { plan, sessions, celebrations, habits ->
+    ) { plan, sessions, habits, celebrations ->
         TodaySnapshot(
             displayName = plan.displayName,
             summary = plan.summary,
