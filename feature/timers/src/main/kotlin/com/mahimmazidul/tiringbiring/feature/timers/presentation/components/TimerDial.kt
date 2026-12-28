@@ -85,7 +85,7 @@ fun TimerDial(
             }
             Text(text = clock, style = type.dial, color = colors.ink)
             when {
-                isRunning -> Kicker(text = RUNNING_LABEL, dotColor = colors.ember, color = colors.ember)
+                isRunning -> Kicker(text = RUNNING_LABEL, dotColor = colors.ember, color = colors.faint)
                 roundsDone > 0 -> RoundDots(done = roundsDone)
             }
         }

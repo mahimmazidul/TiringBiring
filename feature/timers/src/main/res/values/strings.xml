@@ -35,7 +35,8 @@
         <item quantity="one">%1$d focus block completed</item>
         <item quantity="other">%1$d focus blocks completed</item>
     </plurals>
-    <string name="timers_profile_chip">%1$d / %2$d</string>
+    <string name="timers_profile_chip">%1$d min</string>
+    <string name="timers_booked">· booked %1$d min</string>
     <string name="timers_focus_kicker">Focusing on</string>
     <string name="timers_focus_none">Nothing in particular</string>
     <string name="timers_focus_clear">Just the timer</string>

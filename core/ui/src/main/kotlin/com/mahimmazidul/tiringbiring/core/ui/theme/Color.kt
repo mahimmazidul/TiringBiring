@@ -50,13 +50,13 @@ data class TiringColors(
 
 /** Light: warm paper, sage accent, ember kept for live things only. */
 private object Paper {
-    val Base = Color(0xFFF1ECE0)
+    val Base = Color(0xFFF3EDE1)
     val Card = Color(0xFFFBF8F1)
-    val Sunk = Color(0xFFE8E2D2)
-    val Ink = Color(0xFF1C1A15)
+    val Sunk = Color(0xFFEAE3D3)
+    val Ink = Color(0xFF211F19)
     val Soft = Color(0xFF5B5546)
-    val Faint = Color(0xFF8C846F)
-    val Line = Color(0xFFDAD2BF)
+    val Faint = Color(0xFF8B8371)
+    val Line = Color(0xFFE4DCC9)
 
     val Sage = Color(0xFF4F6E5E)
     val Ember = Color(0xFFE2522D)
@@ -73,19 +73,19 @@ private object Paper {
     val TintMoss = Color(0xFFE4E2D0)
 
     val OnLake = Color(0xFF10161C)
-    val InkOnLight = Color(0xFF1C1A15)
+    val InkOnLight = Color(0xFF211F19)
     val Danger = Color(0xFFC2412B)
 }
 
 /** Dark: the same room at night. Sage lifts, ember softens to coral. */
 private object Night {
     val Paper = Color(0xFF14130F)
-    val Card = Color(0xFF1D1B16)
-    val Sunk = Color(0xFF0F0E0B)
-    val Ink = Color(0xFFF3EEE2)
+    val Card = Color(0xFF1C1A15)
+    val Sunk = Color(0xFF100F0C)
+    val Ink = Color(0xFFF1ECDF)
     val Soft = Color(0xFFB5AE9C)
-    val Faint = Color(0xFF7D7767)
-    val Line = Color(0xFF34312A)
+    val Faint = Color(0xFF8A8372)
+    val Line = Color(0xFF2B2823)
 
     val Sage = Color(0xFF9DBCAA)
     val Ember = Color(0xFFFF8767)
@@ -102,7 +102,7 @@ private object Night {
     val TintMoss = Color(0xFF2F3126)
 
     val OnLake = Color(0xFF10161C)
-    val InkOnLight = Color(0xFF1C1A15)
+    val InkOnLight = Color(0xFF14130F)
     val Danger = Color(0xFFFF8A73)
 }
 

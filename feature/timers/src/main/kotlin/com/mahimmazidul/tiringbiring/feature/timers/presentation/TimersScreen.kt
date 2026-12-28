@@ -139,7 +139,7 @@ private fun BookedTask(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit)
                 horizontalArrangement = Arrangement.Center,
             ) {
                 PillChip(
-                    text = chosen,
+                    text = chosen + bookedSuffix(uiState),
                     fill = colors.sage.copy(alpha = BOOKED_ALPHA),
                     textColor = colors.ink,
                     leading = {
@@ -263,11 +263,7 @@ private fun ProfilePicker(config: PomodoroConfig, isFlow: Boolean, onIntent: (Ti
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         profiles.forEach { profile ->
             ChoicePill(
-                text = stringResource(
-                    R.string.timers_profile_chip,
-                    profile.focusMinutes,
-                    profile.shortBreakMinutes,
-                ),
+                text = stringResource(R.string.timers_profile_chip, profile.focusMinutes),
                 active = !isFlow &&
                     config.focusMinutes == profile.focusMinutes &&
                     config.shortBreakMinutes == profile.shortBreakMinutes,
@@ -339,6 +335,11 @@ private fun dialLabel(uiState: TimersUiState): String = when {
 }
 
 /** The word above the clock: what is being timed when it is fresh, what it is doing once it moved. */
+/** "· booked 25 min" — how long the block you are about to sit in will be, on the pill itself. */
+@Composable
+private fun bookedSuffix(uiState: TimersUiState): String =
+    if (uiState.total.isZero) "" else stringResource(R.string.timers_booked, uiState.total.toMinutes())
+
 @Composable
 private fun dialPhase(uiState: TimersUiState): String =
     if (uiState.progress > EMPTY_PROGRESS) phaseCaption(uiState) else dialLabel(uiState)

@@ -52,7 +52,7 @@ private val TrimmedLineHeight = LineHeightStyle(
 
 private fun TextStyle.trimmed(): TextStyle = copy(lineHeightStyle = TrimmedLineHeight)
 
-private val KickerTracking = 1.6.sp
+private val KickerTracking = 1.5.sp
 
 /** The handful of styles the screens reach for by name rather than through Material's slots. */
 @Immutable
@@ -68,6 +68,10 @@ data class TiringType(
     val monoClock: TextStyle,
     val serif: TextStyle,
     val serifSmall: TextStyle,
+    /** Upright Newsreader for a passage: a quote, a note that is not an aside. */
+    val quote: TextStyle,
+    /** Upright Newsreader with tabular figures, for the one number a card may shout. */
+    val number: TextStyle,
     /** The one number a focus screen is allowed to make a hero of. */
     val dial: TextStyle,
 ) {
@@ -76,9 +80,9 @@ data class TiringType(
             hero = TextStyle(
                 fontFamily = NewsreaderFamily,
                 fontWeight = FontWeight.Normal,
-                fontSize = 40.sp,
-                lineHeight = 44.sp,
-                letterSpacing = (-0.8).sp,
+                fontSize = 32.sp,
+                lineHeight = 35.sp,
+                letterSpacing = (-0.7).sp,
             ).trimmed(),
             display = TextStyle(
                 fontFamily = NewsreaderFamily,
@@ -96,9 +100,10 @@ data class TiringType(
             ).trimmed(),
             subtitle = TextStyle(
                 fontFamily = BricolageFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 16.sp,
-                lineHeight = 21.sp,
+                fontWeight = FontWeight.Medium,
+                fontSize = 15.sp,
+                lineHeight = 19.sp,
+                letterSpacing = (-0.05).sp,
             ).trimmed(),
             body = TextStyle(
                 fontFamily = BricolageFamily,
@@ -109,8 +114,8 @@ data class TiringType(
             meta = TextStyle(
                 fontFamily = BricolageFamily,
                 fontWeight = FontWeight.Normal,
-                fontSize = 13.sp,
-                lineHeight = 18.sp,
+                fontSize = 12.sp,
+                lineHeight = 16.sp,
             ).trimmed(),
             kicker = TextStyle(
                 fontFamily = BricolageFamily,
@@ -136,15 +141,31 @@ data class TiringType(
                 fontFamily = NewsreaderFamily,
                 fontWeight = FontWeight.Normal,
                 fontStyle = FontStyle.Italic,
-                fontSize = 26.sp,
-                lineHeight = 30.sp,
+                fontSize = 24.sp,
+                lineHeight = 28.sp,
             ).trimmed(),
             serifSmall = TextStyle(
                 fontFamily = NewsreaderFamily,
                 fontWeight = FontWeight.Normal,
                 fontStyle = FontStyle.Italic,
+                fontSize = 16.sp,
+                lineHeight = 21.sp,
+            ).trimmed(),
+            quote = TextStyle(
+                fontFamily = NewsreaderFamily,
+                fontWeight = FontWeight.Normal,
                 fontSize = 19.sp,
-                lineHeight = 23.sp,
+                lineHeight = 27.sp,
+                letterSpacing = (-0.15).sp,
+                fontFeatureSettings = "\"kern\" 1",
+            ).trimmed(),
+            number = TextStyle(
+                fontFamily = NewsreaderFamily,
+                fontWeight = FontWeight.Normal,
+                fontSize = 34.sp,
+                lineHeight = 36.sp,
+                letterSpacing = (-0.7).sp,
+                fontFeatureSettings = "\"tnum\" 1",
             ).trimmed(),
             dial = TextStyle(
                 fontFamily = NewsreaderFamily,

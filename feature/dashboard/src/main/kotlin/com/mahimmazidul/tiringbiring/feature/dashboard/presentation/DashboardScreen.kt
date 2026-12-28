@@ -34,7 +34,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ArrowOutward
+import androidx.compose.material.icons.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -52,9 +52,15 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Quote
 import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
@@ -264,10 +270,20 @@ private fun TodayTopRow(date: LocalDate, summary: TaskSummary, onOpenSettings: (
             stroke = RING_STROKE,
             color = colors.accent,
         ) {
+            // "2/5": what got done is ink, what the day holds is faint. One number the ring can
+            // never say — which of the two a glance is reading — settles itself here.
             Text(
-                text = stringResource(R.string.dashboard_ring_count, done, summary.total),
-                style = TiringTheme.type.mono,
-                color = colors.ink,
+                text = buildAnnotatedString {
+                    withStyle(SpanStyle(color = colors.ink, fontWeight = FontWeight.SemiBold)) {
+                        append(done.toString())
+                    }
+                    withStyle(SpanStyle(color = colors.faint, fontWeight = FontWeight.Normal)) {
+                        append("/")
+                        append(summary.total.toString())
+                    }
+                },
+                style = TiringTheme.type.mono.copy(fontSize = 12.sp),
+                textAlign = TextAlign.Center,
             )
         }
     }
@@ -412,12 +428,19 @@ private fun SectionHeading(title: String, action: String, onAction: () -> Unit) 
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
         Kicker(text = title, dotColor = colors.accent)
-        Text(
-            text = action,
-            style = TiringTheme.type.meta,
-            color = colors.soft,
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
             modifier = Modifier.clickable(onClick = onAction),
-        )
+        ) {
+            Text(text = action, style = TiringTheme.type.meta, color = colors.soft)
+            Icon(
+                imageVector = Icons.Rounded.ArrowForward,
+                contentDescription = null,
+                tint = colors.faint,
+                modifier = Modifier.size(ACTION_GLYPH),
+            )
+        }
     }
 }
 
@@ -593,7 +616,7 @@ private fun ReadingCard(title: String, value: String, detail: String) {
     ) {
         Kicker(text = title)
         Spacer(modifier = Modifier.height(8.dp))
-        Text(text = value, style = type.serif, color = colors.ink)
+        Text(text = value, style = type.number, color = colors.ink)
         Spacer(modifier = Modifier.height(4.dp))
         Text(text = detail, style = type.meta, color = colors.faint)
     }
@@ -631,28 +654,12 @@ private fun DailyQuoteCard(quote: Quote, onOpenQuotes: () -> Unit) {
             ),
         contentPadding = PaddingValues(18.dp),
     ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Kicker(text = stringResource(R.string.dashboard_quote_eyebrow), dotColor = colors.accent)
-            Icon(
-                imageVector = Icons.Rounded.ArrowOutward,
-                contentDescription = null,
-                tint = colors.faint,
-                modifier = Modifier.size(16.dp),
-            )
-        }
+        Text(text = "“${quote.text}”", style = type.quote, color = colors.ink)
 
-        Spacer(modifier = Modifier.height(10.dp))
-
-        Text(text = "“${quote.text}”", style = type.serif, color = colors.ink)
-
-        Spacer(modifier = Modifier.height(10.dp))
+        Spacer(modifier = Modifier.height(9.dp))
 
         Text(
-            text = "— ${quote.author} · ${quote.category}".uppercase(),
+            text = "${quote.author} · ${quote.category}".uppercase(),
             style = type.kicker,
             color = colors.faint,
         )
@@ -747,6 +754,7 @@ private val PRIORITY_DOT = 6.dp
 private val QUICK_ADD_MARK = 26.dp
 private val QUICK_ADD_GLYPH = 16.dp
 private val SETTINGS_GLYPH = 13.dp
+private val ACTION_GLYPH = 12.dp
 private const val MARK_ALPHA = 0.16f
 private const val MAX_TODAY_ROWS = 4
 private const val MAX_DONE_ROWS = 2
