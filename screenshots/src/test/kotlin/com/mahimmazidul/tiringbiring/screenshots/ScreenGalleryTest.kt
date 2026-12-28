@@ -168,6 +168,7 @@ class ScreenGalleryTest {
                             done = 3,
                             total = 7,
                             subtasksLeft = 2,
+                            label = Tag(id = "g2", name = "Work", tint = 1, createdAt = NOW, updatedAt = NOW),
                         ),
                         tags = listOf(
                             Tag(id = "g1", name = "Home", createdAt = NOW, updatedAt = NOW),

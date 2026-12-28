@@ -2,6 +2,7 @@ package com.mahimmazidul.tiringbiring.feature.tasks.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTagUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
@@ -120,6 +121,14 @@ class TasksViewModel @Inject constructor(
     }
 
     /** The card speaks for the project with the most work left in it; a bare count is no card. */
+    /** The word most of a project's tasks wear, or none if they wear none. */
+    private fun commonTag(tasks: List<Task>, byTask: Map<String, List<Tag>>): Tag? = tasks
+        .flatMap { task -> byTask[task.id].orEmpty() }
+        .groupingBy { tag -> tag }
+        .eachCount()
+        .maxByOrNull { entry -> entry.value }
+        ?.key
+
     private fun summaryOf(board: TasksBoardReader.Board): ProjectSummary? {
         val open = board.tasks.filterNot { it.isCompleted }
         val subtasksLeft = board.subtasks.count { subtask -> !subtask.isCompleted }
@@ -134,6 +143,7 @@ class TasksViewModel @Inject constructor(
                     done = doneInProject,
                     total = inProject.size + doneInProject,
                     subtasksLeft = subtasksLeft,
+                    label = commonTag(inProject, board.tags.byTask),
                 )
             }
             .filter { summary -> summary.total > 0 }

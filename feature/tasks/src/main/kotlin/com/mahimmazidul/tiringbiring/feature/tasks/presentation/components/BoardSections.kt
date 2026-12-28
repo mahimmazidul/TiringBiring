@@ -69,11 +69,10 @@ fun ProjectCard(summary: ProjectSummary, modifier: Modifier = Modifier) {
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Kicker(text = stringResource(R.string.tasks_project_kicker))
-            PillChip(
-                text = summary.project.name,
-                fill = tintFill(summary.project.tint),
-                textColor = colors.soft,
-            )
+            val label = summary.label
+            if (label != null) {
+                PillChip(text = label.name, fill = tintFill(label.tint), textColor = colors.ink)
+            }
         }
 
         Text(
@@ -174,8 +173,8 @@ private fun TagChips(
             val active = tag.id == activeTagId
             PillChip(
                 text = tag.name,
-                fill = if (active) tintFill(tag.tint) else colors.sunk,
-                textColor = if (active) colors.ink else colors.soft,
+                fill = tintFill(tag.tint),
+                textColor = colors.ink,
                 leading = if (active) {
                     {
                         Icon(

@@ -43,6 +43,8 @@ data class ProjectSummary(
     val done: Int,
     val total: Int,
     val subtasksLeft: Int,
+    /** The word the project's tasks wear most often, shown beside the kicker. */
+    val label: Tag? = null,
 ) {
     val progress: Float get() = if (total == 0) 0f else done.toFloat() / total
 }
