@@ -155,52 +155,7 @@ class ScreenGalleryTest {
                 section = TiringSection.TASKS,
             ) {
                 TasksScreen(
-                    uiState = TasksUiState(
-                        isLoading = false,
-                        tasks = TASKS,
-                        project = ProjectSummary(
-                            project = Project(
-                                id = "p1",
-                                name = "Q1 planning",
-                                createdAt = NOW,
-                                updatedAt = NOW,
-                            ),
-                            done = 3,
-                            total = 7,
-                            subtasksLeft = 2,
-                            label = Tag(id = "g2", name = "Work", tint = 1, createdAt = NOW, updatedAt = NOW),
-                        ),
-                        tags = listOf(
-                            Tag(id = "g1", name = "Home", createdAt = NOW, updatedAt = NOW),
-                            Tag(id = "g2", name = "Work", tint = 1, createdAt = NOW, updatedAt = NOW),
-                            Tag(id = "g3", name = "Health", tint = 2, createdAt = NOW, updatedAt = NOW),
-                        ),
-                        tagsByTask = mapOf(
-                            "t2" to listOf(Tag(id = "g2", name = "Work", tint = 1, createdAt = NOW, updatedAt = NOW)),
-                        ),
-                        subtasksByParent = mapOf(
-                            "t2" to listOf(
-                                Task(
-                                    id = "t2a",
-                                    title = "List the three outcomes",
-                                    parentTaskId = "t2",
-                                    sortIndex = 0.0,
-                                    createdAt = NOW,
-                                    updatedAt = NOW,
-                                ),
-                                Task(
-                                    id = "t2b",
-                                    title = "Ask Rumi for the numbers",
-                                    parentTaskId = "t2",
-                                    isCompleted = true,
-                                    completedAt = NOW,
-                                    sortIndex = 1.0,
-                                    createdAt = NOW,
-                                    updatedAt = NOW,
-                                ),
-                            ),
-                        ),
-                    ),
+                    uiState = TASKS_BOARD,
                     onIntent = {},
                     onOpenTask = {},
                 )
@@ -555,3 +510,50 @@ private fun DashboardFixture(themeMode: ThemeMode, monochrome: Boolean = false) 
         )
     }
 }
+
+private val TASKS_BOARD = TasksUiState(
+    isLoading = false,
+    tasks = TASKS,
+    project = ProjectSummary(
+        project = Project(
+            id = "p1",
+            name = "Q1 planning",
+            createdAt = NOW,
+            updatedAt = NOW,
+        ),
+        done = 3,
+        total = 7,
+        subtasksLeft = 2,
+        label = Tag(id = "g2", name = "Work", tint = 1, createdAt = NOW, updatedAt = NOW),
+    ),
+    tags = listOf(
+        Tag(id = "g1", name = "Home", createdAt = NOW, updatedAt = NOW),
+        Tag(id = "g2", name = "Work", tint = 1, createdAt = NOW, updatedAt = NOW),
+        Tag(id = "g3", name = "Health", tint = 2, createdAt = NOW, updatedAt = NOW),
+    ),
+    tagsByTask = mapOf(
+        "t2" to listOf(Tag(id = "g2", name = "Work", tint = 1, createdAt = NOW, updatedAt = NOW)),
+    ),
+    subtasksByParent = mapOf(
+        "t2" to listOf(
+            Task(
+                id = "t2a",
+                title = "List the three outcomes",
+                parentTaskId = "t2",
+                sortIndex = 0.0,
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+            Task(
+                id = "t2b",
+                title = "Ask Rumi for the numbers",
+                parentTaskId = "t2",
+                isCompleted = true,
+                completedAt = NOW,
+                sortIndex = 1.0,
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+        ),
+    ),
+)
