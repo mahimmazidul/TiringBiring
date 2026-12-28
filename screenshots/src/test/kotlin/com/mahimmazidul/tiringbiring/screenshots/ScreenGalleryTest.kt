@@ -334,7 +334,7 @@ class ScreenGalleryTest {
         )
     }
 
-    private val TIMERS_STATE = TimersUiState(
+    private val timersState = TimersUiState(
         phase = PomodoroPhase.FOCUS,
         remaining = Duration.ofMinutes(18).plusSeconds(42),
         total = Duration.ofMinutes(25),
@@ -456,7 +456,7 @@ class ScreenGalleryTest {
             reduceMotion = true,
             section = TiringSection.TIMERS,
         ) {
-            TimersScreen(uiState = TIMERS_STATE, onIntent = {})
+            TimersScreen(uiState = timersState, onIntent = {})
         }
     }
 
