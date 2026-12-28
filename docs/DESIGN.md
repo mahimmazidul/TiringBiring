@@ -129,12 +129,19 @@ with a monochrome twin for themed icons; the mockup's launcher drawable is kept 
 
 | screen | accent | shape of the page |
 |---|---|---|
-| Today | sage | greeting, the day's ring, today's quote, quick add |
+| Today | sage | date and the day's ring, the greeting, one line of arithmetic, the quick-add line, On today (open rows then the ones ticked off today, struck through), Focus and Reach out side by side, the quote at the end |
 | Tasks | sage | the list, drag to order, swipe to complete or delete, missed sweep |
-| Focus | sage | segmented mode, presets, the dial, history |
+| Focus | sage | the ring drawn straight on the paper, one booked-task pill with the tasks to book scrolling under it, the two buttons, the three presets, an italic note, the history |
 | People | sage | reach out, the grid of people, birthdays |
 | Quotes | sage | one quote for the day, the library, share as an image |
 | Reminders | sage | say-it-plainly input with a preview, missed, coming up |
+
+Today and Focus follow the Paper & sage drawings line for line: their order, their sections and
+their density come from the drawing, not from the theme. The other four rooms have no drawing in
+the mock, so they keep their own arrangement on the same paper, type, radii and easing. The mock's
+third phone — projects, tags, subtasks, recurrence, habits and anniversaries — is labelled *next,
+not built yet* on its own page, and is not built: there is no project or tag or habit table behind
+it, and a row that pretends otherwise would be a lie with a border on it.
 
 Screenshots of all of them, rendered by `:screenshots` from the real composables, are in
 `screenshots/` and `docs/screenshots/`.

@@ -6,7 +6,22 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+- **Focus is the drawing too.** The dial was a card with a mode chip beside it and the presets
+  above it — the old arrangement in the new palette. It is now the ring drawn straight on the paper
+  in a four-pixel stroke, the clock in the serif, and one word in ember underneath while it runs;
+  the phase word only appears while the timer is stopped or paused. The task being booked is a
+  single sage pill with an ember dot, and the tasks you can book scroll beneath it one after
+  another. Then the two buttons, the three presets, and the flow note in italic serif.
+- **Today keeps the lines it crossed out.** The last two rows ticked off today stay under the open
+  ones, struck through and stamped with the time, with the same checkbox to undo one. The ring
+  still says 2/5; this says *which* two.
+- The quote at the end of Today now names its category next to the author — `— MARCUS AURELIUS ·
+  STOICISM` — so a shared screenshot says what kind of line it was.
+
+### Fixed
+- The Focus dial's phase word was being drawn under a running clock, and the booked pill and the
+  preset row were compiled out. Both are back.
 
 ## [0.13.0] — 2026-12-27
 

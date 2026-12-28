@@ -652,7 +652,7 @@ private fun DailyQuoteCard(quote: Quote, onOpenQuotes: () -> Unit) {
         Spacer(modifier = Modifier.height(10.dp))
 
         Text(
-            text = "— ${quote.author}".uppercase(),
+            text = "— ${quote.author} · ${quote.category}".uppercase(),
             style = type.kicker,
             color = colors.faint,
         )

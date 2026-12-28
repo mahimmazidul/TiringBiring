@@ -186,7 +186,7 @@ private fun DialBlock(uiState: TimersUiState) {
     ) {
         TimerDial(
             clock = clock,
-            phaseLabel = phaseCaption(uiState),
+            phaseLabel = dialPhase(uiState),
             progress = uiState.progress,
             isRunning = uiState.isRunning,
             roundsDone = uiState.completedFocusSessions,
@@ -333,6 +333,11 @@ private fun dialLabel(uiState: TimersUiState): String = when {
     uiState.isFlow -> stringResource(R.string.timers_mode_flow)
     else -> phaseLabel(uiState.phase)
 }
+
+/** The word above the clock: what is being timed when it is fresh, what it is doing once it moved. */
+@Composable
+private fun dialPhase(uiState: TimersUiState): String =
+    if (uiState.progress > EMPTY_PROGRESS) phaseCaption(uiState) else dialLabel(uiState)
 
 @Composable
 private fun phaseCaption(uiState: TimersUiState): String = when {
