@@ -78,14 +78,13 @@ private fun HabitRow(week: HabitWeek, onToggle: (String, Boolean) -> Unit) {
     val type = TiringTheme.type
     val today = week.days.lastOrNull()
     val ticked = week.isCheckedToday()
+    val description = stringResource(R.string.dashboard_habit_tick, week.habit.name)
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .clickable { onToggle(week.habit.id, ticked) }
-            .semantics {
-                contentDescription = stringResource(R.string.dashboard_habit_tick, week.habit.name)
-            }
+            .semantics { contentDescription = description }
             .padding(horizontal = 14.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),

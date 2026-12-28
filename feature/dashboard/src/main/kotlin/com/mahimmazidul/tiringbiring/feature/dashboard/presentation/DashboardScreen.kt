@@ -125,6 +125,7 @@ fun DashboardScreen(
                     onOpenTasks = onOpenTasks,
                     onCreateTask = onCreateTask,
                     onToggleTask = onToggleTask,
+                    onToggleHabit = onToggleHabit,
                 )
             }
         }
@@ -139,6 +140,7 @@ private fun DashboardContent(
     onOpenTasks: () -> Unit,
     onCreateTask: (String) -> Unit,
     onToggleTask: (String) -> Unit,
+    onToggleHabit: (String, Boolean) -> Unit,
 ) {
     val spacing = TiringTheme.spacing
     val scroll = rememberScrollState()
