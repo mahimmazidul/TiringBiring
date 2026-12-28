@@ -172,6 +172,9 @@ class ScreenGalleryTest {
                         total = Duration.ofMinutes(25),
                         isRunning = true,
                         completedFocusSessions = 2,
+                        focusTaskId = "d2",
+                        focusTaskTitle = "Water the plants",
+                        openTasks = DASHBOARD_TASKS,
                         config = PomodoroConfig(focusMinutes = 25, shortBreakMinutes = 5),
                         history = listOf(
                             TimerSession(

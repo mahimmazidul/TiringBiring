@@ -18,6 +18,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
+import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 
@@ -77,14 +78,15 @@ fun TimerDial(
 
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(text = phaseLabel.uppercase(), style = type.kicker, color = colors.faint)
+            if (!isRunning) {
+                Text(text = phaseLabel.uppercase(), style = type.kicker, color = colors.faint)
+            }
             Text(text = clock, style = type.dial, color = colors.ink)
-            if (roundsDone > 0) {
-                RoundDots(done = roundsDone)
-            } else if (isRunning) {
-                Text(text = "running", style = type.kicker, color = colors.ember)
+            when {
+                isRunning -> Kicker(text = RUNNING_LABEL, dotColor = colors.ember, color = colors.ember)
+                roundsDone > 0 -> RoundDots(done = roundsDone)
             }
         }
     }
@@ -118,11 +120,14 @@ private fun RoundDots(done: Int) {
     }
 }
 
-private val DIAL_SIZE = 268.dp
-private val STROKE = 14.dp
+private val DIAL_SIZE = 306.dp
+private val STROKE = 4.dp
 private val DOT_SIZE = 9.dp
 private const val MAX_ROUNDS = 4
 private const val START_ANGLE = -90f
 private const val FULL_SWEEP = 360f
 private const val HALF_DIVISOR = 2f
 private const val MIN_VISIBLE_SWEEP = 0.001f
+
+/** The one word the dial says on its own; the screen supplies the phase above it. */
+private const val RUNNING_LABEL = "running"

@@ -1,7 +1,9 @@
 package com.mahimmazidul.tiringbiring.feature.timers.presentation
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.border
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,7 +29,8 @@ import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroPhase
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerMode
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerSession
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
-import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.style.TextAlign
 import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
@@ -82,11 +85,15 @@ fun TimersScreen(
             label = { mode -> modeLabels.getValue(mode) },
         )
 
+        DialBlock(uiState = uiState)
+
+        BookedTask(uiState = uiState, onIntent = onIntent)
+
+        DialControls(uiState = uiState, onIntent = onIntent)
+
         ProfilePicker(config = uiState.config, isFlow = uiState.isFlow, onIntent = onIntent)
 
-        FocusTargetCard(uiState = uiState, onIntent = onIntent)
-
-        DialCard(uiState = uiState, onIntent = onIntent)
+        BudgetLine(uiState = uiState)
 
         Text(
             text = pluralStringResource(
@@ -106,35 +113,55 @@ fun TimersScreen(
 
 /**
  * What the block is for. A focus session is only useful if the time lands on the thing you were
- * avoiding, so the chosen task is booked with the minutes when the phase ends — the timer does
- * the bookkeeping, as Super Productivity does.
+ * avoiding, so the chosen task is booked with the minutes when the phase ends. One pill says
+ * which task; the row underneath changes it.
  */
 @Composable
-private fun FocusTargetCard(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit) {
+private fun BookedTask(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit) {
     val colors = TiringTheme.colors
-    val type = TiringTheme.type
     val chosen = uiState.focusTaskTitle
 
-    PaperCard(modifier = Modifier.fillMaxWidth()) {
-        Kicker(
-            text = stringResource(R.string.timers_focus_kicker),
-            dotColor = colors.accent,
-        )
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = chosen ?: stringResource(R.string.timers_focus_none),
-            style = type.title,
-            color = if (chosen == null) colors.faint else colors.ink,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        if (chosen == null) {
+            Text(
+                text = stringResource(R.string.timers_focus_none),
+                style = TiringTheme.type.meta,
+                color = colors.faint,
+                modifier = Modifier.fillMaxWidth(),
+                textAlign = TextAlign.Center,
+            )
+        } else {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+            ) {
+                PillChip(
+                    text = chosen,
+                    fill = colors.sage.copy(alpha = BOOKED_ALPHA),
+                    textColor = colors.ink,
+                    leading = {
+                        Box(
+                            modifier = Modifier
+                                .size(BOOKED_DOT)
+                                .background(colors.ember, CircleShape),
+                        )
+                    },
+                )
+            }
+        }
 
         if (uiState.openTasks.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(10.dp))
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                ChoicePill(
+                    text = stringResource(R.string.timers_focus_clear),
+                    active = uiState.focusTaskId == null,
+                    onClick = { onIntent(TimersIntent.FocusOn(null)) },
+                )
                 uiState.openTasks.forEach { task ->
                     ChoicePill(
                         text = task.title,
@@ -143,59 +170,26 @@ private fun FocusTargetCard(uiState: TimersUiState, onIntent: (TimersIntent) -> 
                     )
                 }
             }
-
-            if (uiState.focusTaskId != null) {
-                Spacer(modifier = Modifier.height(6.dp))
-                PillButton(
-                    onClick = { onIntent(TimersIntent.FocusOn(null)) },
-                    style = PillStyle.Ghost,
-                    size = PillSize.Small,
-                ) {
-                    Text(
-                        text = stringResource(R.string.timers_focus_clear),
-                        color = colors.soft,
-                    )
-                }
-            }
         }
     }
 }
 
+/** The dial sits on the paper itself, with nothing around it to compete with the clock. */
 @Composable
-private fun DialCard(uiState: TimersUiState, onIntent: (TimersIntent) -> Unit) {
-    val colors = TiringTheme.colors
+private fun DialBlock(uiState: TimersUiState) {
     val clock = formatClock(uiState.flowBreakRemaining ?: uiState.clock)
 
-    PaperCard(
+    Column(
         modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(18.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Kicker(text = dialLabel(uiState), color = colors.accent)
-                PillChip(text = stringResource(modeLabel(uiState.mode)))
-            }
-
-            TimerDial(
-                clock = clock,
-                phaseLabel = phaseCaption(uiState),
-                progress = uiState.progress,
-                isRunning = uiState.isRunning,
-                roundsDone = uiState.completedFocusSessions,
-            )
-
-            BudgetLine(uiState = uiState)
-
-            DialControls(uiState = uiState, onIntent = onIntent)
-        }
+        TimerDial(
+            clock = clock,
+            phaseLabel = phaseCaption(uiState),
+            progress = uiState.progress,
+            isRunning = uiState.isRunning,
+            roundsDone = uiState.completedFocusSessions,
+        )
     }
 }
 
@@ -294,8 +288,10 @@ private fun BudgetLine(uiState: TimersUiState) {
 
     Text(
         text = text,
-        style = TiringTheme.type.meta,
+        style = TiringTheme.type.serifSmall.copy(fontStyle = FontStyle.Italic),
         color = if (uiState.isFlow) colors.leaf else colors.faint,
+        modifier = Modifier.fillMaxWidth(),
+        textAlign = TextAlign.Center,
     )
 }
 
