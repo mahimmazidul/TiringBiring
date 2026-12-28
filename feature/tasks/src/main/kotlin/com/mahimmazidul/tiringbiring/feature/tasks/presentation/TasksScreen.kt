@@ -171,7 +171,7 @@ private fun TasksTop(
 
 /** The one way to add a task, sitting where the thumb already is. */
 @Composable
-private fun AddTaskButton(onAdd: () -> Unit) {
+private fun BoxScope.AddTaskButton(onAdd: () -> Unit) {
     PillButton(
         onClick = onAdd,
         style = PillStyle.Accent,
@@ -192,7 +192,7 @@ private fun AddTaskButton(onAdd: () -> Unit) {
 
 /** The drawer behind Manage: only built while it is open, so nothing is measured behind it. */
 @Composable
-private fun BoxScope.ManageDrawer(
+private fun ManageDrawer(
     state: TasksUiState,
     isOpen: Boolean,
     onDismiss: () -> Unit,
