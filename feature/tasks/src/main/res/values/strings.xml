@@ -4,10 +4,10 @@
     <string name="tasks_subtitle_empty">Nothing open. Enjoy the quiet.</string>
     <string name="tasks_subtitle">%1$d open</string>
 
-    <string name="tasks_kicker">Tasks · the whole list</string>
-    <string name="tasks_heading">Get it out of</string>
-    <string name="tasks_heading_accent">your head.</string>
-    <string name="tasks_heading_sub">Add it, drag it into order, tick it off. Nothing hides.</string>
+    <string name="tasks_kicker">The four, then habits</string>
+    <string name="tasks_heading">Growing,</string>
+    <string name="tasks_heading_accent">slowly.</string>
+    <string name="tasks_heading_sub">The four that come first, then the long arcs.</string>
     <string name="tasks_done_today">%1$d done</string>
     <string name="tasks_still_on_board">%1$d still on the board</string>
     <string name="tasks_board_clear">Board is clear</string>

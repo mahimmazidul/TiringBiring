@@ -32,6 +32,8 @@ data class TiringColors(
     val soft: Color,
     val faint: Color,
     val line: Color,
+    val lineStrong: Color,
+    val raised: Color,
     val tomato: Color,
     val sun: Color,
     val rose: Color,
@@ -57,6 +59,8 @@ private object Paper {
     val Soft = Color(0xFF5B5546)
     val Faint = Color(0xFF8B8371)
     val Line = Color(0xFFE4DCC9)
+    val LineStrong = Color(0xFFCEC4AD)
+    val Raised = Color(0xFFFFFDF8)
 
     val Sage = Color(0xFF4F6E5E)
     val Ember = Color(0xFFE2522D)
@@ -86,6 +90,8 @@ private object Night {
     val Soft = Color(0xFFB5AE9C)
     val Faint = Color(0xFF8A8372)
     val Line = Color(0xFF2B2823)
+    val LineStrong = Color(0xFF3D3A31)
+    val Raised = Color(0xFF232019)
 
     val Sage = Color(0xFF9DBCAA)
     val Ember = Color(0xFFFF8767)
@@ -115,6 +121,8 @@ private object Mono {
     val Soft = Color(0xFF575757)
     val Faint = Color(0xFF6B6B6B)
     val Line = Color(0xFFDEDEDE)
+    val LineStrong = Color(0xFFC6C6C6)
+    val Raised = Color(0xFFFFFFFF)
 
     val Mark = Color(0xFF1B1B1B)
     val Tint1 = Color(0xFFDCDCDC)
@@ -133,6 +141,8 @@ private object MonoNight {
     val Soft = Color(0xFFA8A8A8)
     val Faint = Color(0xFF858585)
     val Line = Color(0xFF2A2A2A)
+    val LineStrong = Color(0xFF3A3A3A)
+    val Raised = Color(0xFF202020)
 
     val Mark = Color(0xFFE6E6E6)
     val Tint1 = Color(0xFF2A2A2A)
@@ -163,6 +173,8 @@ val TiringLightColors: TiringColors = TiringColors(
     soft = Paper.Soft,
     faint = Paper.Faint,
     line = Paper.Line,
+    lineStrong = Paper.LineStrong,
+    raised = Paper.Raised,
     tomato = Paper.Tomato,
     sun = Paper.Sun,
     rose = Paper.Rose,
@@ -190,6 +202,8 @@ val TiringDarkColors: TiringColors = TiringColors(
     soft = Night.Soft,
     faint = Night.Faint,
     line = Night.Line,
+    lineStrong = Night.LineStrong,
+    raised = Night.Raised,
     tomato = Night.Tomato,
     sun = Night.Sun,
     rose = Night.Rose,
@@ -217,6 +231,8 @@ val TiringMonoLightColors: TiringColors = TiringColors(
     soft = Mono.Soft,
     faint = Mono.Faint,
     line = Mono.Line,
+    lineStrong = Mono.LineStrong,
+    raised = Mono.Raised,
     tomato = Mono.Mark,
     sun = Mono.Mark,
     rose = Mono.Mark,
@@ -244,6 +260,8 @@ val TiringMonoDarkColors: TiringColors = TiringColors(
     soft = MonoNight.Soft,
     faint = MonoNight.Faint,
     line = MonoNight.Line,
+    lineStrong = MonoNight.LineStrong,
+    raised = MonoNight.Raised,
     tomato = MonoNight.Mark,
     sun = MonoNight.Mark,
     rose = MonoNight.Mark,

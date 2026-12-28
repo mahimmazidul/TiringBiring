@@ -48,7 +48,7 @@ fun PaperTextField(
     val edge = when {
         isError -> colors.danger
         value.isNotEmpty() -> accent
-        else -> colors.line
+        else -> colors.lineStrong
     }
 
     Column(

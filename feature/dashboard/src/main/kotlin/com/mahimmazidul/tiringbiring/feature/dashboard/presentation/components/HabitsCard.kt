@@ -137,7 +137,7 @@ private fun WeekDots(week: HabitWeek, today: LocalDate?) {
                 modifier = Modifier
                     .size(DOT)
                     .background(if (on) colors.accent else colors.sunk, CircleShape)
-                    .border(Edges.hairline, if (on) colors.accent else colors.line, CircleShape)
+                    .border(Edges.hairline, if (on) colors.accent else colors.lineStrong, CircleShape)
                     .then(
                         if (day == today) {
                             Modifier.border(DOT_TODAY, colors.ink.copy(alpha = TODAY_ALPHA), CircleShape)
