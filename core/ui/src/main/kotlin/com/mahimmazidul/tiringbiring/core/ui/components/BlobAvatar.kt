@@ -33,7 +33,7 @@ fun BlobAvatar(
     name: String,
     modifier: Modifier = Modifier,
     size: Dp = 44.dp,
-    fill: Color = hueFor(name),
+    fill: Color = blobHue(name),
     photoPath: String? = null,
 ) {
     val shape = blobFor(name)
@@ -86,18 +86,18 @@ private val Blobs = listOf(
     RoundedCornerShape(topStart = 58.dp, topEnd = 52.dp, bottomEnd = 40.dp, bottomStart = 50.dp),
 )
 
-/** The five accents, light and dark in one, so an avatar never introduces a sixth colour. */
-private val Hues = listOf(
-    Color(0xFFEE5B37),
-    Color(0xFFF3B52F),
-    Color(0xFFE9799C),
-    Color(0xFF4A86BC),
-    Color(0xFF4FA066),
-)
-
 internal fun blobFor(name: String) = Blobs[(name.hashCode().mod(Blobs.size))]
 
-internal fun hueFor(name: String): Color = Hues[name.hashCode().mod(Hues.size)]
+/**
+ * A face's colour, taken from the palette rather than from a list of its own. In a hue-free theme
+ * the five accents are five greys, so a monogram cannot smuggle a hue back in.
+ */
+@Composable
+internal fun blobHue(name: String): Color {
+    val colors = TiringTheme.colors
+    val marks = listOf(colors.tomato, colors.sun, colors.rose, colors.lake, colors.leaf)
+    return marks[name.hashCode().mod(marks.size)]
+}
 
 internal fun initials(name: String): String {
     val parts = name.trim().split(" ").filter { it.isNotBlank() }

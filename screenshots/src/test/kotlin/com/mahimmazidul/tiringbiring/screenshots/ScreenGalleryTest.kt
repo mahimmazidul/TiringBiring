@@ -149,89 +149,33 @@ class ScreenGalleryTest {
 
     @Test
     fun tasks() {
-        paparazzi.snapshot {
-            TiringBiringTheme(
-                themeMode = ThemeMode.DARK,
-                reduceMotion = true,
-                section = TiringSection.TASKS,
-            ) {
-                TasksScreen(
-                    uiState = tasksBoard,
-                    onIntent = {},
-                    onOpenTask = {},
-                )
-            }
-        }
+        paparazzi.snapshot { TasksFixture(themeMode = ThemeMode.DARK) }
+    }
+
+    fun tasksMono() {
+        paparazzi.snapshot { TasksFixture(themeMode = ThemeMode.DARK, monochrome = true) }
     }
 
     @Test
     fun timers() {
-        paparazzi.snapshot {
-            TiringBiringTheme(
-                themeMode = ThemeMode.DARK,
-                reduceMotion = true,
-                section = TiringSection.TIMERS,
-            ) {
-                TimersScreen(
-                    uiState = TimersUiState(
-                        phase = PomodoroPhase.FOCUS,
-                        remaining = Duration.ofMinutes(18).plusSeconds(42),
-                        total = Duration.ofMinutes(25),
-                        isRunning = true,
-                        completedFocusSessions = 2,
-                        focusTaskId = "d2",
-                        focusTaskTitle = "Water the plants",
-                        openTasks = DASHBOARD_TASKS.filterNot(Task::isCompleted),
-                        config = PomodoroConfig(focusMinutes = 25, shortBreakMinutes = 5),
-                        history = listOf(
-                            TimerSession(
-                                id = "s1",
-                                phase = PomodoroPhase.FOCUS,
-                                startedAt = NOW.minusSeconds(1500),
-                                endedAt = NOW,
-                                planned = Duration.ofMinutes(25),
-                                actual = Duration.ofMinutes(25),
-                                wasCompleted = true,
-                            ),
-                        ),
-                    ),
-                    onIntent = {},
-                )
-            }
-        }
+        paparazzi.snapshot { TimersFixture(themeMode = ThemeMode.DARK) }
+    }
+
+    fun timersMonoLight() {
+        paparazzi.snapshot { TimersFixture(themeMode = ThemeMode.LIGHT, monochrome = true) }
     }
 
     @Test
     fun people() {
-        paparazzi.snapshot {
-            TiringBiringTheme(
-                themeMode = ThemeMode.DARK,
-                reduceMotion = true,
-                section = TiringSection.PEOPLE,
-            ) {
-                PeopleScreen(
-                    uiState = PeopleUiState(
-                        isLoading = false,
-                        cards = PEOPLE.map { person ->
-                            PersonCardUi(
-                                person = person,
-                                sinceContact = SinceContact.DaysAgo(9),
-                                overdueDays = 0,
-                            )
-                        },
-                        reachOut = listOf(
-                            PersonCardUi(
-                                person = PEOPLE.first(),
-                                sinceContact = SinceContact.DaysAgo(41),
-                                overdueDays = 11,
-                            ),
-                        ),
-                    ),
-                    onIntent = {},
-                    onOpenPerson = {},
-                )
-            }
-        }
+        paparazzi.snapshot { PeopleFixture(themeMode = ThemeMode.DARK) }
+    }
+
+    fun peopleMono() {
+        paparazzi.snapshot { PeopleFixture(themeMode = ThemeMode.DARK, monochrome = true) }
+    }
+
+    fun peopleMonoLight() {
+        paparazzi.snapshot { PeopleFixture(themeMode = ThemeMode.LIGHT, monochrome = true) }
     }
 
     @Test
@@ -390,6 +334,29 @@ class ScreenGalleryTest {
         )
     }
 
+    private val TIMERS_STATE = TimersUiState(
+        phase = PomodoroPhase.FOCUS,
+        remaining = Duration.ofMinutes(18).plusSeconds(42),
+        total = Duration.ofMinutes(25),
+        isRunning = true,
+        completedFocusSessions = 2,
+        focusTaskId = "d2",
+        focusTaskTitle = "Water the plants",
+        openTasks = DASHBOARD_TASKS.filterNot(Task::isCompleted),
+        config = PomodoroConfig(focusMinutes = 25, shortBreakMinutes = 5),
+        history = listOf(
+            TimerSession(
+                id = "s1",
+                phase = PomodoroPhase.FOCUS,
+                startedAt = NOW.minusSeconds(1500),
+                endedAt = NOW,
+                planned = Duration.ofMinutes(25),
+                actual = Duration.ofMinutes(25),
+                wasCompleted = true,
+            ),
+        ),
+    )
+
     private val tasksBoard = TasksUiState(
         isLoading = false,
         tasks = TASKS,
@@ -436,6 +403,63 @@ class ScreenGalleryTest {
             ),
         ),
         )
+
+    @Composable
+    private fun TasksFixture(themeMode: ThemeMode, monochrome: Boolean = false) {
+        TiringBiringTheme(
+            themeMode = themeMode,
+            monochrome = monochrome,
+            reduceMotion = true,
+            section = TiringSection.TASKS,
+        ) {
+            TasksScreen(uiState = tasksBoard, onIntent = {}, onOpenTask = {})
+        }
+    }
+
+    @Composable
+    private fun PeopleFixture(themeMode: ThemeMode, monochrome: Boolean = false) {
+        TiringBiringTheme(
+            themeMode = themeMode,
+            monochrome = monochrome,
+            reduceMotion = true,
+            section = TiringSection.PEOPLE,
+        ) {
+            PeopleScreen(
+                uiState = PeopleUiState(
+                    isLoading = false,
+                    cards = PEOPLE.map { person ->
+                        PersonCardUi(
+                            person = person,
+                            sinceContact = SinceContact.DaysAgo(9),
+                            overdueDays = 0,
+                        )
+                    },
+                    reachOut = listOf(
+                        PersonCardUi(
+                            person = PEOPLE.first(),
+                            sinceContact = SinceContact.DaysAgo(41),
+                            overdueDays = 11,
+                        ),
+                    ),
+                ),
+                onIntent = {},
+                onOpenPerson = {},
+            )
+        }
+    }
+
+    @Composable
+    private fun TimersFixture(themeMode: ThemeMode, monochrome: Boolean = false) {
+        TiringBiringTheme(
+            themeMode = themeMode,
+            monochrome = monochrome,
+            reduceMotion = true,
+            section = TiringSection.TIMERS,
+        ) {
+            TimersScreen(uiState = TIMERS_STATE, onIntent = {})
+        }
+    }
+
 }
 
 /** The sample day the Today snapshots draw, kept out of the fixture so it stays short. */
