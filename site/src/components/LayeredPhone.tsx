@@ -380,7 +380,7 @@ export default function LayeredPhone({
           >
             Good morning,
             <br />
-            <span style={{ fontStyle: "italic" }}>Mahim.</span>
+            <span style={{ fontStyle: "normal" }}>Mahim.</span>
           </div>
           <div style={A(20, 122, 240, 14, { fontSize: 10.5, color: "var(--muted)", letterSpacing: 0 })}>
             Three things open today. That is plenty.
@@ -392,7 +392,7 @@ export default function LayeredPhone({
               fontWeight: 400,
               fontSize: 12.5,
               lineHeight: 1.38,
-              fontStyle: "italic",
+              fontStyle: "normal",
               letterSpacing: "-0.005em",
               color: "var(--ink)",
             })}

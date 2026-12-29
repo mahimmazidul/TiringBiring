@@ -126,7 +126,7 @@ export default function Status() {
           <h2 className="display text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1] tracking-[-0.04em]">
             Where it stands,
             <br />
-            <span className="italic text-muted">without the polish.</span>
+            <span className="text-muted">without the polish.</span>
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
             {count("done")} of {ROWS.length} areas are shipped as of v0.21.0. The rest are listed as they are: {count("next")} not

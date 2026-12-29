@@ -61,7 +61,7 @@ fun AddTaskSheet(
     var title by rememberSaveable { mutableStateOf("") }
     var priority by remember { mutableStateOf(Priority.P4) }
     var due by remember { mutableStateOf(initialDue) }
-    var repeat by remember { mutableStateOf(RepeatRule.Once) }
+    var repeat by remember { mutableStateOf<RepeatRule>(RepeatRule.Once) }
 
     val save = {
         onCreate(

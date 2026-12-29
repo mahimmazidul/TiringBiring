@@ -35,13 +35,6 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Newsreader";
-  src: url("./assets/fonts/newsreader-italic.woff2") format("woff2");
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
   font-family: "JetBrains Mono";
   src: url("./assets/fonts/jbmono-400.woff2") format("woff2");
   font-weight: 400;
@@ -206,7 +199,7 @@ body {
 
 @layer components {
   /* A headline is one sentence split between two families: Bricolage for the structure, the
-     italic serif for the half that should feel written. Same rule as TiringType. */
+     upright serif for the half that should feel written. Same rule as TiringType. */
   .display {
     font-family: var(--font-display);
     font-weight: 600;
@@ -217,7 +210,7 @@ body {
   .display .italic,
   .display .serif {
     font-family: var(--font-serif);
-    font-style: italic;
+    font-style: normal;
     font-weight: 400;
     letter-spacing: -0.005em;
   }

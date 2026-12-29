@@ -182,12 +182,14 @@ private fun TasksIntro(view: TasksView) {
 /** Three ways to look at the same pile: what is open, what is due when, and what is finished. */
 @Composable
 private fun ViewSwitch(view: TasksView, onSelect: (TasksView) -> Unit) {
+    val labels = TasksView.entries.map { option -> option to viewLabel(option) }.toMap()
+
     SegmentedPills(
         options = TasksView.entries.toList(),
         selected = view,
         onSelect = onSelect,
         modifier = Modifier.fillMaxWidth(),
-        label = { option -> viewLabel(option) },
+        label = { option -> labels.getValue(option) },
     )
 }
 
@@ -627,7 +629,6 @@ private fun TasksLoading() {
     }
 }
 
-@Composable
 /**
  * The offer to take a deleted task back. It leaves on its own once the window has run out, and
  * the cross lets you wave it away sooner — a bar that never goes away is furniture, not an offer.

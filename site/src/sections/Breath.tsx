@@ -229,7 +229,7 @@ export default function Breath() {
           <h2 className="display mt-4 text-[clamp(2rem,3.9vw,3.5rem)] leading-[1] tracking-[-0.04em]">
             A timer that breathes
             <br />
-            <span className="italic text-muted">instead of barking.</span>
+            <span className="text-muted">instead of barking.</span>
           </h2>
           <p className="mt-5 max-w-[30rem] text-[15.5px] leading-relaxed text-muted">
             This dial is the demo. It breathes on a four-in, six-out count, and the rings sit at different depths so

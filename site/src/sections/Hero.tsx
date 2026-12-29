@@ -160,7 +160,7 @@ export default function Hero() {
         >
           A companion
           <br />
-          that <em className="font-normal italic text-hi">notices.</em>
+          that <em className="font-normal text-hi">notices.</em>
         </h1>
 
         <p

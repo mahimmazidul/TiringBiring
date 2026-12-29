@@ -47,7 +47,7 @@ export default function Install() {
           <h2 className="display text-[clamp(1.9rem,4.8vw,4.2rem)] leading-[1] tracking-[-0.04em]">
             Pick the file
             <br />
-            <span className="italic text-muted">for your phone&rsquo;s CPU.</span>
+            <span className="text-muted">for your phone&rsquo;s CPU.</span>
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
             Every release is signed with the same key and a higher versionCode, so a new APK installs over the old one

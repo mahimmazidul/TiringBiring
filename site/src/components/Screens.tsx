@@ -458,7 +458,7 @@ export function QuotesScreen() {
     <Shell active="quotes" eyebrow="A little inspiration" title="Quote of the day">
       <div style={{ ...panel, borderRadius: 13, padding: "14px 14px 12px", position: "relative" }}>
         <div style={{ width: 16, height: 2, background: "var(--accent)", borderRadius: 2 }} />
-        <div className="display" style={{ fontSize: 16.5, lineHeight: 1.3, fontStyle: "italic", marginTop: 10, letterSpacing: "-0.015em" }}>
+        <div className="display" style={{ fontSize: 16.5, lineHeight: 1.3, fontStyle: "normal", marginTop: 10, letterSpacing: "-0.015em" }}>
           We suffer more often in imagination than in reality.
         </div>
         <div style={{ ...lbl, marginTop: 12 }}>Seneca · Stoicism</div>
@@ -484,7 +484,7 @@ export function QuotesScreen() {
           ["First say to yourself what you would be; then do what you have to do.", "Epictetus"],
         ].map(([q, a]) => (
           <div key={a} style={{ ...panel, padding: "9px 12px" }}>
-            <div className="display" style={{ fontSize: 11, fontStyle: "italic", lineHeight: 1.35 }}>{q}</div>
+            <div className="display" style={{ fontSize: 11, fontStyle: "normal", lineHeight: 1.35 }}>{q}</div>
             <div style={{ ...lbl, fontSize: 7, marginTop: 4 }}>{a}</div>
           </div>
         ))}

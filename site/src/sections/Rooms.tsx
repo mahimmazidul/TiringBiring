@@ -133,7 +133,7 @@ export default function Rooms() {
           <h2 className="display text-[clamp(2.2rem,4.8vw,4.2rem)] leading-[1] tracking-[-0.04em]">
             Six rooms.
             <br />
-            <span className="italic text-muted">Same order, any screen.</span>
+            <span className="text-muted">Same order, any screen.</span>
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
             A bottom bar on compact widths, a navigation rail and a capped content column on larger ones. One
