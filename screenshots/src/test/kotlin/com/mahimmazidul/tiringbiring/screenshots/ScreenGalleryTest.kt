@@ -22,6 +22,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Project
 import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Quote
+import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
 import com.mahimmazidul.tiringbiring.core.domain.model.ReminderRepeat
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
@@ -49,6 +50,7 @@ import com.mahimmazidul.tiringbiring.feature.reminders.presentation.ReminderPrev
 import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersScreen
 import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersUiState
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksScreen
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksView
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksUiState
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersScreen
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersUiState
@@ -58,6 +60,7 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.MonthDay
+import java.time.ZoneId
 import org.junit.Rule
 import org.junit.Test
 
@@ -165,6 +168,26 @@ class ScreenGalleryTest {
     @Test
     fun tasksMonoLight() {
         paparazzi.snapshot { TasksFixture(themeMode = ThemeMode.LIGHT, monochrome = true) }
+    }
+
+    @Test
+    fun tasksCalendar() {
+        paparazzi.snapshot { TasksFixture(themeMode = ThemeMode.DARK, view = TasksView.CALENDAR) }
+    }
+
+    @Test
+    fun tasksCalendarLight() {
+        paparazzi.snapshot { TasksFixture(themeMode = ThemeMode.LIGHT, view = TasksView.CALENDAR) }
+    }
+
+    @Test
+    fun tasksDone() {
+        paparazzi.snapshot { TasksFixture(themeMode = ThemeMode.DARK, view = TasksView.DONE) }
+    }
+
+    @Test
+    fun tasksDoneLight() {
+        paparazzi.snapshot { TasksFixture(themeMode = ThemeMode.LIGHT, view = TasksView.DONE) }
     }
 
     @Test
@@ -306,7 +329,7 @@ class ScreenGalleryTest {
                 projectId = "p1",
                 spentMillis = 80 * 60_000L,
                 sortIndex = 1.0,
-                repeatDays = setOf(DayOfWeek.MONDAY, DayOfWeek.FRIDAY),
+                repeat = RepeatRule.Weekdays(setOf(DayOfWeek.MONDAY, DayOfWeek.FRIDAY)),
                 createdAt = NOW,
                 updatedAt = NOW,
             ),
@@ -316,6 +339,103 @@ class ScreenGalleryTest {
                 isCompleted = true,
                 completedAt = NOW,
                 sortIndex = 2.0,
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+        )
+
+        /** The day the gallery is rendered on, so the calendar always has something on today. */
+        val TODAY: LocalDate = LocalDate.now()
+
+        private fun on(day: LocalDate, hour: Int, minute: Int): Instant =
+            day.atTime(hour, minute).atZone(ZoneId.systemDefault()).toInstant()
+
+        /** Three rules and two one-offs: a month with something on most of its days. */
+        val CALENDAR_TASKS = listOf(
+            Task(
+                id = "c1",
+                title = "Take the tablets",
+                priority = Priority.P1,
+                dueAt = on(TODAY, 9, 0),
+                repeat = RepeatRule.Every(1),
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+            Task(
+                id = "c2",
+                title = "Water the plants",
+                dueAt = on(TODAY, 18, 0),
+                repeat = RepeatRule.Cycle(on = 3, off = 2),
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+            Task(
+                id = "c3",
+                title = "Call Ammu",
+                dueAt = on(TODAY, 20, 30),
+                repeat = RepeatRule.Weekdays(setOf(DayOfWeek.FRIDAY)),
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+            Task(
+                id = "c4",
+                title = "Send the December invoice",
+                priority = Priority.P2,
+                dueAt = on(TODAY.plusDays(4), 11, 0),
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+            Task(
+                id = "c5",
+                title = "Book the tickets for Eid",
+                dueAt = on(TODAY.plusDays(11), 15, 0),
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+        )
+
+        /** The record: two days ago, yesterday and today, newest first. */
+        val DONE_TASKS = listOf(
+            Task(
+                id = "h1",
+                title = "Take the tablets",
+                isCompleted = true,
+                completedAt = on(TODAY, 9, 2),
+                repeat = RepeatRule.Every(1),
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+            Task(
+                id = "h2",
+                title = "Water the plants",
+                isCompleted = true,
+                completedAt = on(TODAY, 8, 10),
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+            Task(
+                id = "h3",
+                title = "Pay the electricity bill",
+                priority = Priority.P1,
+                isCompleted = true,
+                completedAt = on(TODAY.minusDays(1), 20, 5),
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+            Task(
+                id = "h4",
+                title = "Call the dentist about the crown",
+                isCompleted = true,
+                completedAt = on(TODAY.minusDays(1), 11, 40),
+                createdAt = NOW,
+                updatedAt = NOW,
+            ),
+            Task(
+                id = "h5",
+                title = "Draft the Q1 plan",
+                isCompleted = true,
+                completedAt = on(TODAY.minusDays(4), 16, 0),
+                spentMillis = 45 * 60_000L,
                 createdAt = NOW,
                 updatedAt = NOW,
             ),
@@ -434,15 +554,28 @@ class ScreenGalleryTest {
         nextAnniversary = DASHBOARD_ANNIVERSARY,
     )
 
+    /** The board the calendar and the record read: dated tasks, and a history behind them. */
+    private val datedBoard
+        get() = tasksBoard.copy(tasks = CALENDAR_TASKS, subtasksByParent = emptyMap(), done = DONE_TASKS)
+
     @Composable
-    private fun TasksFixture(themeMode: ThemeMode, monochrome: Boolean = false) {
+    private fun TasksFixture(
+        themeMode: ThemeMode,
+        monochrome: Boolean = false,
+        view: TasksView = TasksView.BOARD,
+    ) {
         TiringBiringTheme(
             themeMode = themeMode,
             monochrome = monochrome,
             reduceMotion = true,
             section = TiringSection.TASKS,
         ) {
-            TasksScreen(uiState = tasksBoard, onIntent = {}, onOpenTask = {})
+            TasksScreen(
+                uiState = if (view == TasksView.BOARD) tasksBoard else datedBoard,
+                onIntent = {},
+                onOpenTask = {},
+                initialView = view,
+            )
         }
     }
 

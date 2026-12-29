@@ -1,16 +1,19 @@
 package com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail
 
+import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.repository.TagRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TaskRepository
+import com.mahimmazidul.tiringbiring.core.domain.time.TaskRecurrence
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateProjectUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
-import java.time.DayOfWeek
+import java.time.LocalDate
 import javax.inject.Inject
 
 /**
- * The four things a task's own screen can change about it, in one place: its words, its box, the
- * days it comes back, and a box invented on the spot. Each write is one row, never a rewrite.
+ * The things a task's own screen can change about it, in one place: its words, its box, the day it
+ * is for, the way it comes back, and a box invented on the spot. Each write is one row, never a
+ * rewrite.
  */
 class TaskFactsEditor @Inject constructor(
     private val tagRepository: TagRepository,
@@ -31,10 +34,18 @@ class TaskFactsEditor @Inject constructor(
         taskRepository.upsert(task.copy(projectId = next))
     }
 
-    suspend fun toggleRepeatDay(task: Task, day: DayOfWeek) {
-        val current = task.repeatDays
-        val next = if (day in current) current - day else current + day
-        taskRepository.upsert(task.copy(repeatDays = next))
+    /** The rule replaces the one before it; there is nothing to toggle, only to choose. */
+    suspend fun setRepeat(task: Task, rule: RepeatRule) {
+        taskRepository.upsert(task.copy(repeat = rule))
+    }
+
+    /**
+     * A day picked on the calendar keeps the hour the task already had, so moving an evening call
+     * to another week does not silently move it to nine in the morning.
+     */
+    suspend fun setDueDate(task: Task, date: LocalDate?) {
+        val dueAt = date?.let { day -> TaskRecurrence.instantOn(task = task, date = day) }
+        taskRepository.upsert(task.copy(dueAt = dueAt))
     }
 
     /** A subtask written here hangs off this task, with nothing else asked of it. */

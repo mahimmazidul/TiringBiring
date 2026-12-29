@@ -24,6 +24,9 @@ class TaskRepositoryImpl @Inject constructor(
     override fun observeSubtasks(): Flow<List<Task>> =
         taskDao.observeSubtasks().map { entities -> entities.map { it.toDomain() } }
 
+    override fun observeCompleted(): Flow<List<Task>> =
+        taskDao.observeCompleted().map { entities -> entities.map { it.toDomain() } }
+
     override fun observeTask(taskId: String): Flow<Task?> =
         taskDao.observeById(taskId).map { entity -> entity?.toDomain() }
 

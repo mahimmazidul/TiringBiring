@@ -6,6 +6,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingAnniversary
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveOpenTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveProjectsUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveSubtasksUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTaskHistoryUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTagsUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUpcomingAnniversaryUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.TagsSnapshot
@@ -14,8 +15,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
 /**
- * Everything the board reads in one place: the open rows, the tasks hanging off them, the boxes
- * they can live in and the words they can wear. The view model is left with the writing.
+ * Everything this page reads in one place: the open rows, the tasks hanging off them, the boxes
+ * they can live in, the words they can wear and the record of what has been finished. The view
+ * model is left with the writing.
  */
 class TasksBoardReader @Inject constructor(
     observeOpenTasks: ObserveOpenTasksUseCase,
@@ -23,6 +25,7 @@ class TasksBoardReader @Inject constructor(
     observeProjects: ObserveProjectsUseCase,
     observeTags: ObserveTagsUseCase,
     observeUpcomingAnniversary: ObserveUpcomingAnniversaryUseCase,
+    observeHistory: ObserveTaskHistoryUseCase,
 ) {
 
     val board: Flow<Board> = combine(
@@ -34,7 +37,10 @@ class TasksBoardReader @Inject constructor(
         combine(observeTags(), observeUpcomingAnniversary()) { tags, anniversary ->
             Board(tags = tags, anniversary = anniversary)
         },
-    ) { partial, extra -> partial.copy(tags = extra.tags, anniversary = extra.anniversary) }
+        observeHistory(),
+    ) { partial, extra, done ->
+        partial.copy(tags = extra.tags, anniversary = extra.anniversary, done = done)
+    }
 
     data class Board(
         val tasks: List<Task> = emptyList(),
@@ -43,5 +49,7 @@ class TasksBoardReader @Inject constructor(
         val tags: TagsSnapshot = TagsSnapshot(),
         /** The next marriage worth marking, so the board can count it without asking Today. */
         val anniversary: UpcomingAnniversary? = null,
+        /** Everything ticked off, newest first: the record the Done page reads. */
+        val done: List<Task> = emptyList(),
     )
 }

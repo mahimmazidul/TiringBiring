@@ -11,6 +11,9 @@ interface TaskRepository {
     /** The tasks that hang off another one, as flat rows; the screen does the grouping. */
     fun observeSubtasks(): Flow<List<Task>>
 
+    /** Everything that has been ticked off, most recent first: the record of what you did. */
+    fun observeCompleted(): Flow<List<Task>>
+
     fun observeTask(taskId: String): Flow<Task?>
 
     suspend fun findTask(taskId: String): Task?

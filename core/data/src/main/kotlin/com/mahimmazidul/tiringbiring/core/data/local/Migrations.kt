@@ -11,6 +11,7 @@ private const val SCHEMA_V6 = 6
 private const val SCHEMA_V7 = 7
 private const val SCHEMA_V8 = 8
 private const val SCHEMA_V9 = 9
+private const val SCHEMA_V10 = 10
 
 val MIGRATION_1_2 = object : Migration(1, SCHEMA_V2) {
     override fun migrate(db: SupportSQLiteDatabase) {
@@ -239,6 +240,16 @@ private fun createHabits(db: SupportSQLiteDatabase) {
 val MIGRATION_8_9 = object : Migration(SCHEMA_V8, SCHEMA_V9) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("ALTER TABLE `habits` ADD COLUMN `days` TEXT NOT NULL DEFAULT ''")
+    }
+}
+
+/**
+ * Tasks learned two more ways to come back: a count of days, and a run followed by a rest. Both
+ * live in one new column and neither disturbs the weekdays already stored in `repeat_days`.
+ */
+val MIGRATION_9_10 = object : Migration(SCHEMA_V9, SCHEMA_V10) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `tasks` ADD COLUMN `repeat_rule` TEXT NOT NULL DEFAULT ''")
     }
 }
 

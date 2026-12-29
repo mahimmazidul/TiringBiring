@@ -48,9 +48,6 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.PillShape
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.ProjectSummary
-import java.time.DayOfWeek
-import java.time.format.TextStyle
-import java.util.Locale
 
 /**
  * The box the tasks live in: what it is called, how much of it is done, and how many small pieces
@@ -335,13 +332,6 @@ fun AddSubtaskRow(onAdd: (String) -> Unit, modifier: Modifier = Modifier) {
         }
     }
 }
-
-/** "Mon, Fri" — the days are the phone's own words, not the app's. */
-fun repeatLabel(days: Set<DayOfWeek>): String = days
-    .sortedBy { day -> day.value }
-    .joinToString(separator = ", ") { day ->
-        day.getDisplayName(TextStyle.SHORT, Locale.getDefault())
-    }
 
 /** The glyph that says a task comes back, so a repeated row is visible without reading it. */
 @Composable

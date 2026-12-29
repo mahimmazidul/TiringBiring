@@ -10,6 +10,7 @@ import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_5_6
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_6_7
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_7_8
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_8_9
+import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_9_10
 import com.mahimmazidul.tiringbiring.core.data.local.TiringBiringDatabase
 import com.mahimmazidul.tiringbiring.core.data.local.dao.AppMetaDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonDao
@@ -47,6 +48,7 @@ object DatabaseModule {
             MIGRATION_6_7,
         MIGRATION_7_8,
         MIGRATION_8_9,
+        MIGRATION_9_10,
         )
         .build()
 

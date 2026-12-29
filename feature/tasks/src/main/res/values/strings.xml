@@ -99,4 +99,57 @@
     <string name="tasks_manage_new_project">A new box</string>
     <string name="tasks_manage_remove_tag">Delete the tag %1$s</string>
     <string name="tasks_manage_remove_project">Delete the project %1$s</string>
+
+    <string name="tasks_view_board">Board</string>
+    <string name="tasks_view_calendar">Calendar</string>
+    <string name="tasks_view_done">Done</string>
+
+    <string name="tasks_calendar_kicker">The month, and the months after it</string>
+    <string name="tasks_calendar_heading">Calendar,</string>
+    <string name="tasks_calendar_heading_accent">ahead.</string>
+    <string name="tasks_calendar_heading_sub">Every day a task is due, and a way to put one there.</string>
+    <string name="tasks_calendar_previous">Previous month</string>
+    <string name="tasks_calendar_next">Next month</string>
+    <string name="tasks_calendar_pick_title">Pick a day</string>
+    <string name="tasks_calendar_use_day">Use this day</string>
+    <string name="tasks_calendar_clear">No date</string>
+    <string name="tasks_calendar_on_day">%1$s · %2$d</string>
+    <string name="tasks_calendar_add">Add for this day</string>
+    <string name="tasks_calendar_day_empty">Nothing due on this day yet.</string>
+    <string name="tasks_calendar_upcoming">The next two weeks</string>
+    <string name="tasks_calendar_upcoming_empty">Nothing dated in the next two weeks.</string>
+
+    <string name="tasks_done_kicker">Kept, and dated</string>
+    <string name="tasks_done_heading">Done,</string>
+    <string name="tasks_done_heading_accent">in order.</string>
+    <string name="tasks_done_heading_sub">Everything you finished, newest first. Nothing is thrown away.</string>
+    <string name="tasks_done_total">finished</string>
+    <string name="tasks_done_this_week">%1$d this week</string>
+    <string name="tasks_done_empty_title">Nothing finished yet</string>
+    <string name="tasks_done_empty_body">Tick a task off and it lands here with the hour you finished it.</string>
+
+    <string name="tasks_day_today">Today</string>
+    <string name="tasks_day_tomorrow">Tomorrow</string>
+    <string name="tasks_day_yesterday">Yesterday</string>
+    <string name="tasks_due_never">No date</string>
+    <string name="tasks_due_pick">Pick a day…</string>
+
+    <string name="tasks_editor_when">When</string>
+    <string name="tasks_editor_repeats">Repeats</string>
+    <string name="tasks_editor_save_for">Add for %1$s</string>
+
+    <string name="tasks_repeat_kind_once">Once</string>
+    <string name="tasks_repeat_kind_daily">Every day</string>
+    <string name="tasks_repeat_kind_weekdays">Some days</string>
+    <string name="tasks_repeat_kind_every">Every few days</string>
+    <string name="tasks_repeat_kind_cycle">On and off</string>
+    <string name="tasks_repeat_daily">every day</string>
+    <string name="tasks_repeat_every_days">every %1$d days</string>
+    <string name="tasks_repeat_cycle">%1$d days on, %2$d off</string>
+    <string name="tasks_repeat_every_hint">Counted from the day it is due.</string>
+    <string name="tasks_repeat_counted_hint">Counted from the day it is due.</string>
+    <string name="tasks_repeat_cycle_on">%1$d days on</string>
+    <string name="tasks_repeat_cycle_off">%1$d days off</string>
+    <string name="tasks_repeat_cycle_hint">A run, then a rest — three on and two off is a training week.</string>
+    <string name="tasks_fact_due">Due</string>
 </resources>

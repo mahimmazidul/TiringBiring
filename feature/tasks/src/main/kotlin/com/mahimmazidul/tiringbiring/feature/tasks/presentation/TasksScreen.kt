@@ -63,6 +63,7 @@ import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
 import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
 import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.components.ProgressRing
+import com.mahimmazidul.tiringbiring.core.ui.components.SegmentedPills
 import com.mahimmazidul.tiringbiring.core.ui.components.StaggeredEntrance
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
@@ -71,12 +72,15 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddTaskSheet
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.CalendarPanel
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.DonePanel
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.BoardManageSheet
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.ProjectCard
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.SubtaskRow
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.SwipeableTaskRow
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.TagsRow
 import java.time.Instant
+import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import kotlin.math.roundToInt
 
@@ -87,10 +91,13 @@ fun TasksScreen(
     onOpenTask: (String) -> Unit,
     modifier: Modifier = Modifier,
     onManage: TasksManageHandler = TasksManageHandler.Empty,
+    initialView: TasksView = TasksView.BOARD,
 ) {
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
     var manageOpen by rememberSaveable { mutableStateOf(false) }
+    var view by rememberSaveable { mutableStateOf(initialView) }
+    var addForDay by remember { mutableStateOf<LocalDate?>(null) }
 
     Box(
         modifier = modifier
@@ -103,23 +110,19 @@ fun TasksScreen(
                 .padding(horizontal = spacing.screenGutter),
         ) {
             Spacer(modifier = Modifier.height(spacing.sm))
-
-            TasksTop(
-                state = uiState,
-                onIntent = onIntent,
-                onOpenManage = { manageOpen = true },
-            )
+            TasksIntro(view = view)
+            Spacer(modifier = Modifier.height(spacing.md))
+            ViewSwitch(view = view, onSelect = { picked -> view = picked })
             Spacer(modifier = Modifier.height(spacing.lg))
 
-            when {
-                uiState.isLoading -> TasksLoading()
-                uiState.isEmpty -> TasksEmpty(onAdd = { onIntent(TasksIntent.OpenEditor) })
-                else -> TaskList(
-                    state = uiState,
-                    onIntent = onIntent,
-                    onOpenTask = onOpenTask,
-                )
-            }
+            TasksBody(
+                view = view,
+                state = uiState,
+                onIntent = onIntent,
+                onOpenTask = onOpenTask,
+                onOpenManage = { manageOpen = true },
+                onAddForDay = { day -> addForDay = day },
+            )
         }
 
         AddTaskButton(onAdd = { onIntent(TasksIntent.OpenEditor) })
@@ -141,54 +144,177 @@ fun TasksScreen(
         )
     }
 
-    if (uiState.isEditorVisible) {
-        AddTaskSheet(
-            onDismiss = { onIntent(TasksIntent.DismissEditor) },
-            onCreate = { title, priority ->
-                onIntent(TasksIntent.Create(title = title, priority = priority, dueAt = null))
-            },
+    TaskEditor(
+        state = uiState,
+        day = addForDay,
+        onIntent = onIntent,
+        onDayHandled = { addForDay = null },
+    )
+}
+
+/** The page's own words, which are about the month on the calendar and about the past on Done. */
+@Composable
+private fun TasksIntro(view: TasksView) {
+    when (view) {
+        TasksView.BOARD -> PageIntro(
+            kicker = stringResource(R.string.tasks_kicker),
+            title = stringResource(R.string.tasks_heading),
+            accent = stringResource(R.string.tasks_heading_accent),
+            description = stringResource(R.string.tasks_heading_sub),
+        )
+
+        TasksView.CALENDAR -> PageIntro(
+            kicker = stringResource(R.string.tasks_calendar_kicker),
+            title = stringResource(R.string.tasks_calendar_heading),
+            accent = stringResource(R.string.tasks_calendar_heading_accent),
+            description = stringResource(R.string.tasks_calendar_heading_sub),
+        )
+
+        TasksView.DONE -> PageIntro(
+            kicker = stringResource(R.string.tasks_done_kicker),
+            title = stringResource(R.string.tasks_done_heading),
+            accent = stringResource(R.string.tasks_done_heading_accent),
+            description = stringResource(R.string.tasks_done_heading_sub),
         )
     }
 }
 
-/** The page's head: who this board is for, the box the work is in, and the words it wears. */
+/** Three ways to look at the same pile: what is open, what is due when, and what is finished. */
 @Composable
-private fun TasksTop(
+private fun ViewSwitch(view: TasksView, onSelect: (TasksView) -> Unit) {
+    SegmentedPills(
+        options = TasksView.entries.toList(),
+        selected = view,
+        onSelect = onSelect,
+        modifier = Modifier.fillMaxWidth(),
+        label = { option -> viewLabel(option) },
+    )
+}
+
+@Composable
+private fun viewLabel(view: TasksView): String = when (view) {
+    TasksView.BOARD -> stringResource(R.string.tasks_view_board)
+    TasksView.CALENDAR -> stringResource(R.string.tasks_view_calendar)
+    TasksView.DONE -> stringResource(R.string.tasks_view_done)
+}
+
+@Composable
+private fun TasksBody(
+    view: TasksView,
     state: TasksUiState,
     onIntent: (TasksIntent) -> Unit,
+    onOpenTask: (String) -> Unit,
     onOpenManage: () -> Unit,
+    onAddForDay: (LocalDate) -> Unit,
+) {
+    val toggle = { taskId: String -> onIntent(TasksIntent.ToggleCompletion(taskId)) }
+
+    when (view) {
+        TasksView.BOARD -> BoardColumn(
+            state = state,
+            onIntent = onIntent,
+            onOpenTask = onOpenTask,
+            onOpenManage = onOpenManage,
+        )
+
+        TasksView.CALENDAR -> CalendarPanel(
+            tasks = state.datedTasks,
+            onAddForDay = onAddForDay,
+            onOpenTask = onOpenTask,
+            onToggleTask = toggle,
+            modifier = Modifier.fillMaxSize(),
+        )
+
+        TasksView.DONE -> DonePanel(
+            done = state.done,
+            thisWeek = state.doneThisWeek,
+            onOpenTask = onOpenTask,
+            onReopen = toggle,
+            modifier = Modifier.fillMaxSize(),
+        )
+    }
+}
+
+/** The board: the ring, the box with the most work in it, the words it wears, and the list. */
+@Composable
+private fun BoardColumn(
+    state: TasksUiState,
+    onIntent: (TasksIntent) -> Unit,
+    onOpenTask: (String) -> Unit,
+    onOpenManage: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val spacing = TiringTheme.spacing
 
-    TasksHeader(tasks = state.tasks, showRing = state.project == null)
+    Column(modifier = modifier.fillMaxSize()) {
+        if (state.project == null) {
+            BoardRing(open = state.tasks.size, doneToday = state.doneToday)
+            Spacer(modifier = Modifier.height(spacing.lg))
+        }
 
-    state.project?.let { summary ->
-        Spacer(modifier = Modifier.height(spacing.md))
-        ProjectCard(summary = summary)
-    }
+        state.project?.let { summary ->
+            ProjectCard(summary = summary)
+            Spacer(modifier = Modifier.height(spacing.md))
+        }
 
-    if (state.tags.isNotEmpty() || state.isTagFieldOpen) {
-        Spacer(modifier = Modifier.height(spacing.md))
-    }
+        if (state.tags.isNotEmpty() || state.isTagFieldOpen) {
+            Spacer(modifier = Modifier.height(spacing.md))
+        }
 
-    TagsRow(
-        tags = state.tags,
-        activeTagId = state.activeTagId,
-        isFieldOpen = state.isTagFieldOpen,
-        onSelect = { tagId -> onIntent(TasksIntent.SelectTag(tagId)) },
-        onOpenField = { onIntent(TasksIntent.OpenTagField) },
-        onCreate = { name -> onIntent(TasksIntent.CreateTag(name)) },
-        onManage = onOpenManage,
-    )
-
-    state.nextAnniversary?.let { anniversary ->
-        Spacer(modifier = Modifier.height(spacing.md))
-        AnniversaryCard(
-            title = anniversary.person.name,
-            line = anniversaryLine(anniversary),
-            years = anniversary.years,
+        TagsRow(
+            tags = state.tags,
+            activeTagId = state.activeTagId,
+            isFieldOpen = state.isTagFieldOpen,
+            onSelect = { tagId -> onIntent(TasksIntent.SelectTag(tagId)) },
+            onOpenField = { onIntent(TasksIntent.OpenTagField) },
+            onCreate = { name -> onIntent(TasksIntent.CreateTag(name)) },
+            onManage = onOpenManage,
         )
+
+        state.nextAnniversary?.let { anniversary ->
+            Spacer(modifier = Modifier.height(spacing.md))
+            AnniversaryCard(
+                title = anniversary.person.name,
+                line = anniversaryLine(anniversary),
+                years = anniversary.years,
+            )
+        }
+
+        Spacer(modifier = Modifier.height(spacing.lg))
+
+        when {
+            state.isLoading -> TasksLoading()
+            state.isEmpty -> TasksEmpty(onAdd = { onIntent(TasksIntent.OpenEditor) })
+            else -> TaskList(
+                state = state,
+                onIntent = onIntent,
+                onOpenTask = onOpenTask,
+            )
+        }
     }
+}
+
+/** The sheet, whether the board asked for it or a day on the calendar did. */
+@Composable
+private fun TaskEditor(
+    state: TasksUiState,
+    day: LocalDate?,
+    onIntent: (TasksIntent) -> Unit,
+    onDayHandled: () -> Unit,
+) {
+    if (!state.isEditorVisible && day == null) return
+
+    AddTaskSheet(
+        initialDue = day,
+        onDismiss = {
+            onDayHandled()
+            onIntent(TasksIntent.DismissEditor)
+        },
+        onCreate = { draft ->
+            onDayHandled()
+            onIntent(TasksIntent.Create(draft))
+        },
+    )
 }
 
 /** "12 March · 34 years married" — the board's own words for the years. */
@@ -250,50 +376,47 @@ private object Clearances {
     val UNDO = 92.dp
 }
 
+/**
+ * How much of today is finished. The number comes from the history rather than from the board,
+ * which only ever holds open tasks: counting done rows on the board always came out zero, so the
+ * ring used to praise nobody.
+ */
 @Composable
-private fun TasksHeader(tasks: List<Task>, showRing: Boolean) {
-    val done = tasks.count { it.isCompleted }
-    val open = tasks.size - done
+private fun BoardRing(open: Int, doneToday: Int) {
+    val total = open + doneToday
 
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        PageIntro(
-            kicker = stringResource(R.string.tasks_kicker),
-            title = stringResource(R.string.tasks_heading),
-            accent = stringResource(R.string.tasks_heading_accent),
-            description = stringResource(R.string.tasks_heading_sub),
-        )
-
-        if (!showRing) return@Column
-
-        PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(14.dp)) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
+    PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(14.dp)) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            ProgressRing(
+                progress = if (total == 0) 0f else doneToday.toFloat() / total,
+                size = 46.dp,
+                stroke = 6.dp,
+                color = TiringTheme.colors.accent,
             ) {
-                ProgressRing(
-                    progress = if (tasks.isEmpty()) 0f else done.toFloat() / tasks.size,
-                    size = 46.dp,
-                    stroke = 6.dp,
-                    color = TiringTheme.colors.accent,
-                ) {
-                    Text(text = "$done", style = TiringTheme.type.mono, color = TiringTheme.colors.ink)
-                }
-                Column(modifier = Modifier.weight(WEIGHT_FILL)) {
-                    Text(
-                        text = stringResource(R.string.tasks_done_today, done),
-                        style = TiringTheme.type.subtitle,
-                        color = TiringTheme.colors.ink,
-                    )
-                    Text(
-                        text = if (open > 0) {
-                            stringResource(R.string.tasks_still_on_board, open)
-                        } else {
-                            stringResource(R.string.tasks_board_clear)
-                        },
-                        style = TiringTheme.type.meta,
-                        color = TiringTheme.colors.soft,
-                    )
-                }
+                Text(
+                    text = doneToday.toString(),
+                    style = TiringTheme.type.mono,
+                    color = TiringTheme.colors.ink,
+                )
+            }
+            Column(modifier = Modifier.weight(WEIGHT_FILL)) {
+                Text(
+                    text = stringResource(R.string.tasks_done_today, doneToday),
+                    style = TiringTheme.type.subtitle,
+                    color = TiringTheme.colors.ink,
+                )
+                Text(
+                    text = if (open > 0) {
+                        stringResource(R.string.tasks_still_on_board, open)
+                    } else {
+                        stringResource(R.string.tasks_board_clear)
+                    },
+                    style = TiringTheme.type.meta,
+                    color = TiringTheme.colors.soft,
+                )
             }
         }
     }

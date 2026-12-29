@@ -30,6 +30,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.VoiceNote
 import com.mahimmazidul.tiringbiring.core.ui.format.formatTrackedTime
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
@@ -55,8 +56,8 @@ import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.prior
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.priorityLabel
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.taskTitleKey
 import java.time.Instant
+import java.time.LocalDate
 import java.time.ZoneId
-import java.time.DayOfWeek
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlinx.coroutines.delay
@@ -71,7 +72,8 @@ fun TaskDetailScreen(
     onVoiceNoteDeleted: (VoiceNote) -> Unit = {},
     onTag: (String) -> Unit = {},
     onProject: (String) -> Unit = {},
-    onRepeatDay: (DayOfWeek) -> Unit = {},
+    onRepeat: (RepeatRule) -> Unit = {},
+    onDueDate: (LocalDate?) -> Unit = {},
     onCreateProject: (String) -> Unit = {},
     onAddSubtask: (String) -> Unit = {},
     modifier: Modifier = Modifier,
@@ -98,7 +100,8 @@ fun TaskDetailScreen(
                 onVoiceNoteDeleted = onVoiceNoteDeleted,
                 onTag = onTag,
                 onProject = onProject,
-                onRepeatDay = onRepeatDay,
+                onRepeat = onRepeat,
+                onDueDate = onDueDate,
                 onCreateProject = onCreateProject,
                 onAddSubtask = onAddSubtask,
             )
@@ -156,7 +159,8 @@ private fun DetailContent(
     onVoiceNoteDeleted: (VoiceNote) -> Unit,
     onTag: (String) -> Unit,
     onProject: (String) -> Unit,
-    onRepeatDay: (DayOfWeek) -> Unit,
+    onRepeat: (RepeatRule) -> Unit,
+    onDueDate: (LocalDate?) -> Unit,
     onCreateProject: (String) -> Unit,
     onAddSubtask: (String) -> Unit,
 ) {
@@ -198,10 +202,12 @@ private fun DetailContent(
             tags = state.tags,
             projectId = task.projectId,
             tagIds = state.tagIds,
-            repeatDays = task.repeatDays,
+            dueAt = task.dueAt,
+            repeat = task.repeat,
             onProject = onProject,
             onTag = onTag,
-            onRepeatDay = onRepeatDay,
+            onDueDate = onDueDate,
+            onRepeat = onRepeat,
             onCreateProject = onCreateProject,
         )
 

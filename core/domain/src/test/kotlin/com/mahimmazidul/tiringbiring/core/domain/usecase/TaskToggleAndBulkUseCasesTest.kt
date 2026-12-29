@@ -1,6 +1,7 @@
 package com.mahimmazidul.tiringbiring.core.domain.usecase
 
 import com.google.common.truth.Truth.assertThat
+import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.repository.TaskRepository
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
@@ -73,7 +74,7 @@ class TaskToggleAndBulkUseCasesTest {
         val friday = LocalDate.of(2026, 12, 25)
         val repeating = openTask().copy(
             dueAt = friday.atTime(18, 0).atZone(ZONE).toInstant(),
-            repeatDays = setOf(DayOfWeek.MONDAY, DayOfWeek.FRIDAY),
+            repeat = RepeatRule.Weekdays(setOf(DayOfWeek.MONDAY, DayOfWeek.FRIDAY)),
         )
         coEvery { taskRepository.findTask(TASK_ID) } returns repeating
         val useCase = ToggleTaskCompletionUseCase(taskRepository, clockProvider)
@@ -88,10 +89,56 @@ class TaskToggleAndBulkUseCasesTest {
                         !rolled.isCompleted &&
                         rolled.completedAt == null &&
                         rolled.spentMillis == 0L &&
-                        rolled.repeatDays == repeating.repeatDays &&
+                        rolled.repeat == repeating.repeat &&
                         due?.dayOfWeek == DayOfWeek.MONDAY &&
                         due?.toLocalDate() == LocalDate.of(2026, 12, 28) &&
                         due?.toLocalTime() == LocalTime.of(18, 0)
+                },
+            )
+        }
+    }
+
+    @Test
+    fun `completing a daily task rolls the next one onto tomorrow`() = runTest {
+        val friday = LocalDate.of(2026, 12, 25)
+        val daily = openTask().copy(
+            dueAt = friday.atTime(MORNING_HOUR, 0).atZone(ZONE).toInstant(),
+            repeat = RepeatRule.Every(1),
+        )
+        coEvery { taskRepository.findTask(TASK_ID) } returns daily
+        val useCase = ToggleTaskCompletionUseCase(taskRepository, clockProvider)
+
+        useCase(TASK_ID)
+
+        coVerify {
+            taskRepository.upsert(
+                match<Task> { rolled ->
+                    rolled.dueAt?.atZone(ZONE)?.toLocalDate() == LocalDate.of(2026, 12, 26) &&
+                        rolled.repeat == daily.repeat
+                },
+            )
+        }
+    }
+
+    @Test
+    fun `completing a task on a run-and-rest rule keeps the run going`() = runTest {
+        // Three days on and two off, anchored on the fixture's Friday, so Saturday is still inside
+        // the run. The rest days are the recurrence engine's business, and they are tested there.
+        val friday = LocalDate.of(2026, 12, 25)
+        val cycle = openTask().copy(
+            dueAt = friday.atTime(MORNING_HOUR, 0).atZone(ZONE).toInstant(),
+            repeat = RepeatRule.Cycle(on = 3, off = 2),
+        )
+        coEvery { taskRepository.findTask(TASK_ID) } returns cycle
+        val useCase = ToggleTaskCompletionUseCase(taskRepository, clockProvider)
+
+        useCase(TASK_ID)
+
+        coVerify {
+            taskRepository.upsert(
+                match<Task> { rolled ->
+                    rolled.dueAt?.atZone(ZONE)?.toLocalDate() == LocalDate.of(2026, 12, 26) &&
+                        rolled.repeat == cycle.repeat
                 },
             )
         }
@@ -132,6 +179,7 @@ class TaskToggleAndBulkUseCasesTest {
 
     private companion object {
         const val TASK_ID = "task-1"
+        const val MORNING_HOUR = 9
         val ZONE: ZoneId = ZoneId.of("Asia/Dhaka")
     }
 }

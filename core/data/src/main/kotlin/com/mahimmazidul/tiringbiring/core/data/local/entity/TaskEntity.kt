@@ -45,6 +45,13 @@ data class TaskEntity(
     /** ISO day-of-week numbers, comma separated: "1,5" is Mondays and Fridays. Empty is one-off. */
     @ColumnInfo(name = "repeat_days", defaultValue = "''")
     val repeatDays: String = "",
+    /**
+     * The rules that are not weekdays: "every:3" is every third day and "cycle:3,2" is three days
+     * on and two off. Empty means the row keeps whatever `repeat_days` says, which is how every
+     * task written before this column existed reads.
+     */
+    @ColumnInfo(name = "repeat_rule", defaultValue = "''")
+    val repeatRule: String = "",
     @ColumnInfo(name = "created_at")
     val createdAt: Long,
     @ColumnInfo(name = "updated_at")

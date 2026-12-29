@@ -4,6 +4,9 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Project
 import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingAnniversary
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.ZoneId
 
 data class TasksUiState(
     val isLoading: Boolean = true,
@@ -23,6 +26,8 @@ data class TasksUiState(
     /** True while the little "+ tag" field is open. */
     val isTagFieldOpen: Boolean = false,
     val nextAnniversary: UpcomingAnniversary? = null,
+    /** Everything that has been ticked off, newest first — the page that looks backwards. */
+    val done: List<Task> = emptyList(),
 ) {
     val isEmpty: Boolean get() = !isLoading && tasks.isEmpty()
 
@@ -38,6 +43,37 @@ data class TasksUiState(
     fun tagsOf(task: Task): List<Tag> = tagsByTask[task.id].orEmpty()
 
     fun subtasksOf(task: Task): List<Task> = subtasksByParent[task.id].orEmpty()
+
+    /**
+     * Every open row the calendar can put on a day, subtasks included: a subtask with a date is as
+     * real as its parent, and hiding it would make the month lie by omission.
+     */
+    val datedTasks: List<Task>
+        get() {
+            val children = subtasksByParent.values.flatten()
+            return (tasks + children).filterNot { task -> task.isCompleted }
+        }
+
+    /** How much was finished today, which is the number the board's ring is allowed to claim. */
+    val doneToday: Int
+        get() {
+            val zone = ZoneId.systemDefault()
+            val today = LocalDate.now(zone)
+            return done.count { task ->
+                task.completedAt?.atZone(zone)?.toLocalDate() == today
+            }
+        }
+
+    /** How much was finished since Monday, for the page that keeps the record. */
+    val doneThisWeek: Int
+        get() {
+            val zone = ZoneId.systemDefault()
+            val monday = LocalDate.now(zone).with(DayOfWeek.MONDAY)
+            return done.count { task ->
+                val stamp = task.completedAt ?: return@count false
+                !stamp.atZone(zone).toLocalDate().isBefore(monday)
+            }
+        }
 }
 
 /** A project and its arithmetic, as the card at the top of the list prints it. */

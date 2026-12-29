@@ -3,6 +3,7 @@ package com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.VoiceNote
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveProjectsUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTagsUseCase
@@ -11,6 +12,7 @@ import com.mahimmazidul.tiringbiring.core.domain.usecase.DeleteTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTaskUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleTaskCompletionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
+import java.time.LocalDate
 import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -95,9 +97,16 @@ class TaskDetailViewModel @Inject constructor(
         viewModelScope.launch { facts.setProject(ready.task, projectId) }
     }
 
-    fun onRepeatDay(day: java.time.DayOfWeek) {
+    /** The rule replaces the one before it, so a task can be moved from Mondays to every third day. */
+    fun onRepeat(rule: RepeatRule) {
         val ready = ready() ?: return
-        viewModelScope.launch { facts.toggleRepeatDay(ready.task, day) }
+        viewModelScope.launch { facts.setRepeat(ready.task, rule) }
+    }
+
+    /** A day from the calendar, keeping the hour the task already had. */
+    fun onDueDate(date: LocalDate?) {
+        val ready = ready() ?: return
+        viewModelScope.launch { facts.setDueDate(ready.task, date) }
     }
 
     fun onCreateProject(name: String) {

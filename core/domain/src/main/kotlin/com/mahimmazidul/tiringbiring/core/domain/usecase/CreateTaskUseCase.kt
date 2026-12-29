@@ -1,6 +1,7 @@
 package com.mahimmazidul.tiringbiring.core.domain.usecase
 
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
+import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.repository.TaskRepository
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
@@ -18,6 +19,7 @@ class CreateTaskUseCase @Inject constructor(
         dueAt: Instant? = null,
         description: String? = null,
         parentTaskId: String? = null,
+        repeat: RepeatRule = RepeatRule.Once,
     ): Result<String> {
         val trimmedTitle = title.trim()
         if (trimmedTitle.isEmpty()) return Result.failure(BlankTitleException())
@@ -30,6 +32,7 @@ class CreateTaskUseCase @Inject constructor(
             dueAt = dueAt,
             priority = priority,
             parentTaskId = parentTaskId,
+            repeat = repeat,
             createdAt = now,
             updatedAt = now,
             sortIndex = taskRepository.countTasks().toDouble(),

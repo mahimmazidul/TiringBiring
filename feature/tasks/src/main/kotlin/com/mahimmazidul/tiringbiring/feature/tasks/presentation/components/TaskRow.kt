@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
+import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedCheckbox
@@ -90,7 +91,7 @@ fun TaskRow(
             TaskMeta(task = task, tags = tags)
         }
 
-        if (task.repeatDays.isNotEmpty()) {
+        if (task.repeat != RepeatRule.Once) {
             RepeatGlyph()
         }
     }
@@ -147,8 +148,8 @@ private fun metaFacts(task: Task): List<String> = buildList {
     task.dueAt?.let { instant -> add(DueFormatter.format(instant)) }
     val tracked = formatTrackedTime(task.spentMillis)
     if (tracked.isNotEmpty()) add(tracked)
-    if (task.repeatDays.isNotEmpty()) {
-        add(stringResource(R.string.tasks_repeat, repeatLabel(task.repeatDays)))
+    if (task.repeat != RepeatRule.Once) {
+        add(stringResource(R.string.tasks_repeat, repeatWords(task.repeat)))
     }
 }
 

@@ -72,6 +72,6 @@ abstract class TiringBiringDatabase : RoomDatabase() {
 
     companion object {
         const val NAME = "tiringbiring.db"
-        const val VERSION = 9
+        const val VERSION = 10
     }
 }

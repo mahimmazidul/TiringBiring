@@ -8,13 +8,11 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTagUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ManageBoardUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
-import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.usecase.DeleteTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ReorderTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.RestoreTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleTaskCompletionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import java.time.Instant
 import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -69,6 +67,7 @@ class TasksViewModel @Inject constructor(
             activeTagId = draft.activeTagId,
             isTagFieldOpen = draft.isTagFieldOpen,
             nextAnniversary = board.anniversary,
+            done = board.done,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -80,8 +79,10 @@ class TasksViewModel @Inject constructor(
         when (intent) {
             is TasksIntent.ToggleCompletion -> toggle(intent.taskId)
             is TasksIntent.Delete -> delete(intent.taskId)
-            is TasksIntent.Create -> create(intent.title, intent.priority, intent.dueAt, null)
-            is TasksIntent.CreateSubtask -> create(intent.title, Priority.P4, null, intent.parentId)
+            is TasksIntent.Create -> create(intent.draft)
+            is TasksIntent.CreateSubtask -> create(
+                TaskDraft(title = intent.title, parentTaskId = intent.parentId),
+            )
             is TasksIntent.Move -> move(intent)
             TasksIntent.OpenEditor -> editorVisible.value = true
             TasksIntent.DismissEditor -> editorVisible.value = false
@@ -120,13 +121,15 @@ class TasksViewModel @Inject constructor(
         }
     }
 
-    private fun create(title: String, priority: Priority, dueAt: Instant?, parentId: String?) {
+    /** One draft in, one task out; the sheet closes only when the task was really written. */
+    private fun create(draft: TaskDraft) {
         viewModelScope.launch {
             createTask(
-                title = title,
-                priority = priority,
-                dueAt = dueAt,
-                parentTaskId = parentId,
+                title = draft.title,
+                priority = draft.priority,
+                dueAt = draft.dueAt,
+                parentTaskId = draft.parentTaskId,
+                repeat = draft.repeat,
             ).onSuccess { editorVisible.value = false }
         }
     }

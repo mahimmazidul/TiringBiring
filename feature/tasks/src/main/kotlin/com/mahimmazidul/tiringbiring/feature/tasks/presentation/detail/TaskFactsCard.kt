@@ -24,20 +24,24 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Project
+import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.Tag
-import com.mahimmazidul.tiringbiring.core.ui.components.DayOfWeekChips
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
 import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.tasks.R
-import java.time.DayOfWeek
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.DueDateField
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.RepeatPicker
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 
 /**
- * The three facts a task can carry besides its title: which box it lives in, which words you would
- * look it up by, and which days it comes back. All three are chips, because all three are choices
- * you change on a whim rather than settings you configure.
+ * The facts a task can carry besides its title: which box it lives in, which words you would look
+ * it up by, which day it is for, and how it comes back. All of them are chips and steppers,
+ * because all of them are choices you change on a whim rather than settings you configure.
  */
 @Composable
 fun TaskFactsCard(
@@ -45,14 +49,17 @@ fun TaskFactsCard(
     tags: List<Tag>,
     projectId: String?,
     tagIds: Set<String>,
-    repeatDays: Set<DayOfWeek>,
+    dueAt: Instant?,
+    repeat: RepeatRule,
     onProject: (String) -> Unit,
     onTag: (String) -> Unit,
-    onRepeatDay: (DayOfWeek) -> Unit,
+    onDueDate: (LocalDate?) -> Unit,
+    onRepeat: (RepeatRule) -> Unit,
     onCreateProject: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
+    val due = dueAt?.atZone(ZoneId.systemDefault())?.toLocalDate()
 
     PaperCard(modifier = modifier.fillMaxWidth(), contentPadding = PaddingValues(14.dp)) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -67,8 +74,11 @@ fun TaskFactsCard(
             FactRow(label = stringResource(R.string.tasks_fact_tags)) {
                 TagToggles(tags = tags, tagIds = tagIds, onTag = onTag)
             }
+            FactRow(label = stringResource(R.string.tasks_fact_due)) {
+                DueDateField(due = due, onChange = onDueDate)
+            }
             FactRow(label = stringResource(R.string.tasks_fact_repeats)) {
-                DayOfWeekChips(selected = repeatDays, onToggle = onRepeatDay)
+                RepeatPicker(rule = repeat, onChange = onRepeat)
             }
         }
         Text(

@@ -18,6 +18,12 @@ interface TaskDao {
     )
     fun observeSubtasks(): Flow<List<TaskEntity>>
 
+    /** Finished work, newest stamp first — the Done page's whole read. */
+    @Query(
+        "SELECT * FROM tasks WHERE is_completed = 1 ORDER BY completed_at DESC",
+    )
+    fun observeCompleted(): Flow<List<TaskEntity>>
+
     @Query("SELECT * FROM tasks WHERE id = :taskId")
     fun observeById(taskId: String): Flow<TaskEntity?>
 
