@@ -82,6 +82,7 @@ import com.mahimmazidul.tiringbiring.core.ui.components.rememberDictation
 import com.mahimmazidul.tiringbiring.core.ui.format.formatTrackedTime
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringEasing
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.ShellInsets
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.AnniversaryCard
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.HabitSheet
@@ -125,6 +126,10 @@ fun DashboardScreen(
                 (fadeIn(TiringTween.enter()) + scaleIn(initialScale = CONTENT_ENTRY_SCALE)) togetherWith
                     fadeOut(TiringTween.exit())
             },
+            // Keyed on the state's class, so ticking a task updates the screen in place. A new
+            // Ready object is not a new screen, and rebuilding it mid-scroll is what made the
+            // scroll stutter and jump back to the top.
+            contentKey = { state -> state::class },
             label = "dashboardState",
         ) { state ->
             when (state) {
@@ -267,7 +272,7 @@ private fun TodayBody(
 
         LaterCards(state, onToggleHabit, onManageHabits, onOpenQuotes)
 
-        Spacer(modifier = Modifier.height(spacing.xxl))
+        Spacer(modifier = Modifier.height(spacing.xxl + ShellInsets.bottomBar))
     }
 }
 
@@ -318,77 +323,90 @@ private fun TodayHeader(
     val first = displayName.trim().substringBefore(" ")
     val greeting = greetingFor(dayPhase)
 
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        TodayTopRow(date = date, summary = summary, onOpenSettings = onOpenSettings)
+    // One row: the words on the left, the ring at the top right. The ring belongs beside the
+    // greeting, not in a row of its own above it — a row of its own is what left the gap.
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.Top,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Column(
+            modifier = Modifier.weight(WEIGHT_FILL),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            DateRow(date = date, onOpenSettings = onOpenSettings)
 
-        TypewriterText(
-            text = if (first.isBlank()) "$greeting." else "$greeting,\n$first.",
-            style = type.hero,
-            modifier = Modifier.fillMaxWidth(),
-            accentSuffix = if (first.isBlank()) null else "$first.",
-        )
+            TypewriterText(
+                text = if (first.isBlank()) "$greeting." else "$greeting,\n$first.",
+                style = type.hero,
+                modifier = Modifier.fillMaxWidth(),
+                accentSuffix = if (first.isBlank()) null else "$first.",
+            )
 
-        Text(
-            text = summaryLine(summary = summary, nextReminder = nextReminder),
-            style = type.body,
-            color = TiringTheme.colors.soft,
+            Text(
+                text = summaryLine(summary = summary, nextReminder = nextReminder),
+                style = type.body,
+                color = TiringTheme.colors.soft,
+            )
+        }
+
+        DayRing(summary = summary)
+    }
+}
+
+/** The date, and the way into settings. */
+@Composable
+private fun DateRow(date: LocalDate, onOpenSettings: () -> Unit) {
+    val colors = TiringTheme.colors
+
+    Row(
+        modifier = Modifier
+            .clickable(
+                onClickLabel = stringResource(R.string.dashboard_settings),
+                onClick = onOpenSettings,
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Kicker(text = dateLabel(date))
+        Icon(
+            imageVector = Icons.Rounded.Settings,
+            contentDescription = null,
+            tint = colors.faint,
+            modifier = Modifier.size(SETTINGS_GLYPH),
         )
     }
 }
 
-/** The date on the left, the day's arithmetic on the right, and the way into settings. */
+/**
+ * The day's arithmetic in numbers, so an arc that looks half full cannot mean 2 of 5 and 4 of 9 at
+ * the same time. What got done is ink, what the day holds is faint.
+ */
 @Composable
-private fun TodayTopRow(date: LocalDate, summary: TaskSummary, onOpenSettings: () -> Unit) {
+private fun DayRing(summary: TaskSummary) {
     val colors = TiringTheme.colors
     val done = summary.completed.coerceAtMost(summary.total)
     val progress = if (summary.total == 0) 0f else done.toFloat() / summary.total
 
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.Top,
-        horizontalArrangement = Arrangement.SpaceBetween,
+    ProgressRing(
+        progress = progress,
+        size = RING_SIZE,
+        stroke = RING_STROKE,
+        color = colors.accent,
     ) {
-        Row(
-            modifier = Modifier
-                .weight(WEIGHT_FILL)
-                .clickable(
-                    onClickLabel = stringResource(R.string.dashboard_settings),
-                    onClick = onOpenSettings,
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            Kicker(text = dateLabel(date))
-            Icon(
-                imageVector = Icons.Rounded.Settings,
-                contentDescription = null,
-                tint = colors.faint,
-                modifier = Modifier.size(SETTINGS_GLYPH),
-            )
-        }
-
-        ProgressRing(
-            progress = progress,
-            size = RING_SIZE,
-            stroke = RING_STROKE,
-            color = colors.accent,
-        ) {
-            // "2/5": what got done is ink, what the day holds is faint. One number the ring can
-            // never say — which of the two a glance is reading — settles itself here.
-            Text(
-                text = buildAnnotatedString {
-                    withStyle(SpanStyle(color = colors.ink, fontWeight = FontWeight.SemiBold)) {
-                        append(done.toString())
-                    }
-                    withStyle(SpanStyle(color = colors.faint, fontWeight = FontWeight.Normal)) {
-                        append("/")
-                        append(summary.total.toString())
-                    }
-                },
-                style = TiringTheme.type.mono.copy(fontSize = 12.sp),
-                textAlign = TextAlign.Center,
-            )
-        }
+        Text(
+            text = buildAnnotatedString {
+                withStyle(SpanStyle(color = colors.ink, fontWeight = FontWeight.SemiBold)) {
+                    append(done.toString())
+                }
+                withStyle(SpanStyle(color = colors.faint, fontWeight = FontWeight.Normal)) {
+                    append("/")
+                    append(summary.total.toString())
+                }
+            },
+            style = TiringTheme.type.mono.copy(fontSize = 12.sp),
+            textAlign = TextAlign.Center,
+        )
     }
 }
 
@@ -712,6 +730,8 @@ private fun ReadingCard(title: String, value: String, detail: String) {
             .fillMaxWidth()
             .fillMaxHeight(),
         contentPadding = PaddingValues(14.dp),
+        // Two cards side by side draw the same box even when one line of detail wraps to two.
+        stretch = true,
     ) {
         Kicker(text = title)
         Spacer(modifier = Modifier.height(8.dp))

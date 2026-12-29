@@ -1,5 +1,8 @@
 package com.mahimmazidul.tiringbiring.feature.people.presentation.components
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -8,14 +11,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -58,38 +61,52 @@ fun PersonEditorSheet(
         sheetState = sheetState,
         containerColor = colors.card,
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = spacing.screenGutter)
-                .padding(bottom = spacing.xl),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Kicker(
-                text = stringResource(
-                    if (editor.isEditing) R.string.people_editor_edit else R.string.people_editor_new,
-                ),
+        Column(modifier = Modifier.fillMaxWidth()) {
+            // The fields scroll and the actions stay put. The sheet is taller than a phone, and the
+            // Save button used to scroll off the bottom with the rest of it.
+            Column(
+                modifier = Modifier
+                    .weight(WEIGHT_FILL, fill = false)
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = spacing.screenGutter),
+                verticalArrangement = Arrangement.spacedBy(16.dp),
+            ) {
+                Kicker(
+                    text = stringResource(
+                        if (editor.isEditing) R.string.people_editor_edit else R.string.people_editor_new,
+                    ),
+                )
+
+                Text(
+                    text = stringResource(R.string.people_editor_heading),
+                    style = TiringTheme.type.title,
+                    color = colors.ink,
+                )
+
+                PhotoRow(editor = editor, onIntent = onIntent)
+
+                EditorFields(editor = editor, onIntent = onIntent)
+
+                Kicker(text = stringResource(R.string.people_field_cadence))
+
+                CadenceRow(selected = editor.cadenceDays, onIntent = onIntent)
+
+                Kicker(text = stringResource(R.string.people_field_accent))
+
+                AccentRow(selected = editor.accent, onIntent = onIntent)
+
+                Spacer(modifier = Modifier.height(spacing.xs))
+            }
+
+            EditorActions(
+                canSave = editor.canSave,
+                onIntent = onIntent,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .background(colors.card)
+                    .padding(horizontal = spacing.screenGutter)
+                    .padding(top = spacing.md, bottom = spacing.xl),
             )
-
-            Text(
-                text = stringResource(R.string.people_editor_heading),
-                style = TiringTheme.type.title,
-                color = colors.ink,
-            )
-
-            PhotoRow(editor = editor, onIntent = onIntent)
-
-            EditorFields(editor = editor, onIntent = onIntent)
-
-            Kicker(text = stringResource(R.string.people_field_cadence))
-
-            CadenceRow(selected = editor.cadenceDays, onIntent = onIntent)
-
-            Kicker(text = stringResource(R.string.people_field_accent))
-
-            AccentRow(selected = editor.accent, onIntent = onIntent)
-
-            EditorActions(canSave = editor.canSave, onIntent = onIntent)
         }
     }
 }
@@ -212,9 +229,10 @@ private fun EditorFields(
 private fun EditorActions(
     canSave: Boolean,
     onIntent: (PeopleIntent) -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         PillButton(
@@ -222,6 +240,7 @@ private fun EditorActions(
             style = PillStyle.Accent,
             size = PillSize.Medium,
             enabled = canSave,
+            modifier = Modifier.weight(WEIGHT_FILL),
         ) {
             Text(text = stringResource(R.string.people_save))
         }
@@ -305,3 +324,5 @@ private const val CADENCE_WEEKLY = 7
 private const val CADENCE_FORTNIGHTLY = 14
 private const val CADENCE_MONTHLY = 30
 private const val CADENCE_QUARTERLY = 90
+
+private const val WEIGHT_FILL = 1f

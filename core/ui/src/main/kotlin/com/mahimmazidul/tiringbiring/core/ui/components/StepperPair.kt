@@ -4,10 +4,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
@@ -40,14 +42,26 @@ fun StepperPair(
             }
         }
 
-        PillButton(onClick = onDecrease, style = PillStyle.Outline, size = PillSize.Small) {
-            Text(text = decreaseLabel)
+        // A fixed width, so "−5m" and "−1m" share a left edge and the column reads as one control.
+        PillButton(
+            onClick = onDecrease,
+            style = PillStyle.Outline,
+            size = PillSize.Small,
+            modifier = Modifier.width(STEP_WIDTH),
+        ) {
+            Text(text = decreaseLabel, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         }
 
-        PillButton(onClick = onIncrease, style = PillStyle.Outline, size = PillSize.Small) {
-            Text(text = increaseLabel)
+        PillButton(
+            onClick = onIncrease,
+            style = PillStyle.Outline,
+            size = PillSize.Small,
+            modifier = Modifier.width(STEP_WIDTH),
+        ) {
+            Text(text = increaseLabel, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         }
     }
 }
 
 private const val WEIGHT_FILL = 1f
+private val STEP_WIDTH = 62.dp

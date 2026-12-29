@@ -33,6 +33,11 @@
     <string name="settings_quote_minute">Minute · %1$02d</string>
     <string name="settings_cadence_hint">The default rhythm for anyone new.</string>
     <string name="settings_about">About</string>
+    <string name="settings_about_author">Mahim Mazidul</string>
+    <string name="settings_about_body">A paper-coloured life companion for Android: tasks, focus, people, quotes and reminders, kept on the phone.</string>
+    <string name="settings_about_version">Version %1$s · GPL-3.0</string>
+    <string name="settings_about_source">Source</string>
+    <string name="settings_about_site">Site</string>
     <string name="settings_licences_count">%1$d entries</string>
     <string name="mini_timer_focus">Focus</string>
     <string name="settings_open">Settings</string>

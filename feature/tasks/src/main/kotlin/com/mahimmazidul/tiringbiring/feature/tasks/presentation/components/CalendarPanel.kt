@@ -56,41 +56,42 @@ fun CalendarPanel(
     val onDay = remember(tasks, selected) { tasksOn(tasks, selected) }
     val upcoming = remember(tasks, today) { upcomingDays(tasks, today) }
 
-    Column(
+    // One list, the month at its head. The calendar used to sit above a scroller of its own, which
+    // left the day and the fortnight below it stuck: on a phone the last rows were cut off.
+    LazyColumn(
         modifier = modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(spacing.md),
+        contentPadding = PaddingValues(bottom = LIST_BOTTOM),
     ) {
-        PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(14.dp)) {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                MonthStepper(
-                    month = month,
-                    previousLabel = stringResource(R.string.tasks_calendar_previous),
-                    nextLabel = stringResource(R.string.tasks_calendar_next),
-                    onPrevious = { month = month.minusMonths(ONE_MONTH) },
-                    onNext = { month = month.plusMonths(ONE_MONTH) },
-                )
-                MonthGrid(
-                    month = month,
-                    today = today,
-                    selected = selected,
-                    marks = marks,
-                    onPick = { day ->
-                        selected = day
-                        month = YearMonth.from(day)
-                    },
-                )
+        item(key = KEY_MONTH) {
+            PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(14.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    MonthStepper(
+                        month = month,
+                        previousLabel = stringResource(R.string.tasks_calendar_previous),
+                        nextLabel = stringResource(R.string.tasks_calendar_next),
+                        onPrevious = { month = month.minusMonths(ONE_MONTH) },
+                        onNext = { month = month.plusMonths(ONE_MONTH) },
+                    )
+                    MonthGrid(
+                        month = month,
+                        today = today,
+                        selected = selected,
+                        marks = marks,
+                        onPick = { day ->
+                            selected = day
+                            month = YearMonth.from(day)
+                        },
+                    )
+                }
             }
         }
 
-        SelectedDayHeader(date = selected, count = onDay.size, onAdd = { onAddForDay(selected) })
-
-        LazyColumn(
-            modifier = Modifier.fillMaxSize(),
-            verticalArrangement = Arrangement.spacedBy(ROW_GAP),
-            contentPadding = PaddingValues(bottom = LIST_BOTTOM),
-        ) {
-            calendarItems(onDay = onDay, upcoming = upcoming, onOpenTask = onOpenTask, onToggleTask = onToggleTask)
+        item(key = KEY_DAY_HEADER) {
+            SelectedDayHeader(date = selected, count = onDay.size, onAdd = { onAddForDay(selected) })
         }
+
+        calendarItems(onDay = onDay, upcoming = upcoming, onOpenTask = onOpenTask, onToggleTask = onToggleTask)
     }
 }
 
@@ -196,6 +197,8 @@ private fun upcomingDays(tasks: List<Task>, today: LocalDate): List<Pair<LocalDa
             if (due.isEmpty()) null else day to due
         }
 
+private const val KEY_MONTH = "cal-month"
+private const val KEY_DAY_HEADER = "cal-day-header"
 private const val ONE_MONTH = 1L
 private const val FIRST_DAY = 1
 private const val UPCOMING_DAYS = 14

@@ -1,5 +1,8 @@
 package com.mahimmazidul.tiringbiring.settings
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -10,15 +13,22 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.R
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
@@ -51,7 +61,6 @@ fun SettingsScreen(
         modifier = modifier
             .fillMaxSize()
             .background(colors.paper)
-            .statusBarsPadding()
             .padding(horizontal = spacing.screenGutter),
     ) {
         SettingsHeader(onBack = onBack)
@@ -62,12 +71,7 @@ fun SettingsScreen(
             contentPadding = PaddingValues(top = spacing.sm, bottom = spacing.xxl + spacing.xl),
         ) {
             item {
-                PaperTextField(
-                    value = uiState.displayName,
-                    onValueChange = { onIntent(SettingsIntent.DisplayNameChanged(it)) },
-                    label = stringResource(R.string.settings_name),
-                    placeholder = stringResource(R.string.settings_name_hint),
-                )
+                NameField(saved = uiState.displayName, onIntent = onIntent)
             }
 
             item { ThemeSection(uiState = uiState, onIntent = onIntent) }
@@ -84,19 +88,7 @@ fun SettingsScreen(
 
             item { BackupSection(onExport = onExport, onImport = onImport) }
 
-            item {
-                PaperCard(modifier = Modifier.fillMaxWidth()) {
-                    Kicker(text = stringResource(R.string.settings_about))
-                    Spacer(modifier = Modifier.height(10.dp))
-                    PillButton(
-                        onClick = onOpenLicences,
-                        style = PillStyle.Outline,
-                        size = PillSize.Small,
-                    ) {
-                        Text(text = stringResource(R.string.settings_licences))
-                    }
-                }
-            }
+            item { AboutSection(onOpenLicences = onOpenLicences) }
 
             uiState.message?.let { message ->
                 item {
@@ -109,6 +101,32 @@ fun SettingsScreen(
             }
         }
     }
+}
+
+/**
+ * The name is written to DataStore on every keystroke, and the value comes back a frame or two
+ * later. Binding the field straight to that flow makes the cursor jump to the end whenever the
+ * round trip lands behind the typing, so the field keeps a draft of its own and only takes the
+ * saved value when the two disagree.
+ */
+@Composable
+private fun NameField(saved: String, onIntent: (SettingsIntent) -> Unit) {
+    var draft by remember { mutableStateOf(saved) }
+
+    LaunchedEffect(saved) {
+        if (saved != draft) draft = saved
+    }
+
+    PaperTextField(
+        value = draft,
+        onValueChange = { typed ->
+            draft = typed
+            onIntent(SettingsIntent.DisplayNameChanged(typed))
+        },
+        label = stringResource(R.string.settings_name),
+        placeholder = stringResource(R.string.settings_name_hint),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+    )
 }
 
 @Composable
@@ -132,6 +150,72 @@ private fun SettingsHeader(onBack: () -> Unit) {
         Kicker(text = stringResource(R.string.settings_kicker))
     }
 }
+
+/**
+ * Who made it, which build this is, and where the source lives. The version is read from the
+ * package rather than pasted in, so an About box cannot go stale behind a release.
+ */
+@Composable
+private fun AboutSection(onOpenLicences: () -> Unit) {
+    val colors = TiringTheme.colors
+    val context = LocalContext.current
+    val version = remember(context) { versionName(context) }
+
+    PaperCard(modifier = Modifier.fillMaxWidth()) {
+        Kicker(text = stringResource(R.string.settings_about))
+        Spacer(modifier = Modifier.height(10.dp))
+        Text(
+            text = stringResource(R.string.settings_about_author),
+            style = TiringTheme.type.subtitle,
+            color = colors.ink,
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+            text = stringResource(R.string.settings_about_body),
+            style = TiringTheme.type.meta,
+            color = colors.soft,
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+            text = stringResource(R.string.settings_about_version, version),
+            style = TiringTheme.type.meta,
+            color = colors.faint,
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            LinkPill(text = stringResource(R.string.settings_about_source), url = SOURCE_URL)
+            LinkPill(text = stringResource(R.string.settings_about_site), url = SITE_URL)
+        }
+        Spacer(modifier = Modifier.height(8.dp))
+        PillButton(
+            onClick = onOpenLicences,
+            style = PillStyle.Outline,
+            size = PillSize.Small,
+        ) {
+            Text(text = stringResource(R.string.settings_licences))
+        }
+    }
+}
+
+/** An outline pill that opens a browser, drawn like every other pill in the app. */
+@Composable
+private fun LinkPill(text: String, url: String) {
+    val context = LocalContext.current
+
+    PillButton(
+        onClick = {
+            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
+        },
+        style = PillStyle.Outline,
+        size = PillSize.Small,
+    ) {
+        Text(text = text)
+    }
+}
+
+private fun versionName(context: Context): String = runCatching {
+    context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty()
+}.getOrDefault("")
 
 @Composable
 private fun ThemeSection(uiState: SettingsUiState, onIntent: (SettingsIntent) -> Unit) {
@@ -312,3 +396,6 @@ private const val FOCUS_BACK_LABEL = "−5m"
 private const val FOCUS_FORWARD_LABEL = "+5m"
 private const val BREAK_BACK_LABEL = "−1m"
 private const val BREAK_FORWARD_LABEL = "+1m"
+
+private const val SOURCE_URL = "https://github.com/mahimmazidul/TiringBiring"
+private const val SITE_URL = "https://mahimmazidul.github.io/TiringBiring/"

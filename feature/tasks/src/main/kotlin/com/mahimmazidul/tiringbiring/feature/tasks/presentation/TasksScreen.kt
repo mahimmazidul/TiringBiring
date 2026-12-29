@@ -1,10 +1,14 @@
 package com.mahimmazidul.tiringbiring.feature.tasks.presentation
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -125,7 +129,11 @@ fun TasksScreen(
             )
         }
 
-        AddTaskButton(onAdd = { onIntent(TasksIntent.OpenEditor) })
+        // An empty board already draws its own Add task button in the middle of the card; a second
+        // pill floating over it was two buttons for one job.
+        if (!(view == TasksView.BOARD && uiState.isEmpty)) {
+            AddTaskButton(onAdd = { onIntent(TasksIntent.OpenEditor) })
+        }
 
         ManageDrawer(
             state = uiState,
@@ -211,6 +219,44 @@ private fun TasksBody(
 ) {
     val toggle = { taskId: String -> onIntent(TasksIntent.ToggleCompletion(taskId)) }
 
+    // Board, Calendar and Done are one screen with three faces, so the move between them slides in
+    // the direction the pills were tapped rather than cutting.
+    AnimatedContent(
+        targetState = view,
+        transitionSpec = {
+            val forward = targetState.ordinal > initialState.ordinal
+            val offset = { full: Int -> if (forward) full / VIEW_SLIDE_DIVISOR else -full / VIEW_SLIDE_DIVISOR }
+            (slideInHorizontally(TiringTween.enter()) { offset(it) } + fadeIn(TiringTween.enter()))
+                .togetherWith(
+                    slideOutHorizontally(TiringTween.exit()) { full -> -offset(full) } +
+                        fadeOut(TiringTween.exit()),
+                )
+        },
+        label = "tasksView",
+        modifier = Modifier.fillMaxSize(),
+    ) { shown ->
+        TasksViewBody(
+            view = shown,
+            state = state,
+            onIntent = onIntent,
+            onOpenTask = onOpenTask,
+            onOpenManage = onOpenManage,
+            onAddForDay = onAddForDay,
+            toggle = toggle,
+        )
+    }
+}
+
+@Composable
+private fun TasksViewBody(
+    view: TasksView,
+    state: TasksUiState,
+    onIntent: (TasksIntent) -> Unit,
+    onOpenTask: (String) -> Unit,
+    onOpenManage: () -> Unit,
+    onAddForDay: (LocalDate) -> Unit,
+    toggle: (String) -> Unit,
+) {
     when (view) {
         TasksView.BOARD -> BoardColumn(
             state = state,
@@ -758,6 +804,7 @@ private fun dropTarget(
 }
 
 private val LIST_BOTTOM_PADDING = 200.dp
+private const val VIEW_SLIDE_DIVISOR = 14
 private const val SHIMMER_ROWS = 4
 private const val WEIGHT_FILL = 1f
 private const val DRAGGING_ELEVATION = 4f

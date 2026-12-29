@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -31,6 +32,7 @@ fun PaperCard(
     borderWidth: Dp = Edges.hairline,
     lift: Dp = 0.dp,
     contentPadding: PaddingValues = PaddingValues(20.dp),
+    stretch: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Box(
@@ -44,6 +46,7 @@ fun PaperCard(
     ) {
         Column(
             modifier = Modifier
+                .then(if (stretch) Modifier.fillMaxHeight() else Modifier)
                 .background(fill, shape)
                 .border(width = borderWidth, color = border, shape = shape)
                 .padding(contentPadding),

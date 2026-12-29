@@ -104,7 +104,11 @@ private fun CompactLayout(
         Column(modifier = Modifier.fillMaxSize()) {
             TopBar(onSearch = onSearch, onSettings = onSettings)
             Box(modifier = Modifier.weight(WEIGHT_FILL)) {
-                content(PaddingValues(bottom = if (miniTimer == null) BAR_CLEARANCE else BAR_CLEARANCE_WITH_TIMER))
+                content(
+                    PaddingValues(
+                        bottom = if (miniTimer == null) ShellInsets.bottomBar else ShellInsets.bottomBarWithTimer,
+                    ),
+                )
             }
         }
 
@@ -296,6 +300,12 @@ private fun TopBar(
 }
 
 private val RAIL_WIDTH = 240.dp
-private val BAR_CLEARANCE = 88.dp
-private val BAR_CLEARANCE_WITH_TIMER = 152.dp
+/**
+ * How much room the floating bar takes at the bottom of a phone. Screens that scroll use it to end
+ * their content above the bar, so the last card is never cut in half by it.
+ */
+object ShellInsets {
+    val bottomBar = 88.dp
+    val bottomBarWithTimer = 152.dp
+}
 private const val WEIGHT_FILL = 1f
