@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <paths>
     <cache-path name="quote_shares" path="quote-shares/" />
+    <!-- Files attached to a task, handed to whatever app can open them. -->
+    <files-path name="task_attachments" path="attachments/" />
 </paths>

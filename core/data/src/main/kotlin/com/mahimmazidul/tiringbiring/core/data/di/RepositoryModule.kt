@@ -9,6 +9,8 @@ import com.mahimmazidul.tiringbiring.core.data.repository.ProjectRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.QuoteRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.ReminderRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.TagRepositoryImpl
+import com.mahimmazidul.tiringbiring.core.data.repository.TaskAttachmentRepositoryImpl
+import com.mahimmazidul.tiringbiring.core.data.repository.TaskTemplateRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.TaskRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.TimerRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.VoiceNoteRepositoryImpl
@@ -21,6 +23,8 @@ import com.mahimmazidul.tiringbiring.core.domain.repository.ProjectRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.QuoteRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.ReminderRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TagRepository
+import com.mahimmazidul.tiringbiring.core.domain.repository.TaskAttachmentRepository
+import com.mahimmazidul.tiringbiring.core.domain.repository.TaskTemplateRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TaskRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TimerRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.VoiceNoteRepository
@@ -81,4 +85,16 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindHabitRepository(impl: HabitRepositoryImpl): HabitRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTaskAttachmentRepository(
+        impl: TaskAttachmentRepositoryImpl,
+    ): TaskAttachmentRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindTaskTemplateRepository(
+        impl: TaskTemplateRepositoryImpl,
+    ): TaskTemplateRepository
 }

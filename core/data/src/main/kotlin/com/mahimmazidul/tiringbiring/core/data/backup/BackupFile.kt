@@ -9,6 +9,7 @@ import com.mahimmazidul.tiringbiring.core.data.local.entity.QuoteEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.ReminderEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TagEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskEntity
+import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskTemplateEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskTagEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TimerSessionEntity
 import kotlinx.serialization.Serializable
@@ -20,6 +21,9 @@ import kotlinx.serialization.Serializable
  * [version] is here so a future format change can refuse an old file instead of half-reading it.
  * Version 2 adds the board a task lives on — projects, tags and the links between them — and the
  * habits with their ticks. A version 1 file still imports: the new lists simply arrive empty.
+ * Version 3 adds the saved task shapes, which are plain rows and travel the same way. Files that
+ * belong to a task are not in here: a JSON file cannot carry a photo, so those stay on the phone
+ * they were attached to.
  */
 @Serializable
 data class BackupFile(
@@ -36,12 +40,13 @@ data class BackupFile(
     val reminders: List<ReminderEntity> = emptyList(),
     val timerSessions: List<TimerSessionEntity> = emptyList(),
     val quotes: List<QuoteEntity> = emptyList(),
+    val taskTemplates: List<TaskTemplateEntity> = emptyList(),
 ) {
     val summary: Int get() = tasks.size + projects.size + tags.size + taskTags.size +
         habits.size + habitChecks.size + people.size + moments.size + reminders.size +
-        timerSessions.size + quotes.size
+        timerSessions.size + quotes.size + taskTemplates.size
 
     companion object {
-        const val CURRENT_VERSION = 2
+        const val CURRENT_VERSION = 3
     }
 }

@@ -42,5 +42,5 @@ fun Task.toEntity(): TaskEntity = TaskEntity(
     updatedAt = updatedAt.toEpochMilli(),
 )
 
-private fun Int.toPriority(): Priority =
+internal fun Int.toPriority(): Priority =
     Priority.entries.firstOrNull { it.rank == this } ?: Priority.P4

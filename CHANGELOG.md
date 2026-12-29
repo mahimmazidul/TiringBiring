@@ -7,6 +7,18 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ## [Unreleased]
 
 ### Added
+- **Files on a task.** A task can carry the form, the receipt, the photo of the meter reading: pick a
+  file, and a copy is kept in the app's own directory so it still opens when the phone tidies its
+  downloads. Each row opens in whatever app can read it, and removing the row removes the copy.
+- **A week view.** Monday to Sunday, with the quiet days left in. A task that repeats appears on the
+  day its rule says, without a copy of it existing per week. The month still answers "when is this
+  due"; the week answers what this week looks like.
+- **Task shapes.** The add sheet can keep the words and priority it is holding, and offer them as a
+  pill next time. A shape is not a repeating task — the repeats already have rules — it is the answer
+  to typing the same thing every Monday. Shapes travel in a backup file (format v3).
+- **Bulk actions.** A pill under the tags switches picking on: tap rows to pick them, then mark them
+  all done or delete them together. Deleting a handful still leaves the undo bar, and it takes all of
+  them back.
 - **A person can be edited where they live.** Their own screen now carries *Edit*, which opens the
   same sheet the grid uses, already filled in. While editing, the sheet also carries *Forget*: the
   first tap asks, the second takes the person and their moments and hands you back to the grid.

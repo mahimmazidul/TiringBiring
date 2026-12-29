@@ -1,5 +1,9 @@
 package com.mahimmazidul.tiringbiring.feature.tasks.presentation.components
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,6 +13,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -19,14 +25,18 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
+import com.mahimmazidul.tiringbiring.core.domain.model.TaskTemplate
 import com.mahimmazidul.tiringbiring.core.domain.time.TaskRecurrence
 import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
+import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
 import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
@@ -34,6 +44,8 @@ import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
 import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.components.VoiceButton
 import com.mahimmazidul.tiringbiring.core.ui.components.rememberDictation
+import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
+import com.mahimmazidul.tiringbiring.core.ui.theme.PillShape
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TaskDraft
@@ -54,6 +66,9 @@ fun AddTaskSheet(
     onDismiss: () -> Unit,
     onCreate: (TaskDraft) -> Unit,
     initialDue: LocalDate? = null,
+    templates: List<TaskTemplate> = emptyList(),
+    onSaveTemplate: (title: String, priority: Priority) -> Unit = { _, _ -> },
+    onDeleteTemplate: (TaskTemplate) -> Unit = {},
 ) {
     val colors = TiringTheme.colors
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -81,6 +96,13 @@ fun AddTaskSheet(
     ) {
         AddTaskForm(
             title = title,
+            templates = templates,
+            onSaveTemplate = { onSaveTemplate(title, priority) },
+            onDeleteTemplate = onDeleteTemplate,
+            onTemplatePicked = { template ->
+                title = template.title
+                priority = template.priority
+            },
             onTitle = { spoken -> title = spoken },
             priority = priority,
             onPriority = { picked -> priority = picked },
@@ -97,6 +119,10 @@ fun AddTaskSheet(
 @Composable
 private fun AddTaskForm(
     title: String,
+    templates: List<TaskTemplate>,
+    onSaveTemplate: () -> Unit,
+    onDeleteTemplate: (TaskTemplate) -> Unit,
+    onTemplatePicked: (TaskTemplate) -> Unit,
     onTitle: (String) -> Unit,
     priority: Priority,
     onPriority: (Priority) -> Unit,
@@ -133,6 +159,16 @@ private fun AddTaskForm(
             onDone = { if (canSubmit) onSave() },
         )
 
+        if (templates.isNotEmpty()) {
+            FieldSection(label = stringResource(R.string.tasks_editor_templates)) {
+                TemplateRow(
+                    templates = templates,
+                    onPick = onTemplatePicked,
+                    onRemove = onDeleteTemplate,
+                )
+            }
+        }
+
         FieldSection(label = stringResource(R.string.tasks_editor_priority)) {
             PriorityPicker(selected = priority, onSelect = onPriority)
         }
@@ -143,6 +179,20 @@ private fun AddTaskForm(
 
         FieldSection(label = stringResource(R.string.tasks_editor_repeats)) {
             RepeatPicker(rule = repeat, onChange = onRepeat)
+        }
+
+        // The sheet is the one place that already knows the words, so keeping them is one pill.
+        if (canSubmit) {
+            PillButton(
+                onClick = onSaveTemplate,
+                style = PillStyle.Ghost,
+                size = PillSize.Small,
+            ) {
+                Text(
+                    text = stringResource(R.string.tasks_editor_save_template),
+                    color = colors.faint,
+                )
+            }
         }
 
         Row(
@@ -247,3 +297,52 @@ private fun PriorityPicker(
         }
     }
 }
+
+/**
+ * The shapes already saved, as pills. Tapping one fills the sheet; the small cross on the pill
+ * takes the shape away, since a list you cannot shorten fills up with old words.
+ */
+@Composable
+private fun TemplateRow(
+    templates: List<TaskTemplate>,
+    onPick: (TaskTemplate) -> Unit,
+    onRemove: (TaskTemplate) -> Unit,
+) {
+    val colors = TiringTheme.colors
+    val scroll = rememberScrollState()
+
+    Row(
+        modifier = Modifier.horizontalScroll(scroll),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        templates.forEach { template ->
+            Row(
+                modifier = Modifier
+                    .clip(PillShape)
+                    .background(colors.paper)
+                    .border(Edges.hairline, colors.line, PillShape)
+                    .clickable { onPick(template) }
+                    .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                Text(
+                    text = template.title,
+                    style = TiringTheme.type.meta,
+                    color = colors.soft,
+                    maxLines = 1,
+                )
+                IconAction(
+                    icon = Icons.Rounded.Close,
+                    contentDescription = stringResource(R.string.tasks_editor_template_remove),
+                    onClick = { onRemove(template) },
+                    tint = colors.faint,
+                    size = CLOSE_SIZE,
+                )
+            }
+        }
+    }
+}
+
+private val CLOSE_SIZE = 24.dp

@@ -1,5 +1,7 @@
 package com.mahimmazidul.tiringbiring.feature.tasks.presentation
 
+import com.mahimmazidul.tiringbiring.core.domain.model.Priority
+
 sealed interface TasksIntent {
 
     data class ToggleCompletion(val taskId: String) : TasksIntent
@@ -31,4 +33,17 @@ sealed interface TasksIntent {
 
     /** Null clears the filter and shows every task again. */
     data class SelectTag(val tagId: String?) : TasksIntent
+
+    /** Keeps the words the sheet is holding, so next Monday they are one tap away. */
+    data class SaveTemplate(val title: String, val priority: Priority) : TasksIntent
+
+    data class DeleteTemplate(val templateId: String) : TasksIntent
+
+    /** Picks a row for a bulk action, or unpicks it. */
+    data class ToggleSelected(val taskId: String) : TasksIntent
+
+    /** Switches picking on without picking anything yet. */
+    data object StartSelection : TasksIntent
+
+    data object ClearSelection : TasksIntent
 }

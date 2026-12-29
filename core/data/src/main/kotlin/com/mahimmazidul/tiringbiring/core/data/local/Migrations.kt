@@ -12,6 +12,7 @@ private const val SCHEMA_V7 = 7
 private const val SCHEMA_V8 = 8
 private const val SCHEMA_V9 = 9
 private const val SCHEMA_V10 = 10
+private const val SCHEMA_V11 = 11
 
 val MIGRATION_1_2 = object : Migration(1, SCHEMA_V2) {
     override fun migrate(db: SupportSQLiteDatabase) {
@@ -250,6 +251,40 @@ val MIGRATION_8_9 = object : Migration(SCHEMA_V8, SCHEMA_V9) {
 val MIGRATION_9_10 = object : Migration(SCHEMA_V9, SCHEMA_V10) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL("ALTER TABLE `tasks` ADD COLUMN `repeat_rule` TEXT NOT NULL DEFAULT ''")
+    }
+}
+
+/**
+ * Tasks learned to carry files and to be copied from a saved shape. Two tables, both new, so
+ * nothing already stored is touched.
+ */
+val MIGRATION_10_11 = object : Migration(SCHEMA_V10, SCHEMA_V11) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `task_attachments` (" +
+                "`id` TEXT NOT NULL, " +
+                "`task_id` TEXT NOT NULL, " +
+                "`label` TEXT NOT NULL, " +
+                "`path` TEXT NOT NULL, " +
+                "`size_bytes` INTEGER NOT NULL, " +
+                "`created_at` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`), " +
+                "FOREIGN KEY(`task_id`) REFERENCES `tasks`(`id`) " +
+                "ON UPDATE NO ACTION ON DELETE CASCADE )",
+        )
+        db.execSQL(
+            "CREATE INDEX IF NOT EXISTS `index_task_attachments_task_id` " +
+                "ON `task_attachments` (`task_id`)",
+        )
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `task_templates` (" +
+                "`id` TEXT NOT NULL, " +
+                "`title` TEXT NOT NULL, " +
+                "`notes` TEXT, " +
+                "`priority` INTEGER NOT NULL, " +
+                "`created_at` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`))",
+        )
     }
 }
 

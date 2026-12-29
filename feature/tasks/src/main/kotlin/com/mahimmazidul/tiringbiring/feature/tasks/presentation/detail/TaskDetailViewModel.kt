@@ -4,10 +4,8 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
-import com.mahimmazidul.tiringbiring.core.domain.model.VoiceNote
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveProjectsUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTagsUseCase
-import com.mahimmazidul.tiringbiring.core.domain.repository.VoiceNoteRepository
 import com.mahimmazidul.tiringbiring.core.domain.usecase.DeleteTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveTaskUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleTaskCompletionUseCase
@@ -30,11 +28,10 @@ class TaskDetailViewModel @Inject constructor(
     observeTask: ObserveTaskUseCase,
     private val toggleCompletion: ToggleTaskCompletionUseCase,
     private val deleteTasks: DeleteTasksUseCase,
-    private val voiceNotes: VoiceNoteRepository,
     observeProjects: ObserveProjectsUseCase,
     observeTags: ObserveTagsUseCase,
     private val facts: TaskFactsEditor,
-    private val clock: com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider,
+    mediaFactory: TaskMediaHostFactory,
 ) : ViewModel() {
 
     private val taskId: String = checkNotNull(savedStateHandle[TaskDetailArgs.TASK_ID])
@@ -44,21 +41,30 @@ class TaskDetailViewModel @Inject constructor(
 
     private val editor = MutableStateFlow<TaskEditDraft?>(null)
 
+    /** Recordings and attached files, kept out of this class's own list of jobs. */
+    val media: TaskMediaHost = mediaFactory.create(scope = viewModelScope, taskId = taskId)
+
+    private val catalogue = combine(
+        media.voiceNotes(),
+        media.attachments(),
+        editor,
+    ) { notes, attachments, openEditor -> Triple(notes, attachments, openEditor) }
+
     val uiState: StateFlow<TaskDetailUiState> = combine(
         observeTask(taskId),
-        voiceNotes.observeForTask(taskId),
         observeProjects(),
         observeTags(),
-        editor,
-    ) { task, notes, projects, tagLibrary, openEditor ->
+        catalogue,
+    ) { task, projects, tagLibrary, extras ->
         task?.let { ready ->
             TaskDetailUiState.Ready(
                 task = ready,
-                voiceNotes = notes,
+                voiceNotes = extras.first,
+                attachments = extras.second,
                 projects = projects,
                 tags = tagLibrary.tags,
                 tagIds = tagLibrary.byTask[ready.id].orEmpty().map { tag -> tag.id }.toSet(),
-                editor = openEditor,
+                editor = extras.third,
             )
         } ?: TaskDetailUiState.Loading
     }
@@ -104,26 +110,6 @@ class TaskDetailViewModel @Inject constructor(
 
     fun onToggleCompletion() {
         viewModelScope.launch { toggleCompletion(taskId) }
-    }
-
-    /** A finished recording becomes a row; the file itself is already on disk. */
-    fun onVoiceNoteRecorded(filePath: String, durationMillis: Long) {
-        val note = VoiceNote(
-            id = java.util.UUID.randomUUID().toString(),
-            taskId = taskId,
-            filePath = filePath,
-            durationMillis = durationMillis,
-            createdAt = clock.now(),
-        )
-        viewModelScope.launch { voiceNotes.add(note) }
-    }
-
-    fun onVoiceNoteDeleted(note: VoiceNote) {
-        viewModelScope.launch {
-            voiceNotes.delete(note.id)
-            // The row is the only pointer to the file, so the file goes with it.
-            java.io.File(note.filePath).delete()
-        }
     }
 
     fun onTag(tagId: String) {

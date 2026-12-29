@@ -28,6 +28,9 @@
     <string name="tasks_editor_title">What is on your mind?</string>
     <string name="tasks_editor_field_label">What needs doing?</string>
     <string name="tasks_editor_field_placeholder">Call the dentist</string>
+    <string name="tasks_editor_templates">Write it again</string>
+    <string name="tasks_editor_save_template">Keep these words for next time</string>
+    <string name="tasks_editor_template_remove">Remove this shape</string>
     <string name="tasks_editor_priority">Priority</string>
     <string name="tasks_editor_save">Add to today</string>
     <string name="tasks_editor_cancel">Cancel</string>
@@ -45,6 +48,12 @@
     <string name="tasks_loading">Gathering your tasks</string>
 
     <string name="task_detail_back">Back</string>
+    <string name="task_detail_attachments">Attached files</string>
+    <string name="task_detail_attachments_empty">Nothing attached yet.</string>
+    <string name="task_detail_attach">Attach a file</string>
+    <string name="task_attachment_open">Open</string>
+    <string name="task_attachment_remove">Remove</string>
+    <string name="task_attachment_open_failed">No app on this phone can open that file.</string>
     <string name="task_detail_edit">Edit</string>
     <string name="task_detail_kicker">Task · open the details</string>
     <string name="task_detail_notes">Notes</string>
@@ -112,6 +121,22 @@
     <string name="tasks_view_board">Board</string>
     <string name="tasks_view_calendar">Calendar</string>
     <string name="tasks_view_done">Done</string>
+    <string name="tasks_view_week">Week</string>
+    <string name="tasks_select">Pick a few</string>
+    <string name="tasks_selection_stop">Done picking</string>
+    <string name="tasks_selection_complete">Mark done</string>
+    <string name="tasks_selection_delete">Delete</string>
+    <string name="tasks_selection_cancel">Cancel</string>
+    <string name="tasks_week_heading_kicker">Seven days</string>
+    <string name="tasks_week_heading">This week,</string>
+    <string name="tasks_week_heading_accent">day by day</string>
+    <string name="tasks_week_heading_sub">Monday to Sunday, with the quiet days left in so the week reads as a week.</string>
+    <string name="tasks_week_kicker">The week of</string>
+    <string name="tasks_week_previous">Last week</string>
+    <string name="tasks_week_next">Next week</string>
+    <string name="tasks_week_today">This week</string>
+    <string name="tasks_week_nothing">Nothing on this day.</string>
+    <string name="tasks_week_add_on">Add for %1$s</string>
 
     <string name="tasks_calendar_kicker">The month, and the months after it</string>
     <string name="tasks_calendar_heading">Calendar,</string>
@@ -161,4 +186,8 @@
     <string name="tasks_repeat_cycle_off">%1$d days off</string>
     <string name="tasks_repeat_cycle_hint">A run, then a rest — three on and two off is a training week.</string>
     <string name="tasks_fact_due">Due</string>
+    <plurals name="tasks_selection_count">
+        <item quantity="one">%1$d task picked</item>
+        <item quantity="other">%1$d tasks picked</item>
+    </plurals>
 </resources>

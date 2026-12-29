@@ -1,6 +1,8 @@
 package com.mahimmazidul.tiringbiring.feature.tasks.presentation.components
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -38,6 +40,8 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
+/** [onLongPress] is how a row is picked for a bulk action, and [selected] is how it says so. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun TaskRow(
     task: Task,
@@ -46,6 +50,8 @@ fun TaskRow(
     modifier: Modifier = Modifier,
     tags: List<Tag> = emptyList(),
     grouped: Boolean = false,
+    selected: Boolean = false,
+    onLongPress: (() -> Unit)? = null,
 ) {
     val colors = TiringTheme.colors
     val type = TiringTheme.type
@@ -63,7 +69,16 @@ fun TaskRow(
                         .border(Edges.hairline, colors.line, RowShape)
                 },
             )
-            .clickable(onClick = onOpen)
+            .then(
+                if (selected) {
+                    Modifier
+                        .border(SELECTED_EDGE, colors.accent, RowShape)
+                        .background(colors.card, RowShape)
+                } else {
+                    Modifier
+                },
+            )
+            .combinedClickable(onClick = onOpen, onLongClick = onLongPress)
             .padding(start = 14.dp, end = 6.dp, top = 12.dp, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -222,3 +237,5 @@ private fun TaskRowPreview() {
         )
     }
 }
+
+private val SELECTED_EDGE = 2.dp

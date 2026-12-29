@@ -34,6 +34,8 @@ fun SwipeableTaskRow(
     modifier: Modifier = Modifier,
     tags: List<Tag> = emptyList(),
     grouped: Boolean = false,
+    selected: Boolean = false,
+    onLongPress: (() -> Unit)? = null,
 ) {
     val state = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
@@ -66,6 +68,8 @@ fun SwipeableTaskRow(
             onOpen = onOpen,
             tags = tags,
             grouped = grouped,
+            selected = selected,
+            onLongPress = onLongPress,
         )
     }
 }

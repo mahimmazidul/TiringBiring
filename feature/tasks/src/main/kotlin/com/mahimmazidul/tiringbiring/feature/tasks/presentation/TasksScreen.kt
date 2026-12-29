@@ -77,6 +77,7 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddTaskSheet
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.CalendarPanel
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.WeekPanel
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.DonePanel
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.BoardManageSheet
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.ProjectCard
@@ -117,6 +118,27 @@ fun TasksScreen(
             TasksIntro(view = view)
             Spacer(modifier = Modifier.height(spacing.md))
             ViewSwitch(view = view, onSelect = { picked -> view = picked })
+
+            if (uiState.isSelecting) {
+                Spacer(modifier = Modifier.height(spacing.md))
+                SelectionBar(
+                    count = uiState.selection.size,
+                    onComplete = {
+                        uiState.selection.forEach { taskId ->
+                            onIntent(TasksIntent.ToggleCompletion(taskId))
+                        }
+                        onIntent(TasksIntent.ClearSelection)
+                    },
+                    onDelete = {
+                        uiState.selection.forEach { taskId ->
+                            onIntent(TasksIntent.Delete(taskId))
+                        }
+                        onIntent(TasksIntent.ClearSelection)
+                    },
+                    onCancel = { onIntent(TasksIntent.ClearSelection) },
+                )
+            }
+
             Spacer(modifier = Modifier.height(spacing.lg))
 
             TasksBody(
@@ -178,6 +200,13 @@ private fun TasksIntro(view: TasksView) {
             description = stringResource(R.string.tasks_calendar_heading_sub),
         )
 
+        TasksView.WEEK -> PageIntro(
+            kicker = stringResource(R.string.tasks_week_heading_kicker),
+            title = stringResource(R.string.tasks_week_heading),
+            accent = stringResource(R.string.tasks_week_heading_accent),
+            description = stringResource(R.string.tasks_week_heading_sub),
+        )
+
         TasksView.DONE -> PageIntro(
             kicker = stringResource(R.string.tasks_done_kicker),
             title = stringResource(R.string.tasks_done_heading),
@@ -205,6 +234,7 @@ private fun ViewSwitch(view: TasksView, onSelect: (TasksView) -> Unit) {
 private fun viewLabel(view: TasksView): String = when (view) {
     TasksView.BOARD -> stringResource(R.string.tasks_view_board)
     TasksView.CALENDAR -> stringResource(R.string.tasks_view_calendar)
+    TasksView.WEEK -> stringResource(R.string.tasks_view_week)
     TasksView.DONE -> stringResource(R.string.tasks_view_done)
 }
 
@@ -273,6 +303,14 @@ private fun TasksViewBody(
             modifier = Modifier.fillMaxSize(),
         )
 
+        TasksView.WEEK -> WeekPanel(
+            tasks = state.datedTasks,
+            onAddForDay = onAddForDay,
+            onOpenTask = onOpenTask,
+            onToggleTask = toggle,
+            modifier = Modifier.fillMaxSize(),
+        )
+
         TasksView.DONE -> DonePanel(
             done = state.done,
             thisWeek = state.doneThisWeek,
@@ -319,6 +357,31 @@ private fun BoardColumn(
             onManage = onOpenManage,
         )
 
+        // Long-press already means "reorder" on a row, so picking several rows gets its own pill.
+        if (state.visibleTasks.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(8.dp))
+            PillButton(
+                onClick = {
+                    onIntent(
+                        if (state.isSelecting) {
+                            TasksIntent.ClearSelection
+                        } else {
+                            TasksIntent.StartSelection
+                        },
+                    )
+                },
+                style = PillStyle.Ghost,
+                size = PillSize.Small,
+            ) {
+                Text(
+                    text = stringResource(
+                        if (state.isSelecting) R.string.tasks_selection_stop else R.string.tasks_select,
+                    ),
+                    color = TiringTheme.colors.faint,
+                )
+            }
+        }
+
         state.nextAnniversary?.let { anniversary ->
             Spacer(modifier = Modifier.height(spacing.md))
             AnniversaryCard(
@@ -354,6 +417,13 @@ private fun TaskEditor(
 
     AddTaskSheet(
         initialDue = day,
+        templates = state.templates,
+        onSaveTemplate = { title, priority ->
+            onIntent(TasksIntent.SaveTemplate(title = title, priority = priority))
+        },
+        onDeleteTemplate = { template ->
+            onIntent(TasksIntent.DeleteTemplate(template.id))
+        },
         onDismiss = {
             onDayHandled()
             onIntent(TasksIntent.DismissEditor)
@@ -580,9 +650,16 @@ private fun TaskGroup(
             task = task,
             onComplete = { handle.onIntent(TasksIntent.ToggleCompletion(task.id)) },
             onDelete = { handle.onIntent(TasksIntent.Delete(task.id)) },
-            onOpen = { handle.onOpenTask(task.id) },
+            onOpen = {
+                if (handle.state.isSelecting) {
+                    handle.onIntent(TasksIntent.ToggleSelected(task.id))
+                } else {
+                    handle.onOpenTask(task.id)
+                }
+            },
             tags = tags,
             grouped = true,
+            selected = task.id in handle.state.selection,
         )
 
         subtasks.forEach { subtask ->
@@ -671,6 +748,51 @@ private fun TasksLoading() {
                     .height(64.dp)
                     .background(colors.card, TiringTheme.shapes.medium),
             )
+        }
+    }
+}
+
+/**
+ * The bar that appears once a row is picked: how many, and the two things worth doing to a handful
+ * at once. It sits under the view switch rather than over the list, so it can never cover the rows
+ * it is about.
+ */
+@Composable
+private fun SelectionBar(
+    count: Int,
+    onComplete: () -> Unit,
+    onDelete: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    val colors = TiringTheme.colors
+
+    PaperCard(modifier = Modifier.fillMaxWidth()) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = pluralStringResource(R.plurals.tasks_selection_count, count, count),
+                style = TiringTheme.type.subtitle,
+                color = colors.ink,
+                modifier = Modifier.weight(WEIGHT_FILL),
+            )
+
+            PillButton(onClick = onComplete, style = PillStyle.Outline, size = PillSize.Small) {
+                Text(text = stringResource(R.string.tasks_selection_complete))
+            }
+
+            PillButton(onClick = onDelete, style = PillStyle.Ghost, size = PillSize.Small) {
+                Text(
+                    text = stringResource(R.string.tasks_selection_delete),
+                    color = colors.danger,
+                )
+            }
+
+            PillButton(onClick = onCancel, style = PillStyle.Ghost, size = PillSize.Small) {
+                Text(text = stringResource(R.string.tasks_selection_cancel), color = colors.faint)
+            }
         }
     }
 }

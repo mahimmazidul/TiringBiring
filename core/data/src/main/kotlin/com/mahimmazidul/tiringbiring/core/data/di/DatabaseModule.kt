@@ -2,6 +2,7 @@ package com.mahimmazidul.tiringbiring.core.data.di
 
 import android.content.Context
 import androidx.room.Room
+import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_10_11
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_1_2
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_2_3
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_3_4
@@ -18,6 +19,7 @@ import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonMomentDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.QuoteDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.ReminderDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.TaskDao
+import com.mahimmazidul.tiringbiring.core.data.local.dao.TaskExtrasDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.TimerSessionDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.VoiceNoteDao
 import dagger.Module
@@ -49,6 +51,7 @@ object DatabaseModule {
         MIGRATION_7_8,
         MIGRATION_8_9,
         MIGRATION_9_10,
+        MIGRATION_10_11,
         )
         .build()
 
@@ -76,4 +79,7 @@ object DatabaseModule {
 
     @Provides
     fun provideVoiceNoteDao(database: TiringBiringDatabase): VoiceNoteDao = database.voiceNoteDao()
+
+    @Provides
+    fun provideTaskExtrasDao(database: TiringBiringDatabase): TaskExtrasDao = database.taskExtrasDao()
 }

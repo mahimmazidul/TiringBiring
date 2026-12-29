@@ -3,6 +3,7 @@ package com.mahimmazidul.tiringbiring.feature.tasks.presentation
 import com.mahimmazidul.tiringbiring.core.domain.model.Project
 import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.domain.model.TaskTemplate
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingAnniversary
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -28,8 +29,16 @@ data class TasksUiState(
     val nextAnniversary: UpcomingAnniversary? = null,
     /** Everything that has been ticked off, newest first — the page that looks backwards. */
     val done: List<Task> = emptyList(),
+    /** Task shapes worth writing again, newest first. */
+    val templates: List<TaskTemplate> = emptyList(),
+    /** The rows picked for a bulk action. */
+    val selection: Set<String> = emptySet(),
+    /** True while rows can be picked, which the pill under the tags turns on and off. */
+    val selecting: Boolean = false,
 ) {
     val isEmpty: Boolean get() = !isLoading && tasks.isEmpty()
+
+    val isSelecting: Boolean get() = selecting || selection.isNotEmpty()
 
     /** What the list actually draws: everything, or one tag's rows. */
     val visibleTasks: List<Task>

@@ -32,6 +32,7 @@ class TasksViewModel @Inject constructor(
     private val restoreTasks: RestoreTasksUseCase,
     private val reorderTasks: ReorderTasksUseCase,
     private val boardAdmin: ManageBoardUseCase,
+    private val shapes: TaskTemplatesHost,
 ) : ViewModel() {
 
     /** The drawer's own verbs, kept out of this class's fourteen. */
@@ -45,17 +46,31 @@ class TasksViewModel @Inject constructor(
     private val tagFieldOpen = MutableStateFlow(false)
     private val activeTagId = MutableStateFlow<String?>(null)
 
+    /** Rows picked for a bulk action, and whether picking is switched on at all. */
+    private val selection = MutableStateFlow<Set<String>>(emptySet())
+    private val selectionMode = MutableStateFlow(false)
+    private val picking = combine(selection, selectionMode) { ids, mode -> ids to mode }
+
     val uiState: StateFlow<TasksUiState> = combine(
-        reader.board,
-        combine(editorVisible, pendingUndo, tagFieldOpen, activeTagId) { editor, undo, tagOpen, tagId ->
+        combine(reader.board, shapes.templates()) { board, templates -> board to templates },
+        combine(
+            editorVisible,
+            pendingUndo,
+            tagFieldOpen,
+            activeTagId,
+            picking,
+        ) { editor, undo, tagOpen, tagId, pickedRows ->
             Draft(
                 isEditorVisible = editor,
                 pendingUndo = undo,
                 isTagFieldOpen = tagOpen,
                 activeTagId = tagId,
+                selection = pickedRows.first,
+                selecting = pickedRows.second,
             )
         },
-    ) { board, draft ->
+    ) { boardAndShapes, draft ->
+        val board = boardAndShapes.first
         TasksUiState(
             isLoading = false,
             tasks = board.tasks,
@@ -67,9 +82,12 @@ class TasksViewModel @Inject constructor(
             tagsByTask = board.tags.byTask,
             subtasksByParent = board.subtasks.groupBy { subtask -> subtask.parentTaskId.orEmpty() },
             activeTagId = draft.activeTagId,
+            selection = draft.selection,
+            selecting = draft.selecting,
             isTagFieldOpen = draft.isTagFieldOpen,
             nextAnniversary = board.anniversary,
             done = board.done,
+            templates = boardAndShapes.second,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -97,6 +115,28 @@ class TasksViewModel @Inject constructor(
             TasksIntent.DismissTagField -> tagFieldOpen.value = false
             is TasksIntent.CreateTag -> makeTag(intent.name)
             is TasksIntent.SelectTag -> activeTagId.value = intent.tagId
+            is TasksIntent.ToggleSelected -> {
+                selectionMode.value = true
+                selection.value = selection.value.let { chosen ->
+                    if (intent.taskId in chosen) chosen - intent.taskId else chosen + intent.taskId
+                }
+            }
+            TasksIntent.StartSelection -> selectionMode.value = true
+            TasksIntent.ClearSelection -> {
+                selection.value = emptySet()
+                selectionMode.value = false
+            }
+            is TasksIntent.SaveTemplate -> shapes.save(
+                scope = viewModelScope,
+                title = intent.title,
+                priority = intent.priority,
+            )
+            is TasksIntent.DeleteTemplate -> {
+                val template = uiState.value.templates
+                    .firstOrNull { candidate -> candidate.id == intent.templateId }
+                    ?: return
+                shapes.remove(scope = viewModelScope, template = template)
+            }
         }
     }
 
@@ -192,6 +232,8 @@ class TasksViewModel @Inject constructor(
         val pendingUndo: List<Task>,
         val isTagFieldOpen: Boolean,
         val activeTagId: String?,
+        val selection: Set<String>,
+        val selecting: Boolean,
     )
 
     private companion object {

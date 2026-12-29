@@ -29,6 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.domain.model.TaskAttachment
 import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.VoiceNote
 import com.mahimmazidul.tiringbiring.core.ui.format.formatTrackedTime
@@ -50,6 +51,7 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.transition.sharedElementBounds
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddSubtaskRow
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AttachmentsCard
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.TaskEditSheet
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.PriorityDot
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.priorityColor
@@ -78,6 +80,8 @@ fun TaskDetailScreen(
     onAddSubtask: (String) -> Unit = {},
     onEdit: () -> Unit = {},
     onEditIntent: (TaskEditIntent) -> Unit = {},
+    onAttach: (label: String, path: String, sizeBytes: Long) -> Unit = { _, _, _ -> },
+    onAttachmentRemoved: (TaskAttachment) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -106,6 +110,8 @@ fun TaskDetailScreen(
                 onDueDate = onDueDate,
                 onCreateProject = onCreateProject,
                 onAddSubtask = onAddSubtask,
+                onAttach = onAttach,
+                onAttachmentRemoved = onAttachmentRemoved,
             )
         }
     }
@@ -179,6 +185,8 @@ private fun DetailContent(
     onDueDate: (LocalDate?) -> Unit,
     onCreateProject: (String) -> Unit,
     onAddSubtask: (String) -> Unit,
+    onAttach: (label: String, path: String, sizeBytes: Long) -> Unit,
+    onAttachmentRemoved: (TaskAttachment) -> Unit,
 ) {
     val task = state.task
     val voiceNotes = state.voiceNotes
@@ -212,6 +220,12 @@ private fun DetailContent(
         }
 
         NotesCard(task = task)
+
+        AttachmentsCard(
+            attachments = state.attachments,
+            onAttach = onAttach,
+            onRemove = onAttachmentRemoved,
+        )
 
         TaskFactsCard(
             projects = state.projects,
