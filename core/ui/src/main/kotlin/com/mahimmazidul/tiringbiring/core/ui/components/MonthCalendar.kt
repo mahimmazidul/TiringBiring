@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
@@ -157,10 +158,13 @@ private fun DayCell(
 
 @Composable
 private fun WeekdayHeader() {
+    // Read through the configuration so a language change recomposes the grid, not a stale locale.
+    val locale = LocalConfiguration.current.locales[0]
+
     Row(modifier = Modifier.fillMaxWidth()) {
         DayOfWeek.entries.forEach { day ->
             Text(
-                text = day.getDisplayName(TextStyle.NARROW, Locale.getDefault()),
+                text = day.getDisplayName(TextStyle.NARROW, locale),
                 style = TiringTheme.type.kicker,
                 color = TiringTheme.colors.faint,
                 textAlign = TextAlign.Center,
