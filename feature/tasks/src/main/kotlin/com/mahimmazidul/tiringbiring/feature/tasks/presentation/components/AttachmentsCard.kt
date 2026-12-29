@@ -42,6 +42,9 @@ fun AttachmentsCard(
     val colors = TiringTheme.colors
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    // Resolved here rather than through the context, which lint rightly calls stale after a
+    // configuration change.
+    val openFailed = stringResource(R.string.task_attachment_open_failed)
 
     val picker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument(),
@@ -72,11 +75,7 @@ fun AttachmentsCard(
                     onOpen = {
                         val opened = openAttachment(context, attachment.path, attachment.label)
                         if (!opened) {
-                            Toast.makeText(
-                                context,
-                                context.getString(R.string.task_attachment_open_failed),
-                                Toast.LENGTH_SHORT,
-                            ).show()
+                            Toast.makeText(context, openFailed, Toast.LENGTH_SHORT).show()
                         }
                     },
                     onRemove = { onRemove(attachment) },
