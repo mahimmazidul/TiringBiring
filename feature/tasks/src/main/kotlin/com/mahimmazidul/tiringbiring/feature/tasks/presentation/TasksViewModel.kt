@@ -16,6 +16,8 @@ import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleTaskCompletionUse
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.Instant
 import javax.inject.Inject
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -37,6 +39,9 @@ class TasksViewModel @Inject constructor(
 
     private val editorVisible = MutableStateFlow(false)
     private val pendingUndo = MutableStateFlow<List<Task>>(emptyList())
+
+    /** The clock behind the undo bar. Deleting again starts a fresh one; running out hides the bar. */
+    private var undoExpiry: Job? = null
     private val tagFieldOpen = MutableStateFlow(false)
     private val activeTagId = MutableStateFlow<String?>(null)
 
@@ -81,7 +86,10 @@ class TasksViewModel @Inject constructor(
             TasksIntent.OpenEditor -> editorVisible.value = true
             TasksIntent.DismissEditor -> editorVisible.value = false
             TasksIntent.UndoDelete -> undo()
-            TasksIntent.DismissUndo -> pendingUndo.value = emptyList()
+            TasksIntent.DismissUndo -> {
+                undoExpiry?.cancel()
+                pendingUndo.value = emptyList()
+            }
             TasksIntent.OpenTagField -> tagFieldOpen.value = true
             TasksIntent.DismissTagField -> tagFieldOpen.value = false
             is TasksIntent.CreateTag -> makeTag(intent.name)
@@ -97,6 +105,19 @@ class TasksViewModel @Inject constructor(
         val task = uiState.value.tasks.firstOrNull { it.id == taskId } ?: return
         pendingUndo.value = pendingUndo.value + task
         viewModelScope.launch { deleteTasks(listOf(task)) }
+        offerUndoForAWhile()
+    }
+
+    /**
+     * The bar is an offer, not a fixture: it stays for as long as an undo is usually wanted and
+     * then leaves by itself, so a deleted task cannot park a button at the bottom of the board.
+     */
+    private fun offerUndoForAWhile() {
+        undoExpiry?.cancel()
+        undoExpiry = viewModelScope.launch {
+            delay(UNDO_WINDOW_MILLIS)
+            pendingUndo.value = emptyList()
+        }
     }
 
     private fun create(title: String, priority: Priority, dueAt: Instant?, parentId: String?) {
@@ -116,6 +137,7 @@ class TasksViewModel @Inject constructor(
     }
 
     private fun undo() {
+        undoExpiry?.cancel()
         val restorable = pendingUndo.value
         pendingUndo.value = emptyList()
         if (restorable.isEmpty()) return
@@ -189,5 +211,6 @@ class TasksViewModel @Inject constructor(
 
     private companion object {
         const val STOP_TIMEOUT_MILLIS = 5_000L
+        const val UNDO_WINDOW_MILLIS = 6_000L
     }
 }

@@ -37,7 +37,6 @@ import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroPhase
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerMode
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerSession
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
@@ -325,7 +324,7 @@ private fun BudgetLine(uiState: TimersUiState) {
 
     Text(
         text = text,
-        style = TiringTheme.type.serifSmall.copy(fontStyle = FontStyle.Italic),
+        style = TiringTheme.type.serifSmall,
         color = if (uiState.isFlow) colors.leaf else colors.faint,
         modifier = Modifier.fillMaxWidth(),
         textAlign = TextAlign.Center,

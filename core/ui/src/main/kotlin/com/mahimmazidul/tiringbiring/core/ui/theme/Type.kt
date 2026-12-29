@@ -18,8 +18,8 @@ import com.mahimmazidul.tiringbiring.core.ui.R
  * structural (labels, buttons, body), and a mono for counts and clocks — mono because a number
  * that changes width is a number that jumps.
  *
- * The serif is Newsreader, not a display italic: it has upright weight and a real italic, so a
- * headline and a quote can be the same family at two different volumes.
+ * The serif is Newsreader, upright at every size: a headline and a quote are the same family at
+ * two different volumes, and neither of them leans.
  */
 val BricolageFamily = FontFamily(
     Font(R.font.bricolage_regular, FontWeight.Normal),
@@ -30,9 +30,10 @@ val BricolageFamily = FontFamily(
 )
 
 /**
- * Two files, both straight from the foundry: the regular carries every upright size and the
- * italic carries the emphasis. Asking for a weight the family does not ship is how a headline
- * ends up in the platform sans, so the styles below all ask for Normal.
+ * The regular carries every size this app asks for. The italic file ships with the family because
+ * the foundry ships it, and nothing here reaches for it: every voice in the app stands upright.
+ * Asking for a weight the family does not ship is how a headline ends up in the platform sans, so
+ * the styles below all ask for Normal.
  */
 val NewsreaderFamily = FontFamily(
     Font(R.font.newsreader_regular, FontWeight.Normal, FontStyle.Normal),
@@ -140,14 +141,12 @@ data class TiringType(
             serif = TextStyle(
                 fontFamily = NewsreaderFamily,
                 fontWeight = FontWeight.Normal,
-                fontStyle = FontStyle.Italic,
                 fontSize = 24.sp,
                 lineHeight = 28.sp,
             ).trimmed(),
             serifSmall = TextStyle(
                 fontFamily = NewsreaderFamily,
                 fontWeight = FontWeight.Normal,
-                fontStyle = FontStyle.Italic,
                 fontSize = 16.sp,
                 lineHeight = 21.sp,
             ).trimmed(),
@@ -243,7 +242,6 @@ val TiringTypography = Typography(
 
 val QuoteText = TextStyle(
     fontFamily = NewsreaderFamily,
-    fontStyle = FontStyle.Italic,
     fontWeight = FontWeight.Normal,
     fontSize = 26.sp,
     lineHeight = 30.sp,

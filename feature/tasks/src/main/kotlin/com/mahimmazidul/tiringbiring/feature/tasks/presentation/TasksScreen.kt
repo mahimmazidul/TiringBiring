@@ -27,6 +27,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Checklist
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,6 +56,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingAnniversary
 import com.mahimmazidul.tiringbiring.core.ui.components.AnniversaryCard
+import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
 import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
@@ -132,6 +134,7 @@ fun TasksScreen(
         UndoBar(
             visible = uiState.pendingUndo.isNotEmpty(),
             onUndo = { onIntent(TasksIntent.UndoDelete) },
+            onDismiss = { onIntent(TasksIntent.DismissUndo) },
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = Clearances.UNDO),
@@ -502,7 +505,17 @@ private fun TasksLoading() {
 }
 
 @Composable
-private fun UndoBar(visible: Boolean, onUndo: () -> Unit, modifier: Modifier = Modifier) {
+/**
+ * The offer to take a deleted task back. It leaves on its own once the window has run out, and
+ * the cross lets you wave it away sooner — a bar that never goes away is furniture, not an offer.
+ */
+@Composable
+private fun UndoBar(
+    visible: Boolean,
+    onUndo: () -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val colors = TiringTheme.colors
 
     AnimatedVisibility(
@@ -525,8 +538,20 @@ private fun UndoBar(visible: Boolean, onUndo: () -> Unit, modifier: Modifier = M
                 style = TiringTheme.type.meta,
                 color = colors.paper,
             )
-            PillButton(onClick = onUndo, style = PillStyle.Ghost, size = PillSize.Small) {
-                Text(text = stringResource(R.string.tasks_undo), color = colors.paper)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                PillButton(onClick = onUndo, style = PillStyle.Ghost, size = PillSize.Small) {
+                    Text(text = stringResource(R.string.tasks_undo), color = colors.paper)
+                }
+                IconAction(
+                    icon = Icons.Rounded.Close,
+                    contentDescription = stringResource(R.string.tasks_undo_dismiss),
+                    onClick = onDismiss,
+                    tint = colors.paper,
+                    size = 32.dp,
+                )
             }
         }
     }
