@@ -3,6 +3,8 @@ package com.mahimmazidul.tiringbiring.core.domain.usecase
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonDraft
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
+import com.mahimmazidul.tiringbiring.core.domain.repository.PersonRepository
+import com.mahimmazidul.tiringbiring.core.domain.repository.TaskRepository
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import java.time.DayOfWeek
 import java.time.Instant
@@ -23,10 +25,16 @@ import javax.inject.Inject
 class SeedSampleWeekUseCase @Inject constructor(
     private val createTask: CreateTaskUseCase,
     private val upsertPerson: UpsertPersonUseCase,
+    private val taskRepository: TaskRepository,
+    private val personRepository: PersonRepository,
     private val clockProvider: ClockProvider,
 ) {
 
     suspend operator fun invoke(): Int {
+        // A week is a starting point, not a topping: on a phone that already holds a day of work it
+        // writes nothing and says so, rather than doubling everything.
+        if (taskRepository.countTasks() > 0 || personRepository.countPeople() > 0) return 0
+
         val today = clockProvider.today()
         val zone = clockProvider.zone()
 

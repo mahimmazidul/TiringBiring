@@ -1,5 +1,6 @@
 package com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail
 
+import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.repository.TagRepository
@@ -46,6 +47,20 @@ class TaskFactsEditor @Inject constructor(
     suspend fun setDueDate(task: Task, date: LocalDate?) {
         val dueAt = date?.let { day -> TaskRecurrence.instantOn(task = task, date = day) }
         taskRepository.upsert(task.copy(dueAt = dueAt))
+    }
+
+    /** The words, the notes under them, and how loudly it asks — one write, all three. */
+    suspend fun rewrite(task: Task, title: String, notes: String, priority: Priority) {
+        val trimmed = title.trim()
+        if (trimmed.isEmpty()) return
+
+        taskRepository.upsert(
+            task.copy(
+                title = trimmed,
+                description = notes.trim().takeIf(String::isNotEmpty),
+                priority = priority,
+            ),
+        )
     }
 
     /** A subtask written here hangs off this task, with nothing else asked of it. */

@@ -16,6 +16,7 @@ import java.time.LocalDate
 import javax.inject.Inject
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -41,12 +42,15 @@ class TaskDetailViewModel @Inject constructor(
     private val events = Channel<TaskDetailEvent>(Channel.BUFFERED)
     val eventFlow: Flow<TaskDetailEvent> = events.receiveAsFlow()
 
+    private val editor = MutableStateFlow<TaskEditDraft?>(null)
+
     val uiState: StateFlow<TaskDetailUiState> = combine(
         observeTask(taskId),
         voiceNotes.observeForTask(taskId),
         observeProjects(),
         observeTags(),
-    ) { task, notes, projects, tagLibrary ->
+        editor,
+    ) { task, notes, projects, tagLibrary, openEditor ->
         task?.let { ready ->
             TaskDetailUiState.Ready(
                 task = ready,
@@ -54,6 +58,7 @@ class TaskDetailViewModel @Inject constructor(
                 projects = projects,
                 tags = tagLibrary.tags,
                 tagIds = tagLibrary.byTask[ready.id].orEmpty().map { tag -> tag.id }.toSet(),
+                editor = openEditor,
             )
         } ?: TaskDetailUiState.Loading
     }
@@ -62,6 +67,40 @@ class TaskDetailViewModel @Inject constructor(
             started = SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS),
             initialValue = TaskDetailUiState.Loading,
         )
+
+    /** Opens the sheet that can change the words, the notes under them, and the priority. */
+    fun onEdit() {
+        val ready = ready() ?: return
+        editor.value = TaskEditDraft.of(ready.task)
+    }
+
+    fun onEditIntent(intent: TaskEditIntent) {
+        val current = editor.value
+        when (intent) {
+            is TaskEditIntent.TitleChanged -> editor.value = current?.copy(title = intent.value)
+            is TaskEditIntent.NotesChanged -> editor.value = current?.copy(notes = intent.value)
+            is TaskEditIntent.PriorityChanged ->
+                editor.value = current?.copy(priority = intent.value)
+            TaskEditIntent.Close -> editor.value = null
+            TaskEditIntent.Save -> saveEdit()
+        }
+    }
+
+    private fun saveEdit() {
+        val draft = editor.value ?: return
+        val task = ready()?.task ?: return
+        if (!draft.canSave) return
+
+        viewModelScope.launch {
+            facts.rewrite(
+                task = task,
+                title = draft.title,
+                notes = draft.notes,
+                priority = draft.priority,
+            )
+            editor.value = null
+        }
+    }
 
     fun onToggleCompletion() {
         viewModelScope.launch { toggleCompletion(taskId) }

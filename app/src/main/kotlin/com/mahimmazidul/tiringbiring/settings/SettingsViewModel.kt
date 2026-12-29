@@ -86,7 +86,11 @@ class SettingsViewModel @Inject constructor(
     private fun seedSample() {
         viewModelScope.launch {
             val written = seedSampleWeek()
-            message.value = "Wrote $written rows to start from."
+            message.value = if (written > 0) {
+                "Wrote $written rows to start from."
+            } else {
+                "There are already tasks or people here, so nothing was written."
+            }
         }
     }
 

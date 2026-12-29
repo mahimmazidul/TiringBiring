@@ -31,6 +31,7 @@ class UpsertPersonUseCase @Inject constructor(
             anniversaryYear = draft.anniversaryYear,
             contactCadenceDays = draft.contactCadenceDays,
             accent = draft.accent,
+            photoPath = draft.photoPath,
             notes = draft.notes.orTrimmed(),
             updatedAt = now,
         ) ?: Person(

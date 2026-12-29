@@ -50,6 +50,7 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.transition.sharedElementBounds
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddSubtaskRow
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.TaskEditSheet
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.PriorityDot
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.priorityColor
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.priorityLabel
@@ -75,6 +76,8 @@ fun TaskDetailScreen(
     onDueDate: (LocalDate?) -> Unit = {},
     onCreateProject: (String) -> Unit = {},
     onAddSubtask: (String) -> Unit = {},
+    onEdit: () -> Unit = {},
+    onEditIntent: (TaskEditIntent) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -86,7 +89,8 @@ fun TaskDetailScreen(
             .background(colors.paper)
             .padding(horizontal = spacing.screenGutter),
     ) {
-        DetailTopBar(onBack = onBack)
+        val ready = uiState as? TaskDetailUiState.Ready
+        DetailTopBar(onBack = onBack, onEdit = if (ready == null) null else onEdit)
 
         when (uiState) {
             TaskDetailUiState.Loading -> DetailLoading()
@@ -104,6 +108,10 @@ fun TaskDetailScreen(
                 onAddSubtask = onAddSubtask,
             )
         }
+    }
+
+    (uiState as? TaskDetailUiState.Ready)?.editor?.let { draft ->
+        TaskEditSheet(draft = draft, onIntent = onEditIntent)
     }
 }
 
@@ -127,7 +135,7 @@ private fun NotesCard(task: Task) {
 }
 
 @Composable
-private fun DetailTopBar(onBack: () -> Unit) {
+private fun DetailTopBar(onBack: () -> Unit, onEdit: (() -> Unit)?) {
     val colors = TiringTheme.colors
 
     Row(
@@ -145,6 +153,16 @@ private fun DetailTopBar(onBack: () -> Unit) {
             background = colors.card,
         )
         Kicker(text = stringResource(R.string.task_detail_kicker))
+
+        Spacer(modifier = Modifier.weight(WEIGHT_FILL))
+
+        // A task is written in a hurry, so the words, the note and the priority are all reachable
+        // from the screen the task actually lives on.
+        if (onEdit != null) {
+            PillButton(onClick = onEdit, style = PillStyle.Outline, size = PillSize.Small) {
+                Text(text = stringResource(R.string.task_detail_edit))
+            }
+        }
     }
 }
 

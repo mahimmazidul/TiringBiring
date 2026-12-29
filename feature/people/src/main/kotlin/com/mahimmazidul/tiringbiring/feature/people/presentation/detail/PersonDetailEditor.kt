@@ -47,6 +47,8 @@ class PersonDetailEditor(
             is PeopleIntent.NameChanged -> change { it.copy(name = intent.value) }
             is PeopleIntent.RelationshipChanged -> change { it.copy(relationship = intent.value) }
             is PeopleIntent.BirthdayChanged -> change { it.copy(birthdayText = intent.value) }
+            is PeopleIntent.BirthYearChanged -> change { it.copy(birthYearText = intent.value) }
+            is PeopleIntent.NotesChanged -> change { it.copy(notes = intent.value) }
             is PeopleIntent.AnniversaryChanged -> change { it.copy(anniversaryText = intent.value) }
             is PeopleIntent.AnniversaryYearChanged ->
                 change { it.copy(anniversaryYearText = intent.value) }
@@ -88,11 +90,13 @@ class PersonDetailEditor(
         name = name,
         relationship = relationship.orEmpty(),
         birthdayText = birthday?.let { "${it.monthValue}/${it.dayOfMonth}" }.orEmpty(),
+        birthYearText = birthYear?.toString().orEmpty(),
         anniversaryText = anniversary?.let { "${it.monthValue}/${it.dayOfMonth}" }.orEmpty(),
         anniversaryYearText = anniversaryYear?.toString().orEmpty(),
         cadenceDays = contactCadenceDays,
         accent = accent,
         photoPath = photoPath,
+        notes = notes.orEmpty(),
     )
 }
 

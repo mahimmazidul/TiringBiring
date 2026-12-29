@@ -29,8 +29,31 @@ class SeedSampleWeekUseCaseTest {
     private fun useCase() = SeedSampleWeekUseCase(
         createTask = CreateTaskUseCase(taskRepository, clockProvider),
         upsertPerson = UpsertPersonUseCase(personRepository, clockProvider),
+        taskRepository = taskRepository,
+        personRepository = personRepository,
         clockProvider = clockProvider,
     )
+
+    @Test
+    fun `it writes nothing once the phone holds a day of work`() = runTest {
+        coEvery { taskRepository.countTasks() } returns 1
+
+        val written = useCase()()
+
+        assertThat(written).isEqualTo(0)
+        coVerify(exactly = 0) { taskRepository.upsert(any()) }
+        coVerify(exactly = 0) { personRepository.upsert(any()) }
+    }
+
+    @Test
+    fun `a person on the phone is enough to leave it alone`() = runTest {
+        coEvery { personRepository.countPeople() } returns 1
+
+        val written = useCase()()
+
+        assertThat(written).isEqualTo(0)
+        coVerify(exactly = 0) { taskRepository.upsert(any()) }
+    }
 
     @Test
     fun `writes five tasks and two people`() = runTest {

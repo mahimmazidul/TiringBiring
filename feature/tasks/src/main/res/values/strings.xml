@@ -16,6 +16,14 @@
     <string name="tasks_empty_body">Add the first thing you want to move forward today.</string>
     <string name="tasks_add">Add task</string>
 
+    <string name="task_edit_kicker">Change it</string>
+    <string name="task_edit_title">Rewrite the task</string>
+    <string name="task_edit_field_title">What needs doing?</string>
+    <string name="task_edit_field_notes">Notes</string>
+    <string name="task_edit_notes_hint">Anything worth remembering when you get to it</string>
+    <string name="task_edit_priority">Priority</string>
+    <string name="task_edit_save">Save</string>
+    <string name="task_edit_cancel">Cancel</string>
     <string name="tasks_editor_kicker">Add something</string>
     <string name="tasks_editor_title">What is on your mind?</string>
     <string name="tasks_editor_field_label">What needs doing?</string>
@@ -37,6 +45,7 @@
     <string name="tasks_loading">Gathering your tasks</string>
 
     <string name="task_detail_back">Back</string>
+    <string name="task_detail_edit">Edit</string>
     <string name="task_detail_kicker">Task · open the details</string>
     <string name="task_detail_notes">Notes</string>
     <string name="task_detail_status_open">Open</string>

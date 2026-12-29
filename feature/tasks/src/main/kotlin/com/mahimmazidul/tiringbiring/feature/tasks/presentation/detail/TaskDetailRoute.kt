@@ -32,6 +32,8 @@ fun TaskDetailRoute(
         onDueDate = viewModel::onDueDate,
         onCreateProject = viewModel::onCreateProject,
         onAddSubtask = viewModel::onAddSubtask,
+        onEdit = viewModel::onEdit,
+        onEditIntent = viewModel::onEditIntent,
         modifier = modifier,
     )
 }

@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -33,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonAccent
 import com.mahimmazidul.tiringbiring.core.ui.components.BlobAvatar
@@ -214,6 +216,22 @@ private fun EditorFields(
         label = stringResource(R.string.people_field_birthday),
         helper = stringResource(R.string.people_field_birthday_hint),
         isError = editor.isBirthdayUnreadable(),
+    )
+
+    PaperTextField(
+        value = editor.birthYearText,
+        onValueChange = { onIntent(PeopleIntent.BirthYearChanged(it)) },
+        label = stringResource(R.string.people_field_birth_year),
+        helper = stringResource(R.string.people_field_birth_year_hint),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+    )
+
+    PaperTextField(
+        value = editor.notes,
+        onValueChange = { onIntent(PeopleIntent.NotesChanged(it)) },
+        label = stringResource(R.string.people_field_notes),
+        placeholder = stringResource(R.string.people_field_notes_hint),
+        singleLine = false,
     )
 
     PaperTextField(

@@ -82,6 +82,43 @@ class PersonUseCasesTest {
     }
 
     @Test
+    fun `an edit writes the photo that was chosen`() = runTest {
+        val existing = person(id = "person-1", createdAt = fixedInstant.minusSeconds(86_400))
+        coEvery { personRepository.findPerson("person-1") } returns existing
+        val stored = slot<Person>()
+        coEvery { personRepository.upsert(capture(stored)) } returns Unit
+
+        UpsertPersonUseCase(personRepository, clockProvider)(
+            draft = PersonDraft(name = "Rafiq", photoPath = "/files/avatars/rafiq.jpg"),
+            personId = "person-1",
+        )
+
+        assertThat(stored.captured.photoPath).isEqualTo("/files/avatars/rafiq.jpg")
+    }
+
+    @Test
+    fun `an edit writes the birthday, the year and the notes`() = runTest {
+        val existing = person(id = "person-1", createdAt = fixedInstant.minusSeconds(86_400))
+        coEvery { personRepository.findPerson("person-1") } returns existing
+        val stored = slot<Person>()
+        coEvery { personRepository.upsert(capture(stored)) } returns Unit
+
+        UpsertPersonUseCase(personRepository, clockProvider)(
+            draft = PersonDraft(
+                name = "Rafiq",
+                birthday = java.time.MonthDay.of(3, 14),
+                birthYear = 1991,
+                notes = "  Takes his tea without sugar  ",
+            ),
+            personId = "person-1",
+        )
+
+        assertThat(stored.captured.birthYear).isEqualTo(1991)
+        assertThat(stored.captured.birthday).isEqualTo(java.time.MonthDay.of(3, 14))
+        assertThat(stored.captured.notes).isEqualTo("Takes his tea without sugar")
+    }
+
+    @Test
     fun `deleting a person delegates straight to storage`() = runTest {
         DeletePersonUseCase(personRepository)("person-1")
 

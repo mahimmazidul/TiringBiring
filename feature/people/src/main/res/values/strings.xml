@@ -11,6 +11,8 @@
     <string name="people_add">Add someone</string>
     <string name="people_section_reach_out">Reach out</string>
     <string name="people_section_birthdays">Birthdays ahead</string>
+    <string name="people_section_archived">Put away</string>
+    <string name="people_archived_restore">Put back</string>
     <string name="people_section_everyone">Everyone</string>
 
     <string name="people_empty_title">No one here yet</string>
@@ -79,6 +81,10 @@
     <string name="people_photo_change">Change photo</string>
     <string name="people_photo_remove">Remove photo</string>
     <string name="people_field_anniversary">Married on</string>
+    <string name="people_field_birth_year">Birth year</string>
+    <string name="people_field_birth_year_hint">Optional. Four digits, and the card can say which age they are turning.</string>
+    <string name="people_field_notes">Things to remember</string>
+    <string name="people_field_notes_hint">What they take in their tea, the name of their dog.</string>
     <string name="people_field_anniversary_hint">Month and day, like 12/3</string>
     <string name="people_field_anniversary_year">The year it started</string>
 </resources>

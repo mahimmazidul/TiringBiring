@@ -6,7 +6,24 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-Nothing yet.
+### Added
+- **A person can be edited where they live.** Their own screen now carries *Edit*, which opens the
+  same sheet the grid uses, already filled in. While editing, the sheet also carries *Forget*: the
+  first tap asks, the second takes the person and their moments and hands you back to the grid.
+- **A task can be rewritten.** *Edit* on a task opens the title, the note underneath it and the
+  priority. Until now a typo was permanent and the notes block could never be filled, because
+  neither was reachable after the task was created.
+- **A sample week.** Settings can write five tasks, one daily, one on a three-on two-off cycle, one
+  on a Friday, two dated ahead, and two people. Every row is ordinary and can be edited or deleted.
+- **Archived people come back.** The grid lists them at the bottom with *Put back* on each. Archiving
+  used to leave the record in the database with nothing on screen pointing at it.
+
+### Fixed
+- Editing somebody no longer erases their notes or the year they were born.
+- A photo chosen for somebody who already exists is now saved; before, the update path dropped it.
+- A sample week writes nothing, and says so, on a phone that already holds tasks or people.
+- Every screen scrolls to its bottom edge; the add-person sheet keeps its Save visible; the dashboard
+  and the task list no longer carry dead gaps under their headers.
 
 ## [0.22.0] — 2026-12-29
 

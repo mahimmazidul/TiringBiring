@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,6 +29,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
 import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
+import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
 import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.components.StaggeredEntrance
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
@@ -159,6 +161,54 @@ private fun PeopleContent(
                 )
             }
         }
+
+        if (uiState.hasArchived) {
+            item(span = { GridItemSpan(maxLineSpan) }) {
+                ArchivedBand(people = uiState.archived, onIntent = onIntent)
+            }
+        }
+    }
+}
+
+/**
+ * The drawer at the bottom of the grid. Archiving used to be a one-way door: the record stayed in
+ * the database with nothing on screen pointing at it. Every row here is a way back.
+ */
+@Composable
+private fun ArchivedBand(people: List<Person>, onIntent: (PeopleIntent) -> Unit) {
+    val colors = TiringTheme.colors
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Kicker(
+            text = stringResource(R.string.people_section_archived),
+            modifier = Modifier.padding(top = 14.dp, bottom = 2.dp),
+        )
+
+        people.forEach { person ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .border(Edges.hairline, colors.line, TiringTheme.shapes.large)
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    text = person.name,
+                    style = TiringTheme.type.body,
+                    color = colors.soft,
+                    modifier = Modifier.weight(WEIGHT_FILL),
+                )
+
+                PillButton(
+                    onClick = { onIntent(PeopleIntent.Restore(person.id)) },
+                    style = PillStyle.Outline,
+                    size = PillSize.Small,
+                ) {
+                    Text(text = stringResource(R.string.people_archived_restore))
+                }
+            }
+        }
     }
 }
 
@@ -242,4 +292,5 @@ private fun PeopleScreenPreview() {
 private const val GRID_COLUMNS = 2
 private const val LARGE_TYPE_SCALE = 1.3f
 private const val REACH_OUT_LIMIT = 3
+private const val WEIGHT_FILL = 1f
 private const val BIRTHDAY_LIMIT = 3

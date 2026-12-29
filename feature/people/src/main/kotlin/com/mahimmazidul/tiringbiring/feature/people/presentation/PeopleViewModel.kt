@@ -7,6 +7,7 @@ import com.mahimmazidul.tiringbiring.core.domain.repository.PersonRepository
 import com.mahimmazidul.tiringbiring.core.domain.time.CareEngine
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import com.mahimmazidul.tiringbiring.core.domain.usecase.MarkPersonContactedUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveArchivedPeopleUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObservePeopleToReachUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObservePeopleUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveUpcomingBirthdaysUseCase
@@ -29,6 +30,7 @@ class PeopleViewModel @Inject constructor(
     private val markContacted: MarkPersonContactedUseCase,
     private val clockProvider: ClockProvider,
     observePeople: ObservePeopleUseCase,
+    observeArchived: ObserveArchivedPeopleUseCase,
     observeReachOut: ObservePeopleToReachUseCase,
     observeBirthdays: ObserveUpcomingBirthdaysUseCase,
 ) : ViewModel() {
@@ -39,8 +41,9 @@ class PeopleViewModel @Inject constructor(
         observePeople(),
         observeReachOut(),
         observeBirthdays(),
+        observeArchived(),
         editor,
-    ) { people, reachOut, birthdays, openEditor ->
+    ) { people, reachOut, birthdays, archived, openEditor ->
         val today = clockProvider.today()
         val zone = clockProvider.zone()
 
@@ -48,6 +51,7 @@ class PeopleViewModel @Inject constructor(
             cards = people.map { person -> person.toCard(today, zone) },
             reachOut = reachOut.map { person -> person.toCard(today, zone) },
             birthdays = birthdays,
+            archived = archived,
             isLoading = false,
             editor = openEditor,
         )
@@ -65,6 +69,7 @@ class PeopleViewModel @Inject constructor(
             PeopleIntent.Save -> save()
             is PeopleIntent.MarkContacted -> contact(intent.personId)
             is PeopleIntent.Archive -> archive(intent.personId)
+            is PeopleIntent.Restore -> restore(intent.personId)
             else -> onFieldIntent(intent)
         }
     }
@@ -76,6 +81,8 @@ class PeopleViewModel @Inject constructor(
             is PeopleIntent.RelationshipChanged ->
                 updateEditor { it.copy(relationship = intent.value) }
             is PeopleIntent.BirthdayChanged -> updateEditor { it.copy(birthdayText = intent.value) }
+            is PeopleIntent.BirthYearChanged -> updateEditor { it.copy(birthYearText = intent.value) }
+            is PeopleIntent.NotesChanged -> updateEditor { it.copy(notes = intent.value) }
             is PeopleIntent.AnniversaryChanged ->
                 updateEditor { it.copy(anniversaryText = intent.value) }
             is PeopleIntent.AnniversaryYearChanged ->
@@ -101,6 +108,7 @@ class PeopleViewModel @Inject constructor(
                 name = person.name,
                 relationship = person.relationship.orEmpty(),
                 birthdayText = person.birthday?.let { "${it.monthValue}/${it.dayOfMonth}" }.orEmpty(),
+                birthYearText = person.birthYear?.toString().orEmpty(),
                 anniversaryText = person.anniversary
                     ?.let { "${it.monthValue}/${it.dayOfMonth}" }
                     .orEmpty(),
@@ -108,6 +116,7 @@ class PeopleViewModel @Inject constructor(
                 cadenceDays = person.contactCadenceDays,
                 accent = person.accent,
                 photoPath = person.photoPath,
+                notes = person.notes.orEmpty(),
             )
         }
     }
@@ -128,6 +137,11 @@ class PeopleViewModel @Inject constructor(
 
     private fun archive(personId: String) {
         viewModelScope.launch { personRepository.setArchived(personId = personId, archived = true) }
+    }
+
+    /** Out of the drawer and back onto the grid, with everything else they had. */
+    private fun restore(personId: String) {
+        viewModelScope.launch { personRepository.setArchived(personId = personId, archived = false) }
     }
 
     private fun Person.toCard(today: LocalDate, zone: ZoneId): PersonCardUi {

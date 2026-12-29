@@ -17,6 +17,8 @@ sealed interface TaskDetailUiState {
         val tags: List<Tag> = emptyList(),
         /** The tags this task actually wears. */
         val tagIds: Set<String> = emptySet(),
+        /** The rename/edit sheet; null means it is closed. */
+        val editor: TaskEditDraft? = null,
     ) : TaskDetailUiState
 }
 
