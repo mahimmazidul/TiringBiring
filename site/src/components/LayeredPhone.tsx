@@ -12,19 +12,19 @@ export const LAYERS = [
   {
     token: "device",
     title: "Hardware",
-    line: "Glass and bezel. Not a token — just the thing everything else sits on.",
+    line: "Glass and bezel, the frame everything else sits on.",
     hex: { dark: "#100e0a", light: "#0b0906" },
   },
   {
     token: "paper",
     title: "The sheet",
-    line: "Window background. Warm stock in both themes, and never translucent: nothing floats over anything.",
+    line: "Window background. Warm stock in both themes, opaque so every card rests on solid paper.",
     hex: { dark: "#14130f", light: "#f1ece0" },
   },
   {
     token: "sunk",
     title: "The well",
-    line: "Tracks, dividers, pressed surfaces and the bottom bar, cut a step below the card instead of floating above it.",
+    line: "Tracks, dividers, pressed surfaces and the bottom bar, cut a step below the card.",
     hex: { dark: "#0f0e0b", light: "#e8e2d2" },
   },
   {
@@ -36,7 +36,7 @@ export const LAYERS = [
   {
     token: "line",
     title: "The edge",
-    line: "Hairlines. Where a shape needs to be deeper, it is drawn again in ink, offset a few pixels — a hard shadow, never a blur.",
+    line: "Hairlines. Where a shape needs to be deeper, it is drawn again in ink, offset a few pixels into a hard shadow.",
     hex: { dark: "#34312a", light: "#dad2bf" },
   },
   {

@@ -13,13 +13,13 @@ const ROWS: { area: string; state: State; detail: string }[] = [
     area: "Design system",
     state: "done",
     detail:
-      "Paper and sage in light and dark, plus monochrome \u2014 a hue-free twin of each, on its own switch, so a reader can have no colour at either lightness. Sage is the one accent, ember is only for what is live, and tomato, sun, rose, lake and leaf label data. Newsreader, Bricolage Grotesque and JetBrains Mono bundled. Radii 8 to 28, edges at 1.5dp.",
+      "Paper and sage in light and dark, plus monochrome \u2014 a hue-free twin of each, on its own switch, so a reader can run hue-free at either lightness. Sage is the one accent, ember is only for what is live, and tomato, sun, rose, lake and leaf label data. Newsreader, Bricolage Grotesque and JetBrains Mono bundled. Radii 8 to 28, edges at 1.5dp.",
   },
   {
     area: "Component library",
     state: "done",
     detail:
-      "PageIntro, PaperCard, PillButton, PillChip, SegmentedPills, PaperTextField, PaperSwitchRow, StepperPair, IconAction, ProgressRing, BlobAvatar, AnimatedCheckbox, MiniTimer, GrainOverlay. No Material button, chip or text field anywhere.",
+      "PageIntro, PaperCard, PillButton, PillChip, SegmentedPills, PaperTextField, PaperSwitchRow, StepperPair, IconAction, ProgressRing, BlobAvatar, AnimatedCheckbox, MiniTimer, GrainOverlay. Every button, chip and text field on screen comes from that set.",
   },
   {
     area: "Responsive layout",
@@ -36,7 +36,7 @@ const ROWS: { area: string; state: State; detail: string }[] = [
     area: "Tasks",
     state: "done",
     detail:
-      "Create, complete and delete with undo; swipe and drag-reorder on a fractional sort index; shared-element detail; the missed sweep; a tracked-time chip.",
+      "Create, complete and delete with undo; swipe and drag-reorder on a fractional sort index; shared-element detail; due dates on a month grid; four kinds of repeat; a done history that keeps the day and the hour; the missed sweep; a tracked-time chip.",
   },
   {
     area: "Focus and time tracking",
@@ -65,7 +65,7 @@ const ROWS: { area: string; state: State; detail: string }[] = [
     area: "Voice and photos",
     state: "done",
     detail:
-      "Dictation through the system recogniser, voice notes recorded onto a task with play and delete, and the photo picker for people \u2014 no storage permission.",
+      "Dictation through the system recogniser, voice notes recorded onto a task with play and delete, and the photo picker handing back one image for a person.",
   },
   {
     area: "Onboarding and settings",
@@ -80,19 +80,19 @@ const ROWS: { area: string; state: State; detail: string }[] = [
   {
     area: "Export and import",
     state: "done",
-    detail: "A JSON backup written through the document picker, and an import that merges by id. Nothing is trapped on the phone.",
+    detail: "A JSON backup written through the document picker, and an import that merges by id, so the file is yours to keep, move or read.",
   },
   {
     area: "Tags, projects, subtasks, recurrence",
     state: "done",
     detail:
-      "A project is a box a few tasks live in, and the board opens with the one the day is about. Tags filter; subtasks sit inside their parent's surface and are counted; a task can repeat on the days you name. Schema 9.",
+      "A project is a box a few tasks live in, and the board opens with the one the day is about. Tags filter; subtasks sit inside their parent's surface and are counted; a task can repeat on the days you name, or every N days, or on an on/off cycle. Schema 10.",
   },
   {
     area: "Habits and streaks",
     state: "done",
     detail:
-      "Seven dots a habit, filled where it was kept, a streak beside it, and a tap on the row ticks today. A habit can be renamed, moved up or down the week, put away without losing a tick, or given the days it asks for \u2014 a day it never asked for is drawn as a rest, and the streak walks only its own days. The streak forgives today \u2014 an unticked habit is not broken until the day ends.",
+      "Seven dots a habit, filled where it was kept, a streak beside it, and a tap on the row ticks today. A habit can be renamed, moved up or down the week, put away without losing a tick, or given the days it asks for \u2014 a day off the schedule is drawn as a rest, and the streak walks only its own days. The streak forgives today: an unticked habit counts until the day ends.",
   },
   {
     area: "Anniversaries",
@@ -103,7 +103,7 @@ const ROWS: { area: string; state: State; detail: string }[] = [
   {
     area: "Cloud sync",
     state: "later",
-    detail: "Deliberately not planned. Local-first is the product, not a stage it is passing through.",
+    detail: "Local-first is the product. The phone holds everything, and the JSON export carries it to the next one.",
   },
 ];
 
@@ -129,8 +129,8 @@ export default function Status() {
             <span className="text-muted">without the polish.</span>
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
-            {count("done")} of {ROWS.length} areas are shipped as of v0.22.0. The rest are listed as they are: {count("next")} not
-            started, and one thing that is not going to happen.
+            {count("done")} of {ROWS.length} areas are shipped as of v0.22.0. The rest are listed as they are: {count("next")} in the
+            queue, and one area that stays local by design.
           </p>
         </div>
 

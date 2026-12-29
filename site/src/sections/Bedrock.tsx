@@ -33,7 +33,7 @@ const STRATA: Stratum[] = [
     h: 138,
     tiles: [":dashboard", ":tasks", ":timers", ":people", ":quotes", ":reminders"],
     cols: 3,
-    body: "Dashboard, tasks, timers, people, quotes, reminders. They never depend on each other. When one has to show another\u2019s data, it goes through read-only domain models and use cases.",
+    body: "Dashboard, tasks, timers, people, quotes, reminders. Each room stands alone. When one shows another\u2019s data, it goes through read-only domain models and use cases.",
   },
   {
     id: "core",
@@ -42,7 +42,7 @@ const STRATA: Stratum[] = [
     h: 92,
     tiles: [":core:ui", ":core:data"],
     cols: 2,
-    body: "ui renders models and knows nothing else. data holds Room, the repository implementations and the DI wiring, reached only through interfaces.",
+    body: "ui renders models and stops there. data holds Room, the repository implementations and the DI wiring, all of it reached through interfaces.",
   },
   {
     id: "domain",
@@ -51,7 +51,7 @@ const STRATA: Stratum[] = [
     h: 76,
     tiles: [":core:domain"],
     cols: 1,
-    body: "Pure Kotlin. No project dependencies. Models, use cases and contracts. Everything above leans on it; it leans on nothing.",
+    body: "Pure Kotlin, holding the models, use cases and contracts. Everything above leans on it.",
   },
 ];
 
@@ -68,20 +68,20 @@ const TECH = [
 ];
 
 const DECISIONS = [
-  ["Fractional sort index", "A drag between two neighbours writes one row instead of rewriting the list."],
-  ["Missed is a query", "Not a table. One source of truth, so there is no state to fall out of sync."],
-  ["Gesture type, not mode", "Swipe is horizontal; reorder starts after a long press. Neither steals the other."],
+  ["Fractional sort index", "A drag between two neighbours writes a single row."],
+  ["Missed is a query", "Worked out from the tasks themselves each time it is asked, so the answer is always current."],
+  ["A gesture has a type", "A horizontal swipe completes or deletes, and a long press picks a row up to reorder. Each keeps its own axis."],
   [
     "Fonts are bundled",
-    "Three OFL families ship in the APK, so a headline never reflows while a font downloads and nothing calls out to a font service.",
+    "Three OFL families ship in the APK, so a headline is on screen from the first frame.",
   ],
   [
     "The timer pays the task",
-    "A focus session books its minutes onto the task you chose, in the same transaction that writes the history. Breaks book nothing.",
+    "A focus session books its minutes onto the task you chose, in the same transaction that writes the history. A break books no minutes.",
   ],
   [
     "Speech is an intent",
-    "Dictation hands off to the system recogniser instead of bundling a model: no download, no extra APK weight, and the button is not drawn when the phone has no recogniser.",
+    "Dictation hands the microphone to the system recogniser, so the phone\u2019s own voice model does the listening and the APK stays small. A phone without a recogniser gets no button.",
   ],
 ];
 
@@ -100,8 +100,7 @@ export default function Bedrock() {
             <span className="text-muted">Dependencies only point down.</span>
           </h2>
           <p className="max-w-[28rem] text-[15px] leading-relaxed text-muted sm:text-[15.5px]">
-            The direction is enforced by the Gradle module graph, not by convention. A feature that reaches sideways
-            simply does not compile.
+            The Gradle module graph enforces the direction: a feature that reaches sideways fails to compile.
           </p>
         </div>
 

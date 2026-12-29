@@ -32,16 +32,19 @@ const ROOMS: Room[] = [
     name: "Tasks & intentions",
     short: "Tasks",
     blurb:
-      "One ordered list you drag into shape. Priorities High to None, due dates that say the year when it is not this one, undo after delete, and a missed sweep that tells you what slipped instead of hiding it.",
+      "One ordered list you drag into shape. Priorities High to None, due dates that start naming the year once it turns over, undo after delete, and a missed sweep that lists what slipped. A task repeats every day, every few days, on the weekdays you pick, or in an on/off cycle, and a month view shows what is coming.",
     status: "Shipped",
     shipped: [
       "Create, complete and delete, with undo",
       "Swipe to complete or delete, long-press to reorder",
-      "Dictation: say the task instead of typing it",
+      "Dictation: speak the task and the words arrive typed",
       "Voice notes recorded on the task itself",
-      "Time tracked against the task, not just the timer",
+      "Time tracked against the task itself",
+      "Due dates on a month grid, with the fortnight ahead",
+      "Repeats: daily, every N days, chosen weekdays, on/off cycles",
+      "A done history, struck through and dated",
     ],
-    next: ["Tags and projects", "Subtasks", "Recurrence"],
+    next: ["A week view", "Attachments on a task"],
     Screen: TasksScreen,
   },
   {
@@ -80,9 +83,9 @@ const ROOMS: Room[] = [
     name: "A little inspiration",
     short: "Quotes",
     blurb:
-      "520 lines in a local database, across seven categories. The daily card is a function of the date, not of how often you open the app, and anything can be shared as a rendered image.",
+      "520 lines in a local database, across seven categories. The daily card follows the date, so the same day hands you the same line, and anything can be shared as a rendered image.",
     status: "Shipped",
-    shipped: ["520 quotes bundled", "A daily card that does not repeat", "The library, searchable", "Share as an image", "Favourites"],
+    shipped: ["520 quotes bundled", "A daily card keyed to the date", "The library, searchable", "Share as an image", "Favourites"],
     next: ["Import your own lines"],
     Screen: QuotesScreen,
   },
@@ -320,7 +323,7 @@ export default function Rooms() {
           </div>
         </div>
         <p className="mt-10 text-[12px] leading-relaxed text-muted">
-          Interface previews are rendered from the app&rsquo;s design tokens. They are not device screenshots.
+          Interface previews are rendered from the app&rsquo;s design tokens.
         </p>
       </div>
     </section>

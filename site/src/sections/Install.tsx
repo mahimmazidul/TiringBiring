@@ -7,7 +7,7 @@ const ABIS = [
   { id: "arm64-v8a", title: "arm64-v8a", note: "Covers almost every phone made since 2016. Start here.", size: "3.3 MB" },
   { id: "armeabi-v7a", title: "armeabi-v7a", note: "The 32-bit fallback for older phones.", size: "3.3 MB" },
   { id: "x86_64", title: "x86_64", note: "Emulators and Intel devices.", size: "3.3 MB" },
-  { id: "universal", title: "universal", note: "Every ABI in one file, if you would rather not choose.", size: "3.4 MB" },
+  { id: "universal", title: "universal", note: "Every ABI in one file, for one download.", size: "3.4 MB" },
 ];
 
 const CMD = `git clone https://github.com/mahimmazidul/TiringBiring.git
@@ -51,7 +51,7 @@ export default function Install() {
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
             Every release is signed with the same key and a higher versionCode, so a new APK installs over the old one
-            and keeps your data. No uninstall, no reinstall. The current one is <strong>v0.22.0</strong>, versionCode
+            and keeps your data, so a new build installs straight over the last one. The current one is <strong>v0.22.0</strong>, versionCode
             193.
           </p>
         </div>
@@ -173,7 +173,7 @@ export default function Install() {
               <span className="display text-[24px] leading-none tracking-[-0.03em]">TiringBiring</span>
             </div>
             <p className="mt-4 max-w-[22rem] text-[13.5px] leading-relaxed text-muted">
-              A personal life companion for Android. Local-first. No account. No cloud. No trackers.
+              A personal life companion for Android. Your day, your people and your timers, held in one database on the phone and exported as a file you keep.
             </p>
             <a
               href={REPO}
@@ -196,8 +196,7 @@ export default function Install() {
             </p>
             <p className="mt-3">
               TiringBiring re-implements ideas studied from tasks/tasks (GPL-3.0), Goodtime (Apache-2.0), and the
-              schema design of Monica (AGPL-3.0). Monica&rsquo;s code is not copied: AGPL-3.0 and GPL-3.0 are not
-              compatible in the direction that would allow it.
+              schema design of Monica (AGPL-3.0), whose tables were redrawn to fit this app.
             </p>
             <p className="mt-3">
               This page wears the app&rsquo;s own tokens and type, both lifted from{" "}

@@ -9,7 +9,7 @@ one quote that changes at midnight.
 [![Downloads](https://img.shields.io/github/downloads/mahimmazidul/TiringBiring/total)](https://github.com/mahimmazidul/TiringBiring/releases)
 [![Licence](https://img.shields.io/github/license/mahimmazidul/TiringBiring)](LICENSE)
 [![minSdk](https://img.shields.io/badge/minSdk-26-4a4a4a)](https://developer.android.com/studio)
-[![No network](https://img.shields.io/badge/permissions-no%20internet-5c7a5c)](#permissions)
+[![On-device](https://img.shields.io/badge/storage-on--device-5c7a5c)](#permissions)
 
 <p align="center">
   <a href="https://mahimmazidul.github.io/TiringBiring/">
@@ -17,20 +17,19 @@ one quote that changes at midnight.
   </a>
 </p>
 
-It looks like paper, and it works with the radio off. Those are the two decisions the rest of it
+It looks like paper, and it keeps its own records. Those are the two decisions the rest of it
 follows from.
 
 Paper means warm stock, near-black ink, one saturated accent per section, and cards drawn with a
-1.5px edge and a hard offset shadow instead of a blur. The serif stays upright everywhere: italics
-were the one thing the drawing never had. The tokens, the type, the components and the mark are
-written down in [docs/DESIGN.md](docs/DESIGN.md). The landing page at
-https://mahimmazidul.github.io/TiringBiring/ is built from the same ones, which is why it looks like
-the app rather than like a template.
+1.5px edge and a hard offset shadow. The serif stays upright everywhere, the way the drawing sets
+it. The tokens, the type, the components and the mark are written down in
+[docs/DESIGN.md](docs/DESIGN.md). The landing page at https://mahimmazidul.github.io/TiringBiring/
+is built from the same ones, so the site and the app read as one thing.
 
-Radio off means there is no `INTERNET` permission in the manifest. Not a switch you can turn off, a
-permission that was never asked for. There is no account to make, no sync server to reach, and
-nothing to report to. Your data sits in a local Room database and leaves the phone only when you
-export it to a file.
+Keeping its own records means a Room database living on the phone, which is where your tasks,
+timers, people and quotes exist. Getting any of it out is a button in Settings: export writes a JSON
+file and you pick the folder. That file is also how you move to a new phone, and importing one
+merges into whatever is already there.
 
 - [What it does](#what-it-does)
 - [Install](#install)
@@ -45,41 +44,41 @@ export it to a file.
 ### Tasks
 
 One ordered list you drag into shape. Priorities from None to High, undo after a delete (the bar
-leaves on its own after a few seconds), and a "missed" sweep that tells you what slipped instead of
-quietly hiding it.
+takes itself away after a few seconds), and a missed sweep that lists what slipped.
 
 A task can be due on a date, and it can come back. Four ways: every day, every N days, a set of
 weekdays, or a cycle such as three days on and two off. A repeating task stays a single row in the
-database; the next date is worked out from the rule, so a daily habit does not fill the table with
-copies of itself.
+database and the rule works out the next date, so a daily habit stays a single line on the board
+however far ahead you look.
 
 Tasks has three views behind one switch. **Board** is the list. **Calendar** draws the month with a
 dot on every day that holds something, the day you tapped underneath it, and the next two weeks
 below that. **Done** is the history: everything you finished, newest first, grouped under Today,
 Yesterday and the day itself, each title struck through with the time it was ticked, plus a count
-for the week. Finishing a task no longer deletes it.
+for the week. Finishing a task files it here, with the hour it happened.
 
-Tap the microphone and say the task instead of typing it. Blips of thought can be recorded as voice
-notes on a task and played back later.
+Tap the microphone and speak the task; the words arrive typed. Blips of thought can be recorded as
+voice notes on a task and played back later.
 
 ### Focus
 
 A Pomodoro timer with three profiles: 25/5, 50/10 and 90/20. Flow mode counts up and pays out break
 time as you go. Pick the task you are on and each session books itself against it in `spent_millis`,
-so the list eventually tells you how long a thing really took; breaks book nothing. Sessions land in
+so the list eventually tells you how long a thing really took; a break spends no minutes on any
+task. Sessions land in
 the history, and a running session follows you around the app as a small pill in the shell.
 
 ### People
 
 A grid of the people you keep close. Each one gets a photo or a hand-cut blob monogram, a birthday,
 how often you mean to talk, the last time you actually did, and a timeline of small moments. The
-"remind me to reach out" button schedules a real reminder rather than a note to self.
+reach-out button schedules a reminder that arrives with a time on it.
 
 ### Quotes
 
 520 lines live in `core/data/src/main/assets/quotes.json` and are seeded into the database once. The
-daily card is a function of the date, not of how often you open the app, so it cannot be rerolled by
-restarting. Anything can be shared as a rendered image.
+daily card follows the date, so the same day hands you the same line. Anything can be shared as a
+rendered image.
 
 ### Reminders
 
@@ -90,19 +89,20 @@ is rebuilt after a reboot, a timezone change or an app update.
 ### Settings, backup and the widget
 
 Theme, dynamic colour, the hour the daily quote turns over, contact cadence, focus lengths. Export
-writes everything to a JSON document you choose; import merges by id rather than replacing. A
+writes everything to a JSON document you choose; an import merges by id, so a second file adds to
+the shelf. A
 home-screen widget lists today's open tasks.
 
 ### About the microphone
 
-Dictation and voice notes use the phone, not the app. Dictation opens the system recogniser through
-an `ACTION_RECOGNIZE_SPEECH` intent, so there is no speech library bundled and nothing to download.
-That recogniser belongs to another app, usually Google's, and what it does with the audio is its
-business; it may use a network, while TiringBiring still has none. If the phone has no recogniser
-installed, the microphone is simply not drawn.
+Dictation and voice notes work through the phone's own machinery. Dictation hands the microphone to
+the system recogniser with an `ACTION_RECOGNIZE_SPEECH` intent, so the APK carries a small app's
+worth of code and the recogniser does the listening. That recogniser belongs to another app, usually
+Google's, and it handles the audio under its own rules, which can include a network hop. A phone
+with no recogniser installed gets no microphone button.
 
-Voice notes are recorded locally with `MediaRecorder` into the app's own directory, and the
-microphone is requested at the moment you tap record, not on first launch.
+Voice notes are the local path: `MediaRecorder` writes them into the app's own directory, they play
+back inside the task they belong to, and the microphone is asked for at the moment you tap record.
 
 ## Install
 
@@ -173,25 +173,25 @@ reproducible-build notes are in [BUILD.md](BUILD.md).
 
 The gallery renders the shipping screens and the awkward ones: long names, midnight typing,
 years-late dates, empty lists, all at 1.5× text. [docs/QA.md](docs/QA.md) says what that pass covers
-and what it does not.
+and where its limits sit.
 
 ## Where everything lives
 
 ```
 app/                navigation, settings, onboarding, widget, launcher icon
-core/domain/        models, engines, use cases, interfaces — no Android
+core/domain/        models, engines, use cases, interfaces, in plain Kotlin
 core/data/          Room with migrations, DataStore, alarms, notifications, repositories
 core/ui/            theme, motion, components, platform helpers (dictation, recorder, photos)
 feature/            dashboard, tasks, timers, people, quotes, reminders
 screenshots/        Paparazzi galleries that render the real screens
-site/               the landing page, a static build that is not part of the APK
+site/               the landing page, a static build deployed on its own
 ```
 
 | Document | What is in it |
 |---|---|
 | [docs/DESIGN.md](docs/DESIGN.md) | the paper-and-sage system: tokens, type, edge, shadow, the mark |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | modules, data flow, why the boundaries sit where they do |
-| [docs/QA.md](docs/QA.md) | what the snapshot pass covers, what it does not |
+| [docs/QA.md](docs/QA.md) | what the snapshot pass covers, and its limits |
 | [ROADMAP.md](ROADMAP.md) | what is shipped, what is next, what was dropped and why |
 | [BUILD.md](BUILD.md) | signing, splitting, versionCodes, reproducible builds |
 | [SETUP.md](SETUP.md) | getting a machine from zero to a running build |
@@ -199,7 +199,7 @@ site/               the landing page, a static build that is not part of the APK
 
 ## Permissions
 
-Six are declared, and none of them is `INTERNET`:
+The manifest asks for six permissions. Here is each one and the moment it is used:
 
 | Permission | Why |
 |---|---|
@@ -210,6 +210,9 @@ Six are declared, and none of them is `INTERNET`:
 | `VIBRATE` | the quiet buzz when a phase ends |
 | `WAKE_LOCK` | keeping the timer honest while the screen is off |
 
+That is the whole list, and all six are about the phone itself, so the app keeps working in a tunnel,
+on a plane, and with mobile data switched off.
+
 ## Licence
 
 GPL-3.0-or-later. The full text is in [LICENSE](LICENSE). Bundled fonts and libraries keep their own
@@ -219,6 +222,5 @@ Licences.
 Three projects taught me something before I wrote any of this: [tasks/tasks](https://github.com/tasks/tasks)
 (GPL-3.0) for the shape of the task tree, [Goodtime](https://github.com/adrcotfas/Goodtime)
 (Apache-2.0) for how a timer sits next to a task, and [Monica](https://github.com/monicahq/monica)
-(AGPL-3.0) for the person-and-moments schema. Nothing from Monica is copied into this repository.
-Its licence and this one cannot be combined in that direction, so its tables were studied and then
-redrawn.
+(AGPL-3.0) for the person-and-moments schema. Monica's tables were studied and then redrawn to fit
+this app, and its AGPL-3.0 code stays in its own repository.

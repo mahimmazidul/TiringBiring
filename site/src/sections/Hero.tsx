@@ -5,10 +5,10 @@ import { RELEASES, REPO } from "../components/Nav";
 import { clamp, useFit } from "../lib/useFit";
 
 const FACTS = [
-  ["Local-first", "A Room database on the phone. Nothing to sync."],
-  ["No account", "Open it and begin."],
-  ["No cloud", "Your data does not leave the device."],
-  ["No trackers", "No Firebase, no analytics, no Play Services."],
+  ["Local-first", "A Room database on the phone holds the whole app."],
+  ["Open it and start", "The first screen is your day, already filled in."],
+  ["Yours to take", "Export the lot as a JSON file whenever you want."],
+  ["Built on Android", "Kotlin, Compose, Room and Hilt, from the platform itself."],
 ];
 
 // The two floating cards are decoration: the same facts are in the page copy, so screen
@@ -167,11 +167,10 @@ export default function Hero() {
           className="rise mt-5 max-w-[34rem] text-[16px] leading-[1.6] text-muted sm:mt-7 sm:text-[18px]"
           style={{ animationDelay: "0.22s" }}
         >
-          Tasks, focus timers, the people you care about, and a daily quote, in one calm, animated place. Say the
-          task instead of typing it, add a voice note when a thought will not sit still, and let the timer book
-          its minutes against the thing you were actually working on. It remembers your mother&rsquo;s favourite
-          flower when her birthday arrives, and gives you a timer that breathes with you instead of barking at
-          you.
+          Tasks, focus timers, the people you care about, and a daily quote, in one calm, animated place. Speak the
+          task and the words arrive typed, add a voice note when a thought will not sit still, and let the timer
+          book its minutes against the thing you were actually working on. It remembers your mother&rsquo;s
+          favourite flower when her birthday arrives, and hands you a timer that breathes with you.
         </p>
 
         <div className="rise mt-7 flex flex-col items-stretch gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center" style={{ animationDelay: "0.3s" }}>
@@ -196,7 +195,7 @@ export default function Hero() {
             Read the source
           </a>
           <span className="w-full text-[12.5px] text-muted sm:ml-1 sm:w-auto">
-            GPL-3.0 · minSdk 26 · signed releases, no store, no account
+            GPL-3.0 · minSdk 26 · signed releases, straight from here
           </span>
         </div>
 

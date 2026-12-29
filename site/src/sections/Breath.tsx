@@ -229,11 +229,11 @@ export default function Breath() {
           <h2 className="display mt-4 text-[clamp(2rem,3.9vw,3.5rem)] leading-[1] tracking-[-0.04em]">
             A timer that breathes
             <br />
-            <span className="text-muted">instead of barking.</span>
+            <span className="text-muted">with you.</span>
           </h2>
           <p className="mt-5 max-w-[30rem] text-[15.5px] leading-relaxed text-muted">
             This dial is the demo. It breathes on a four-in, six-out count, and the rings sit at different depths so
-            the whole thing swells rather than flashes. Start it and leave it alone. In the app, a finished focus
+            the whole thing swells as it counts. Start it and leave it alone. In the app, a finished focus
             session books its minutes onto the task you picked, so a task list slowly becomes a record of where the
             week went.
           </p>
@@ -283,7 +283,7 @@ export default function Breath() {
                 {mode === "pomodoro" ? "25 minute block" : "Count-up flow"}
               </p>
               <p className="mt-1 text-[12.5px] text-muted">
-                {mode === "pomodoro" ? "Phases are configurable in the app." : "No ceiling. Stop when you stop."}
+                {mode === "pomodoro" ? "Phases are configurable in the app." : "Counts up for as long as you keep going."}
               </p>
             </div>
             <div className="bg-panel p-4">

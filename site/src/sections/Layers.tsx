@@ -71,11 +71,11 @@ export default function Layers() {
             <h2 className="display mt-3 text-[clamp(2rem,3.5vw,3.05rem)] leading-[1.02] tracking-[-0.04em]">
               Pull the screen apart.
               <br />
-              <span className="text-muted">Depth is drawn, not blurred.</span>
+              <span className="text-muted">Depth is drawn in ink.</span>
             </h2>
             <p className="mt-4 max-w-[30rem] text-[15px] leading-relaxed text-muted max-sm:hidden [@media(max-height:800px)]:hidden">
               Cards are cut out of the paper: a warm fill, a hairline in ink, and — where a shape has to sit on
-              top — the same shape drawn again in ink, offset three pixels. A hard shadow, never a blur. Scroll,
+              top — the same shape drawn again in ink, offset three pixels. A hard shadow, three pixels deep. Scroll,
               and each step comes forward in the order you would sink through them.
             </p>
 
