@@ -51,8 +51,8 @@ export default function Install() {
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
             Every release is signed with the same key and a higher versionCode, so a new APK installs over the old one
-            and keeps your data. No uninstall, no reinstall. The current one is <strong>v0.21.0</strong>, versionCode
-            191.
+            and keeps your data. No uninstall, no reinstall. The current one is <strong>v0.22.0</strong>, versionCode
+            193.
           </p>
         </div>
 

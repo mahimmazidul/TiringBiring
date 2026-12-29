@@ -8,6 +8,35 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Nothing yet.
 
+## [0.22.0] — 2026-12-29
+
+### Added
+- **A finished task is kept, and dated.** Completing a task now records when it happened, and the
+  Done view lists everything finished newest first, grouped under *Today*, *Yesterday* and the day
+  itself, each title struck through with the time it was ticked. A count at the top says how many
+  were finished and how many of those this week. Nothing is deleted on completion any more.
+- **Repeats.** A task can now say *every day*, *every N days*, a set of weekdays, or an on/off cycle
+  — three days on and two off — and the rule decides on which days it is due. A repeating task is
+  one row in the database, not a copy per day: the next occurrence is worked out from the rule.
+- **Due dates, and a month to put them on.** The task form asks when a task is due and how it
+  repeats, both when adding and when opening a task. The Calendar view draws the month with a dot
+  per day that holds something, the day you tapped underneath it, and the next two weeks below
+  that, so what is coming is visible without opening anything.
+
+### Changed
+- **Tasks has three views, not one.** Board, Calendar and Done sit in one switch at the top; the
+  board is what it was, and the other two answer *when* and *what is finished*.
+- **The undo bar leaves on its own.** Deleting shows it for a few seconds and it goes away by
+  itself; deleting again starts the clock over.
+- **No italics anywhere.** The serif is upright for everyone, in the app and on the site.
+
+### Migrations
+- Database schema 10: `tasks.due_at`, `tasks.repeat_rule`, `tasks.repeat_days` and
+  `tasks.completed_at`, added empty by `MIGRATION_9_10`. A rule is written into two columns — the
+  kind, and its numbers — so the four repeat shapes need no further columns. Existing tasks stay
+  undated and one-off; tasks already finished have no date, so the Done view leaves them out until
+  they are ticked again.
+
 ## [0.21.0] — 2026-12-28
 
 ### Changed

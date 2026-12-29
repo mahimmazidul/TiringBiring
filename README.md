@@ -37,6 +37,10 @@ away from the code. Regenerate with
 |---|---|
 | ![Mono night](docs/screenshots/dashboardMono.png) | ![Mono light](docs/screenshots/dashboardMonoLight.png) |
 
+| The month, and what is coming | Done, in order |
+|---|---|
+| ![Calendar](docs/screenshots/tasksCalendar.png) | ![Done](docs/screenshots/tasksDone.png) |
+
 ## What it does
 
 **Tasks.** One ordered list you drag into shape. Priorities from None to High, due dates that
