@@ -193,7 +193,7 @@ class TasksViewModel @Inject constructor(
         viewModelScope.launch {
             taskIds.forEach { taskId -> toggleCompletion(taskId) }
         }
-        clearPicking()
+        onPickIntent(TasksIntent.ClearSelection)
     }
 
     /** Deleting a handful leaves every one of them behind the same undo bar. */
@@ -204,7 +204,7 @@ class TasksViewModel @Inject constructor(
         pendingUndo.value = pendingUndo.value + tasks
         viewModelScope.launch { deleteTasks(tasks) }
         offerUndoForAWhile()
-        clearPicking()
+        onPickIntent(TasksIntent.ClearSelection)
     }
 
     private fun delete(taskId: String) {
