@@ -37,6 +37,8 @@ import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
 import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
+import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleIntent
+import com.mahimmazidul.tiringbiring.feature.people.presentation.components.PersonEditorSheet
 import com.mahimmazidul.tiringbiring.core.ui.components.PillChip
 import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
 import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
@@ -63,6 +65,9 @@ fun PersonDetailScreen(
     onSaveMoment: () -> Unit,
     onDeleteMoment: (String) -> Unit,
     onArchive: () -> Unit,
+    onEdit: () -> Unit,
+    onEditorIntent: (PeopleIntent) -> Unit,
+    onForget: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -76,9 +81,10 @@ fun PersonDetailScreen(
             .padding(horizontal = spacing.screenGutter),
     ) {
         DetailTopBar(
-            showArchive = person != null,
+            showActions = person != null,
             onBack = onBack,
             onArchive = onArchive,
+            onEdit = onEdit,
         )
 
         when {
@@ -108,13 +114,22 @@ fun PersonDetailScreen(
             )
         }
     }
+
+    uiState.editor?.let { open ->
+        PersonEditorSheet(
+            editor = open,
+            onIntent = onEditorIntent,
+            onForget = if (open.isEditing) onForget else null,
+        )
+    }
 }
 
 @Composable
 private fun DetailTopBar(
-    showArchive: Boolean,
+    showActions: Boolean,
     onBack: () -> Unit,
     onArchive: () -> Unit,
+    onEdit: () -> Unit,
 ) {
     val colors = TiringTheme.colors
 
@@ -137,7 +152,12 @@ private fun DetailTopBar(
 
         Spacer(modifier = Modifier.weight(FILL_WEIGHT))
 
-        if (showArchive) {
+        if (showActions) {
+            // Somebody you cannot edit on the screen they live on is a dead end, and the grid's
+            // long-press was the only way in.
+            PillButton(onClick = onEdit, style = PillStyle.Outline, size = PillSize.Small) {
+                Text(text = stringResource(R.string.people_edit))
+            }
             PillButton(onClick = onArchive, style = PillStyle.Ghost, size = PillSize.Small) {
                 Text(text = stringResource(R.string.people_archive), color = colors.faint)
             }

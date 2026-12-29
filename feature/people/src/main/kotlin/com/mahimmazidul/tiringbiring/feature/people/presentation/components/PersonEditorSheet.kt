@@ -51,6 +51,7 @@ import kotlinx.coroutines.launch
 fun PersonEditorSheet(
     editor: PersonEditor,
     onIntent: (PeopleIntent) -> Unit,
+    onForget: (() -> Unit)? = null,
 ) {
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
@@ -101,6 +102,7 @@ fun PersonEditorSheet(
             EditorActions(
                 canSave = editor.canSave,
                 onIntent = onIntent,
+                onForget = onForget,
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(colors.card)
@@ -230,6 +232,7 @@ private fun EditorActions(
     canSave: Boolean,
     onIntent: (PeopleIntent) -> Unit,
     modifier: Modifier = Modifier,
+    onForget: (() -> Unit)? = null,
 ) {
     Row(
         modifier = modifier,
@@ -252,6 +255,33 @@ private fun EditorActions(
         ) {
             Text(text = stringResource(R.string.people_cancel), color = TiringTheme.colors.soft)
         }
+    }
+
+    if (onForget != null) {
+        ForgetAction(onForget = onForget)
+    }
+}
+
+/**
+ * Forgetting somebody removes their timeline too, so the pill asks once before it means it: the
+ * first tap turns it into the question, the second answers.
+ */
+@Composable
+private fun ForgetAction(onForget: () -> Unit) {
+    var asking by remember { mutableStateOf(false) }
+
+    PillButton(
+        onClick = { if (asking) onForget() else asking = true },
+        style = PillStyle.Ghost,
+        size = PillSize.Small,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Text(
+            text = stringResource(
+                if (asking) R.string.people_forget_confirm else R.string.people_forget,
+            ),
+            color = if (asking) TiringTheme.colors.danger else TiringTheme.colors.faint,
+        )
     }
 }
 

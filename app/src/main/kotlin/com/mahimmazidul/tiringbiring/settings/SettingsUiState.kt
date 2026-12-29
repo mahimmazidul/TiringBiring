@@ -39,5 +39,8 @@ sealed interface SettingsIntent {
 
     data class ImportRequested(val uri: String) : SettingsIntent
 
+    /** Writes the starter week into an app that has nothing in it yet. */
+    data object SeedSampleWeek : SettingsIntent
+
     data object MessageShown : SettingsIntent
 }

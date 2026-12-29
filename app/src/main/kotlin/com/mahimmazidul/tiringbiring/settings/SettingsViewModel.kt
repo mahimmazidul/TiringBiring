@@ -6,6 +6,7 @@ import com.mahimmazidul.tiringbiring.core.domain.backup.BackupRepository
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroConfig
 import com.mahimmazidul.tiringbiring.core.domain.model.BackupSummary
 import com.mahimmazidul.tiringbiring.core.domain.preferences.SettingsRepository
+import com.mahimmazidul.tiringbiring.core.domain.usecase.SeedSampleWeekUseCase
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -20,6 +21,7 @@ import kotlinx.coroutines.launch
 class SettingsViewModel @Inject constructor(
     private val settingsRepository: SettingsRepository,
     private val backupRepository: BackupRepository,
+    private val seedSampleWeek: SeedSampleWeekUseCase,
 ) : ViewModel() {
 
     private val message = MutableStateFlow<String?>(null)
@@ -62,6 +64,7 @@ class SettingsViewModel @Inject constructor(
             is SettingsIntent.ShortBreakMinutesChanged -> update { setShortBreakMinutes(intent.minutes) }
             is SettingsIntent.ExportRequested -> export(intent.uri)
             is SettingsIntent.ImportRequested -> importBackup(intent.uri)
+            SettingsIntent.SeedSampleWeek -> seedSample()
             SettingsIntent.MessageShown -> message.value = null
         }
     }
@@ -76,6 +79,14 @@ class SettingsViewModel @Inject constructor(
                 onSuccess = { summary -> summary.exportMessage() },
                 onFailure = { throwable -> "Export failed: ${throwable.message}" },
             )
+        }
+    }
+
+    /** Fills an empty app with a week that already looks used. See [SeedSampleWeekUseCase]. */
+    private fun seedSample() {
+        viewModelScope.launch {
+            val written = seedSampleWeek()
+            message.value = "Wrote $written rows to start from."
         }
     }
 

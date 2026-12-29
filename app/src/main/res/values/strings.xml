@@ -33,6 +33,9 @@
     <string name="settings_quote_minute">Minute · %1$02d</string>
     <string name="settings_cadence_hint">The default rhythm for anyone new.</string>
     <string name="settings_about">About</string>
+    <string name="settings_sample">Start from a sample week</string>
+    <string name="settings_sample_body">Writes five tasks — one daily, one on a cycle, one on a Friday, two dated ahead — and two people, so an empty app has something to open. Every row is ordinary, and you can edit or delete it afterwards.</string>
+    <string name="settings_sample_action">Write the sample week</string>
     <string name="settings_about_author">Mahim Mazidul</string>
     <string name="settings_about_body">A paper-coloured life companion for Android: tasks, focus, people, quotes and reminders, kept on the phone.</string>
     <string name="settings_about_version">Version %1$s · GPL-3.0</string>

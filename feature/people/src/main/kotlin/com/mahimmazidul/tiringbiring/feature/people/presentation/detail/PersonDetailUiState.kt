@@ -4,6 +4,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.MomentKind
 import com.mahimmazidul.tiringbiring.core.domain.model.Person
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonMoment
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
+import com.mahimmazidul.tiringbiring.feature.people.presentation.PersonEditor
 import com.mahimmazidul.tiringbiring.feature.people.presentation.SinceContact
 
 object PersonDetailArgs {
@@ -22,6 +23,8 @@ data class PersonDetailUiState(
     val moments: List<PersonMoment> = emptyList(),
     val composer: MomentComposer = MomentComposer(),
     val reminderScheduled: Boolean = false,
+    /** The edit sheet, open on this person. Null means it is closed. */
+    val editor: PersonEditor? = null,
 ) {
     val daysSinceContact: Long? get() = (sinceContact as? SinceContact.DaysAgo)?.days
 
@@ -39,4 +42,7 @@ data class MomentComposer(
 
 sealed interface PersonDetailEvent {
     data object Archived : PersonDetailEvent
+
+    /** The person is gone, moments and all, so the screen has nothing left to show. */
+    data object Deleted : PersonDetailEvent
 }

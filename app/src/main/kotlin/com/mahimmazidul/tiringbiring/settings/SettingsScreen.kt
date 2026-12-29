@@ -88,6 +88,10 @@ fun SettingsScreen(
 
             item { BackupSection(onExport = onExport, onImport = onImport) }
 
+            item {
+                SampleSection(onSeed = { onIntent(SettingsIntent.SeedSampleWeek) })
+            }
+
             item { AboutSection(onOpenLicences = onOpenLicences) }
 
             uiState.message?.let { message ->
@@ -127,6 +131,26 @@ private fun NameField(saved: String, onIntent: (SettingsIntent) -> Unit) {
         placeholder = stringResource(R.string.settings_name_hint),
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
     )
+}
+
+/** For an app that is still empty: a week of ordinary rows, written once, editable afterwards. */
+@Composable
+private fun SampleSection(onSeed: () -> Unit) {
+    val colors = TiringTheme.colors
+
+    PaperCard(modifier = Modifier.fillMaxWidth()) {
+        Kicker(text = stringResource(R.string.settings_sample))
+        Spacer(modifier = Modifier.height(8.dp))
+        Text(
+            text = stringResource(R.string.settings_sample_body),
+            style = TiringTheme.type.meta,
+            color = colors.faint,
+        )
+        Spacer(modifier = Modifier.height(10.dp))
+        PillButton(onClick = onSeed, style = PillStyle.Outline, size = PillSize.Small) {
+            Text(text = stringResource(R.string.settings_sample_action))
+        }
+    }
 }
 
 @Composable

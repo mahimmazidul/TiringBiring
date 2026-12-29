@@ -17,7 +17,11 @@ fun PersonDetailRoute(
 
     LaunchedEffect(viewModel) {
         // Scheduling a reminder keeps the user here; only an archive closes the screen.
-        viewModel.eventFlow.collect { event -> if (event is PersonDetailEvent.Archived) onBack() }
+        viewModel.eventFlow.collect { event ->
+            when (event) {
+                PersonDetailEvent.Archived, PersonDetailEvent.Deleted -> onBack()
+            }
+        }
     }
 
     PersonDetailScreen(
@@ -32,6 +36,9 @@ fun PersonDetailRoute(
         onSaveMoment = viewModel::onSaveMoment,
         onDeleteMoment = viewModel::onDeleteMoment,
         onArchive = viewModel::onArchive,
+        onEdit = viewModel::onEdit,
+        onEditorIntent = viewModel::onEditorIntent,
+        onForget = viewModel::onForget,
         modifier = modifier,
     )
 }

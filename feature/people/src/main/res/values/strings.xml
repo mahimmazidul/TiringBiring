@@ -28,6 +28,10 @@
     <string name="people_on_time">In rhythm</string>
     <string name="people_mark_contacted">Talked just now</string>
     <string name="people_archive">Archive</string>
+    <string name="people_edit">Edit</string>
+    <string name="people_edit_person">Edit this person</string>
+    <string name="people_forget">Forget this person</string>
+    <string name="people_forget_confirm">Tap again, and their moments go with them</string>
 
     <string name="people_birthday_today">Today</string>
     <string name="people_birthday_in_days">in %1$d days</string>
