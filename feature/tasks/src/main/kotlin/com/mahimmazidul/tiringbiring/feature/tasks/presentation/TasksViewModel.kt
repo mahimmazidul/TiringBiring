@@ -97,7 +97,8 @@ class TasksViewModel @Inject constructor(
 
     fun onIntent(intent: TasksIntent) {
         when (intent) {
-            is TasksIntent.ToggleCompletion -> toggle(intent.taskId)
+            is TasksIntent.ToggleCompletion ->
+                viewModelScope.launch { toggleCompletion(intent.taskId) }
             is TasksIntent.Delete -> delete(intent.taskId)
             is TasksIntent.Create -> create(intent.draft)
             is TasksIntent.CreateSubtask -> create(
@@ -179,10 +180,6 @@ class TasksViewModel @Inject constructor(
 
             else -> Unit
         }
-    }
-
-    private fun toggle(taskId: String) {
-        viewModelScope.launch { toggleCompletion(taskId) }
     }
 
     /**
