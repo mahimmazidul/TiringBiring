@@ -126,6 +126,8 @@
     <string name="tasks_selection_stop">Done picking</string>
     <string name="tasks_selection_complete">Mark done</string>
     <string name="tasks_selection_delete">Delete</string>
+    <string name="tasks_swipe_complete">Done</string>
+    <string name="tasks_swipe_delete">Delete</string>
     <string name="tasks_selection_cancel">Cancel</string>
     <string name="tasks_week_heading_kicker">Seven days</string>
     <string name="tasks_week_heading">This week,</string>

@@ -16,6 +16,13 @@ import androidx.compose.ui.graphics.luminance
  * `accent` is whichever section is on screen; everything else is absolute, so a screen only ever
  * names one moving colour.
  *
+ * The paper is warm and the sage leans olive rather than blue: on screen the two read as a page
+ * and a green ink, which is the whole idea. Faint text is a shade darker than it used to be so
+ * that the small labels stay legible on the lighter stock.
+ *
+ * `chrome` is the one translucent surface: it is for things that float over content, so what is
+ * scrolling underneath stays faintly visible and the bar reads as a material rather than a lid.
+ *
  * Four palettes exist: paper (light), night (dark), and a hue-free twin of each. The monochrome
  * twins keep every contrast relationship and drop every hue, so a reader who wants no colour at
  * night gets the same hierarchy in greys.
@@ -49,21 +56,31 @@ data class TiringColors(
     val tintSlate: Color,
     val tintMoss: Color,
     val sageSoft: Color = sage,
-)
+) {
+    /**
+     * The surface for anything that floats over content — the navigation pill, the mini timer.
+     * Translucent enough to show a hint of what is behind it, opaque enough that a label on it is
+     * still a label. A lid would be `card`.
+     */
+    val chrome: Color get() = card.copy(alpha = CHROME_ALPHA)
+}
+
+/** Opaque-looking, not opaque: 0.88 keeps small type crisp while letting the page show through. */
+private const val CHROME_ALPHA = 0.88f
 
 /** Light: warm paper, sage accent, ember kept for live things only. */
 private object Paper {
-    val Base = Color(0xFFF3EDE1)
-    val Card = Color(0xFFFBF8F1)
-    val Sunk = Color(0xFFEAE3D3)
+    val Base = Color(0xFFF6F1E6)
+    val Card = Color(0xFFFEFBF4)
+    val Sunk = Color(0xFFEDE6D7)
     val Ink = Color(0xFF211F19)
     val Soft = Color(0xFF5B5546)
-    val Faint = Color(0xFF8B8371)
-    val Line = Color(0xFFE4DCC9)
-    val LineStrong = Color(0xFFCEC4AD)
-    val Raised = Color(0xFFFFFDF8)
+    val Faint = Color(0xFF847C69)
+    val Line = Color(0xFFE8E1CE)
+    val LineStrong = Color(0xFFD3CAB3)
+    val Raised = Color(0xFFFFFEFC)
 
-    val Sage = Color(0xFF4F6E5E)
+    val Sage = Color(0xFF5E7154)
     val Ember = Color(0xFFE2522D)
     val Tomato = Color(0xFFEE5B37)
     val Sun = Color(0xFFF3B52F)
@@ -71,12 +88,12 @@ private object Paper {
     val Lake = Color(0xFF4A86BC)
     val Leaf = Color(0xFF4FA066)
 
-    val TintSage = Color(0xFFDBE4D9)
-    val TintSand = Color(0xFFECE1C9)
-    val TintClay = Color(0xFFF1DBD1)
-    val TintSlate = Color(0xFFD9E2E7)
-    val TintMoss = Color(0xFFE4E2D0)
-    val SageSoft = Color(0xFFE3EAE2)
+    val TintSage = Color(0xFFDEE5D5)
+    val TintSand = Color(0xFFEFE4CC)
+    val TintClay = Color(0xFFF3DDD4)
+    val TintSlate = Color(0xFFDBE4E9)
+    val TintMoss = Color(0xFFE7E5D3)
+    val SageSoft = Color(0xFFE8EBDF)
 
     val OnLake = Color(0xFF10161C)
     val InkOnLight = Color(0xFF211F19)
@@ -95,7 +112,7 @@ private object Night {
     val LineStrong = Color(0xFF3D3A31)
     val Raised = Color(0xFF232019)
 
-    val Sage = Color(0xFF9DBCAA)
+    val Sage = Color(0xFFA6BE9E)
     val Ember = Color(0xFFFF8767)
     val Tomato = Color(0xFFFF6B47)
     val Sun = Color(0xFFF7C14B)
@@ -103,12 +120,12 @@ private object Night {
     val Lake = Color(0xFF6BA3D6)
     val Leaf = Color(0xFF6BBB82)
 
-    val TintSage = Color(0xFF26332B)
+    val TintSage = Color(0xFF2A3327)
     val TintSand = Color(0xFF37311F)
     val TintClay = Color(0xFF3C2A23)
     val TintSlate = Color(0xFF24313A)
     val TintMoss = Color(0xFF2F3126)
-    val SageSoft = Color(0xFF222D27)
+    val SageSoft = Color(0xFF232E24)
 
     val OnLake = Color(0xFF10161C)
     val InkOnLight = Color(0xFF14130F)

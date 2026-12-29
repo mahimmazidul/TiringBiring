@@ -37,8 +37,9 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
 /**
  * The navigation is a floating pill that sits above the content rather than a bar welded to the
- * bottom edge. The selected item gets its own colour, so the current section is legible from
- * across the room.
+ * bottom edge. It is chrome, not card: the last row of whatever you are reading shows through it
+ * faintly, which is what tells the eye it is floating. The selected item gets its own colour, so
+ * the current section is legible from across the room.
  */
 @Composable
 fun SmoothBottomBar(
@@ -56,7 +57,7 @@ fun SmoothBottomBar(
             .padding(horizontal = spacing.md)
             .shadow(elevation = 18.dp, shape = PillShape, clip = false)
             .clip(PillShape)
-            .background(colors.card)
+            .background(colors.chrome)
             .border(Edges.hairline, colors.ink, PillShape)
             .padding(6.dp),
     ) {

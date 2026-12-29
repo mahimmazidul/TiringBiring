@@ -57,7 +57,7 @@ fun MiniTimer(
     Row(
         modifier = modifier
             .clip(PillShape)
-            .background(colors.card)
+            .background(colors.chrome)
             .border(Edges.hairline, colors.ink, PillShape)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp, vertical = 7.dp),

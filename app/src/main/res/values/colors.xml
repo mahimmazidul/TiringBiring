@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Paper, so a launch shows the same stock the app opens onto. -->
-    <color name="window_background">#F1ECE0</color>
+    <color name="window_background">#F6F1E6</color>
     <!-- The icon's field is the mark's own tomato, edge to edge, so no mask crops to blank. -->
     <color name="ic_launcher_background">#E2522D</color>
 </resources>
