@@ -113,7 +113,12 @@ fun TasksScreen(
             uiState = uiState,
             onIntent = onIntent,
             onOpenTask = onOpenTask,
-            onViewChanged = { picked -> view = picked },
+            onViewChanged = { picked ->
+                // Picking belongs to the list; a view that cannot show what is picked should not
+                // leave a bar behind saying it is.
+                onIntent(TasksIntent.ClearSelection)
+                view = picked
+            },
             onManageOpen = { manageOpen = true },
             onAddForDay = { day -> addForDay = day },
         )
@@ -750,14 +755,8 @@ private fun SelectionPanel(state: TasksUiState, onIntent: (TasksIntent) -> Unit)
 
     SelectionBar(
         count = state.selection.size,
-        onComplete = {
-            state.selection.forEach { taskId -> onIntent(TasksIntent.ToggleCompletion(taskId)) }
-            onIntent(TasksIntent.ClearSelection)
-        },
-        onDelete = {
-            state.selection.forEach { taskId -> onIntent(TasksIntent.Delete(taskId)) }
-            onIntent(TasksIntent.ClearSelection)
-        },
+        onComplete = { onIntent(TasksIntent.CompleteMany(state.selection)) },
+        onDelete = { onIntent(TasksIntent.DeleteMany(state.selection)) },
         onCancel = { onIntent(TasksIntent.ClearSelection) },
     )
 }

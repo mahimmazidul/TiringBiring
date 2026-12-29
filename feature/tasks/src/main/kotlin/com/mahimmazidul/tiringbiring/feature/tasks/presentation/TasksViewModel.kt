@@ -104,6 +104,8 @@ class TasksViewModel @Inject constructor(
                 TaskDraft(title = intent.title, parentTaskId = intent.parentId),
             )
             is TasksIntent.Move -> move(intent)
+            is TasksIntent.CompleteMany -> completeMany(intent.taskIds)
+            is TasksIntent.DeleteMany -> deleteMany(intent.taskIds)
             else -> onScreenIntent(intent)
         }
     }
@@ -183,6 +185,28 @@ class TasksViewModel @Inject constructor(
         viewModelScope.launch { toggleCompletion(taskId) }
     }
 
+    /**
+     * A handful is finished together, read from the board once: doing it one intent at a time could
+     * read a board that had already lost the first row.
+     */
+    private fun completeMany(taskIds: Set<String>) {
+        viewModelScope.launch {
+            taskIds.forEach { taskId -> toggleCompletion(taskId) }
+        }
+        clearPicking()
+    }
+
+    /** Deleting a handful leaves every one of them behind the same undo bar. */
+    private fun deleteMany(taskIds: Set<String>) {
+        val tasks = uiState.value.tasks.filter { task -> task.id in taskIds }
+        if (tasks.isEmpty()) return
+
+        pendingUndo.value = pendingUndo.value + tasks
+        viewModelScope.launch { deleteTasks(tasks) }
+        offerUndoForAWhile()
+        clearPicking()
+    }
+
     private fun delete(taskId: String) {
         val task = uiState.value.tasks.firstOrNull { it.id == taskId } ?: return
         pendingUndo.value = pendingUndo.value + task
@@ -235,37 +259,9 @@ class TasksViewModel @Inject constructor(
         }
     }
 
-    /** The card speaks for the project with the most work left in it; a bare count is no card. */
-    /** The word most of a project's tasks wear, or none if they wear none. */
-    private fun commonTag(tasks: List<Task>, byTask: Map<String, List<Tag>>): Tag? = tasks
-        .flatMap { task -> byTask[task.id].orEmpty() }
-        .groupingBy { tag -> tag }
-        .eachCount()
-        .maxByOrNull { entry -> entry.value }
-        ?.key
+    private fun summaryOf(board: TasksBoardReader.Board): ProjectSummary? = summariseProject(board)
 
-    private fun summaryOf(board: TasksBoardReader.Board): ProjectSummary? {
-        val open = board.tasks.filterNot { it.isCompleted }
-        val subtasksLeft = board.subtasks.count { subtask -> !subtask.isCompleted }
-        return board.projects
-            .map { project ->
-                val inProject = open.filter { task -> task.projectId == project.id }
-                val doneInProject = board.tasks.count { task ->
-                    task.projectId == project.id && task.isCompleted
-                }
-                ProjectSummary(
-                    project = project,
-                    done = doneInProject,
-                    total = inProject.size + doneInProject,
-                    subtasksLeft = subtasksLeft,
-                    label = commonTag(inProject, board.tags.byTask),
-                )
-            }
-            .filter { summary -> summary.total > 0 }
-            .maxByOrNull { summary -> summary.total - summary.done }
-    }
-
-    /** The four things the reader can change without touching a task. */
+    /** The things the screen holds without touching a task. */
     private data class Draft(
         val isEditorVisible: Boolean,
         val pendingUndo: List<Task>,
@@ -280,3 +276,34 @@ class TasksViewModel @Inject constructor(
         const val UNDO_WINDOW_MILLIS = 6_000L
     }
 }
+
+/** The card speaks for the project with the most work left in it; a bare count is no card. */
+private fun summariseProject(board: TasksBoardReader.Board): ProjectSummary? {
+    val open = board.tasks.filterNot { it.isCompleted }
+    val subtasksLeft = board.subtasks.count { subtask -> !subtask.isCompleted }
+
+    return board.projects
+        .map { project ->
+            val inProject = open.filter { task -> task.projectId == project.id }
+            val doneInProject = board.tasks.count { task ->
+                task.projectId == project.id && task.isCompleted
+            }
+            ProjectSummary(
+                project = project,
+                done = doneInProject,
+                total = inProject.size + doneInProject,
+                subtasksLeft = subtasksLeft,
+                label = commonTag(inProject, board.tags.byTask),
+            )
+        }
+        .filter { summary -> summary.total > 0 }
+        .maxByOrNull { summary -> summary.total - summary.done }
+}
+
+/** The word most of a project's tasks wear, or none if they wear none. */
+private fun commonTag(tasks: List<Task>, byTask: Map<String, List<Tag>>): Tag? = tasks
+    .flatMap { task -> byTask[task.id].orEmpty() }
+    .groupingBy { tag -> tag }
+    .eachCount()
+    .maxByOrNull { entry -> entry.value }
+    ?.key

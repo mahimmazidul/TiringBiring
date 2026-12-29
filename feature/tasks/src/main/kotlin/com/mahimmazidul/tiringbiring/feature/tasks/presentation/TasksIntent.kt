@@ -45,5 +45,10 @@ sealed interface TasksIntent {
     /** Switches picking on without picking anything yet. */
     data object StartSelection : TasksIntent
 
+    /** A handful at once: one read of the board, one write, one undo bar holding all of them. */
+    data class CompleteMany(val taskIds: Set<String>) : TasksIntent
+
+    data class DeleteMany(val taskIds: Set<String>) : TasksIntent
+
     data object ClearSelection : TasksIntent
 }
