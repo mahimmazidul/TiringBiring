@@ -11,13 +11,6 @@ import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** A file that has been copied into the app's own directory: what the row says, and where it is. */
-data class ImportedAttachment(
-    val label: String,
-    val path: String,
-    val sizeBytes: Long,
-)
-
 /**
  * Copies whatever the file picker handed back into the app's own files directory. The same reasoning
  * as the avatar: a content URI is a permission to somebody else's file, and a task that loses its

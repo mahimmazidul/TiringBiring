@@ -104,6 +104,13 @@ class TasksViewModel @Inject constructor(
                 TaskDraft(title = intent.title, parentTaskId = intent.parentId),
             )
             is TasksIntent.Move -> move(intent)
+            else -> onScreenIntent(intent)
+        }
+    }
+
+    /** The sheet, the drawer, the tag filter, the picking and the saved shapes. */
+    private fun onScreenIntent(intent: TasksIntent) {
+        when (intent) {
             TasksIntent.OpenEditor -> editorVisible.value = true
             TasksIntent.DismissEditor -> editorVisible.value = false
             TasksIntent.UndoDelete -> undo()
@@ -111,32 +118,64 @@ class TasksViewModel @Inject constructor(
                 undoExpiry?.cancel()
                 pendingUndo.value = emptyList()
             }
-            TasksIntent.OpenTagField -> tagFieldOpen.value = true
-            TasksIntent.DismissTagField -> tagFieldOpen.value = false
-            is TasksIntent.CreateTag -> makeTag(intent.name)
-            is TasksIntent.SelectTag -> activeTagId.value = intent.tagId
+
+            is TasksIntent.ToggleSelected, TasksIntent.StartSelection,
+            TasksIntent.ClearSelection -> onPickIntent(intent)
+
+            is TasksIntent.CreateTag, is TasksIntent.SelectTag,
+            TasksIntent.OpenTagField, TasksIntent.DismissTagField -> onTagIntent(intent)
+
+            is TasksIntent.SaveTemplate, is TasksIntent.DeleteTemplate -> onShapeIntent(intent)
+            else -> Unit
+        }
+    }
+
+    /** Marking rows, which is what the pill under the tags switches on and off. */
+    private fun onPickIntent(intent: TasksIntent) {
+        when (intent) {
             is TasksIntent.ToggleSelected -> {
                 selectionMode.value = true
                 selection.value = selection.value.let { chosen ->
                     if (intent.taskId in chosen) chosen - intent.taskId else chosen + intent.taskId
                 }
             }
+
             TasksIntent.StartSelection -> selectionMode.value = true
             TasksIntent.ClearSelection -> {
                 selection.value = emptySet()
                 selectionMode.value = false
             }
+
+            else -> Unit
+        }
+    }
+
+    private fun onTagIntent(intent: TasksIntent) {
+        when (intent) {
+            TasksIntent.OpenTagField -> tagFieldOpen.value = true
+            TasksIntent.DismissTagField -> tagFieldOpen.value = false
+            is TasksIntent.CreateTag -> makeTag(intent.name)
+            is TasksIntent.SelectTag -> activeTagId.value = intent.tagId
+            else -> Unit
+        }
+    }
+
+    private fun onShapeIntent(intent: TasksIntent) {
+        when (intent) {
             is TasksIntent.SaveTemplate -> shapes.save(
                 scope = viewModelScope,
                 title = intent.title,
                 priority = intent.priority,
             )
+
             is TasksIntent.DeleteTemplate -> {
                 val template = uiState.value.templates
                     .firstOrNull { candidate -> candidate.id == intent.templateId }
                     ?: return
                 shapes.remove(scope = viewModelScope, template = template)
             }
+
+            else -> Unit
         }
     }
 

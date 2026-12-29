@@ -121,6 +121,31 @@ fun TaskDetailScreen(
     }
 }
 
+/** What the task says, what it carries, and how long was spent on it. */
+@Composable
+private fun WordsSection(
+    task: Task,
+    attachments: List<TaskAttachment>,
+    onAttach: (label: String, path: String, sizeBytes: Long) -> Unit,
+    onRemove: (TaskAttachment) -> Unit,
+) {
+    val colors = TiringTheme.colors
+    val type = TiringTheme.type
+
+    val tracked = formatTrackedTime(task.spentMillis)
+    if (tracked.isNotEmpty()) {
+        Text(
+            text = stringResource(R.string.task_detail_tracked, tracked),
+            style = type.meta,
+            color = colors.soft,
+        )
+    }
+
+    NotesCard(task = task)
+
+    AttachmentsCard(attachments = attachments, onAttach = onAttach, onRemove = onRemove)
+}
+
 /** What the task is about, in the words it was written in. */
 @Composable
 private fun NotesCard(task: Task) {
@@ -210,18 +235,8 @@ private fun DetailContent(
 
         DetailMeta(task = task)
 
-        val tracked = formatTrackedTime(task.spentMillis)
-        if (tracked.isNotEmpty()) {
-            Text(
-                text = stringResource(R.string.task_detail_tracked, tracked),
-                style = type.meta,
-                color = colors.soft,
-            )
-        }
-
-        NotesCard(task = task)
-
-        AttachmentsCard(
+        WordsSection(
+            task = task,
             attachments = state.attachments,
             onAttach = onAttach,
             onRemove = onAttachmentRemoved,

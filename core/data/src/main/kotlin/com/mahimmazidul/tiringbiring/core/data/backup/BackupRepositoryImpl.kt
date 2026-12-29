@@ -17,6 +17,7 @@ import kotlinx.serialization.json.Json
 class BackupRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
     private val tables: BackupTables,
+    private val templateTables: BackupTemplateTables,
     private val quoteSeeder: QuoteSeeder,
     private val clockProvider: ClockProvider,
 ) : BackupRepository {
@@ -26,6 +27,7 @@ class BackupRepositoryImpl @Inject constructor(
             quoteSeeder.ensureSeeded()
 
             val file = tables.read(exportedAt = clockProvider.now().toString())
+                .copy(taskTemplates = templateTables.read())
             val payload = json.encodeToString(BackupFile.serializer(), file)
             context.contentResolver.openOutputStream(Uri.parse(uri))?.use { stream ->
                 stream.write(payload.toByteArray())
@@ -47,6 +49,7 @@ class BackupRepositoryImpl @Inject constructor(
             }
 
             tables.write(file)
+            templateTables.write(file.taskTemplates)
             file.toSummary()
         }
     }

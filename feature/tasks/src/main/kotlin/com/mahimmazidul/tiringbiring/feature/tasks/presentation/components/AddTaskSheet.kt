@@ -159,15 +159,11 @@ private fun AddTaskForm(
             onDone = { if (canSubmit) onSave() },
         )
 
-        if (templates.isNotEmpty()) {
-            FieldSection(label = stringResource(R.string.tasks_editor_templates)) {
-                TemplateRow(
-                    templates = templates,
-                    onPick = onTemplatePicked,
-                    onRemove = onDeleteTemplate,
-                )
-            }
-        }
+        ShapesSection(
+            templates = templates,
+            onPick = onTemplatePicked,
+            onRemove = onDeleteTemplate,
+        )
 
         FieldSection(label = stringResource(R.string.tasks_editor_priority)) {
             PriorityPicker(selected = priority, onSelect = onPriority)
@@ -181,19 +177,7 @@ private fun AddTaskForm(
             RepeatPicker(rule = repeat, onChange = onRepeat)
         }
 
-        // The sheet is the one place that already knows the words, so keeping them is one pill.
-        if (canSubmit) {
-            PillButton(
-                onClick = onSaveTemplate,
-                style = PillStyle.Ghost,
-                size = PillSize.Small,
-            ) {
-                Text(
-                    text = stringResource(R.string.tasks_editor_save_template),
-                    color = colors.faint,
-                )
-            }
-        }
+        KeepWordsPill(visible = canSubmit, onSaveTemplate = onSaveTemplate)
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -295,6 +279,32 @@ private fun PriorityPicker(
                 onClick = { onSelect(priority) },
             )
         }
+    }
+}
+
+@Composable
+private fun ShapesSection(
+    templates: List<TaskTemplate>,
+    onPick: (TaskTemplate) -> Unit,
+    onRemove: (TaskTemplate) -> Unit,
+) {
+    if (templates.isEmpty()) return
+
+    FieldSection(label = stringResource(R.string.tasks_editor_templates)) {
+        TemplateRow(templates = templates, onPick = onPick, onRemove = onRemove)
+    }
+}
+
+/** The sheet is the one place that already knows the words, so keeping them is one pill. */
+@Composable
+private fun KeepWordsPill(visible: Boolean, onSaveTemplate: () -> Unit) {
+    if (!visible) return
+
+    PillButton(onClick = onSaveTemplate, style = PillStyle.Ghost, size = PillSize.Small) {
+        Text(
+            text = stringResource(R.string.tasks_editor_save_template),
+            color = TiringTheme.colors.faint,
+        )
     }
 }
 

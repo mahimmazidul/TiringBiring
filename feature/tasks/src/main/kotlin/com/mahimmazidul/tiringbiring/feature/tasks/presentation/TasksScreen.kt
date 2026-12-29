@@ -99,7 +99,6 @@ fun TasksScreen(
     initialView: TasksView = TasksView.BOARD,
 ) {
     val colors = TiringTheme.colors
-    val spacing = TiringTheme.spacing
     var manageOpen by rememberSaveable { mutableStateOf(false) }
     var view by rememberSaveable { mutableStateOf(initialView) }
     var addForDay by remember { mutableStateOf<LocalDate?>(null) }
@@ -109,47 +108,15 @@ fun TasksScreen(
             .fillMaxSize()
             .background(colors.paper),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = spacing.screenGutter),
-        ) {
-            Spacer(modifier = Modifier.height(spacing.sm))
-            TasksIntro(view = view)
-            Spacer(modifier = Modifier.height(spacing.md))
-            ViewSwitch(view = view, onSelect = { picked -> view = picked })
-
-            if (uiState.isSelecting) {
-                Spacer(modifier = Modifier.height(spacing.md))
-                SelectionBar(
-                    count = uiState.selection.size,
-                    onComplete = {
-                        uiState.selection.forEach { taskId ->
-                            onIntent(TasksIntent.ToggleCompletion(taskId))
-                        }
-                        onIntent(TasksIntent.ClearSelection)
-                    },
-                    onDelete = {
-                        uiState.selection.forEach { taskId ->
-                            onIntent(TasksIntent.Delete(taskId))
-                        }
-                        onIntent(TasksIntent.ClearSelection)
-                    },
-                    onCancel = { onIntent(TasksIntent.ClearSelection) },
-                )
-            }
-
-            Spacer(modifier = Modifier.height(spacing.lg))
-
-            TasksBody(
-                view = view,
-                state = uiState,
-                onIntent = onIntent,
-                onOpenTask = onOpenTask,
-                onOpenManage = { manageOpen = true },
-                onAddForDay = { day -> addForDay = day },
-            )
-        }
+        TasksPane(
+            view = view,
+            uiState = uiState,
+            onIntent = onIntent,
+            onOpenTask = onOpenTask,
+            onViewChanged = { picked -> view = picked },
+            onManageOpen = { manageOpen = true },
+            onAddForDay = { day -> addForDay = day },
+        )
 
         // An empty board already draws its own Add task button in the middle of the card; a second
         // pill floating over it was two buttons for one job.
@@ -180,6 +147,47 @@ fun TasksScreen(
         onIntent = onIntent,
         onDayHandled = { addForDay = null },
     )
+}
+
+/**
+ * The page itself: its own words, the four-way switch, the picking bar when it is on, and whichever
+ * view was picked.
+ */
+@Composable
+private fun TasksPane(
+    view: TasksView,
+    uiState: TasksUiState,
+    onIntent: (TasksIntent) -> Unit,
+    onOpenTask: (String) -> Unit,
+    onViewChanged: (TasksView) -> Unit,
+    onManageOpen: () -> Unit,
+    onAddForDay: (LocalDate) -> Unit,
+) {
+    val spacing = TiringTheme.spacing
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = spacing.screenGutter),
+    ) {
+        Spacer(modifier = Modifier.height(spacing.sm))
+        TasksIntro(view = view)
+        Spacer(modifier = Modifier.height(spacing.md))
+        ViewSwitch(view = view, onSelect = onViewChanged)
+
+        SelectionPanel(state = uiState, onIntent = onIntent)
+
+        Spacer(modifier = Modifier.height(spacing.lg))
+
+        TasksBody(
+            view = view,
+            state = uiState,
+            onIntent = onIntent,
+            onOpenTask = onOpenTask,
+            onOpenManage = onManageOpen,
+            onAddForDay = onAddForDay,
+        )
+    }
 }
 
 /** The page's own words, which are about the month on the calendar and about the past on Done. */
@@ -357,30 +365,7 @@ private fun BoardColumn(
             onManage = onOpenManage,
         )
 
-        // Long-press already means "reorder" on a row, so picking several rows gets its own pill.
-        if (state.visibleTasks.isNotEmpty()) {
-            Spacer(modifier = Modifier.height(8.dp))
-            PillButton(
-                onClick = {
-                    onIntent(
-                        if (state.isSelecting) {
-                            TasksIntent.ClearSelection
-                        } else {
-                            TasksIntent.StartSelection
-                        },
-                    )
-                },
-                style = PillStyle.Ghost,
-                size = PillSize.Small,
-            ) {
-                Text(
-                    text = stringResource(
-                        if (state.isSelecting) R.string.tasks_selection_stop else R.string.tasks_select,
-                    ),
-                    color = TiringTheme.colors.faint,
-                )
-            }
-        }
+        SelectPill(state = state, onIntent = onIntent)
 
         state.nextAnniversary?.let { anniversary ->
             Spacer(modifier = Modifier.height(spacing.md))
@@ -749,6 +734,57 @@ private fun TasksLoading() {
                     .background(colors.card, TiringTheme.shapes.medium),
             )
         }
+    }
+}
+
+/**
+ * The bar, when rows are being picked, wired to the same intents a single row already uses: marking
+ * a handful done is marking them done one by one, and deleting a handful walks the delete path that
+ * leaves the undo bar holding every one of them.
+ */
+@Composable
+private fun SelectionPanel(state: TasksUiState, onIntent: (TasksIntent) -> Unit) {
+    if (!state.isSelecting) return
+
+    Spacer(modifier = Modifier.height(TiringTheme.spacing.md))
+
+    SelectionBar(
+        count = state.selection.size,
+        onComplete = {
+            state.selection.forEach { taskId -> onIntent(TasksIntent.ToggleCompletion(taskId)) }
+            onIntent(TasksIntent.ClearSelection)
+        },
+        onDelete = {
+            state.selection.forEach { taskId -> onIntent(TasksIntent.Delete(taskId)) }
+            onIntent(TasksIntent.ClearSelection)
+        },
+        onCancel = { onIntent(TasksIntent.ClearSelection) },
+    )
+}
+
+/**
+ * How picking several rows starts. Long-press on a row already means "reorder", so it cannot also
+ * mean "pick this one", and a hidden gesture nobody finds is not a feature.
+ */
+@Composable
+private fun SelectPill(state: TasksUiState, onIntent: (TasksIntent) -> Unit) {
+    if (state.visibleTasks.isEmpty()) return
+
+    Spacer(modifier = Modifier.height(8.dp))
+
+    PillButton(
+        onClick = {
+            onIntent(if (state.isSelecting) TasksIntent.ClearSelection else TasksIntent.StartSelection)
+        },
+        style = PillStyle.Ghost,
+        size = PillSize.Small,
+    ) {
+        Text(
+            text = stringResource(
+                if (state.isSelecting) R.string.tasks_selection_stop else R.string.tasks_select,
+            ),
+            color = TiringTheme.colors.faint,
+        )
     }
 }
 
