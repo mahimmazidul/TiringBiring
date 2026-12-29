@@ -10,6 +10,7 @@ import java.time.DayOfWeek
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
+import java.time.ZoneId
 import javax.inject.Inject
 
 /**
@@ -18,9 +19,8 @@ import javax.inject.Inject
  * a task can be ticked, renamed or deleted like any other, and the people it adds can be edited in
  * the same sheet.
  *
- * It writes a handful of rows and returns how many, and it is meant to be pressed once. Pressing it
- * twice on a phone that already has a day in it adds a second copy, which is why the button says
- * what it does.
+ * It writes a handful of rows and returns how many. On a phone that already holds a day of work it
+ * writes nothing at all — a week is a starting point, not a topping — and the zero is the answer.
  */
 class SeedSampleWeekUseCase @Inject constructor(
     private val createTask: CreateTaskUseCase,
@@ -31,78 +31,70 @@ class SeedSampleWeekUseCase @Inject constructor(
 ) {
 
     suspend operator fun invoke(): Int {
-        // A week is a starting point, not a topping: on a phone that already holds a day of work it
-        // writes nothing and says so, rather than doubling everything.
         if (taskRepository.countTasks() > 0 || personRepository.countPeople() > 0) return 0
 
         val today = clockProvider.today()
         val zone = clockProvider.zone()
 
-        fun at(day: LocalDate, hour: Int, minute: Int = 0) =
-            day.atTime(LocalTime.of(hour, minute)).atZone(zone).toInstant()
+        val tasks = sampleTasks(today, zone).count { sample -> write(sample).isSuccess }
+        val people = samplePeople().count { draft -> upsertPerson(draft).isSuccess }
 
-        var written = 0
-
-        // A daily thing, a weekday thing, a cycle, and two one-offs across the fortnight ahead.
-        val tasks = listOf(
-            Sample("Take the tablets", Priority.P1, at(today, MORNING), RepeatRule.Every(EVERY_DAY)),
-            Sample(
-                "Water the plants",
-                Priority.P3,
-                at(today, EVENING),
-                RepeatRule.Cycle(on = DAYS_ON, off = DAYS_OFF),
-            ),
-            Sample(
-                "Call Ammu",
-                Priority.P1,
-                at(today.plusDays(DAY_AFTER_TOMORROW), NIGHT),
-                RepeatRule.Weekdays(setOf(DayOfWeek.FRIDAY)),
-            ),
-            Sample(
-                "Draft the Q1 plan",
-                Priority.P4,
-                at(today.plusDays(TOMORROW), AFTERNOON),
-                RepeatRule.Once,
-            ),
-            Sample(
-                "Book the dentist",
-                Priority.P2,
-                at(today.plusWeeks(NEXT_WEEK), LATE_MORNING),
-                RepeatRule.Once,
-            ),
-        )
-
-        tasks.forEach { sample ->
-            val result = createTask(
-                title = sample.title,
-                priority = sample.priority,
-                dueAt = sample.dueAt,
-                repeat = sample.repeat,
-            )
-            if (result.isSuccess) written++
-        }
-
-        val people = listOf(
-            PersonDraft(
-                name = "Ammu",
-                relationship = "Mother",
-                contactCadenceDays = WEEK_DAYS,
-                notes = "Jasmine, and the radio on in the kitchen.",
-            ),
-            PersonDraft(
-                name = "Ayesha",
-                relationship = "Old friend",
-                contactCadenceDays = MONTH_DAYS,
-                notes = "Moved to Chattogram. Ask about the new job.",
-            ),
-        )
-
-        people.forEach { draft ->
-            if (upsertPerson(draft).isSuccess) written++
-        }
-
-        return written
+        return tasks + people
     }
+
+    private suspend fun write(sample: Sample): Result<String> = createTask(
+        title = sample.title,
+        priority = sample.priority,
+        dueAt = sample.dueAt,
+        repeat = sample.repeat,
+    )
+
+    /** A daily thing, a cycle, a weekday, and two one-offs across the fortnight ahead. */
+    private fun sampleTasks(today: LocalDate, zone: ZoneId): List<Sample> = listOf(
+        Sample("Take the tablets", Priority.P1, at(today, MORNING, zone), RepeatRule.Every(EVERY_DAY)),
+        Sample(
+            "Water the plants",
+            Priority.P3,
+            at(today, EVENING, zone),
+            RepeatRule.Cycle(on = DAYS_ON, off = DAYS_OFF),
+        ),
+        Sample(
+            "Call Ammu",
+            Priority.P1,
+            at(today.plusDays(DAY_AFTER_TOMORROW), NIGHT, zone),
+            RepeatRule.Weekdays(setOf(DayOfWeek.FRIDAY)),
+        ),
+        Sample(
+            "Draft the Q1 plan",
+            Priority.P4,
+            at(today.plusDays(TOMORROW), AFTERNOON, zone),
+            RepeatRule.Once,
+        ),
+        Sample(
+            "Book the dentist",
+            Priority.P2,
+            at(today.plusWeeks(NEXT_WEEK), LATE_MORNING, zone),
+            RepeatRule.Once,
+        ),
+    )
+
+    private fun samplePeople(): List<PersonDraft> = listOf(
+        PersonDraft(
+            name = "Ammu",
+            relationship = "Mother",
+            contactCadenceDays = WEEK_DAYS,
+            notes = "Jasmine, and the radio on in the kitchen.",
+        ),
+        PersonDraft(
+            name = "Ayesha",
+            relationship = "Old friend",
+            contactCadenceDays = MONTH_DAYS,
+            notes = "Moved to Chattogram. Ask about the new job.",
+        ),
+    )
+
+    private fun at(day: LocalDate, hour: Int, zone: ZoneId): Instant =
+        day.atTime(LocalTime.of(hour, MINUTE_ZERO)).atZone(zone).toInstant()
 
     private data class Sample(
         val title: String,
@@ -112,6 +104,7 @@ class SeedSampleWeekUseCase @Inject constructor(
     )
 
     private companion object {
+        const val MINUTE_ZERO = 0
         const val MORNING = 9
         const val LATE_MORNING = 11
         const val AFTERNOON = 16

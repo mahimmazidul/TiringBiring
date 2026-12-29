@@ -32,7 +32,7 @@ import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskEditI
 
 /**
  * Everything about a task that used to be fixed at birth: the words, the note underneath them, and
- * the priority. A task is created in a hurry, so it has to be possible to come back and fix it
+ * the priority. A task is written in a hurry, so it has to be possible to come back and fix it
  * without deleting it and writing it again.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -66,31 +66,7 @@ fun TaskEditSheet(
                 color = colors.ink,
             )
 
-            PaperTextField(
-                value = draft.title,
-                onValueChange = { onIntent(TaskEditIntent.TitleChanged(it)) },
-                label = stringResource(R.string.task_edit_field_title),
-                placeholder = stringResource(R.string.tasks_editor_field_placeholder),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
-            )
-
-            PaperTextField(
-                value = draft.notes,
-                onValueChange = { onIntent(TaskEditIntent.NotesChanged(it)) },
-                label = stringResource(R.string.task_edit_field_notes),
-                placeholder = stringResource(R.string.task_edit_notes_hint),
-                singleLine = false,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Default),
-                keyboardActions = KeyboardActions.Default,
-            )
-
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Kicker(text = stringResource(R.string.task_edit_priority))
-                PriorityPills(
-                    selected = draft.priority,
-                    onSelect = { onIntent(TaskEditIntent.PriorityChanged(it)) },
-                )
-            }
+            EditFields(draft = draft, onIntent = onIntent)
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -110,13 +86,39 @@ fun TaskEditSheet(
                     style = PillStyle.Ghost,
                     size = PillSize.Medium,
                 ) {
-                    Text(
-                        text = stringResource(R.string.task_edit_cancel),
-                        color = colors.soft,
-                    )
+                    Text(text = stringResource(R.string.task_edit_cancel), color = colors.soft)
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun EditFields(draft: TaskEditDraft, onIntent: (TaskEditIntent) -> Unit) {
+    PaperTextField(
+        value = draft.title,
+        onValueChange = { onIntent(TaskEditIntent.TitleChanged(it)) },
+        label = stringResource(R.string.task_edit_field_title),
+        placeholder = stringResource(R.string.tasks_editor_field_placeholder),
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+    )
+
+    PaperTextField(
+        value = draft.notes,
+        onValueChange = { onIntent(TaskEditIntent.NotesChanged(it)) },
+        label = stringResource(R.string.task_edit_field_notes),
+        placeholder = stringResource(R.string.task_edit_notes_hint),
+        singleLine = false,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Default),
+        keyboardActions = KeyboardActions.Default,
+    )
+
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Kicker(text = stringResource(R.string.task_edit_priority))
+        PriorityPills(
+            selected = draft.priority,
+            onSelect = { onIntent(TaskEditIntent.PriorityChanged(it)) },
+        )
     }
 }
 
