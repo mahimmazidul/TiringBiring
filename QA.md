@@ -96,3 +96,103 @@ Every rule here is mandatory. A feature is not done until its row is checked.
 - [ ] No leaks (LeakCanary clean over a 10-minute session)
 - [ ] Every tap target >= 48dp
 - [ ] Contrast >= 4.5:1 in both themes
+
+## 7. Real-life scenarios
+
+These are not feature tests. Each one is a person, a phone, and a day, and each one is walked by
+hand before a release. Where a step can also be a unit test, the test is named beside it.
+
+### A. Fatima, a nurse on nights, cannot lose anything she typed
+
+1. 06:40, after a night shift. She opens the app, taps *Add*, types "Ask Dr Rahman about the
+   potassium result", picks *High*, sets it for 14:00 today, and saves.
+2. She opens the same task, taps *Edit*, fixes the spelling to "Dr Rahman", adds a note —
+   "ward 4, bed 12" — and saves.
+3. She force-closes the app from recents and opens it again.
+
+Pass: the spelling is fixed, the note reads "ward 4, bed 12", the priority is still *High*, and the
+task still sits at 14:00. Nothing about the note or the priority moved when the title changed.
+
+Unit: `TaskFactsEditor` rewrite keeps description and priority; `UpsertPersonUseCase` edit tests.
+
+### B. Rafiq photographs a bill and cannot lose it
+
+1. He opens "Pay the internet bill", taps *Attach a file*, and picks a photo of the bill from
+   Downloads.
+2. He taps *Open* on the row: the photo opens in the gallery.
+3. Back in the app, he deletes the task and confirms.
+4. He opens the phone's Files app and looks inside the app's own storage.
+
+Pass: the row shows the bill's name and size; the photo opens; after deleting the task the copy is
+gone from the app's directory, not just from the list.
+
+Unit: `TaskExtrasUseCasesTest` — the file that goes with the row.
+
+### C. Ayesha types the same Sunday list every week
+
+1. She taps *Add*, types "Sunday: bins, plants, laundry", picks *Medium*.
+2. Before saving, she taps "Keep these words for next time". The pill appears above the title field.
+3. She saves and completes the task. Next Sunday she opens *Add*.
+
+Pass: the shape is offered as a pill; tapping it fills the words and the priority; saving the same
+words twice leaves one pill, not two, and changes only the priority.
+
+Unit: the second save lands on the first.
+
+### D. Mr Karim looks at his week on Sunday evening with a pen
+
+1. He opens Tasks, taps *Week*.
+2. The page starts on the current Monday; each day says either its tasks or "Nothing on this day."
+3. He taps *Next week*, then *This week*.
+
+Pass: a task that repeats on Fridays appears on every Friday he pages to, without duplicates in the
+board; a day with nothing still appears; tapping a row opens the task; the tick on a row completes
+it and the row leaves the week.
+
+### E. Ruma clears six rows at once
+
+1. She taps *Pick a few* under the tags, then taps four rows.
+2. She taps *Mark done*, then picks three more and taps *Delete*.
+3. The undo bar appears. She taps *Undo*.
+
+Pass: the four dropped out of the board with the count in the ring going up; the three deleted came
+back from undo together, not one at a time; the bar left on its own after its window.
+
+### F. The phone is handed to somebody else, and then given back
+
+1. A colleague borrows the phone, opens People, and archives a person by accident.
+2. He scrolls to the bottom of the grid: *Put away* lists that person with *Put back*.
+3. He taps it.
+
+Pass: the person returns with their moments, notes, birth year and photo intact. Editing them after
+the restore does not erase the notes or the photo — that was the bug that made this scenario worth
+writing down.
+
+Unit: an edit writes the photo; an edit writes the birthday, the year and the notes.
+
+### G. Shahid's phone is two years old and half full
+
+1. He exports a backup, then imports it on the same phone.
+2. He opens the app on a phone with no data.
+
+Pass: import twice adds nothing twice; templates arrive with the backup; attachments do not, and the
+settings screen does not claim they do — the file itself stays on the phone it was attached to.
+
+### H. Somebody presses everything twice
+
+1. Press *Write the sample week* twice in Settings.
+2. Save the same person twice without changing anything.
+3. Save an edit with the birth year field empty.
+
+Pass: the second press writes nothing and says so; the second save keeps the notes and the year; an
+empty year field means "not given", not "the year zero", and the birthday card stops claiming an age
+rather than claiming a wrong one.
+
+### I. TalkBack, one hand, 200% type
+
+1. Turn TalkBack on, navigate to a task, attach a file, open it, come back, remove it.
+2. Set font scale to 2.0 and repeat the four new surfaces: week, shapes, attachments, picking.
+
+Pass: every step is announced with a name — "Attach a file", "Open receipt.pdf", "Remove" — and
+nothing overlaps at double type: the picking bar wraps, the week rows grow, the attachment row's two
+pills stay tappable at 48dp.

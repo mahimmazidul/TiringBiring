@@ -1,6 +1,7 @@
 package com.mahimmazidul.tiringbiring.feature.tasks.presentation.components
 
 import android.widget.Toast
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -41,22 +42,13 @@ fun AttachmentsCard(
 ) {
     val colors = TiringTheme.colors
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     // Resolved here rather than through the context, which lint rightly calls stale after a
     // configuration change.
     val openFailed = stringResource(R.string.task_attachment_open_failed)
 
-    val picker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        if (uri != null) {
-            scope.launch {
-                importAttachment(context, uri)?.let { imported ->
-                    onAttach(imported.label, imported.path, imported.sizeBytes)
-                }
-            }
-        }
-    }
+    // A preview or a screenshot has no activity behind it to hand back a file, so the launcher is
+    // only asked for where there is one.
+    val canPick = LocalActivityResultRegistryOwner.current != null
 
     PaperCard(modifier = Modifier.fillMaxWidth()) {
         Kicker(text = stringResource(R.string.task_detail_attachments))
@@ -85,13 +77,36 @@ fun AttachmentsCard(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        PillButton(
-            onClick = { picker.launch(arrayOf(ANY_FILE)) },
-            style = PillStyle.Outline,
-            size = PillSize.Small,
-        ) {
-            Text(text = stringResource(R.string.task_detail_attach))
+        if (canPick) {
+            AttachPill(onAttach = onAttach)
         }
+    }
+}
+
+/** The pill that opens the picker, kept apart so its launcher only exists where one can answer. */
+@Composable
+private fun AttachPill(onAttach: (label: String, path: String, sizeBytes: Long) -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+
+    val picker = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                importAttachment(context, uri)?.let { imported ->
+                    onAttach(imported.label, imported.path, imported.sizeBytes)
+                }
+            }
+        }
+    }
+
+    PillButton(
+        onClick = { picker.launch(arrayOf(ANY_FILE)) },
+        style = PillStyle.Outline,
+        size = PillSize.Small,
+    ) {
+        Text(text = stringResource(R.string.task_detail_attach))
     }
 }
 
