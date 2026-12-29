@@ -5,6 +5,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import java.time.DayOfWeek
+import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import javax.inject.Inject
@@ -98,7 +99,7 @@ class SeedSampleWeekUseCase @Inject constructor(
     private data class Sample(
         val title: String,
         val priority: Priority,
-        val dueAt: java.time.Instant,
+        val dueAt: Instant,
         val repeat: RepeatRule,
     )
 

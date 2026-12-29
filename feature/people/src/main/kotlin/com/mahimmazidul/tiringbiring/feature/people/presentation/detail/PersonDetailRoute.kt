@@ -36,9 +36,9 @@ fun PersonDetailRoute(
         onSaveMoment = viewModel::onSaveMoment,
         onDeleteMoment = viewModel::onDeleteMoment,
         onArchive = viewModel::onArchive,
-        onEdit = viewModel::onEdit,
-        onEditorIntent = viewModel::onEditorIntent,
-        onForget = viewModel::onForget,
+        onEdit = viewModel.personEditor::open,
+        onEditorIntent = viewModel.personEditor::onIntent,
+        onForget = viewModel.personEditor::forget,
         modifier = modifier,
     )
 }
