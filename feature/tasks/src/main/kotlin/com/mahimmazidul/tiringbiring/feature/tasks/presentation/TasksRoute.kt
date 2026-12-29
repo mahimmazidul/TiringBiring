@@ -20,12 +20,12 @@ fun TasksRoute(
         onOpenTask = onOpenTask,
         modifier = modifier,
         onManage = TasksManageHandler(
-            renameTag = viewModel::onRenameTag,
-            deleteTag = viewModel::onDeleteTag,
+            renameTag = viewModel.admin::renameTag,
+            deleteTag = viewModel.admin::deleteTag,
             createTag = { name -> viewModel.onIntent(TasksIntent.CreateTag(name)) },
-            renameProject = viewModel::onRenameProject,
-            deleteProject = viewModel::onDeleteProject,
-            createProject = viewModel::onCreateProject,
+            renameProject = viewModel.admin::renameProject,
+            deleteProject = viewModel.admin::deleteProject,
+            createProject = viewModel.admin::createProject,
         ),
     )
 }

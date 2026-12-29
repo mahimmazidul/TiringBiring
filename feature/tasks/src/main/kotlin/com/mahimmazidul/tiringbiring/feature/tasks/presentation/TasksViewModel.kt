@@ -2,7 +2,6 @@ package com.mahimmazidul.tiringbiring.feature.tasks.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.mahimmazidul.tiringbiring.core.domain.model.Project
 import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTagUseCase
@@ -34,6 +33,9 @@ class TasksViewModel @Inject constructor(
     private val reorderTasks: ReorderTasksUseCase,
     private val boardAdmin: ManageBoardUseCase,
 ) : ViewModel() {
+
+    /** The drawer's own verbs, kept out of this class's fourteen. */
+    val admin = TasksBoardAdmin(boardAdmin = boardAdmin, scope = viewModelScope)
 
     private val editorVisible = MutableStateFlow(false)
     private val pendingUndo = MutableStateFlow<List<Task>>(emptyList())
@@ -145,26 +147,6 @@ class TasksViewModel @Inject constructor(
         pendingUndo.value = emptyList()
         if (restorable.isEmpty()) return
         viewModelScope.launch { restoreTasks(restorable) }
-    }
-
-    fun onRenameTag(tag: Tag, name: String) {
-        viewModelScope.launch { boardAdmin.renameTag(tag, name) }
-    }
-
-    fun onDeleteTag(tagId: String) {
-        viewModelScope.launch { boardAdmin.deleteTag(tagId) }
-    }
-
-    fun onRenameProject(project: Project, name: String) {
-        viewModelScope.launch { boardAdmin.renameProject(project, name) }
-    }
-
-    fun onDeleteProject(projectId: String) {
-        viewModelScope.launch { boardAdmin.deleteProject(projectId) }
-    }
-
-    fun onCreateProject(name: String) {
-        viewModelScope.launch { boardAdmin.createProject(name) }
     }
 
     private fun makeTag(name: String) {
