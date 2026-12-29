@@ -23,6 +23,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Tag
@@ -44,15 +46,21 @@ fun SwipeableTaskRow(
     selected: Boolean = false,
     onLongPress: (() -> Unit)? = null,
 ) {
+    val haptics = LocalHapticFeedback.current
+
+    // The buzz belongs to the thing that happened, not to the gesture that asked for it: a swipe
+    // that springs back has nothing to confirm, so only the two committed values tap.
     val state = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
             when (value) {
                 SwipeToDismissBoxValue.StartToEnd -> {
+                    haptics.performHapticFeedback(HapticFeedbackType.ToggleOn)
                     onComplete()
                     true
                 }
 
                 SwipeToDismissBoxValue.EndToStart -> {
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                     onDelete()
                     true
                 }

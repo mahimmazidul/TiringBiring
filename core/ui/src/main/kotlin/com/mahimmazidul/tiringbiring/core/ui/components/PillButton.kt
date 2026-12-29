@@ -1,26 +1,31 @@
 package com.mahimmazidul.tiringbiring.core.ui.components
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
@@ -69,13 +74,22 @@ fun PillButton(
     val colors = TiringTheme.colors
     val skin = pillSkin(style, colors)
     val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+
+    // Down, not up: the pill answers the finger that is already on it. A ghost pill has no fill of
+    // its own, so the same wash is what "pressed" means for every style.
+    val fill by animateColorAsState(
+        targetValue = if (pressed) lerp(skin.fill, colors.ink, PRESS_INK) else skin.fill,
+        label = "pillFill",
+    )
 
     Row(
         modifier = modifier
             .alpha(if (enabled) 1f else DISABLED_ALPHA)
             .heightIn(min = size.height)
             .defaultMinSize(minHeight = size.height)
-            .background(skin.fill, PillShape)
+            .pressScale(interactionSource)
+            .background(fill, PillShape)
             .border(Edges.hairline, skin.border, PillShape)
             .clickable(
                 enabled = enabled,
@@ -130,3 +144,4 @@ fun PillLabel(text: String, modifier: Modifier = Modifier) {
 
 private val VERTICAL_PADDING = 6.dp
 private const val DISABLED_ALPHA = 0.45f
+private const val PRESS_INK = 0.06f
