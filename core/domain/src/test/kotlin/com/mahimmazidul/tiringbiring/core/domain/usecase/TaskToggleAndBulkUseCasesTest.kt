@@ -3,6 +3,7 @@ package com.mahimmazidul.tiringbiring.core.domain.usecase
 import com.google.common.truth.Truth.assertThat
 import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.domain.repository.TaskAttachmentRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TaskRepository
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import com.mahimmazidul.tiringbiring.core.domain.time.SystemClockProvider
@@ -24,6 +25,7 @@ class TaskToggleAndBulkUseCasesTest {
     private val clockProvider: ClockProvider =
         SystemClockProvider(Clock.fixed(fixedInstant, ZoneId.of("Asia/Dhaka")))
     private val taskRepository: TaskRepository = mockk(relaxed = true)
+    private val attachmentRepository: TaskAttachmentRepository = mockk(relaxed = true)
 
     @Test
     fun `completing an open task stamps the clock`() = runTest {
@@ -146,7 +148,7 @@ class TaskToggleAndBulkUseCasesTest {
 
     @Test
     fun `deleting an empty list never reaches storage`() = runTest {
-        DeleteTasksUseCase(taskRepository)(emptyList())
+        DeleteTasksUseCase(taskRepository, attachmentRepository)(emptyList())
 
         coVerify(exactly = 0) { taskRepository.delete(any()) }
     }
@@ -155,9 +157,20 @@ class TaskToggleAndBulkUseCasesTest {
     fun `deleting a selection hands the whole list over once`() = runTest {
         val tasks = listOf(openTask(), openTask(id = "task-2"))
 
-        DeleteTasksUseCase(taskRepository)(tasks)
+        DeleteTasksUseCase(taskRepository, attachmentRepository)(tasks)
 
         coVerify(exactly = 1) { taskRepository.delete(tasks) }
+    }
+
+    @Test
+    fun `deleting a task takes its attached copies with it`() = runTest {
+        val tasks = listOf(openTask(id = TASK_ID))
+        coEvery { attachmentRepository.pathsForTask(TASK_ID) } returns listOf(MISSING_PATH)
+
+        DeleteTasksUseCase(taskRepository, attachmentRepository)(tasks)
+
+        coVerify { attachmentRepository.pathsForTask(TASK_ID) }
+        coVerify { taskRepository.delete(tasks) }
     }
 
     @Test
@@ -183,3 +196,5 @@ class TaskToggleAndBulkUseCasesTest {
         val ZONE: ZoneId = ZoneId.of("Asia/Dhaka")
     }
 }
+
+private const val MISSING_PATH = "/nonexistent/attachment.pdf"

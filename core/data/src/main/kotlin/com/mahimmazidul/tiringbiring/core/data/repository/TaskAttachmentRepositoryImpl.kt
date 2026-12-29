@@ -18,6 +18,8 @@ class TaskAttachmentRepositoryImpl @Inject constructor(
     override fun observeForTask(taskId: String): Flow<List<TaskAttachment>> =
         dao.observeAttachments(taskId).map { entities -> entities.map { it.toDomain() } }
 
+    override suspend fun pathsForTask(taskId: String): List<String> = dao.pathsForTask(taskId)
+
     override suspend fun add(attachment: TaskAttachment) = dao.upsertAttachment(attachment.toEntity())
 
     override suspend fun delete(attachmentId: String) = dao.deleteAttachment(attachmentId)

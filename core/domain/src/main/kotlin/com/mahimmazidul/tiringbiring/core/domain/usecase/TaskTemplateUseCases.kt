@@ -7,6 +7,7 @@ import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import java.util.UUID
 import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 
 class ObserveTaskTemplatesUseCase @Inject constructor(
     private val repository: TaskTemplateRepository,
@@ -27,8 +28,12 @@ class SaveTaskTemplateUseCase @Inject constructor(
         val trimmed = title.trim()
         if (trimmed.isEmpty()) return Result.failure(BlankTitleException())
 
+        // Saving the same words twice is saving them once: a list of duplicates helps nobody.
+        val existing = repository.observeTemplates().first()
+            .firstOrNull { template -> template.title.equals(trimmed, ignoreCase = true) }
+
         val template = TaskTemplate(
-            id = UUID.randomUUID().toString(),
+            id = existing?.id ?: UUID.randomUUID().toString(),
             title = trimmed,
             notes = notes?.trim()?.takeIf(String::isNotEmpty),
             priority = priority,

@@ -14,6 +14,9 @@ interface TaskExtrasDao {
     @Query("SELECT * FROM task_attachments WHERE task_id = :taskId ORDER BY created_at ASC")
     fun observeAttachments(taskId: String): Flow<List<TaskAttachmentEntity>>
 
+    @Query("SELECT path FROM task_attachments WHERE task_id = :taskId")
+    suspend fun pathsForTask(taskId: String): List<String>
+
     @Upsert
     suspend fun upsertAttachment(entity: TaskAttachmentEntity)
 
