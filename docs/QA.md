@@ -4,8 +4,13 @@ The happy path is covered by the unit tests. This file is about the person who i
 happy path: the one with 1.5× system text, a name longer than the card, a due date from 2022,
 and forty unanswered reminders.
 
-The renders come from `:screenshots` — `ScreenGalleryTest` for the screens as designed and
-`EdgeCaseGalleryTest` for the same screens at 1.5× text with hostile data:
+The renders come from `:screenshots` — `ScreenGalleryTest` for the screens as designed,
+`EdgeCaseGalleryTest` for the same screens at 1.5× text with hostile data, and four condition
+classes that re-render the task list, the people cards and the task detail under the conditions the
+design was not drawn for: `RtlGalleryTest` (mirrored), `LargeFontGalleryTest` (200% text),
+`NarrowGalleryTest` (320dp) and `DynamicColorGalleryTest` (the platform's accent, light and dark).
+Their fixtures are deliberately hostile — a URL with nowhere to wrap, a German compound word, a
+line of Arabic, a name longer than its card:
 
 ```
 ./gradlew :screenshots:recordPaparazziDebug -Ppaparazzi.test.record=true --rerun-tasks
@@ -28,6 +33,10 @@ artifact. `edge-*.png` are for looking at; they are not shipped in the README.
 | a due date in another year | due 2022, today 2026 | prints the year: "4 Jan 2022" |
 | an empty list | no tasks, no reminders, no people | the dashed empty state, with the action that fixes it |
 | light theme | the empty reminders render | text stays ink-on-paper, no washed-out grey |
+| a mirrored layout | `RtlGalleryTest`, 3 screens | text, avatars, checkboxes and the undo bar's two controls swap edges; nothing overlaps |
+| 200% text | `LargeFontGalleryTest`, 3 screens | the title wraps, every button stays on screen |
+| a 320dp screen | `NarrowGalleryTest`, 3 screens | the pill track keeps its shape, nothing bleeds past the padding |
+| the platform's accent | `DynamicColorGalleryTest`, light and dark | type on the accent stays legible against a hue we did not choose |
 
 ## Found and fixed in this pass
 
@@ -45,6 +54,16 @@ artifact. `edge-*.png` are for looking at; they are not shipped in the README.
 6. **The launcher and splash icons were pre-restyle.** Both showed the old amber ring; they are
    the app's own mark now, with a monochrome twin for themed icons, and the window background
    follows light and night instead of the old navy.
+7. **The view switch poured off a 320dp screen.** Its track was painted inside the horizontal
+   scroll, so it sized itself to all four labels at once, lost its rounded end and ran to the edge.
+   The track is fixed now and the pills scroll inside it.
+8. **"no rhythm" was said twice.** An untracked person showed it beside the empty bar and again in
+   the chip below. The chip keeps the words; the bar is only a track.
+9. **At 200% text the Edit button left the screen.** The detail eyebrow wrapped to two lines and,
+   measured before the button, took the width the button needed. The eyebrow is weighted now.
+10. **A borrowed accent took cream text.** With dynamic colour on, the selected pill was cream on
+    Android's default periwinkle — about three to one. A borrowed accent now re-chooses its own
+    type colour with the same `readableInk` rule the sections use.
 
 ## The newest ground: voice and photos
 
@@ -98,9 +117,13 @@ without a restart.
   above, exact alarms, the widget refresh, undo after delete. There is no emulator in the build
   environment, so these are reviewed by reading the code. The DAO tests do run on an emulator in
   CI, so storage behaviour is real.
-- **RTL and 200% display zoom** are not rendered. The layouts are start/end based, so this is a
-  reading, not a test.
-- **A 4-inch device** (Paparazzi renders PIXEL_5 only). The people grid at 320dp wide with 1.5×
-  text is the worst case and is not covered by a render.
+- **A mirrored layout with real Arabic strings** is rendered (the layout direction is forced, not the
+  locale), so what the pictures prove is that the screens mirror — not that a translated app reads
+  well. English words inside a right-to-left run still reorder their punctuation, which is bidi
+  behaving correctly and not something a layout can fix.
+- **320dp at 200% text together** is not rendered; each condition has its own render, and the two
+  worst cases stacked would be narrower than any phone in use.
+- **Anything with a real keyboard, a real permission dialog or a real notification shade** is still
+  the device pass, which is yours.
 
 Add a render before claiming any of those.
