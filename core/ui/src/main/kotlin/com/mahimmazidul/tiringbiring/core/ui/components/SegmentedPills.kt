@@ -40,42 +40,48 @@ fun <T> SegmentedPills(
     val colors = TiringTheme.colors
     val scroll = rememberScrollState()
 
-    Row(
+    // The track is the fixed thing and the pills are what moves: a background applied inside the
+    // scroll would be as wide as all four labels and pour off the edge of a 320dp screen.
+    Box(
         modifier = modifier
-            .horizontalScroll(scroll)
             .clip(PillShape)
             .background(colors.card)
-            .border(Edges.hairline, colors.line, PillShape)
-            .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-        verticalAlignment = Alignment.CenterVertically,
+            .border(Edges.hairline, colors.line, PillShape),
     ) {
-        options.forEach { option ->
-            key(option.toString()) {
-                val active = option == selected
-                Box(
-                    modifier = Modifier
-                        .heightIn(min = 32.dp)
-                        .clip(PillShape)
-                        .then(
-                            if (active) {
-                                Modifier
-                                    .background(colors.accent, PillShape)
-                                    .border(Edges.hairline, colors.ink, PillShape)
-                            } else {
-                                Modifier
-                            },
+        Row(
+            modifier = Modifier
+                .horizontalScroll(scroll)
+                .padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            options.forEach { option ->
+                key(option.toString()) {
+                    val active = option == selected
+                    Box(
+                        modifier = Modifier
+                            .heightIn(min = 32.dp)
+                            .clip(PillShape)
+                            .then(
+                                if (active) {
+                                    Modifier
+                                        .background(colors.accent, PillShape)
+                                        .border(Edges.hairline, colors.ink, PillShape)
+                                } else {
+                                    Modifier
+                                },
+                            )
+                            .clickable(role = Role.Tab, onClick = { onSelect(option) })
+                            .padding(horizontal = 14.dp, vertical = 6.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(
+                            text = label(option),
+                            style = TiringTheme.typography.labelLarge,
+                            color = if (active) colors.onAccent else colors.soft,
+                            maxLines = 1,
                         )
-                        .clickable(role = Role.Tab, onClick = { onSelect(option) })
-                        .padding(horizontal = 14.dp, vertical = 6.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = label(option),
-                        style = TiringTheme.typography.labelLarge,
-                        color = if (active) colors.onAccent else colors.soft,
-                        maxLines = 1,
-                    )
+                    }
                 }
             }
         }

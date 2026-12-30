@@ -185,9 +185,12 @@ private fun DetailTopBar(onBack: () -> Unit, onEdit: (() -> Unit)?) {
             tint = colors.ink,
             background = colors.card,
         )
-        Kicker(text = stringResource(R.string.task_detail_kicker))
-
-        Spacer(modifier = Modifier.weight(WEIGHT_FILL))
+        // Weighted so the eyebrow gives way first: at 200% text it wraps to two lines, and an
+        // unweighted kicker measured ahead of the button would push "Edit" off the screen.
+        Kicker(
+            text = stringResource(R.string.task_detail_kicker),
+            modifier = Modifier.weight(WEIGHT_FILL),
+        )
 
         // A task is written in a hurry, so the words, the note and the priority are all reachable
         // from the screen the task actually lives on.

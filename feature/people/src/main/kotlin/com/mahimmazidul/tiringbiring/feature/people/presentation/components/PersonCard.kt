@@ -135,18 +135,17 @@ private fun CadenceRow(card: PersonCardUi) {
             } ?: CadenceTrack()
         }
 
-        val cadence = card.person.contactCadenceDays
-        Text(
-            text = if (cadence == null) {
-                stringResource(R.string.people_cadence_none)
-            } else {
-                stringResource(R.string.people_cadence_short, cadence)
-            },
-            style = TiringTheme.type.kicker,
-            color = colors.faint,
-            maxLines = 1,
-            softWrap = false,
-        )
+        // Only a tracked rhythm gets a word here. An untracked one has an empty track and a chip
+        // that already says "no rhythm", and two of them read like a stutter.
+        card.person.contactCadenceDays?.let { cadence ->
+            Text(
+                text = stringResource(R.string.people_cadence_short, cadence),
+                style = TiringTheme.type.kicker,
+                color = colors.faint,
+                maxLines = 1,
+                softWrap = false,
+            )
+        }
     }
 }
 

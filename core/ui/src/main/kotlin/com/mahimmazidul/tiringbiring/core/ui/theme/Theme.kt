@@ -44,7 +44,13 @@ fun TiringBiringTheme(
     // Borrowing the platform accent would undo a hue-free palette, so the switch is ignored there.
     val dynamicAccent = if (useDynamicColor && !monochrome) rememberDynamicAccent(context) else null
     val colors = base.forSection(section).let { sectioned ->
-        if (dynamicAccent == null) sectioned else sectioned.copy(accent = dynamicAccent)
+        if (dynamicAccent == null) {
+            sectioned
+        } else {
+            // A borrowed accent needs its own type colour: the sage's cream vanishes on the pale
+            // periwinkle Android picks by default, and the pill's label is where that shows first.
+            sectioned.copy(accent = dynamicAccent, onAccent = dynamicAccent.readableInk())
+        }
     }
 
     CompositionLocalProvider(
