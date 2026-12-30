@@ -142,8 +142,11 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.material.icons.extended)
 
-    testImplementation(libs.junit4)
+    // The app module had no unit tests before, so it had no test framework at all; these are the
+    // same three the library modules get from their convention plugin.
+    testImplementation(libs.junit.jupiter)
     testImplementation(libs.truth)
+    testRuntimeOnly(libs.junit.platform.launcher)
 
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
