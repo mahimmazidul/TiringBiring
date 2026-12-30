@@ -4,7 +4,10 @@ All notable changes to TiringBiring are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.0] — 2026-12-30
+
+The first release. Everything below the line was already in the app; what is new here is the
+material, the palette and a deleted task that can actually be brought back whole.
 
 ### Added
 - **Files on a task.** A task can carry the form, the receipt, the photo of the meter reading: pick a
@@ -29,8 +32,30 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   on a Friday, two dated ahead, and two people. Every row is ordinary and can be edited or deleted.
 - **Archived people come back.** The grid lists them at the bottom with *Put back* on each. Archiving
   used to leave the record in the database with nothing on screen pointing at it.
+- **A top bar that is part of the page.** On a phone the bar floats over the content instead of
+  sitting above it: a card slides under the wordmark, and the bar's translucent chrome has something
+  to be translucent about. Screens whose header is already a row of the list — Today, Focus, Quotes,
+  Reminders, one person — scroll all the way under it.
+- **Pills answer the finger that is already on them.** Every pill in the app shrinks a touch and
+  takes a wash of ink on pointer-down, not on release, and both spring back when the finger lifts.
+
+### Changed
+- **Warmer paper, quieter sage.** The paper is lighter and warmer, the card is nearly white, and the
+  sage leans olive so it reads as green ink on that paper. Small print came down a shade darker to
+  survive the lighter stock: faint text on paper went from 3.2:1 to 3.7:1.
+- **The navigation pill and the mini timer are chrome, not lids.** The last row you were reading
+  shows through them faintly, which is what says they are floating.
+- **A swipe says its verb.** Done and Delete are words beside the glyph, and swiping to either one
+  taps once it commits. A row that springs back stays quiet.
 
 ### Fixed
+- **Undo gives back everything the delete took.** Deleting a task drops its attachments, tags and
+  voice notes with it, and the copied files were being unlinked immediately — so undo used to return
+  a task with no files, no chips and nothing to play. The files now wait for the undo bar to lapse,
+  and undo puts the task and everything it carried back together.
+- A deleted task takes its steps with it, and undo brings them back. Before, the steps were orphaned:
+  their parent was gone, the rows stayed, and nothing on the board could reach them again.
+- Deleting from a task's own screen now takes the recordings too, instead of leaving the audio behind.
 - Editing somebody no longer erases their notes or the year they were born.
 - A photo chosen for somebody who already exists is now saved; before, the update path dropped it.
 - A sample week writes nothing, and says so, on a phone that already holds tasks or people.
