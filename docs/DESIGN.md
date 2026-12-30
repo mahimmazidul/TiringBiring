@@ -12,23 +12,36 @@ absolute palettes plus one moving colour.
 
 | token | light | dark | use |
 |---|---|---|---|
-| `paper` | `#f1ece0` | `#14130f` | window, page background |
-| `card` | `#fbf8f1` | `#1d1b16` | cards, sheets, inputs |
-| `sunk` | `#e8e2d2` | `#0f0e0b` | wells, tracks, pressed surfaces |
-| `ink` | `#1c1a15` | `#f3eee2` | primary type, borders, hard shadows |
+| `paper` | `#f6f1e6` | `#14130f` | window, page background |
+| `card` | `#fefbf4` | `#1c1a15` | cards, sheets, inputs |
+| `sunk` | `#ede6d7` | `#100f0c` | wells, tracks, pressed surfaces |
+| `raised` | `#fffefc` | `#232019` | the highest surface on a screen |
+| `ink` | `#211f19` | `#f1ecdf` | primary type, borders, hard shadows |
 | `soft` | `#5b5546` | `#b5ae9c` | body copy, descriptions |
-| `faint` | `#8c846f` | `#7d7767` | kickers, meta, disabled |
-| `line` | `#dad2bf` | `#34312a` | hairlines and dividers |
-| `sage` | `#4f6e5e` | `#9dbaaa` | the accent: primary action, rings, the active pill |
+| `faint` | `#847c69` | `#8a8372` | kickers, meta, disabled |
+| `line` | `#e8e1ce` | `#2b2823` | hairlines and dividers |
+| `lineStrong` | `#d3cab3` | `#3d3a31` | the edge of something you can press |
+| `sage` | `#5e7154` | `#a6be9e` | the accent: primary action, rings, the active pill |
+| `sageSoft` | `#e8ebdf` | `#232e24` | a hand taken off the accent |
 | `ember` | `#e2522d` | `#ff8767` | only what is *live*: a running session, a high priority |
 | `tomato` | `#ee5b37` | `#ff6b47` | data: overdue, destructive emphasis |
 | `sun` | `#f3b52f` | `#f7c14b` | data: today's chip, P2, amber person |
 | `rose` | `#e9799c` | `#f08dab` | data: a person |
 | `lake` | `#4a86bc` | `#6ba3d6` | data: a quote card |
 | `leaf` | `#4fa066` | `#6bbb82` | data: a reminder |
-| `tintSage` `tintSand` `tintClay` `tintSlate` `tintMoss` | `#dbe4d9` `#ece1c9` `#f1dbd1` `#d9e2e7` `#e4e2d0` | `#26332b` `#37311f` `#3c2a23` `#24313a` `#2f3126` | chip tints, never type |
+| `tintSage` `tintSand` `tintClay` `tintSlate` `tintMoss` | `#dee5d5` `#efe4cc` `#f3ddd4` `#dbe4e9` `#e7e5d3` | `#2a3327` `#37311f` `#3c2a23` `#24313a` `#2f3124` | chip tints, never type |
 | `danger` | `#c2412b` | `#ff8a73` | destructive action |
+| `chrome` | `card` at 88% | `card` at 88% | anything floating over content: the nav pill, the mini timer, the top bar |
 | `onAccent` | computed | computed | type on an accent fill, by the fill's own lightness |
+
+The paper is warm and the sage leans olive, so the two read as a page and a green ink. Text on paper
+was measured rather than eyeballed: ink sits at 14.6:1, soft at 6.6:1, faint at 3.7:1, and cream on
+sage at 5.1:1.
+
+`chrome` is the one translucent surface. It is the card at 88%, which is opaque enough that a label
+on it is still a label, and transparent enough that the last row you were reading shows through it —
+that show-through is what says a bar is floating rather than welded on. Screens that scroll under the
+top bar add `LocalChromeTopInset` to their own top padding.
 
 The rule that keeps the app calm: **chrome is sage, and the five hues label data**. A high
 priority is ember, a person is rose, a quote card is lake — but the bottom bar, the kickers and
