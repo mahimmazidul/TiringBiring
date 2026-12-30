@@ -4,14 +4,21 @@ All notable changes to TiringBiring are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.0.1] — 2026-12-30
+
+The release after the release: a permissions page that actually asks, an icon in the app's own
+colour instead of the colour reserved for live things, and a website that finally uses the palette
+it has been describing.
 
 ### Changed
 
 - The launcher icon is filled with the palette's tomato — the same fill the mark inside the app
-  uses — instead of the hotter ember, which the palette keeps for live things only. The raster
-  icons and the store icon were recoloured from the same two colours, so no surface is left in the
-  old one.
+  uses — instead of the hotter ember, which the palette keeps for live things only. The adaptive
+  icon, the ten raster icons and the store icon all moved; the rasters were drawn again from the
+  same 108-unit geometry, which also cleared the red seams the old smile carried along its inner
+  curve.
+- The website's tokens are the app's tokens: warm paper, olive sage, the sharper line and the
+  deeper ink, in both light and dark, plus the mark's favicon set to the current ink.
 
 ### Fixed
 
@@ -27,6 +34,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The README screenshots are the build that shipped as 1.0.0: the warmer paper, the olive sage and
   the top bar as a material.
+- `docs/DESIGN.md` carries the real token table again, including `raised`, `lineStrong` and the
+  night tints, and `docs/QA.md` writes down the notification states and the device checks for them.
 
 ## [1.0.0] — 2026-12-30
 

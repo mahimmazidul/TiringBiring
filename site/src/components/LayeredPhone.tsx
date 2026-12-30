@@ -19,37 +19,37 @@ export const LAYERS = [
     token: "paper",
     title: "The sheet",
     line: "Window background. Warm stock in both themes, opaque so every card rests on solid paper.",
-    hex: { dark: "#14130f", light: "#f1ece0" },
+    hex: { dark: "#14130f", light: "#f6f1e6" },
   },
   {
     token: "sunk",
     title: "The well",
     line: "Tracks, dividers, pressed surfaces and the bottom bar, cut a step below the card.",
-    hex: { dark: "#0f0e0b", light: "#e8e2d2" },
+    hex: { dark: "#100f0c", light: "#ede6d7" },
   },
   {
     token: "card",
     title: "One step up",
     line: "Cards, sheets, inputs. A paper fill, a one-and-a-half-pixel ink edge, and that is the whole elevation system.",
-    hex: { dark: "#1d1b16", light: "#fbf8f1" },
+    hex: { dark: "#1c1a15", light: "#fefbf4" },
   },
   {
     token: "line",
     title: "The edge",
     line: "Hairlines. Where a shape needs to be deeper, it is drawn again in ink, offset a few pixels into a hard shadow.",
-    hex: { dark: "#34312a", light: "#dad2bf" },
+    hex: { dark: "#2b2823", light: "#e8e1ce" },
   },
   {
     token: "sage",
     title: "The one accent",
     line: "The primary action, today's ring, the active tab — the same green in every room. The five hues moved down to label data: a priority, a person, a quote card, a finished session.",
-    hex: { dark: "#9dbaaa", light: "#4f6e5e" },
+    hex: { dark: "#a6be9e", light: "#5e7154" },
   },
   {
     token: "text",
     title: "The words",
     line: "Newsreader for the half of a headline that should feel written, Bricolage Grotesque for the interface, JetBrains Mono for counts and clocks.",
-    hex: { dark: "#f3eee2", light: "#1c1a15" },
+    hex: { dark: "#f1ecdf", light: "#211f19" },
   },
 ] as const;
 

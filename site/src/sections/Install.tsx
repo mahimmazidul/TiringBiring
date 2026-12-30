@@ -50,9 +50,9 @@ export default function Install() {
             <span className="text-muted">for your phone&rsquo;s CPU.</span>
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
-            Every release is signed with the same key and a higher versionCode, so a new APK installs over the old one
-            and keeps your data, so a new build installs straight over the last one. The current one is <strong>v0.22.0</strong>, versionCode
-            193.
+            Every release is signed with the same key and a higher versionCode, so a new build
+            installs straight over the last one and keeps your data. The current one is{" "}
+            <strong>v1.0.1</strong>.
           </p>
         </div>
 

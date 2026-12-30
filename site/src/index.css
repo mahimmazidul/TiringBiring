@@ -52,22 +52,22 @@
    names this page's components already reach for; they are data colours, not the accent. */
 :root {
   --bg: #14130f; /* paper */
-  --sidebar: #0f0e0b; /* sunk */
-  --panel: #1d1b16; /* card */
-  --raised: #24221b; /* a step above card */
-  --border: #34312a; /* line */
-  --border-subtle: #2a2721;
-  --ink: #f3eee2;
+  --sidebar: #100f0c; /* sunk */
+  --panel: #1c1a15; /* card */
+  --raised: #23211a; /* a step above card */
+  --border: #2b2823; /* line */
+  --border-subtle: #211e1a;
+  --ink: #f1ecdf;
   --muted: #b5ae9c; /* soft */
-  --accent: #9dbaaa; /* sage: the accent */
+  --accent: #a6be9e; /* sage: the accent */
   --accent-ink: #0f1f19;
   --sage: #6bbb82; /* leaf: data */
   --amber: #f7c14b; /* sun: data */
   --lavender: #f08dab; /* rose: data */
   --ember: #ff8767; /* live only */
   --danger: #ff8a73;
-  --track: #2b2822;
-  --hi: #9dbaaa; /* selected/active: sage */
+  --track: #2a2721;
+  --hi: #a6be9e; /* selected/active: sage */
   --device: #100e0a;
   --contour: 181, 174, 156;
   /* Shadows are offset and hard, never soft: the shape is drawn again in ink a few pixels down
@@ -78,23 +78,23 @@
 }
 
 [data-theme="light"] {
-  --bg: #f1ece0;
-  --sidebar: #e8e2d2;
-  --panel: #fbf8f1;
-  --raised: #e8e2d2;
-  --border: #dad2bf;
-  --border-subtle: #e6dfcd;
-  --ink: #1c1a15;
+  --bg: #f6f1e6;
+  --sidebar: #ede6d7;
+  --panel: #fefbf4;
+  --raised: #ebe5d5;
+  --border: #e8e1ce;
+  --border-subtle: #f4eedc;
+  --ink: #211f19;
   --muted: #5b5546;
-  --accent: #4f6e5e;
+  --accent: #5e7154;
   --accent-ink: #f7f6f0;
   --sage: #4fa066;
   --amber: #f3b52f;
   --lavender: #e9799c;
   --ember: #e2522d;
   --danger: #c2412b;
-  --track: #e2dbc8;
-  --hi: #4f6e5e;
+  --track: #e5decb;
+  --hi: #5e7154;
   --device: #0b0906;
   --contour: 91, 85, 70;
   --lift: 6px 6px 0 0 var(--ink);

@@ -15,7 +15,7 @@ export function useTheme(): Theme {
   return useSyncExternalStore(subscribe, get, () => "dark" as Theme);
 }
 
-const PAPER = { dark: "#14130f", light: "#f1ece0" };
+const PAPER = { dark: "#14130f", light: "#f6f1e6" };
 
 /** Applies a palette. `persist` is false when the OS preference, not the reader, is deciding. */
 export function setTheme(t: Theme, persist = true) {

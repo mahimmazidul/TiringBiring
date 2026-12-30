@@ -406,3 +406,21 @@ CI:            green on run 52127575060 (commit c495ec5) — compile, detekt, li
 Open:          Device testing of the sheets, the recorder, the picker and the recogniser; the
                standalone preview page's mono switch; rotate the PAT; back up signing/release.jks.
 ```
+
+```
+## Session Summary (1.0.1 — icon, permission, website)
+Done:          The launcher icon moved from ember to the mark's own tomato, and the rasters were
+               drawn again from the 108-unit geometry so the smile lost the seams it carried along
+               its inner curve. The notification permission stopped being asked at launch — which
+               spent Android's two dialogs before the permissions page was read — and is now asked
+               by the button that asks it, with the app's notification settings offered when a
+               dialog can no longer appear; the same control lives in Settings. The website's
+               tokens were brought up to the app's palette in both themes, and its hero, status and
+               install copy now name 1.0.1. README screenshots replaced with the recorded 1.0.0
+               build; DESIGN.md token table reconciled with Color.kt.
+Updated MDs:   CHANGELOG.md, ROADMAP.md, docs/DESIGN.md, docs/QA.md
+CI:            green on dev through every commit of the session (compile, detekt, lint, unit
+               tests, Paparazzi, instrumented tests); Pages rebuilt on each site change.
+Next session starts at: a device pass on the notification states in docs/QA.md, then the board's
+               fixed header so its list can scroll under the bar too.
+```
