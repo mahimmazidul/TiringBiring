@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -176,20 +177,12 @@ private fun TasksPane(
             .fillMaxSize()
             .padding(horizontal = spacing.screenGutter),
     ) {
-        Spacer(modifier = Modifier.height(spacing.sm + LocalChromeTopInset.current))
-        TasksIntro(view = view)
-        Spacer(modifier = Modifier.height(spacing.md))
-        ViewSwitch(view = view, onSelect = onViewChanged)
-
-        SelectionPanel(state = uiState, onIntent = onIntent)
-
-        Spacer(modifier = Modifier.height(spacing.lg))
-
         TasksBody(
             view = view,
             state = uiState,
             onIntent = onIntent,
             onOpenTask = onOpenTask,
+            onViewChanged = onViewChanged,
             onOpenManage = onManageOpen,
             onAddForDay = onAddForDay,
         )
@@ -258,6 +251,7 @@ private fun TasksBody(
     state: TasksUiState,
     onIntent: (TasksIntent) -> Unit,
     onOpenTask: (String) -> Unit,
+    onViewChanged: (TasksView) -> Unit,
     onOpenManage: () -> Unit,
     onAddForDay: (LocalDate) -> Unit,
 ) {
@@ -279,74 +273,193 @@ private fun TasksBody(
         label = "tasksView",
         modifier = Modifier.fillMaxSize(),
     ) { shown ->
-        TasksViewBody(
-            view = shown,
-            state = state,
-            onIntent = onIntent,
-            onOpenTask = onOpenTask,
-            onOpenManage = onOpenManage,
-            onAddForDay = onAddForDay,
-            toggle = toggle,
-        )
+        when (shown) {
+            TasksView.BOARD -> BoardPage(
+                view = shown,
+                state = state,
+                onIntent = onIntent,
+                onOpenTask = onOpenTask,
+                onViewChanged = onViewChanged,
+                onOpenManage = onOpenManage,
+            )
+
+            else -> PanelPage(
+                view = shown,
+                state = state,
+                onIntent = onIntent,
+                onOpenTask = onOpenTask,
+                onViewChanged = onViewChanged,
+                onAddForDay = onAddForDay,
+                toggle = toggle,
+            )
+        }
     }
 }
 
+/**
+ * The words, the switch and the picking bar: the part of the page that belongs to every face. The
+ * board puts it inside its list so the page can pass under the top bar; the other faces keep it
+ * above a panel that scrolls by itself.
+ */
 @Composable
-private fun TasksViewBody(
+private fun PageHeader(
+    view: TasksView,
+    state: TasksUiState,
+    onIntent: (TasksIntent) -> Unit,
+    onViewChanged: (TasksView) -> Unit,
+) {
+    val spacing = TiringTheme.spacing
+
+    TasksIntro(view = view)
+    Spacer(modifier = Modifier.height(spacing.md))
+    ViewSwitch(view = view, onSelect = onViewChanged)
+    SelectionPanel(state = state, onIntent = onIntent)
+}
+
+/** Calendar, week and done: a heading that stays, over a panel that scrolls. */
+@Composable
+private fun PanelPage(
     view: TasksView,
     state: TasksUiState,
     onIntent: (TasksIntent) -> Unit,
     onOpenTask: (String) -> Unit,
-    onOpenManage: () -> Unit,
+    onViewChanged: (TasksView) -> Unit,
     onAddForDay: (LocalDate) -> Unit,
     toggle: (String) -> Unit,
 ) {
-    when (view) {
-        TasksView.BOARD -> BoardColumn(
-            state = state,
-            onIntent = onIntent,
-            onOpenTask = onOpenTask,
-            onOpenManage = onOpenManage,
-        )
+    val spacing = TiringTheme.spacing
 
-        TasksView.CALENDAR -> CalendarPanel(
-            tasks = state.datedTasks,
-            onAddForDay = onAddForDay,
-            onOpenTask = onOpenTask,
-            onToggleTask = toggle,
-            modifier = Modifier.fillMaxSize(),
-        )
+    Column(modifier = Modifier.fillMaxSize()) {
+        Spacer(modifier = Modifier.height(spacing.sm + LocalChromeTopInset.current))
+        PageHeader(view = view, state = state, onIntent = onIntent, onViewChanged = onViewChanged)
+        Spacer(modifier = Modifier.height(spacing.lg))
 
-        TasksView.WEEK -> WeekPanel(
-            tasks = state.datedTasks,
-            onAddForDay = onAddForDay,
-            onOpenTask = onOpenTask,
-            onToggleTask = toggle,
-            modifier = Modifier.fillMaxSize(),
-        )
+        when (view) {
+            TasksView.CALENDAR -> CalendarPanel(
+                tasks = state.datedTasks,
+                onAddForDay = onAddForDay,
+                onOpenTask = onOpenTask,
+                onToggleTask = toggle,
+                modifier = Modifier.fillMaxSize(),
+            )
 
-        TasksView.DONE -> DonePanel(
-            done = state.done,
-            thisWeek = state.doneThisWeek,
-            onOpenTask = onOpenTask,
-            onReopen = toggle,
-            modifier = Modifier.fillMaxSize(),
-        )
+            TasksView.WEEK -> WeekPanel(
+                tasks = state.datedTasks,
+                onAddForDay = onAddForDay,
+                onOpenTask = onOpenTask,
+                onToggleTask = toggle,
+                modifier = Modifier.fillMaxSize(),
+            )
+
+            else -> DonePanel(
+                done = state.done,
+                thisWeek = state.doneThisWeek,
+                onOpenTask = onOpenTask,
+                onReopen = toggle,
+                modifier = Modifier.fillMaxSize(),
+            )
+        }
     }
 }
 
-/** The board: the ring, the box with the most work in it, the words it wears, and the list. */
+/**
+ * The board as one page. The heading, the ring, the box with the most work in it and the words it
+ * wears are the first item of the same list the rows live in, so the whole page slides under the
+ * top bar instead of a fixed shelf of header sitting above a strip of scrolling rows.
+ *
+ * Reordering is the part that had to be paid for: the drag used to count rows in a list of rows,
+ * and now the rows start one item down, so the handle counts from `BOARD_HEADER_ITEMS` and the
+ * move is reported in row numbers again.
+ */
 @Composable
-private fun BoardColumn(
+private fun BoardPage(
+    view: TasksView,
     state: TasksUiState,
     onIntent: (TasksIntent) -> Unit,
     onOpenTask: (String) -> Unit,
+    onViewChanged: (TasksView) -> Unit,
     onOpenManage: () -> Unit,
-    modifier: Modifier = Modifier,
+) {
+    val spacing = TiringTheme.spacing
+    val listState = rememberLazyListState()
+    val handle = TaskListHandle(
+        state = state,
+        tasks = state.visibleTasks,
+        listState = listState,
+        drag = rememberTaskDrag(),
+        firstRowIndex = BOARD_HEADER_ITEMS,
+        onIntent = onIntent,
+        onOpenTask = onOpenTask,
+    )
+
+    LazyColumn(
+        state = listState,
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(ROW_GAP),
+        contentPadding = PaddingValues(
+            top = spacing.sm + LocalChromeTopInset.current,
+            bottom = LIST_BOTTOM_PADDING,
+        ),
+    ) {
+        item(key = HEADER_ITEM_KEY) {
+            Column {
+                PageHeader(
+                    view = view,
+                    state = state,
+                    onIntent = onIntent,
+                    onViewChanged = onViewChanged,
+                )
+                Spacer(modifier = Modifier.height(spacing.lg))
+                BoardHeader(state = state, onIntent = onIntent, onOpenManage = onOpenManage)
+                // The list's own gap closes the rest of the air above the first row, so the page
+                // sits where it always did before anything is scrolled.
+                Spacer(modifier = Modifier.height(spacing.lg - ROW_GAP))
+            }
+        }
+
+        boardContents(handle = handle, state = state, onIntent = onIntent)
+    }
+}
+
+/** The rows, or the one card that stands in for them while they load or when there are none. */
+private fun LazyListScope.boardContents(
+    handle: TaskListHandle,
+    state: TasksUiState,
+    onIntent: (TasksIntent) -> Unit,
+) {
+    when {
+        state.isLoading -> item(key = LOADING_ITEM_KEY) { TasksLoading() }
+        state.isEmpty -> item(key = EMPTY_ITEM_KEY) {
+            TasksEmpty(onAdd = { onIntent(TasksIntent.OpenEditor) })
+        }
+
+        else -> itemsIndexed(
+            items = handle.tasks,
+            key = { _, task -> task.id },
+        ) { index, task ->
+            TaskListItem(
+                handle = handle,
+                index = index,
+                task = task,
+                tags = handle.state.tagsOf(task),
+                subtasks = handle.state.subtasksOf(task),
+                onIntent = onIntent,
+                modifier = Modifier.animateItem(),
+            )
+        }
+    }
+}
+
+/** The board's own cards, in the order the mock sets them: what is finished, what is coming, where it is filed. */
+@Composable
+private fun BoardHeader(
+    state: TasksUiState,
+    onIntent: (TasksIntent) -> Unit,
+    onOpenManage: () -> Unit,
 ) {
     val spacing = TiringTheme.spacing
 
-    Column(modifier = modifier.fillMaxSize()) {
+    Column(modifier = Modifier.fillMaxWidth()) {
         if (state.project == null) {
             BoardRing(open = state.tasks.size, doneToday = state.doneToday)
             Spacer(modifier = Modifier.height(spacing.lg))
@@ -379,18 +492,6 @@ private fun BoardColumn(
                 title = anniversary.person.name,
                 line = anniversaryLine(anniversary),
                 years = anniversary.years,
-            )
-        }
-
-        Spacer(modifier = Modifier.height(spacing.lg))
-
-        when {
-            state.isLoading -> TasksLoading()
-            state.isEmpty -> TasksEmpty(onAdd = { onIntent(TasksIntent.OpenEditor) })
-            else -> TaskList(
-                state = state,
-                onIntent = onIntent,
-                onOpenTask = onOpenTask,
             )
         }
     }
@@ -527,44 +628,6 @@ private fun BoardRing(open: Int, doneToday: Int) {
                     color = TiringTheme.colors.soft,
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun TaskList(
-    state: TasksUiState,
-    onIntent: (TasksIntent) -> Unit,
-    onOpenTask: (String) -> Unit,
-) {
-    val handle = TaskListHandle(
-        state = state,
-        tasks = state.visibleTasks,
-        listState = rememberLazyListState(),
-        drag = rememberTaskDrag(),
-        onIntent = onIntent,
-        onOpenTask = onOpenTask,
-    )
-
-    LazyColumn(
-        state = handle.listState,
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        contentPadding = PaddingValues(bottom = LIST_BOTTOM_PADDING),
-    ) {
-        itemsIndexed(
-            items = handle.tasks,
-            key = { _, task -> task.id },
-        ) { index, task ->
-            TaskListItem(
-                handle = handle,
-                index = index,
-                task = task,
-                tags = handle.state.tagsOf(task),
-                subtasks = handle.state.subtasksOf(task),
-                onIntent = onIntent,
-                modifier = Modifier.animateItem(),
-            )
         }
     }
 }
@@ -890,11 +953,18 @@ private class TaskListHandle(
     val tasks: List<Task>,
     val listState: LazyListState,
     val drag: TaskDrag,
+    val firstRowIndex: Int,
     val onIntent: (TasksIntent) -> Unit,
     val onOpenTask: (String) -> Unit,
 ) {
     fun finishDrag(index: Int) {
-        val target = dropTarget(listState, index, drag.offset, tasks.lastIndex)
+        val target = dropTarget(
+            listState = listState,
+            fromRow = index,
+            dragOffset = drag.offset,
+            lastRow = tasks.lastIndex,
+            rowStart = firstRowIndex,
+        )
         drag.clear()
         if (target != null) {
             onIntent(TasksIntent.Move(fromIndex = index, toIndex = target))
@@ -943,25 +1013,35 @@ private fun Modifier.dragToReorder(
     )
 }
 
+/**
+ * Where a dragged row would land, in row numbers. `rowStart` is how many items sit above the first
+ * row — the board's header is one — because the list measures items and the board counts tasks.
+ */
 private fun dropTarget(
     listState: LazyListState,
-    fromIndex: Int,
+    fromRow: Int,
     dragOffset: Float,
-    lastIndex: Int,
+    lastRow: Int,
+    rowStart: Int,
 ): Int? {
     val itemHeight = listState.layoutInfo.visibleItemsInfo
-        .firstOrNull { info -> info.index == fromIndex }
+        .firstOrNull { info -> info.index == fromRow + rowStart }
         ?.size
         ?.toFloat()
         ?: return null
     if (itemHeight <= FLOAT_ZERO) return null
 
     val shift = (dragOffset / itemHeight).roundToInt()
-    val target = (fromIndex + shift).coerceIn(0, lastIndex)
-    return target.takeIf { it != fromIndex }
+    val target = (fromRow + shift).coerceIn(0, lastRow)
+    return target.takeIf { it != fromRow }
 }
 
 private val LIST_BOTTOM_PADDING = 200.dp
+private val ROW_GAP = 10.dp
+private const val BOARD_HEADER_ITEMS = 1
+private const val HEADER_ITEM_KEY = "board-header"
+private const val LOADING_ITEM_KEY = "board-loading"
+private const val EMPTY_ITEM_KEY = "board-empty"
 private const val VIEW_SLIDE_DIVISOR = 14
 private const val SHIMMER_ROWS = 4
 private const val WEIGHT_FILL = 1f
