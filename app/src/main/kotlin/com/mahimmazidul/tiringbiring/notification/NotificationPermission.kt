@@ -74,13 +74,12 @@ fun rememberNotificationPermission(): NotificationPermissionState {
 
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { refresh() }
 
-    val access = when {
-        allowed -> NotificationAccess.Allowed
-        Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU -> NotificationAccess.NeedsSettings
-        rationale -> NotificationAccess.Askable
-        asked -> NotificationAccess.NeedsSettings
-        else -> NotificationAccess.Askable
-    }
+    val access = notificationAccess(
+        allowed = allowed,
+        sdkInt = Build.VERSION.SDK_INT,
+        rationale = rationale,
+        asked = asked,
+    )
 
     return remember(access, launcher) {
         NotificationPermissionState(access) {
@@ -91,6 +90,25 @@ fun rememberNotificationPermission(): NotificationPermissionState {
             }
         }
     }
+}
+
+/**
+ * The whole decision, in one place and with nothing Android in it, so the table in `docs/QA.md` can
+ * be a test rather than a claim. `asked` matters only on Android 13 and later: before that the
+ * permission is granted at install, so an app that cannot post had the switch turned off by hand and
+ * only the system settings can turn it back on.
+ */
+internal fun notificationAccess(
+    allowed: Boolean,
+    sdkInt: Int,
+    rationale: Boolean,
+    asked: Boolean,
+): NotificationAccess = when {
+    allowed -> NotificationAccess.Allowed
+    sdkInt < Build.VERSION_CODES.TIRAMISU -> NotificationAccess.NeedsSettings
+    rationale -> NotificationAccess.Askable
+    asked -> NotificationAccess.NeedsSettings
+    else -> NotificationAccess.Askable
 }
 
 private fun Context.canNotify(): Boolean = NotificationManagerCompat.from(this).areNotificationsEnabled()
