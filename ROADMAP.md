@@ -424,3 +424,21 @@ CI:            green on dev through every commit of the session (compile, detekt
 Next session starts at: a device pass on the notification states in docs/QA.md, then the board's
                fixed header so its list can scroll under the bar too.
 ```
+
+```
+## Session Summary (1.0.2 — the board under the bar)
+Done:          The board was the last fixed shelf in the app: heading, switch and ring in a column
+               above a list that scrolled by itself. It is now one LazyColumn — header item, then
+               the rows — so the page passes under the top bar. The drag-to-reorder index maths
+               was the reason it was left alone, so it was fixed properly: TaskListHandle carries
+               firstRowIndex, dropTarget measures the dragged row by its list index and reports
+               the move in row numbers. Header, spacing and the first screenful are unchanged at
+               rest. Calendar, week and done keep their fixed heading over a scrolling panel.
+Updated MDs:   CHANGELOG.md, ROADMAP.md, docs/DESIGN.md, plus docs/screenshots re-recorded.
+CI:            green on dev (06649fa) — compile, detekt, lint, unit tests, Paparazzi, instrumented
+               tests. The four board renders changed by a few pixels, all of them inside the row
+               block; nothing moved to the eye, which is the point.
+Next session starts at: a device pass on the drag gesture itself — it is the one part of this
+               change a render cannot prove.
+```
+

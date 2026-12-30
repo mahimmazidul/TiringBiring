@@ -145,7 +145,7 @@ in the launcher and the mark in the greeting are the same colour.
 | screen | accent | shape of the page |
 |---|---|---|
 | Today | sage | date and the day's ring, the greeting, one line of arithmetic, the quick-add line, On today (open rows then the ones ticked off today, struck through), Focus and Reach out side by side, the quote at the end |
-| Tasks | sage | the list, drag to order, swipe to complete or delete, missed sweep |
+| Tasks | sage | one page under the bar — heading, ring, project card, tags and then the rows in the same list; drag to order, swipe to complete or delete, missed sweep. Calendar, week and done keep a heading that stays over a panel that scrolls |
 | Focus | sage | the ring drawn straight on the paper, one booked-task pill with the tasks to book scrolling under it, the two buttons, the three presets, an italic note, the history |
 | People | sage | reach out, the grid of people, birthdays |
 | Quotes | sage | one quote for the day, the library, share as an image |

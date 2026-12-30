@@ -4,6 +4,24 @@ All notable changes to TiringBiring are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.2] — 2026-12-30
+
+The board joins the rest of the app: the last screen that still kept a shelf of header above a
+strip of scrolling rows now scrolls as one page, under the top bar.
+
+### Changed
+
+- The board's heading, progress ring, project card, tags and anniversary are the first item of the
+  list the rows live in, so the whole page passes under the bar like every other screen. Drag to
+  reorder is unchanged from the outside — the handle now counts rows from where the rows start —
+  and the other three faces keep a heading that stays over a panel that scrolls, because a
+  calendar you cannot see is not a calendar.
+
+### Documentation
+
+- The README screenshots are re-recorded from this build, and `docs/DESIGN.md` says what the board
+  is now.
+
 ## [1.0.1] — 2026-12-30
 
 The release after the release: a permissions page that actually asks, an icon in the app's own
