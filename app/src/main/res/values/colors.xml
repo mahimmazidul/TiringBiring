@@ -2,6 +2,7 @@
 <resources>
     <!-- Paper, so a launch shows the same stock the app opens onto. -->
     <color name="window_background">#F6F1E6</color>
-    <!-- The icon's field is the mark's own tomato, edge to edge, so no mask crops to blank. -->
-    <color name="ic_launcher_background">#E2522D</color>
+    <!-- The icon's field is the mark's own tomato, edge to edge, so no mask crops to blank. It is
+         the same fill LogoMark draws in the app, so the launcher tile and the logo are one thing. -->
+    <color name="ic_launcher_background">#EE5B37</color>
 </resources>

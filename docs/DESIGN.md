@@ -136,7 +136,9 @@ The web mockup's version is kept as `WebLogoMark` in the same file, unused, as t
 swap the two bodies to go back. The launcher icon
 (`app/src/main/res/drawable/ic_launcher_foreground.xml`) is the same geometry on a 108dp canvas,
 with a monochrome twin for themed icons; the mockup's launcher drawable is kept next to it as
-`ic_launcher_foreground_web.xml`.
+`ic_launcher_foreground_web.xml`. The icon's field is `tomato`, the fill the mark itself uses —
+not `ember`, which is reserved for the one thing on a screen that is currently live — so the tile
+in the launcher and the mark in the greeting are the same colour.
 
 ## 6. Screens
 

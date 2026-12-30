@@ -12,6 +12,12 @@
     <string name="settings_back">Back</string>
     <string name="settings_name">What should the app call you?</string>
     <string name="settings_theme">Theme</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_notifications_hint_on">Timer alerts, reminders and the daily sweep of missed tasks can reach you. The system settings can silence them again.</string>
+    <string name="settings_notifications_hint_off">Notifications are blocked, so a finished focus block and a due reminder will stay silent. Everything else works as before.</string>
+    <string name="settings_notifications_action">Allow notifications</string>
+    <string name="settings_notifications_action_settings">Open notification settings</string>
+
     <string name="settings_dynamic_colour">Follow the system palette</string>
     <string name="settings_monochrome">Monochrome</string>
     <string name="settings_quote_time">Daily quote at %1$02d:%2$02d</string>
@@ -54,6 +60,8 @@
     <string name="onboarding_permission_title">Let it speak, or don\'t</string>
     <string name="onboarding_permission_body">Notifications carry finished focus blocks, due reminders and the daily sweep of missed tasks. Denying this changes nothing else.</string>
     <string name="onboarding_permission_action">Allow notifications</string>
+    <string name="onboarding_permission_settings">Open notification settings</string>
+    <string name="onboarding_permission_on">Notifications are on.</string>
     <string name="onboarding_purpose_kicker">The first move</string>
     <string name="onboarding_purpose_title">Start with one thing</string>
     <string name="onboarding_purpose_body">Add a task, write a reminder the way you would say it, or let the daily quote sit there. The rest can wait.</string>
