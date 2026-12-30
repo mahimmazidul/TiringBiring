@@ -17,11 +17,11 @@ OUT = ROOT / "site" / "public" / "og.png"
 W, H = 2400, 1260
 
 NIGHT = (0x14, 0x13, 0x0F)
-INK = (0xF3, 0xEE, 0xE2)
+INK = (0xF1, 0xEC, 0xDF)
 SOFT = (0xB5, 0xAE, 0x9C)
-FAINT = (0x8C, 0x84, 0x6F)
-PAPER = (0xF1, 0xEC, 0xE0)
-SAGE = (0x9D, 0xBC, 0xAA)
+FAINT = (0x8A, 0x83, 0x72)
+PAPER = (0xF6, 0xF1, 0xE6)
+SAGE = (0xA6, 0xBE, 0x9E)
 
 
 def font(name: str, size: int) -> ImageFont.FreeTypeFont:
@@ -73,7 +73,7 @@ d.text((128, 862), "No account, no cloud, no trackers.", font=body, fill=SOFT)
 # ── footer strip ──
 mono = font("jb_mono_regular.ttf", 32)
 x = 128
-for part in ("GPL-3.0", "V0.14.0", "MIN SDK 26", "NO INTERNET PERMISSION"):
+for part in ("GPL-3.0", "V1.0.1", "MIN SDK 26", "NO INTERNET PERMISSION"):
     x = centred(d, (x, 1046), part, mono, FAINT, spacing=4) + 56
 
 # ── the phone: a paper edge, then the CI screenshot itself ──
