@@ -65,7 +65,7 @@ class BackupRoundTripTest {
 
         val exported = repositoryFor(source).export(uri).getOrThrow()
 
-        assertThat(exported.tasks).isEqualTo(2)
+        assertThat(exported.tasks).isEqualTo(3)
         assertThat(exported.projects).isEqualTo(1)
         assertThat(exported.tags).isEqualTo(1)
         assertThat(exported.habits).isEqualTo(1)
@@ -145,7 +145,7 @@ class BackupRoundTripTest {
         repositoryFor(restored).import(uri).getOrThrow()
 
         with(restored) {
-            assertThat(taskDao().listAll()).hasSize(2)
+            assertThat(taskDao().listAll()).hasSize(3)
             assertThat(tagDao().listAllLinks()).hasSize(1)
             assertThat(personDao().listAll()).hasSize(1)
             assertThat(quoteDao().listAll()).hasSize(1)
@@ -153,14 +153,27 @@ class BackupRoundTripTest {
     }
 
     private suspend fun seedEverything(db: TiringBiringDatabase) {
+        seedBoard(db)
+        seedHabitsAndPeople(db)
+        seedTimeAndQuotes(db)
+    }
+
+    /** The board: a project, a task with a step, one already finished, a tag and the link. */
+    private suspend fun seedBoard(db: TiringBiringDatabase) {
         with(db) {
-            // A quote of its own keeps the seeder from reaching for the bundled asset, which the
-            // test apk may or may not carry.
-            quoteDao().upsertAll(listOf(quote()))
-            projectDao().upsert(ProjectEntity(id = "work", name = "Work", sortIndex = 1.0, createdAt = 1L, updatedAt = 1L))
+            projectDao().upsert(
+                ProjectEntity(id = "work", name = "Work", sortIndex = 1.0, createdAt = 1L, updatedAt = 1L),
+            )
             taskDao().upsertAll(listOf(task(), subtask(), finished()))
-            tagDao().upsert(TagEntity(id = "home", name = "Home", sortIndex = 1.0, createdAt = 1L, updatedAt = 1L))
+            tagDao().upsert(
+                TagEntity(id = "home", name = "Home", sortIndex = 1.0, createdAt = 1L, updatedAt = 1L),
+            )
             tagDao().upsertLinks(listOf(TaskTagEntity(taskId = "plan", tagId = "home")))
+        }
+    }
+
+    private suspend fun seedHabitsAndPeople(db: TiringBiringDatabase) {
+        with(db) {
             habitDao().upsert(
                 HabitEntity(
                     id = "read",
@@ -183,6 +196,14 @@ class BackupRoundTripTest {
                     note = "Talked about the garden",
                 ),
             )
+        }
+    }
+
+    private suspend fun seedTimeAndQuotes(db: TiringBiringDatabase) {
+        with(db) {
+            // A quote of its own keeps the seeder from reaching for the bundled asset, which the
+            // test apk may or may not carry.
+            quoteDao().upsertAll(listOf(quote()))
             reminderDao().upsert(
                 ReminderEntity(
                     id = "plants",
