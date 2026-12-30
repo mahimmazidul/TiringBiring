@@ -29,6 +29,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.MomentKind
 import com.mahimmazidul.tiringbiring.core.domain.model.Person
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonMoment
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.LocalChromeTopInset
 import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedEmptyState
 import com.mahimmazidul.tiringbiring.core.ui.components.BlobAvatar
 import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
@@ -184,7 +185,10 @@ private fun DetailBody(
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
-        contentPadding = PaddingValues(top = spacing.sm, bottom = spacing.xxl + spacing.xl),
+        contentPadding = PaddingValues(
+            top = spacing.sm + LocalChromeTopInset.current,
+            bottom = spacing.xxl + spacing.xl,
+        ),
     ) {
         headerItem(
             person = person,

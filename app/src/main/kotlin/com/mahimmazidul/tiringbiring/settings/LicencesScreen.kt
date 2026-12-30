@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.R
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.LocalChromeTopInset
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
@@ -56,7 +57,8 @@ fun LicencesScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
         modifier = modifier
             .fillMaxSize()
             .background(colors.paper)
-            .padding(horizontal = spacing.screenGutter),
+            .padding(horizontal = spacing.screenGutter)
+            .padding(top = LocalChromeTopInset.current),
     ) {
         Row(
             modifier = Modifier

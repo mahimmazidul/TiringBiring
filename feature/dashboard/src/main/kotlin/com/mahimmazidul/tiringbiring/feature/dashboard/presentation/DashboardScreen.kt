@@ -71,6 +71,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhase
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.LocalChromeTopInset
 import com.mahimmazidul.tiringbiring.core.ui.components.AnimatedCheckbox
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
@@ -240,7 +241,8 @@ private fun TodayBody(
             .padding(horizontal = spacing.screenGutter),
         verticalArrangement = Arrangement.spacedBy(spacing.md),
     ) {
-        Spacer(modifier = Modifier.height(spacing.sm))
+        // The bar floats over this column, so the page starts below it and scrolls under it.
+        Spacer(modifier = Modifier.height(spacing.sm + LocalChromeTopInset.current))
 
         TodayTop(
             state = state,

@@ -2,6 +2,7 @@ package com.mahimmazidul.tiringbiring.core.ui.adaptive
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,6 +13,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -26,10 +29,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -45,6 +51,16 @@ import com.mahimmazidul.tiringbiring.core.ui.components.Wordmark
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.Radii
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
+
+/**
+ * How much of the top of the window the chrome owns: the status bar, the bar itself, and its
+ * hairline. Content that scrolls under the bar adds this to its own top padding, so the first card
+ * starts below the bar and the rest of the list passes beneath it.
+ *
+ * It is zero on a wide window, where the bar sits in a column of its own and nothing passes under
+ * anything.
+ */
+val LocalChromeTopInset = compositionLocalOf { 0.dp }
 
 /**
  * Top bar with the wordmark, a floating pill of sections on phones and a drawn rail on tablets,
@@ -100,17 +116,26 @@ private fun CompactLayout(
     miniTimer: (@Composable () -> Unit)?,
     content: @Composable (PaddingValues) -> Unit,
 ) {
+    // The bar is part of the material, not a shelf above it: the content fills the window, starts
+    // below the bar through its own padding, and scrolls underneath it from there.
+    val chromeTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() +
+        TOP_BAR_HEIGHT +
+        Edges.hairline
+
     Box(modifier = modifier.fillMaxSize().background(TiringTheme.colors.paper)) {
-        Column(modifier = Modifier.fillMaxSize()) {
-            TopBar(onSearch = onSearch, onSettings = onSettings)
-            Box(modifier = Modifier.weight(WEIGHT_FILL)) {
-                content(
-                    PaddingValues(
-                        bottom = if (miniTimer == null) ShellInsets.bottomBar else ShellInsets.bottomBarWithTimer,
-                    ),
-                )
-            }
+        CompositionLocalProvider(LocalChromeTopInset provides chromeTop) {
+            content(
+                PaddingValues(
+                    bottom = if (miniTimer == null) ShellInsets.bottomBar else ShellInsets.bottomBarWithTimer,
+                ),
+            )
         }
+
+        TopBar(
+            onSearch = onSearch,
+            onSettings = onSettings,
+            modifier = Modifier.align(Alignment.TopCenter),
+        )
 
         Column(
             modifier = Modifier
@@ -259,15 +284,25 @@ private fun RailTextAction(text: String, onClick: () -> Unit) {
 private fun TopBar(
     onSearch: (() -> Unit)?,
     onSettings: (() -> Unit)?,
+    modifier: Modifier = Modifier,
     showWordmark: Boolean = true,
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val colors = TiringTheme.colors
-    Column(modifier = Modifier.statusBarsPadding()) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            // Chrome over content, and the strip swallows its own taps: without this, the gap
+            // between the wordmark and the icons would tap straight through to a card sliding
+            // under it.
+            .background(colors.chrome)
+            .pointerInput(Unit) { detectTapGestures { } }
+            .statusBarsPadding(),
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(56.dp)
+                .height(TOP_BAR_HEIGHT)
                 .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(9.dp),
@@ -309,3 +344,4 @@ object ShellInsets {
     val bottomBarWithTimer = 152.dp
 }
 private const val WEIGHT_FILL = 1f
+private val TOP_BAR_HEIGHT = 56.dp

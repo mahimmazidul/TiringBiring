@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardOptions
 import com.mahimmazidul.tiringbiring.core.domain.model.Quote
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.LocalChromeTopInset
 import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
@@ -61,7 +62,10 @@ fun QuotesScreen(
             .background(colors.paper)
             .padding(horizontal = spacing.screenGutter),
         verticalArrangement = Arrangement.spacedBy(spacing.md),
-        contentPadding = PaddingValues(top = spacing.sm, bottom = spacing.xxl + spacing.xl),
+        contentPadding = PaddingValues(
+            top = spacing.sm + LocalChromeTopInset.current,
+            bottom = spacing.xxl + spacing.xl,
+        ),
     ) {
         item {
             PageIntro(

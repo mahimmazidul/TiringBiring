@@ -38,6 +38,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.TimerMode
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerSession
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
 import androidx.compose.ui.text.style.TextAlign
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.LocalChromeTopInset
 import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
@@ -74,7 +75,7 @@ fun TimersScreen(
             .padding(horizontal = spacing.screenGutter),
         verticalArrangement = Arrangement.spacedBy(spacing.md),
     ) {
-        Spacer(modifier = Modifier.height(spacing.sm))
+        Spacer(modifier = Modifier.height(spacing.sm + LocalChromeTopInset.current))
 
         PageIntro(
             kicker = focusKicker(uiState),

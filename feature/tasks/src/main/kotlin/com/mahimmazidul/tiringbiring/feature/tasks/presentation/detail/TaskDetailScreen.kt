@@ -32,6 +32,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.TaskAttachment
 import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.VoiceNote
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.LocalChromeTopInset
 import com.mahimmazidul.tiringbiring.core.ui.format.formatTrackedTime
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
@@ -91,7 +92,8 @@ fun TaskDetailScreen(
         modifier = modifier
             .fillMaxSize()
             .background(colors.paper)
-            .padding(horizontal = spacing.screenGutter),
+            .padding(horizontal = spacing.screenGutter)
+            .padding(top = LocalChromeTopInset.current),
     ) {
         val ready = uiState as? TaskDetailUiState.Ready
         DetailTopBar(onBack = onBack, onEdit = if (ready == null) null else onEdit)

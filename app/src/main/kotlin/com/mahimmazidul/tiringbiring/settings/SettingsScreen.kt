@@ -32,6 +32,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.R
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.LocalChromeTopInset
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
@@ -61,7 +62,8 @@ fun SettingsScreen(
         modifier = modifier
             .fillMaxSize()
             .background(colors.paper)
-            .padding(horizontal = spacing.screenGutter),
+            .padding(horizontal = spacing.screenGutter)
+            .padding(top = LocalChromeTopInset.current),
     ) {
         SettingsHeader(onBack = onBack)
 

@@ -59,6 +59,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Tag
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingAnniversary
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.LocalChromeTopInset
 import com.mahimmazidul.tiringbiring.core.ui.components.AnniversaryCard
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
@@ -175,7 +176,7 @@ private fun TasksPane(
             .fillMaxSize()
             .padding(horizontal = spacing.screenGutter),
     ) {
-        Spacer(modifier = Modifier.height(spacing.sm))
+        Spacer(modifier = Modifier.height(spacing.sm + LocalChromeTopInset.current))
         TasksIntro(view = view)
         Spacer(modifier = Modifier.height(spacing.md))
         ViewSwitch(view = view, onSelect = onViewChanged)

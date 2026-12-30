@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.Person
 import com.mahimmazidul.tiringbiring.core.domain.model.PersonAccent
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.LocalChromeTopInset
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
 import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
@@ -60,7 +61,7 @@ fun PeopleScreen(
             .background(colors.paper)
             .padding(horizontal = spacing.screenGutter),
     ) {
-        Spacer(modifier = Modifier.height(spacing.sm))
+        Spacer(modifier = Modifier.height(spacing.sm + LocalChromeTopInset.current))
 
         PageIntro(
             kicker = stringResource(R.string.people_eyebrow),

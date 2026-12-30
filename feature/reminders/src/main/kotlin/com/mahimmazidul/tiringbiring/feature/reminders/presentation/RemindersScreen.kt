@@ -33,6 +33,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Reminder
 import com.mahimmazidul.tiringbiring.core.domain.model.ReminderRepeat
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.LocalChromeTopInset
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.PageIntro
 import com.mahimmazidul.tiringbiring.core.ui.components.Dictation
@@ -68,7 +69,10 @@ fun RemindersScreen(
             .background(colors.paper)
             .padding(horizontal = spacing.screenGutter),
         verticalArrangement = Arrangement.spacedBy(spacing.md),
-        contentPadding = PaddingValues(top = spacing.sm, bottom = spacing.xxl + spacing.xl),
+        contentPadding = PaddingValues(
+            top = spacing.sm + LocalChromeTopInset.current,
+            bottom = spacing.xxl + spacing.xl,
+        ),
     ) {
         item {
             PageIntro(
