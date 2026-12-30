@@ -18,7 +18,6 @@ import com.mahimmazidul.tiringbiring.core.data.notification.NotificationDestinat
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.navigation.AppDestinations
 import com.mahimmazidul.tiringbiring.navigation.AppScaffold
-import com.mahimmazidul.tiringbiring.notification.NotificationPermissionEffect
 import com.mahimmazidul.tiringbiring.onboarding.OnboardingRoute
 import com.mahimmazidul.tiringbiring.presentation.RootViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -54,8 +53,6 @@ class MainActivity : ComponentActivity() {
                 // which finds none inside a bottom sheet's dialog window — so dictation and the
                 // microphone ask would quietly do nothing there. Provide the activity's own.
                 CompositionLocalProvider(LocalActivityResultRegistryOwner provides this@MainActivity) {
-                    NotificationPermissionEffect()
-
                     if (rootUiState.onboardingCompleted) {
                         AppScaffold(initialDestination = destination(intent))
                     } else {

@@ -36,6 +36,7 @@ import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.components.Wordmark
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
+import com.mahimmazidul.tiringbiring.notification.NotificationAccess
 
 /**
  * Three quiet pages instead of an animation reel: who you are, whether the app may speak, and
@@ -44,6 +45,7 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 @Composable
 fun OnboardingScreen(
     onFinish: (displayName: String) -> Unit,
+    notificationAccess: NotificationAccess,
     onRequestNotifications: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -73,7 +75,10 @@ fun OnboardingScreen(
         Box(modifier = Modifier.weight(WEIGHT_FILL), contentAlignment = Alignment.TopStart) {
             when (page) {
                 PAGE_WELCOME -> WelcomePage(name = name, onNameChanged = { name = it })
-                PAGE_PERMISSION -> PermissionPage(onRequestNotifications = onRequestNotifications)
+                PAGE_PERMISSION -> PermissionPage(
+                    notificationAccess = notificationAccess,
+                    onRequestNotifications = onRequestNotifications,
+                )
                 else -> PurposePage()
             }
         }
@@ -137,19 +142,44 @@ private fun WelcomePage(name: String, onNameChanged: (String) -> Unit) {
     }
 }
 
+/**
+ * One button, and what it says depends on whether the system will still show a dialog. When it
+ * will not — the question has already been answered twice, or notifications are off system-wide —
+ * saying "Allow notifications" again would be a lie, so the button offers the settings page instead.
+ */
 @Composable
-private fun PermissionPage(onRequestNotifications: () -> Unit) {
+private fun PermissionPage(
+    notificationAccess: NotificationAccess,
+    onRequestNotifications: () -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         PageKicker(text = stringResource(R.string.onboarding_permission_kicker))
         PageTitle(text = stringResource(R.string.onboarding_permission_title))
         PageBody(text = stringResource(R.string.onboarding_permission_body))
         Spacer(modifier = Modifier.height(6.dp))
-        PillButton(
-            onClick = onRequestNotifications,
-            style = PillStyle.Outline,
-            size = PillSize.Medium,
-        ) {
-            Text(text = stringResource(R.string.onboarding_permission_action))
+
+        if (notificationAccess == NotificationAccess.Allowed) {
+            Text(
+                text = stringResource(R.string.onboarding_permission_on),
+                style = TiringTheme.type.meta,
+                color = TiringTheme.colors.accent,
+            )
+        } else {
+            PillButton(
+                onClick = onRequestNotifications,
+                style = PillStyle.Outline,
+                size = PillSize.Medium,
+            ) {
+                Text(
+                    text = stringResource(
+                        if (notificationAccess == NotificationAccess.NeedsSettings) {
+                            R.string.onboarding_permission_settings
+                        } else {
+                            R.string.onboarding_permission_action
+                        },
+                    ),
+                )
+            }
         }
     }
 }

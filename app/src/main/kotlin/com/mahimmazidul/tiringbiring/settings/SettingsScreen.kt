@@ -44,6 +44,8 @@ import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
 import com.mahimmazidul.tiringbiring.core.ui.components.SegmentedPills
 import com.mahimmazidul.tiringbiring.core.ui.components.StepperPair
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
+import com.mahimmazidul.tiringbiring.notification.NotificationAccess
+import com.mahimmazidul.tiringbiring.notification.rememberNotificationPermission
 
 @Composable
 fun SettingsScreen(
@@ -87,6 +89,8 @@ fun SettingsScreen(
             item { CadenceSection(uiState = uiState, onIntent = onIntent) }
 
             item { TimerSection(uiState = uiState, onIntent = onIntent) }
+
+            item { NotificationSection() }
 
             item { BackupSection(onExport = onExport, onImport = onImport) }
 
@@ -373,6 +377,53 @@ private fun TimerSection(uiState: SettingsUiState, onIntent: (SettingsIntent) ->
             decreaseLabel = BREAK_BACK_LABEL,
             increaseLabel = BREAK_FORWARD_LABEL,
         )
+    }
+}
+
+/**
+ * The only place in the app that can change the notification answer once onboarding is behind you.
+ * It reads the permission itself rather than through the view model: the state lives in the system,
+ * not in the database, and it can change while the screen is open.
+ */
+@Composable
+private fun NotificationSection() {
+    val colors = TiringTheme.colors
+    val notification = rememberNotificationPermission()
+    val allowed = notification.access == NotificationAccess.Allowed
+
+    PaperCard(modifier = Modifier.fillMaxWidth()) {
+        Kicker(text = stringResource(R.string.settings_notifications))
+        Spacer(modifier = Modifier.height(10.dp))
+        Text(
+            text = stringResource(
+                if (allowed) {
+                    R.string.settings_notifications_hint_on
+                } else {
+                    R.string.settings_notifications_hint_off
+                },
+            ),
+            style = TiringTheme.type.meta,
+            color = colors.faint,
+        )
+
+        if (!allowed) {
+            Spacer(modifier = Modifier.height(12.dp))
+            PillButton(
+                onClick = notification.ask,
+                style = PillStyle.Outline,
+                size = PillSize.Small,
+            ) {
+                Text(
+                    text = stringResource(
+                        if (notification.access == NotificationAccess.NeedsSettings) {
+                            R.string.settings_notifications_action_settings
+                        } else {
+                            R.string.settings_notifications_action
+                        },
+                    ),
+                )
+            }
+        }
     }
 }
 

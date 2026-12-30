@@ -1,29 +1,21 @@
 package com.mahimmazidul.tiringbiring.onboarding
 
-import android.Manifest
-import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.mahimmazidul.tiringbiring.notification.rememberNotificationPermission
 
 @Composable
 fun OnboardingRoute(
     modifier: Modifier = Modifier,
     viewModel: OnboardingViewModel = hiltViewModel(),
 ) {
-    val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission(),
-    ) { }
+    val notification = rememberNotificationPermission()
 
     OnboardingScreen(
         onFinish = { name -> viewModel.complete(name) },
-        onRequestNotifications = {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-            }
-        },
+        notificationAccess = notification.access,
+        onRequestNotifications = notification.ask,
         modifier = modifier,
     )
 }
