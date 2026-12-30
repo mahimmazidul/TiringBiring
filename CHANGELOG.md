@@ -4,6 +4,30 @@ All notable changes to TiringBiring are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- The launcher icon is filled with the palette's tomato — the same fill the mark inside the app
+  uses — instead of the hotter ember, which the palette keeps for live things only. The raster
+  icons and the store icon were recoloured from the same two colours, so no surface is left in the
+  old one.
+
+### Fixed
+
+- The notification question is asked by the button that asks it, and only there. A request fired at
+  launch spent one of Android's two dialogs before the permission page had been read, and after two
+  the system stops showing the dialog at all — which is why that page could stop asking on a fresh
+  install. When a dialog can no longer appear, the button says "Open notification settings" and
+  does that instead.
+- Settings now carries the notification answer, so a refusal taken during onboarding can be undone
+  later without hunting through the system settings.
+
+### Documentation
+
+- The README screenshots are the build that shipped as 1.0.0: the warmer paper, the olive sage and
+  the top bar as a material.
+
 ## [1.0.0] — 2026-12-30
 
 The first release. Everything below the line was already in the app; what is new here is the

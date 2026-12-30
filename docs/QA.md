@@ -60,14 +60,40 @@ artifact. `edge-*.png` are for looking at; they are not shipped in the README.
 | a person with a photo path that no longer exists | `BlobAvatar` falls back to the monogram | code path only |
 | upgrading a v5 database to v6 | `MIGRATION_5_6` adds `people.photo_path` and creates `voice_notes` | **not yet covered by a test** — see below |
 
+## The notification answer
+
+Notifications are the one permission the app asks for with a page of its own, so the page has to be
+the only thing that asks. The old code also asked on every launch, from a `LaunchedEffect` at
+composition time: that dialog arrives before the permissions page has been read, and Android allows
+two of them. Two spent dialogs later, the button on the page launched a request the system silently
+refused — the page appeared to do nothing, on a fresh install, on Android 15.
+
+What the page and the Settings row do now:
+
+| the state of the system | what the button says | what it does |
+|---|---|---|
+| notifications on | *(no button — a line saying "Notifications are on.")* | nothing to ask |
+| never asked | Allow notifications | opens the system dialog |
+| asked once, refused once | Allow notifications | opens it again — Android still will |
+| refused twice, or off in system settings | Open notification settings | opens the app's own notification page |
+| a build older than Android 13 | Open notification settings | the dialog does not exist there |
+
+The state is read again every time the screen resumes, so coming back from the system settings
+shows the new answer without a relaunch.
+
+**On a device, check:** fresh install → onboarding page 2 → the dialog appears exactly once; refuse
+it → the button still says "Allow notifications"; refuse again → the button becomes "Open
+notification settings"; allow it there → return to Settings → the row says notifications are on
+without a restart.
+
 ## Still unverified, and why
 
 - **The v5 → v6 migration** has no automated test yet: `MigrationTestHelper` needs the exported
   schemas checked in, and they are not. Until that exists, the migration is a careful reading of
   Room's own naming rules, not a proof. Add `core/data/schemas/` to git and a migration test
   before the next release.
-- **Anything that needs a running app**: sheets, sheets-with-keyboard, notification permission
-  flow, exact alarms, the widget refresh, undo after delete. There is no emulator in the build
+- **Anything that needs a running app**: sheets, sheets-with-keyboard, the notification answer
+  above, exact alarms, the widget refresh, undo after delete. There is no emulator in the build
   environment, so these are reviewed by reading the code. The DAO tests do run on an emulator in
   CI, so storage behaviour is real.
 - **RTL and 200% display zoom** are not rendered. The layouts are start/end based, so this is a
