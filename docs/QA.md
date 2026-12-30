@@ -88,10 +88,12 @@ without a restart.
 
 ## Still unverified, and why
 
-- **The v5 → v6 migration** has no automated test yet: `MigrationTestHelper` needs the exported
-  schemas checked in, and they are not. Until that exists, the migration is a careful reading of
-  Room's own naming rules, not a proof. Add `core/data/schemas/` to git and a migration test
-  before the next release.
+- **Migrations 1 → 6** cannot be replayed by a test: Room only started exporting schemas at
+  version 7. Everything from 7 onwards is now covered — `MigrationTest` in `:core:data` validates
+  each step against the exported schema (columns, order, defaults, `NOT NULL`s, foreign keys) and
+  carries a row from 7 to 11 to prove it survives. The only way to close the gap would be to build
+  the old versions of the app again to export their schemas, which is not worth the risk it
+  carries; it is written down here instead.
 - **Anything that needs a running app**: sheets, sheets-with-keyboard, the notification answer
   above, exact alarms, the widget refresh, undo after delete. There is no emulator in the build
   environment, so these are reviewed by reading the code. The DAO tests do run on an emulator in

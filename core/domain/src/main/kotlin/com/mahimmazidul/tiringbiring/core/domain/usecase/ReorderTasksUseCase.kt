@@ -42,7 +42,7 @@ class ReorderTasksUseCase @Inject constructor(
 
     private fun sortIndexFor(previous: Double?, next: Double?): Double = when {
         previous == null && next == null -> START_SORT_INDEX
-        previous == null -> next!! - STEP
+        previous == null -> requireNotNull(next) - STEP
         next == null -> previous + STEP
         else -> (previous + next) / HALF_DIVISOR
     }

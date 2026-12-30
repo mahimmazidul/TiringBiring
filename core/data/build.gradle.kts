@@ -6,6 +6,10 @@ plugins {
 
 android {
     namespace = "com.mahimmazidul.tiringbiring.core.data"
+
+    // The migration test reads the exported schemas out of the test assets, which is how Room
+    // knows what each version was supposed to look like.
+    sourceSets.getByName("androidTest").assets.srcDir("$projectDir/schemas")
 }
 
 ksp {
