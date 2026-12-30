@@ -3,8 +3,11 @@ package com.mahimmazidul.tiringbiring.core.domain.usecase
 import com.google.common.truth.Truth.assertThat
 import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
+import com.mahimmazidul.tiringbiring.core.domain.model.TaskAttachment
+import com.mahimmazidul.tiringbiring.core.domain.repository.TagRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TaskAttachmentRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.TaskRepository
+import com.mahimmazidul.tiringbiring.core.domain.repository.VoiceNoteRepository
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import com.mahimmazidul.tiringbiring.core.domain.time.SystemClockProvider
 import io.mockk.coEvery
@@ -26,6 +29,8 @@ class TaskToggleAndBulkUseCasesTest {
         SystemClockProvider(Clock.fixed(fixedInstant, ZoneId.of("Asia/Dhaka")))
     private val taskRepository: TaskRepository = mockk(relaxed = true)
     private val attachmentRepository: TaskAttachmentRepository = mockk(relaxed = true)
+    private val tagRepository: TagRepository = mockk(relaxed = true)
+    private val voiceNoteRepository: VoiceNoteRepository = mockk(relaxed = true)
 
     @Test
     fun `completing an open task stamps the clock`() = runTest {
@@ -148,7 +153,7 @@ class TaskToggleAndBulkUseCasesTest {
 
     @Test
     fun `deleting an empty list never reaches storage`() = runTest {
-        DeleteTasksUseCase(taskRepository, attachmentRepository)(emptyList())
+        DeleteTasksUseCase(taskRepository, attachmentRepository, voiceNoteRepository)(emptyList())
 
         coVerify(exactly = 0) { taskRepository.delete(any()) }
     }
@@ -157,7 +162,7 @@ class TaskToggleAndBulkUseCasesTest {
     fun `deleting a selection hands the whole list over once`() = runTest {
         val tasks = listOf(openTask(), openTask(id = "task-2"))
 
-        DeleteTasksUseCase(taskRepository, attachmentRepository)(tasks)
+        DeleteTasksUseCase(taskRepository, attachmentRepository, voiceNoteRepository)(tasks)
 
         coVerify(exactly = 1) { taskRepository.delete(tasks) }
     }
@@ -167,9 +172,27 @@ class TaskToggleAndBulkUseCasesTest {
         val tasks = listOf(openTask(id = TASK_ID))
         coEvery { attachmentRepository.pathsForTask(TASK_ID) } returns listOf(MISSING_PATH)
 
-        DeleteTasksUseCase(taskRepository, attachmentRepository)(tasks)
+        DeleteTasksUseCase(taskRepository, attachmentRepository, voiceNoteRepository)(tasks)
 
         coVerify { attachmentRepository.pathsForTask(TASK_ID) }
+        coVerify { taskRepository.delete(tasks) }
+    }
+
+    @Test
+    fun `a board delete holds everything the task carried`() = runTest {
+        val tasks = listOf(openTask(id = TASK_ID))
+        coEvery { attachmentRepository.attachmentsForTask(TASK_ID) } returns listOf(attachment())
+        coEvery { tagRepository.tagIdsForTask(TASK_ID) } returns listOf(TAG_ID)
+
+        val held = UndoableDeleteUseCase(
+            taskRepository,
+            attachmentRepository,
+            tagRepository,
+            voiceNoteRepository,
+        ).hold(tasks)
+
+        assertThat(held.attachments).hasSize(1)
+        assertThat(held.tagIds[TASK_ID].orEmpty()).containsExactly(TAG_ID)
         coVerify { taskRepository.delete(tasks) }
     }
 
@@ -177,11 +200,72 @@ class TaskToggleAndBulkUseCasesTest {
     fun `restoring an undo writes every task back individually`() = runTest {
         val tasks = listOf(openTask(), openTask(id = "task-2"))
 
-        RestoreTasksUseCase(taskRepository)(tasks)
+        RestoreTasksUseCase(
+            taskRepository,
+            attachmentRepository,
+            tagRepository,
+            voiceNoteRepository,
+        )(DeletedTasks(tasks, emptyList()))
 
         coVerify(exactly = 1) { taskRepository.upsert(tasks[0]) }
         coVerify(exactly = 1) { taskRepository.upsert(tasks[1]) }
     }
+
+    @Test
+    fun `restoring an undo puts the attachments and the tags back with the task`() = runTest {
+        val tasks = listOf(openTask(id = TASK_ID))
+        val held = DeletedTasks(
+            tasks = tasks,
+            attachments = listOf(attachment()),
+            tagIds = mapOf(TASK_ID to listOf(TAG_ID)),
+        )
+
+        RestoreTasksUseCase(
+            taskRepository,
+            attachmentRepository,
+            tagRepository,
+            voiceNoteRepository,
+        )(held)
+
+        coVerify { taskRepository.upsert(tasks[0]) }
+        coVerify { attachmentRepository.add(held.attachments[0]) }
+        coVerify { tagRepository.setTaskTags(TASK_ID, listOf(TAG_ID)) }
+    }
+
+    @Test
+    fun `a lapsed undo lets the copies go`() {
+        val held = DeletedTasks(tasks = listOf(openTask()), attachments = listOf(attachment()))
+
+        // Nothing to delete on disk in a test, and a missing file is not an error.
+        UndoableDeleteUseCase(
+            taskRepository,
+            attachmentRepository,
+            tagRepository,
+            voiceNoteRepository,
+        ).discard(held)
+    }
+
+    @Test
+    fun `holding an empty list never touches storage`() = runTest {
+        val held = UndoableDeleteUseCase(
+            taskRepository,
+            attachmentRepository,
+            tagRepository,
+            voiceNoteRepository,
+        ).hold(emptyList())
+
+        assertThat(held.isEmpty).isTrue()
+        coVerify(exactly = 0) { taskRepository.delete(any()) }
+    }
+
+    private fun attachment(): TaskAttachment = TaskAttachment(
+        id = "attachment-1",
+        taskId = TASK_ID,
+        label = "bloods.pdf",
+        path = MISSING_PATH,
+        sizeBytes = 12L,
+        createdAt = fixedInstant,
+    )
 
     private fun openTask(id: String = TASK_ID): Task = Task(
         id = id,
@@ -192,6 +276,7 @@ class TaskToggleAndBulkUseCasesTest {
 
     private companion object {
         const val TASK_ID = "task-1"
+        const val TAG_ID = "tag-1"
         const val MORNING_HOUR = 9
         val ZONE: ZoneId = ZoneId.of("Asia/Dhaka")
     }

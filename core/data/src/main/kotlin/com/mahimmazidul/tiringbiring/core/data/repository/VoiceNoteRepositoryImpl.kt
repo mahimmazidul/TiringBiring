@@ -18,6 +18,9 @@ class VoiceNoteRepositoryImpl @Inject constructor(
     override fun observeForTask(taskId: String): Flow<List<VoiceNote>> =
         voiceNoteDao.observeForTask(taskId).map { rows -> rows.map { it.toDomain() } }
 
+    override suspend fun notesForTask(taskId: String): List<VoiceNote> =
+        voiceNoteDao.listForTask(taskId).map { row -> row.toDomain() }
+
     override suspend fun add(note: VoiceNote) = voiceNoteDao.upsert(note.toEntity())
 
     override suspend fun delete(noteId: String) = voiceNoteDao.deleteById(noteId)

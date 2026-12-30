@@ -17,6 +17,9 @@ interface TaskExtrasDao {
     @Query("SELECT path FROM task_attachments WHERE task_id = :taskId")
     suspend fun pathsForTask(taskId: String): List<String>
 
+    @Query("SELECT * FROM task_attachments WHERE task_id = :taskId ORDER BY created_at ASC")
+    suspend fun attachmentsForTask(taskId: String): List<TaskAttachmentEntity>
+
     @Upsert
     suspend fun upsertAttachment(entity: TaskAttachmentEntity)
 

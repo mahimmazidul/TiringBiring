@@ -7,10 +7,11 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTagUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ManageBoardUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
-import com.mahimmazidul.tiringbiring.core.domain.usecase.DeleteTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ReorderTasksUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.DeletedTasks
 import com.mahimmazidul.tiringbiring.core.domain.usecase.RestoreTasksUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleTaskCompletionUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.UndoableDeleteUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -28,7 +30,7 @@ class TasksViewModel @Inject constructor(
     private val createTask: CreateTaskUseCase,
     private val createTag: CreateTagUseCase,
     private val toggleCompletion: ToggleTaskCompletionUseCase,
-    private val deleteTasks: DeleteTasksUseCase,
+    private val undoableDelete: UndoableDeleteUseCase,
     private val restoreTasks: RestoreTasksUseCase,
     private val reorderTasks: ReorderTasksUseCase,
     private val boardAdmin: ManageBoardUseCase,
@@ -39,7 +41,10 @@ class TasksViewModel @Inject constructor(
     val admin = TasksBoardAdmin(boardAdmin = boardAdmin, scope = viewModelScope)
 
     private val editorVisible = MutableStateFlow(false)
-    private val pendingUndo = MutableStateFlow<List<Task>>(emptyList())
+
+    /** What a delete took away and has not yet given up on. The undo bar reads its tasks. */
+    private val heldDeletion = MutableStateFlow(DeletedTasks.EMPTY)
+    private val pendingUndo = heldDeletion.map { held -> held.tasks }
 
     /** The clock behind the undo bar. Deleting again starts a fresh one; running out hides the bar. */
     private var undoExpiry: Job? = null
@@ -76,7 +81,7 @@ class TasksViewModel @Inject constructor(
             tasks = board.tasks,
             isEditorVisible = draft.isEditorVisible,
             pendingUndo = draft.pendingUndo,
-            project = summaryOf(board),
+            project = summariseProject(board),
             projects = board.projects,
             tags = board.tags.tags,
             tagsByTask = board.tags.byTask,
@@ -119,7 +124,7 @@ class TasksViewModel @Inject constructor(
             TasksIntent.UndoDelete -> undo()
             TasksIntent.DismissUndo -> {
                 undoExpiry?.cancel()
-                pendingUndo.value = emptyList()
+                dropHeldDeletion()
             }
 
             is TasksIntent.ToggleSelected, TasksIntent.StartSelection,
@@ -195,19 +200,27 @@ class TasksViewModel @Inject constructor(
 
     /** Deleting a handful leaves every one of them behind the same undo bar. */
     private fun deleteMany(taskIds: Set<String>) {
-        val tasks = uiState.value.tasks.filter { task -> task.id in taskIds }
-        if (tasks.isEmpty()) return
+        val picked = uiState.value.tasks.filter { task -> task.id in taskIds }
+        if (picked.isEmpty()) return
 
-        pendingUndo.value = pendingUndo.value + tasks
-        viewModelScope.launch { deleteTasks(tasks) }
+        // A task's steps are rows nobody can delete by hand: they go with it, and come back with it.
+        val family = picked.flatMap { task ->
+            listOf(task) + uiState.value.subtasksByParent[task.id].orEmpty()
+        }
+        viewModelScope.launch {
+            heldDeletion.value = heldDeletion.value + undoableDelete.hold(family)
+        }
         offerUndoForAWhile()
         onPickIntent(TasksIntent.ClearSelection)
     }
 
     private fun delete(taskId: String) {
         val task = uiState.value.tasks.firstOrNull { it.id == taskId } ?: return
-        pendingUndo.value = pendingUndo.value + task
-        viewModelScope.launch { deleteTasks(listOf(task)) }
+
+        val family = listOf(task) + uiState.value.subtasksByParent[task.id].orEmpty()
+        viewModelScope.launch {
+            heldDeletion.value = heldDeletion.value + undoableDelete.hold(family)
+        }
         offerUndoForAWhile()
     }
 
@@ -219,8 +232,16 @@ class TasksViewModel @Inject constructor(
         undoExpiry?.cancel()
         undoExpiry = viewModelScope.launch {
             delay(UNDO_WINDOW_MILLIS)
-            pendingUndo.value = emptyList()
+            dropHeldDeletion()
         }
+    }
+
+    /** The offer has lapsed: the tasks stay gone and so, now, do their copies. */
+    private fun dropHeldDeletion() {
+        val dropped = heldDeletion.value
+        heldDeletion.value = DeletedTasks.EMPTY
+        if (dropped.isEmpty) return
+        viewModelScope.launch { undoableDelete.discard(dropped) }
     }
 
     /** One draft in, one task out; the sheet closes only when the task was really written. */
@@ -243,9 +264,9 @@ class TasksViewModel @Inject constructor(
 
     private fun undo() {
         undoExpiry?.cancel()
-        val restorable = pendingUndo.value
-        pendingUndo.value = emptyList()
-        if (restorable.isEmpty()) return
+        val restorable = heldDeletion.value
+        heldDeletion.value = DeletedTasks.EMPTY
+        if (restorable.isEmpty) return
         viewModelScope.launch { restoreTasks(restorable) }
     }
 
@@ -256,7 +277,6 @@ class TasksViewModel @Inject constructor(
         }
     }
 
-    private fun summaryOf(board: TasksBoardReader.Board): ProjectSummary? = summariseProject(board)
 
     /** The things the screen holds without touching a task. */
     private data class Draft(

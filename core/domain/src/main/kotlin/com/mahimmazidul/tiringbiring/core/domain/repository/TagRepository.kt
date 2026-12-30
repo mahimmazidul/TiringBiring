@@ -15,4 +15,7 @@ interface TagRepository {
 
     /** Replaces the tags on one task with exactly [tagIds]. */
     suspend fun setTaskTags(taskId: String, tagIds: List<String>)
+
+    /** Which tags one task carries, so a delete can put them back if it is undone. */
+    suspend fun tagIdsForTask(taskId: String): List<String>
 }

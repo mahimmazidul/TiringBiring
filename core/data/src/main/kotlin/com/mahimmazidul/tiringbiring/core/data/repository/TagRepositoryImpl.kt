@@ -30,6 +30,8 @@ class TagRepositoryImpl @Inject constructor(
             .mapValues { (_, tagIds) -> tagIds.mapNotNull(byId::get) }
     }
 
+    override suspend fun tagIdsForTask(taskId: String): List<String> = tagDao.tagIdsForTask(taskId)
+
     override suspend fun upsert(tag: Tag) = tagDao.upsert(tag.toEntity())
 
     override suspend fun delete(tagId: String) = tagDao.deleteById(tagId)

@@ -22,6 +22,9 @@ interface TagDao {
     @Query("SELECT * FROM task_tags")
     suspend fun listAllLinks(): List<TaskTagEntity>
 
+    @Query("SELECT tag_id FROM task_tags WHERE task_id = :taskId")
+    suspend fun tagIdsForTask(taskId: String): List<String>
+
     @Upsert
     suspend fun upsert(entity: TagEntity)
 
