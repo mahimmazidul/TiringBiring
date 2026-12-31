@@ -99,6 +99,25 @@ internal object CatalogScene {
         }
     }
 
+    /**
+     * The same scene, inside the shell. At 600dp and 840dp the shell draws a rail instead of the
+     * floating bar, and a screen photographed without it would be a picture of the wrong layout.
+     */
+    @Composable
+    fun RenderInShell(stateId: String, light: Boolean) {
+        TiringBiringTheme(
+            themeMode = if (light) ThemeMode.LIGHT else ThemeMode.DARK,
+            reduceMotion = true,
+            section = sectionOf(stateId.substringBefore('.')),
+        ) {
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides SandboxResultOwner) {
+                AdaptiveScaffold(items = items(), selectedIndex = 0, onSelect = {}) {
+                    Scene(stateId)
+                }
+            }
+        }
+    }
+
     /** The catalogue, one branch per surface. The state itself is built by [stateOf]. */
     @Composable
     private fun Scene(stateId: String) {

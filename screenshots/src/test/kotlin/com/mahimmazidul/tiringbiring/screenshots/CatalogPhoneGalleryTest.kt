@@ -201,14 +201,6 @@ class CatalogPhoneGalleryTest {
     fun dark_shell_compact_mini_timer() = paparazzi.snapshot {
         CatalogScene.Render("shell.compact_mini_timer", light = false)
     }
-    @Test
-    fun dark_shell_medium_rail() = paparazzi.snapshot {
-        CatalogScene.Render("shell.medium_rail", light = false)
-    }
-    @Test
-    fun dark_shell_expanded_rail() = paparazzi.snapshot {
-        CatalogScene.Render("shell.expanded_rail", light = false)
-    }
 
     @Test
     fun light_dashboard_loading() = paparazzi.snapshot {
@@ -377,14 +369,6 @@ class CatalogPhoneGalleryTest {
     @Test
     fun light_shell_compact_mini_timer() = paparazzi.snapshot {
         CatalogScene.Render("shell.compact_mini_timer", light = true)
-    }
-    @Test
-    fun light_shell_medium_rail() = paparazzi.snapshot {
-        CatalogScene.Render("shell.medium_rail", light = true)
-    }
-    @Test
-    fun light_shell_expanded_rail() = paparazzi.snapshot {
-        CatalogScene.Render("shell.expanded_rail", light = true)
     }
 
     @Test

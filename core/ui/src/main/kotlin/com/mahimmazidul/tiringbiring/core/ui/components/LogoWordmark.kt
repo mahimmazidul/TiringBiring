@@ -149,7 +149,9 @@ fun Wordmark(
             }
         },
         modifier = modifier,
-        color = BrandInk,
+        // The palette's ink, not the mark's fixed ink: the wordmark sits on paper, and on the dark
+        // paper a fixed near-black drew "Tiring" in the colour of the page behind it.
+        color = TiringTheme.colors.ink,
         fontSize = fontSize,
         letterSpacing = (-0.6).sp,
     )

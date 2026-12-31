@@ -73,11 +73,9 @@ STATES: list[tuple[str, str, str]] = [
     ("onboarding", "permission_denied", "Page 2 — Open notification settings (refused twice)"),
     ("onboarding", "purpose", "Page 3 — purpose"),
     ("shell", "compact_mini_timer", "Compact bottom bar + MiniTimer mid-session"),
-    ("shell", "medium_rail", "600dp navigation rail"),
-    ("shell", "expanded_rail", "840dp navigation rail"),
 ]
 
-assert len(STATES) == 53
+assert len(STATES) == 51
 assert len({(s, t) for s, t, _ in STATES}) == len(STATES)
 
 DESCRIPTIONS = {f"{s}.{t}": d for s, t, d in STATES}
@@ -273,9 +271,9 @@ DENSE_SURFACES = [
     "task_detail.ready_with_media",
 ]
 FONT_150_EXISTING = {
-    "tasks_board.populated": "CatalogFontGalleryTest.tasks_board_populatedAt1_5x",
-    "people.populated": "CatalogFontGalleryTest.people_populatedAt1_5x",
-    "task_detail.ready_with_media": "CatalogFontGalleryTest.task_detail_ready_with_mediaAt1_5x",
+    "tasks_board.populated": "CatalogFontGalleryTest.tasks_board_populated",
+    "people.populated": "CatalogFontGalleryTest.people_populated",
+    "task_detail.ready_with_media": "CatalogFontGalleryTest.task_detail_ready_with_media",
 }
 
 FONT_200_EXISTING = {

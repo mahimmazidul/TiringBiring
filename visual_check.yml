@@ -6,24 +6,24 @@ images_dir: screenshots/src/test/snapshots/images/
 staged_dir: visual_check/screenshots/
 report: visual_check.md
 summary:
-  catalogued_states: 53
-  total_captures: 152
-  existing: 152
+  catalogued_states: 51
+  total_captures: 148
+  existing: 148
   needed: 0
   device_only: 22
 groups:
   core_dark:
     description: Every catalogued screen/state in the dark paper palette, 1.0x text, 393dp phone
     condition: {}
-    total: 53
-    existing: 53
+    total: 51
+    existing: 51
     needed: 0
   core_light:
     description: The same catalog in the light paper palette
     condition:
       theme: light
-    total: 53
-    existing: 53
+    total: 51
+    existing: 51
     needed: 0
   monochrome:
     description: Six section-themed surfaces in monochrome, dark and light
@@ -1643,62 +1643,6 @@ captures:
   width_dp: 393
   height_dp: 851
   direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
-  state: shell.medium_rail
-  status: existing
-  test: CatalogPhoneGalleryTest.dark_shell_medium_rail
-  id: core_dark/shell_medium_rail/dark
-  fixture: populated
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: shell.medium_rail
-  status: existing
-  test: CatalogPhoneGalleryTest.light_shell_medium_rail
-  id: core_light/shell_medium_rail/light
-  fixture: populated
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
-  state: shell.expanded_rail
-  status: existing
-  test: CatalogPhoneGalleryTest.dark_shell_expanded_rail
-  id: core_dark/shell_expanded_rail/dark
-  fixture: populated
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: shell.expanded_rail
-  status: existing
-  test: CatalogPhoneGalleryTest.light_shell_expanded_rail
-  id: core_light/shell_expanded_rail/light
-  fixture: populated
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
   monochrome: true
   dynamic_color: false
   device: Pixel 5
@@ -1959,7 +1903,7 @@ captures:
   group: font_150
   state: tasks_board.populated
   status: existing
-  test: CatalogFontGalleryTest.tasks_board_populatedAt1_5x
+  test: CatalogFontGalleryTest.tasks_board_populated
   id: font_150/tasks_board_populated/dark-f1.5
   fixture: populated
 - theme: dark
@@ -1973,7 +1917,7 @@ captures:
   group: font_150
   state: people.populated
   status: existing
-  test: CatalogFontGalleryTest.people_populatedAt1_5x
+  test: CatalogFontGalleryTest.people_populated
   id: font_150/people_populated/dark-f1.5
   fixture: populated
 - theme: dark
@@ -1987,7 +1931,7 @@ captures:
   group: font_150
   state: task_detail.ready_with_media
   status: existing
-  test: CatalogFontGalleryTest.task_detail_ready_with_mediaAt1_5x
+  test: CatalogFontGalleryTest.task_detail_ready_with_media
   id: font_150/task_detail_ready_with_media/dark-f1.5
   fixture: populated
 - theme: dark

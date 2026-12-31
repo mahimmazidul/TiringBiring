@@ -18,26 +18,26 @@ class CatalogRailGalleryTest {
 
     @Test
     fun dashboard_ready_populated() = paparazzi.snapshot {
-        CatalogScene.Render("dashboard.ready_populated", light = false)
+        CatalogScene.RenderInShell("dashboard.ready_populated", light = false)
     }
     @Test
     fun tasks_board_populated() = paparazzi.snapshot {
-        CatalogScene.Render("tasks_board.populated", light = false)
+        CatalogScene.RenderInShell("tasks_board.populated", light = false)
     }
     @Test
     fun timers_pomodoro_focus_running() = paparazzi.snapshot {
-        CatalogScene.Render("timers.pomodoro_focus_running", light = false)
+        CatalogScene.RenderInShell("timers.pomodoro_focus_running", light = false)
     }
     @Test
     fun people_populated() = paparazzi.snapshot {
-        CatalogScene.Render("people.populated", light = false)
+        CatalogScene.RenderInShell("people.populated", light = false)
     }
     @Test
     fun quotes_daily_and_library() = paparazzi.snapshot {
-        CatalogScene.Render("quotes.daily_and_library", light = false)
+        CatalogScene.RenderInShell("quotes.daily_and_library", light = false)
     }
     @Test
     fun reminders_populated_with_preview() = paparazzi.snapshot {
-        CatalogScene.Render("reminders.populated_with_preview", light = false)
+        CatalogScene.RenderInShell("reminders.populated_with_preview", light = false)
     }
 }
