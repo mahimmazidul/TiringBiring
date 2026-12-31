@@ -1,6 +1,6 @@
 # visual_check.md — manual visual inspection
 
-**148 screenshots** cover **51 distinct screen/state combinations** in 11 capture groups. **148** are ready to inspect below; **0** more have Paparazzi `@Test` methods and appear after running the workflow; **0** still need new tests. **22** system/widget states need a real device and are listed at the end.
+**148 screenshots** cover **51 distinct screen/state combinations** in 12 capture groups. **148** are ready to inspect below; **0** more have Paparazzi `@Test` methods and appear after running the workflow; **0** still need new tests. **22** system/widget states need a real device and are listed at the end.
 
 Generated from [`visual_check.yml`](visual_check.yml) by [`scripts/visual_check.py`](scripts/visual_check.py). Images are organized as `visual_check/screenshots/<group>/<surface>_<state>/<condition>.png`. Tick a box as you inspect it.
 
@@ -19,9 +19,9 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 - [Person Detail](#person-detail) — 6/6 rendered
 - [Quotes](#quotes) — 14/14 rendered
 - [Reminders](#reminders) — 10/10 rendered
-- [Settings](#settings) — 6/6 rendered
+- [Settings](#settings) — 4/4 rendered
 - [Licences](#licences) — 2/2 rendered
-- [Onboarding](#onboarding) — 8/8 rendered
+- [Onboarding](#onboarding) — 10/10 rendered
 - [Shell and Adaptive Navigation](#shell-and-adaptive-navigation) — 2/2 rendered
 - [Edge Empty States](#edge-empty-states) — 1/1 rendered
 - [Edge Hostile People](#edge-hostile-people) — 1/1 rendered
@@ -54,10 +54,10 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 - [ ] **`core_light/dashboard_ready_populated/light`** — Ready: tasks, quote, habits, birthday, focus total (light; data `populated`) — <img src="visual_check/screenshots/core_light/dashboard_ready_populated/light.png" width="200" alt="core_light/dashboard_ready_populated/light"> [full size](visual_check/screenshots/core_light/dashboard_ready_populated/light.png)
 - [ ] **`core_dark/dashboard_ready_empty/dark`** — Ready with no tasks, habits, birthdays or reminders (dark; data `empty`) — <img src="visual_check/screenshots/core_dark/dashboard_ready_empty/dark.png" width="200" alt="core_dark/dashboard_ready_empty/dark"> [full size](visual_check/screenshots/core_dark/dashboard_ready_empty/dark.png)
 - [ ] **`core_light/dashboard_ready_empty/light`** — Ready with no tasks, habits, birthdays or reminders (light; data `empty`) — <img src="visual_check/screenshots/core_light/dashboard_ready_empty/light.png" width="200" alt="core_light/dashboard_ready_empty/light"> [full size](visual_check/screenshots/core_light/dashboard_ready_empty/light.png)
-- [ ] **`core_dark/dashboard_birthday_and_anniversary/dark`** — Ready with a birthday today and a coming anniversary (dark; data `populated` + `birthday_anniversary`) — <img src="visual_check/screenshots/core_dark/dashboard_birthday_and_anniversary/dark.png" width="200" alt="core_dark/dashboard_birthday_and_anniversary/dark"> [full size](visual_check/screenshots/core_dark/dashboard_birthday_and_anniversary/dark.png)
-- [ ] **`core_light/dashboard_birthday_and_anniversary/light`** — Ready with a birthday today and a coming anniversary (light; data `populated` + `birthday_anniversary`) — <img src="visual_check/screenshots/core_light/dashboard_birthday_and_anniversary/light.png" width="200" alt="core_light/dashboard_birthday_and_anniversary/light"> [full size](visual_check/screenshots/core_light/dashboard_birthday_and_anniversary/light.png)
 - [ ] **`core_dark/dashboard_quick_add_speed_dial/dark`** — QuickAddSpeedDial expanded (dark; data `populated` + `quick_add_speed_dial`) — <img src="visual_check/screenshots/core_dark/dashboard_quick_add_speed_dial/dark.png" width="200" alt="core_dark/dashboard_quick_add_speed_dial/dark"> [full size](visual_check/screenshots/core_dark/dashboard_quick_add_speed_dial/dark.png)
 - [ ] **`core_light/dashboard_quick_add_speed_dial/light`** — QuickAddSpeedDial expanded (light; data `populated` + `quick_add_speed_dial`) — <img src="visual_check/screenshots/core_light/dashboard_quick_add_speed_dial/light.png" width="200" alt="core_light/dashboard_quick_add_speed_dial/light"> [full size](visual_check/screenshots/core_light/dashboard_quick_add_speed_dial/light.png)
+- [ ] **`tall_phone/dashboard_birthday_and_anniversary/dark`** — Ready with a birthday today and a coming anniversary (dark; data `populated` + `birthday_anniversary`) — <img src="visual_check/screenshots/tall_phone/dashboard_birthday_and_anniversary/dark.png" width="200" alt="tall_phone/dashboard_birthday_and_anniversary/dark"> [full size](visual_check/screenshots/tall_phone/dashboard_birthday_and_anniversary/dark.png)
+- [ ] **`tall_phone/dashboard_birthday_and_anniversary/light`** — Ready with a birthday today and a coming anniversary (light; data `populated` + `birthday_anniversary`) — <img src="visual_check/screenshots/tall_phone/dashboard_birthday_and_anniversary/light.png" width="200" alt="tall_phone/dashboard_birthday_and_anniversary/light"> [full size](visual_check/screenshots/tall_phone/dashboard_birthday_and_anniversary/light.png)
 - [ ] **`monochrome/dashboard_ready_populated/dark-mono`** — Ready: tasks, quote, habits, birthday, focus total (dark, mono; data `populated`) — <img src="visual_check/screenshots/monochrome/dashboard_ready_populated/dark-mono.png" width="200" alt="monochrome/dashboard_ready_populated/dark-mono"> [full size](visual_check/screenshots/monochrome/dashboard_ready_populated/dark-mono.png)
 - [ ] **`monochrome/dashboard_ready_populated/light-mono`** — Ready: tasks, quote, habits, birthday, focus total (light, mono; data `populated`) — <img src="visual_check/screenshots/monochrome/dashboard_ready_populated/light-mono.png" width="200" alt="monochrome/dashboard_ready_populated/light-mono"> [full size](visual_check/screenshots/monochrome/dashboard_ready_populated/light-mono.png)
 - [ ] **`dynamic_color/dashboard_ready_populated/dark-dynamic`** — Ready: tasks, quote, habits, birthday, focus total (dark, dynamic colour; data `populated`) — <img src="visual_check/screenshots/dynamic_color/dashboard_ready_populated/dark-dynamic.png" width="200" alt="dynamic_color/dashboard_ready_populated/dark-dynamic"> [full size](visual_check/screenshots/dynamic_color/dashboard_ready_populated/dark-dynamic.png)
@@ -227,12 +227,10 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 
 ### Settings
 
-6/6 rendered
+4/4 rendered
 
 - [ ] **`core_dark/settings_populated/dark`** — Name, theme, dynamic colour, mono, quote hour, cadence, backup (dark; data `populated`) — <img src="visual_check/screenshots/core_dark/settings_populated/dark.png" width="200" alt="core_dark/settings_populated/dark"> [full size](visual_check/screenshots/core_dark/settings_populated/dark.png)
 - [ ] **`core_light/settings_populated/light`** — Name, theme, dynamic colour, mono, quote hour, cadence, backup (light; data `populated`) — <img src="visual_check/screenshots/core_light/settings_populated/light.png" width="200" alt="core_light/settings_populated/light"> [full size](visual_check/screenshots/core_light/settings_populated/light.png)
-- [ ] **`core_dark/settings_loading/dark`** — SettingsUiState.isLoading = true (dark; data `loading`) — <img src="visual_check/screenshots/core_dark/settings_loading/dark.png" width="200" alt="core_dark/settings_loading/dark"> [full size](visual_check/screenshots/core_dark/settings_loading/dark.png)
-- [ ] **`core_light/settings_loading/light`** — SettingsUiState.isLoading = true (light; data `loading`) — <img src="visual_check/screenshots/core_light/settings_loading/light.png" width="200" alt="core_light/settings_loading/light"> [full size](visual_check/screenshots/core_light/settings_loading/light.png)
 - [ ] **`core_dark/settings_message_banner/dark`** — Export/import/seed result message shown (dark; data `populated` + `message`) — <img src="visual_check/screenshots/core_dark/settings_message_banner/dark.png" width="200" alt="core_dark/settings_message_banner/dark"> [full size](visual_check/screenshots/core_dark/settings_message_banner/dark.png)
 - [ ] **`core_light/settings_message_banner/light`** — Export/import/seed result message shown (light; data `populated` + `message`) — <img src="visual_check/screenshots/core_light/settings_message_banner/light.png" width="200" alt="core_light/settings_message_banner/light"> [full size](visual_check/screenshots/core_light/settings_message_banner/light.png)
 
@@ -245,10 +243,12 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 
 ### Onboarding
 
-8/8 rendered
+10/10 rendered
 
 - [ ] **`core_dark/onboarding_welcome/dark`** — Page 1 — name (dark; data `populated`) — <img src="visual_check/screenshots/core_dark/onboarding_welcome/dark.png" width="200" alt="core_dark/onboarding_welcome/dark"> [full size](visual_check/screenshots/core_dark/onboarding_welcome/dark.png)
 - [ ] **`core_light/onboarding_welcome/light`** — Page 1 — name (light; data `populated`) — <img src="visual_check/screenshots/core_light/onboarding_welcome/light.png" width="200" alt="core_light/onboarding_welcome/light"> [full size](visual_check/screenshots/core_light/onboarding_welcome/light.png)
+- [ ] **`core_dark/onboarding_permission_allowed/dark`** — Page 2 — notifications already on (dark; data `populated`) — <img src="visual_check/screenshots/core_dark/onboarding_permission_allowed/dark.png" width="200" alt="core_dark/onboarding_permission_allowed/dark"> [full size](visual_check/screenshots/core_dark/onboarding_permission_allowed/dark.png)
+- [ ] **`core_light/onboarding_permission_allowed/light`** — Page 2 — notifications already on (light; data `populated`) — <img src="visual_check/screenshots/core_light/onboarding_permission_allowed/light.png" width="200" alt="core_light/onboarding_permission_allowed/light"> [full size](visual_check/screenshots/core_light/onboarding_permission_allowed/light.png)
 - [ ] **`core_dark/onboarding_permission_undecided/dark`** — Page 2 — Allow notifications (never asked) (dark; data `populated` + `permission_undecided`) — <img src="visual_check/screenshots/core_dark/onboarding_permission_undecided/dark.png" width="200" alt="core_dark/onboarding_permission_undecided/dark"> [full size](visual_check/screenshots/core_dark/onboarding_permission_undecided/dark.png)
 - [ ] **`core_light/onboarding_permission_undecided/light`** — Page 2 — Allow notifications (never asked) (light; data `populated` + `permission_undecided`) — <img src="visual_check/screenshots/core_light/onboarding_permission_undecided/light.png" width="200" alt="core_light/onboarding_permission_undecided/light"> [full size](visual_check/screenshots/core_light/onboarding_permission_undecided/light.png)
 - [ ] **`core_dark/onboarding_permission_denied/dark`** — Page 2 — Open notification settings (refused twice) (dark; data `populated` + `permission_denied`) — <img src="visual_check/screenshots/core_dark/onboarding_permission_denied/dark.png" width="200" alt="core_dark/onboarding_permission_denied/dark"> [full size](visual_check/screenshots/core_dark/onboarding_permission_denied/dark.png)
@@ -291,13 +291,14 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 
 | Group | Captures | Ready | Condition |
 |---|---:|---:|---|
-| `core_dark` | 51 | 51 | baseline (dark, 1.0×, 393dp, LTR) |
-| `core_light` | 51 | 51 | theme=light |
+| `core_dark` | 50 | 50 | baseline (dark, 1.0×, 393dp, LTR) |
+| `core_light` | 50 | 50 | theme=light |
+| `tall_phone` | 2 | 2 | height_dp=1400 |
 | `monochrome` | 12 | 12 | monochrome=True, theme=dark + light |
 | `dynamic_color` | 6 | 6 | dynamic_color=True, theme=dark + light |
 | `font_150` | 3 | 3 | font_scale=1.5 |
 | `font_200` | 3 | 3 | font_scale=2.0 |
-| `narrow_320dp` | 3 | 3 | width_dp=320, height_dp=445 |
+| `narrow_320dp` | 3 | 3 | width_dp=320, height_dp=647 |
 | `rtl` | 3 | 3 | direction=rtl |
 | `hostile_data` | 4 | 4 | font_scale=1.5, theme=dark (+ 1 light empty state) |
 | `tablet_600dp` | 6 | 6 | width_dp=600, height_dp=960 |
