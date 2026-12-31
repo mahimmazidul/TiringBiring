@@ -142,7 +142,7 @@ plain https and mailto, not intent URIs that need a package to be present.
 
 ## The picture pass, and what it is for
 
-`visual_check.md` is the index: 148 renders of 51 screen/state combinations, plus 22 states that
+`visual_check.md` is the index: 148 renders of 55 screen/state combinations, plus 22 states that
 need a device and say why. Every capture names the Paparazzi test that draws it, so "rendered" is a
 claim the repository can check rather than a promise in a table. `visual_check.yml` is the manifest
 it is generated from, and `python3 scripts/visual_check.py validate` fails when the two disagree.

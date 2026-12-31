@@ -1,6 +1,6 @@
 # visual_check.md — manual visual inspection
 
-**148 screenshots** cover **51 distinct screen/state combinations** in 12 capture groups. **148** are ready to inspect below; **0** more have Paparazzi `@Test` methods and appear after running the workflow; **0** still need new tests. **22** system/widget states need a real device and are listed at the end.
+**148 screenshots** cover **55 distinct screen/state combinations** in 12 capture groups. **148** are ready to inspect below; **0** more have Paparazzi `@Test` methods and appear after running the workflow; **0** still need new tests. **22** system/widget states need a real device and are listed at the end.
 
 Generated from [`visual_check.yml`](visual_check.yml) by [`scripts/visual_check.py`](scripts/visual_check.py). Images are organized as `visual_check/screenshots/<group>/<surface>_<state>/<condition>.png`. Tick a box as you inspect it.
 

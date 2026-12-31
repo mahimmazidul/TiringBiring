@@ -6,7 +6,7 @@ images_dir: screenshots/src/test/snapshots/images/
 staged_dir: visual_check/screenshots/
 report: visual_check.md
 summary:
-  catalogued_states: 51
+  catalogued_states: 55
   total_captures: 148
   existing: 148
   needed: 0

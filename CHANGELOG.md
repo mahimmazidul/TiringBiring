@@ -30,7 +30,7 @@ for.
 
 ### Added
 
-- **A picture of everything.** `visual_check.md` is now 148 photographs of 51 screen/state
+- **A picture of everything.** `visual_check.md` is now 148 photographs of 55 screen/state
   combinations, and every one of them names the test that draws it. Settings, Licences and onboarding
   are photographed for the first time — they live in the application module, which no feature module
   can reach, so no gallery had ever seen them. So is the quote card that leaves the app in a share

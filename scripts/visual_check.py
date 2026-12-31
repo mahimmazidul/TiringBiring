@@ -555,7 +555,8 @@ def build_manifest() -> dict:
         "staged_dir": "visual_check/screenshots/",
         "report": "visual_check.md",
         "summary": {
-            "catalogued_states": len(STATES),
+            "catalogued_states": len({f"{surface}.{state}" for surface, state, _ in STATES}
+                                     | {c["state"] for c in captures}),
             "total_captures": len(captures),
             "existing": existing,
             "needed": needed,
@@ -1096,6 +1097,10 @@ def cmd_validate(check_images: bool = False) -> int:
             errors.append(f"{c['id']}: a dark row pointed at the light test ({tail})")
         if c.get("theme") == "light" and tail.startswith("dark_"):
             errors.append(f"{c['id']}: a light row pointed at the dark test ({tail})")
+        known = {f"{surface}.{state}" for surface, state, _ in STATES}
+        known |= {state for state, _test, _desc in HOSTILE_EXISTING}
+        if c["state"] not in known:
+            errors.append(f"{c['id']}: state {c['state']} is not in the catalogue")
     if check_images:
         stage_images(captures)
         errors.extend(staged_problems(captures))
