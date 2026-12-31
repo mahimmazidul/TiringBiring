@@ -11,6 +11,7 @@ on:
     branches: [dev]
     paths:
       - "visual_check.yml"
+      - "visual_check/data/**"
       - "scripts/visual_check.py"
       - "screenshots/**"
       - "feature/**"
@@ -20,6 +21,7 @@ on:
     branches: [dev]
     paths:
       - "visual_check.yml"
+      - "visual_check/data/**"
       - "scripts/visual_check.py"
       - "screenshots/**"
       - "feature/**"
@@ -81,6 +83,7 @@ jobs:
           path: |
             visual_check.md
             visual_check.yml
+            visual_check/data/**
             visual_check/screenshots/**
             screenshots/src/test/snapshots/images/**
             screenshots/build/reports/paparazzi/**

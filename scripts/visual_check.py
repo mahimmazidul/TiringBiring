@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+import json
+import random
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -8,9 +11,12 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "visual_check.yml"
 REPORT = ROOT / "visual_check.md"
+DATA = ROOT / "visual_check/data/sample_data.json"
 IMAGES = ROOT / "screenshots/src/test/snapshots/images"
 STAGED = ROOT / "visual_check/screenshots"
 DOCS = ROOT / "docs/screenshots"
+SEED = 20261225
+REFERENCE_NOW = datetime(2026, 12, 25, 9, 0, tzinfo=timezone.utc)
 
 STATES: list[tuple[str, str, str]] = [
     ("dashboard", "loading", "DashboardUiState.Loading shimmer"),
@@ -448,9 +454,300 @@ def condition_label(c: dict) -> str:
     return ", ".join(parts)
 
 
+OVERLAYS = {
+    "birthday_and_anniversary": "birthday_anniversary",
+    "habits_sheet": "habits_sheet",
+    "quick_add_speed_dial": "quick_add_speed_dial",
+    "tag_filtered": "tag_filter",
+    "bulk_selecting": "selecting",
+    "pending_undo": "undo",
+    "add_task_sheet": "add_task_sheet",
+    "edit_task_sheet": "edit_task_sheet",
+    "repeat_picker": "repeat_picker",
+    "calendar_picker_sheet": "calendar_picker_sheet",
+    "board_manage_sheet": "board_manage_sheet",
+    "edit_sheet": "edit_sheet",
+    "editor_add_sheet": "editor_add",
+    "editor_edit_sheet": "editor_edit",
+    "moment_composer": "moment_composer",
+    "archived_section": "archived",
+    "reach_out_overdue": "overdue",
+    "spotlight": "spotlight",
+    "search_and_favourites": "search_favourites",
+    "share_image": "share_image",
+    "populated_with_preview": "input_preview",
+    "missed_sweep": "missed",
+    "message_banner": "message",
+    "permission_undecided": "permission_undecided",
+    "permission_denied": "permission_denied",
+    "pomodoro_short_break": "short_break",
+    "pomodoro_long_break": "long_break",
+    "flow_mode": "flow",
+    "flow_break_available": "flow_break",
+    "history_populated": "history",
+    "compact_mini_timer": "mini_timer",
+    "splash_loading": "splash",
+}
+
+
+def fixture_for(state_id: str) -> str:
+    if state_id.startswith("hostile_"):
+        return "hostile"
+    name = state_id.split(".")[-1]
+    if name == "loading" or name == "splash_loading":
+        return "loading"
+    if name == "empty" or name.endswith("_empty"):
+        return "empty"
+    return "populated"
+
+
+def overlay_for(state_id: str) -> str | None:
+    return OVERLAYS.get(state_id.split(".")[-1])
+
+
+def iso(days: int = 0, hour: int = 9, minute: int = 0) -> str:
+    moment = REFERENCE_NOW + timedelta(days=days, hours=hour - 9, minutes=minute)
+    return moment.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def build_sample_data() -> dict:
+    rng = random.Random(SEED)
+    created = iso(-40)
+    updated = iso(-1)
+
+    titles = [
+        "Call the dentist about the crown", "Draft the Q1 plan", "Water the plants",
+        "Send the December invoice", "Book the tickets for Eid", "Take the tablets",
+        "Reply to the landlord about the boiler", "Pick up rice and lentils",
+        "Pay the internet bill", "Walk to the park before sunset",
+        "Ask Ammu for the family recipe", "Back up the photos from the phone",
+        "Finish the chapter on memory", "Clean the desk drawers",
+        "Book a table for Friday", "Renew the library card",
+        "Fix the leaking tap in the bathroom", "Write to the bank about the statement",
+        "Call Nusrat about the wedding", "Sort the receipts from last month",
+        "Prepare the Monday review notes", "Buy a new notebook",
+        "Check the train timetable", "Reply to the message from Rafiq",
+    ]
+    priorities = ["P1", "P2", "P3", "P4"]
+    repeats = [None, None, None, {"once": True}, {"every_days": 1},
+               {"weekdays": ["MONDAY", "FRIDAY"]}, {"cycle_on": 3, "cycle_off": 2}]
+    tasks = []
+    for index, title in enumerate(titles):
+        offset = rng.randint(-18, 21)
+        completed = index in (2, 8, 14, 19) or (offset < -6 and rng.random() < 0.5)
+        tasks.append({
+            "id": f"t{index + 1:02d}",
+            "title": title,
+            "description": None if index % 3 else "Keep it short, and check the note on the back.",
+            "dueAt": iso(offset, rng.choice([9, 11, 14, 16, 18, 20]), rng.choice([0, 15, 30])),
+            "priority": rng.choice(priorities),
+            "projectId": f"pr{index % 3 + 1}" if index % 4 == 0 else None,
+            "parentTaskId": "t01" if index == 20 else None,
+            "isCompleted": completed,
+            "completedAt": iso(max(-4, min(0, offset)), 12) if completed else None,
+            "sortIndex": float(index),
+            "streakCount": rng.randint(0, 9) if index % 5 == 0 else 0,
+            "repeat": repeats[index % len(repeats)],
+            "spentMillis": rng.choice([0, 0, 1_500_000, 3_000_000, 4_800_000]),
+            "createdAt": created,
+            "updatedAt": updated,
+        })
+
+    people_rows = [
+        ("p01", "Ammu", "Mother", "12-25", 1965, "03-12", 1993, "married", 7, -2),
+        ("p02", "Ayesha", "Old friend", "04-09", 1991, None, None, None, 30, -41),
+        ("p03", "Nusrat", "Cousin in Toronto", "01-17", 1994, None, None, None, 14, -9),
+        ("p04", "Rafiq", "Brother", "08-03", 1988, None, None, None, 14, -1),
+        ("p05", "Sadia Rahman", "College friend", "06-21", 1993, None, None, None, 30, -63),
+        ("p06", "Mr Karim", "Neighbour", None, None, None, None, None, None, None),
+        ("p07", "Dr Rahman", "Doctor", "11-02", 1976, None, None, None, 90, -120),
+        ("p08", "Fatima", "Nurse on nights", "02-29", 1992, None, None, None, 21, -5),
+        ("p09", "Amma & Abbu", None, None, None, "03-12", 1993, "married", 30, -12),
+    ]
+    people = [{
+        "id": pid, "name": name, "relationship": rel,
+        "birthday": birthday, "birthYear": byear,
+        "anniversary": anniversary, "anniversaryYear": ayear,
+        "anniversaryLabel": alabel,
+        "lastContactedAt": iso(last) if last is not None else None,
+        "contactCadenceDays": cadence,
+        "accent": ["SAGE", "SAND", "CLAY", "SLATE", "MOSS"][i % 5],
+        "photoPath": None,
+        "notes": "Jasmine, and the radio on in the kitchen." if i == 0 else None,
+        "isArchived": False,
+        "createdAt": created, "updatedAt": updated,
+    } for i, (pid, name, rel, birthday, byear, anniversary, ayear, alabel, cadence, last) in enumerate(people_rows)]
+
+    moment_notes = [
+        "Long call about the new job in Chattogram", "Sent photos from Cox's Bazar",
+        "Tea on the balcony, talked for an hour", "Asked about the boiler",
+        "Shared the old winter photos", "Met at the bookshop",
+        "Called to check on the new baby", "Walked together after dinner",
+    ]
+    moments = [{
+        "id": f"m{i + 1:02d}",
+        "personId": people[i % len(people)]["id"],
+        "kind": ["NOTE", "CALL", "MET", "MESSAGE"][i % 4],
+        "occurredAt": iso(-rng.randint(1, 120), rng.randint(9, 21)),
+        "note": moment_notes[i],
+    } for i in range(len(moment_notes))]
+
+    quote_rows = [
+        ("What stands in the way becomes the way.", "Marcus Aurelius", "Stoicism", True, True),
+        ("The days are long, but the years are short.", "Gretchen Rubin", "Time", True, False),
+        ("You do not rise to the level of your goals. You fall to the level of your systems.", "James Clear", "Habits", True, True),
+        ("A quiet life is not a small life.", "TiringBiring", "Notes", True, False),
+        ("It is not enough to be busy; so are the ants.", "Henry David Thoreau", "Work", True, False),
+        ("We are what we repeatedly do.", "Will Durant", "Habits", True, True),
+        ("The secret of getting ahead is getting started.", "Mark Twain", "Work", False, False),
+        ("Keep close the people who make the day lighter.", "TiringBiring", "People", False, True),
+        ("Nothing can be done at once hastily and prudently.", "Publilius Syrus", "Time", False, False),
+        ("Small paper, kept honestly, outlasts a loud plan.", "TiringBiring", "Notes", False, False),
+    ]
+    quotes = [{
+        "id": i + 1, "text": text, "author": author, "category": category,
+        "isDailyRotation": daily, "isFavourite": fav,
+    } for i, (text, author, category, daily, fav) in enumerate(quote_rows)]
+
+    reminders = [{
+        "id": f"r{i + 1:02d}",
+        "title": title,
+        "remindAt": iso(offset, rng.choice([8, 12, 16, 18, 21]), rng.choice([0, 30])),
+        "repeat": ["NONE", "NONE", "DAILY", "WEEKLY", "MONTHLY"][i % 5],
+        "taskId": f"t{i + 1:02d}" if i % 3 == 0 else None,
+        "isCompleted": i == 5,
+        "createdAt": created, "updatedAt": updated,
+    } for i, (title, offset) in enumerate([
+        ("Stand up and walk", 0), ("Call mum", 1), ("Take the tablets", 2),
+        ("Water the plants", 3), ("Pay the internet bill", 5),
+        ("Check the oven", -1), ("Send the invoice", 7), ("Weekly review", 10),
+    ])]
+
+    habits = [{
+        "id": f"h{i + 1}",
+        "name": name,
+        "sortIndex": float(i),
+        "isArchived": False,
+        "days": days,
+        "createdAt": created, "updatedAt": updated,
+    } for i, (name, days) in enumerate([
+        ("Read ten pages", []), ("Walk outside", []),
+        ("No screens after ten", ["MONDAY", "WEDNESDAY", "FRIDAY"]),
+        ("Stretch", ["TUESDAY", "THURSDAY", "SATURDAY"]), ("Write three lines", []),
+    ])]
+
+    projects = [{
+        "id": f"pr{i + 1}", "name": name, "tint": i,
+        "sortIndex": float(i), "createdAt": created, "updatedAt": updated,
+    } for i, name in enumerate(["Home", "Q1 planning", "Health"])]
+
+    tags = [{
+        "id": f"tg{i + 1}", "name": name, "tint": i,
+        "sortIndex": float(i), "createdAt": created, "updatedAt": updated,
+    } for i, name in enumerate(["Home", "Work", "Health", "Errand", "Family", "Money"])]
+
+    sessions = [{
+        "id": f"s{i + 1:02d}",
+        "phase": ["FOCUS", "FOCUS", "SHORT_BREAK", "FOCUS", "LONG_BREAK"][i % 5],
+        "startedAt": iso(-(i + 1), 10),
+        "endedAt": iso(-(i + 1), 10, 25),
+        "planned": "PT25M" if i % 5 != 2 else "PT5M",
+        "actual": f"PT{rng.randint(14, 25)}M" if i % 5 != 2 else "PT5M",
+        "wasCompleted": i % 4 != 0,
+    } for i in range(10)]
+
+    voice_notes = [{
+        "id": f"v{i + 1}", "taskId": f"t{i + 1:02d}",
+        "filePath": f"/nonexistent/visual-check-note-{i + 1}.m4a",
+        "durationMillis": rng.choice([42_000, 3_600_000, 18_000, 275_000]),
+        "createdAt": iso(-i, 11),
+    } for i in range(4)]
+
+    attachments = [{
+        "id": f"a{i + 1}", "taskId": f"t{i + 1:02d}",
+        "label": label, "path": f"/nonexistent/visual-check-{i + 1}.pdf",
+        "sizeBytes": size, "createdAt": iso(-i, 12),
+    } for i, (label, size) in enumerate([
+        ("internet-bill-december.pdf", 248_192), ("receipt-boiler.png", 1_104_880),
+        ("q1-outline.pdf", 84_210), ("photo-from-coxs-bazar.jpg", 2_884_112),
+    ])]
+
+    templates = [{
+        "id": f"tp{i + 1}", "title": title, "notes": "Keep the same words.",
+        "priority": priorities[i % 4], "createdAt": created,
+    } for i, title in enumerate([
+        "Sunday: bins, plants, laundry", "Weekly review", "Call Ammu",
+        "Pay the bills", "Prepare the Monday notes",
+    ])]
+
+    settings = {
+        "displayName": "Mahim", "themeMode": "DARK", "useDynamicColor": False,
+        "monochrome": False, "quoteHour": 8, "quoteMinute": 0,
+        "contactCadenceDays": 30, "focusMinutes": 25, "shortBreakMinutes": 5,
+        "message": None, "isLoading": False,
+    }
+    empty = {
+        "tasks": [], "people": [], "moments": [], "quotes": [],
+        "reminders": [], "habits": [], "projects": [], "tags": [],
+        "tagsByTask": {}, "subtasksByParent": {}, "sessions": [],
+        "voiceNotes": [], "attachments": [], "templates": [],
+        "settings": {**settings, "displayName": ""},
+    }
+    populated = {
+        "tasks": tasks, "people": people, "moments": moments, "quotes": quotes,
+        "reminders": reminders, "habits": habits, "projects": projects, "tags": tags,
+        "tagsByTask": {t["id"]: [tags[i % len(tags)], tags[(i + 2) % len(tags)]] for i, t in enumerate(tasks) if i % 2 == 0},
+        "subtasksByParent": {"t01": [t for t in tasks if t["parentTaskId"] == "t01"]},
+        "sessions": sessions, "voiceNotes": voice_notes,
+        "attachments": attachments, "templates": templates, "settings": settings,
+    }
+    hostile = {
+        "tasks": [
+            {**tasks[0], "id": "x1", "title": "reply to the landlord about the boiler and also ask whether the deposit covers the hallway paint before friday", "dueAt": "2022-01-04T09:00:00Z", "isCompleted": False, "completedAt": None},
+            {**tasks[1], "id": "x2", "title": "Read https://example.com/a/very/long/path/that/never/ends/and/keeps/going/article", "dueAt": iso(1)},
+            {**tasks[2], "id": "x3", "title": "Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz", "dueAt": iso(1)},
+            {**tasks[3], "id": "x4", "title": "اكتب ملاحظات الاجتماع قبل يوم الخميس", "dueAt": iso(2)},
+            {**tasks[4], "id": "x5", "title": "m", "dueAt": None},
+        ],
+        "people": [
+            {**people[0], "id": "e1", "name": "Mohammad Rafiqul Islam Chowdhury", "relationship": None, "contactCadenceDays": None, "lastContactedAt": iso(-4018)},
+            {**people[1], "id": "e2", "name": "সাদিয়া রহমান", "relationship": "the cousin from Toronto who only answers on Fridays", "contactCadenceDays": None, "lastContactedAt": None},
+            {**people[2], "id": "e3", "name": "A", "relationship": None, "contactCadenceDays": None, "lastContactedAt": None},
+        ],
+        "voiceNotes": voice_notes[:2],
+        "attachments": [],
+        "settings": settings,
+    }
+    return {
+        "seed": SEED,
+        "reference_now": REFERENCE_NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "purpose": "Deterministic fixture data for visual_check.yml; Paparazzi renders the real composables with these in-memory models, not the app's Room database.",
+        "fixtures": {
+            "populated": populated,
+            "empty": empty,
+            "loading": {**empty, "loading": True},
+            "hostile": {**empty, **hostile},
+        },
+    }
+
+
+def cmd_data() -> int:
+    data = build_sample_data()
+    DATA.parent.mkdir(parents=True, exist_ok=True)
+    DATA.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Wrote {DATA.relative_to(ROOT)}: {list(data['fixtures'])}")
+    return 0
+
+
 def cmd_generate() -> int:
     manifest = build_manifest()
+    for c in manifest["captures"]:
+        c["fixture"] = fixture_for(c["state"])
+        overlay = overlay_for(c["state"])
+        if overlay:
+            c["overlay"] = overlay
     MANIFEST.write_text(yaml.safe_dump(manifest, sort_keys=False, width=100), encoding="utf-8")
+    cmd_data()
     print(f"Wrote {MANIFEST.relative_to(ROOT)}: {manifest['summary']}")
     return 0
 
@@ -508,6 +805,15 @@ def cmd_report() -> int:
         " [`scripts/visual_check.py`](scripts/visual_check.py). Images are organized as"
         " `visual_check/screenshots/<group>/<surface>_<state>/<condition>.png`."
         " Tick a box as you inspect it.",
+        "",
+        "Every capture names a `fixture` from"
+        " [`visual_check/data/sample_data.json`](visual_check/data/sample_data.json):"
+        " `populated` (24 tasks, 9 people, 8 moments, 10 quotes, 8 reminders, 5 habits,"
+        " 10 focus sessions, voice notes, attachments, templates), `empty`, `loading` or `hostile`."
+        " An optional `overlay` sets the UI state (undo bar, selection, sheet, preview, sheet"
+        " composer, break phase) on top of that fixture. The data is generated with a fixed seed"
+        f" ({SEED}) so screenshots stay reproducible: Paparazzi renders the real composables with"
+        " these in-memory models, not with live or random device data.",
         "",
         "## Contents",
         "",
@@ -581,16 +887,22 @@ def cmd_report() -> int:
             state = c["state"].split(".")[-1]
             desc = c.get("note") or DESCRIPTIONS.get(c["state"], state)
             cond = condition_label(c)
+            data_tag = f"`{c.get('fixture', 'populated')}`" + (
+                f" + `{c['overlay']}`" if c.get("overlay") else ""
+            )
             path = staged_path(c["id"])
             if path.exists():
                 rel = f"visual_check/screenshots/{c['id']}.png"
                 lines.append(
-                    f"- [ ] **`{c['id']}`** — {desc} ({cond})"
+                    f"- [ ] **`{c['id']}`** — {desc} ({cond}; data {data_tag})"
                     f" — <img src=\"{rel}\" width=\"200\" alt=\"{c['id']}\">"
                     f" [full size]({rel})"
                 )
             else:
-                lines.append(f"- [ ] **`{c['id']}`** — {desc} ({cond}) — *not rendered yet*")
+                lines.append(
+                    f"- [ ] **`{c['id']}`** — {desc} ({cond}; data {data_tag})"
+                    " — *not rendered yet*"
+                )
 
         lines.append("")
 
@@ -641,7 +953,12 @@ def cmd_report() -> int:
     return 0
 
 
-COMMANDS = {"generate": cmd_generate, "validate": cmd_validate, "report": cmd_report}
+COMMANDS = {
+    "generate": cmd_generate,
+    "data": cmd_data,
+    "validate": cmd_validate,
+    "report": cmd_report,
+}
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in COMMANDS:

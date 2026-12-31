@@ -1,0 +1,1668 @@
+{
+  "seed": 20261225,
+  "reference_now": "2026-12-25T09:00:00Z",
+  "purpose": "Deterministic fixture data for visual_check.yml; Paparazzi renders the real composables with these in-memory models, not the app's Room database.",
+  "fixtures": {
+    "populated": {
+      "tasks": [
+        {
+          "id": "t01",
+          "title": "Call the dentist about the crown",
+          "description": "Keep it short, and check the note on the back.",
+          "dueAt": "2027-01-01T20:00:00Z",
+          "priority": "P3",
+          "projectId": "pr1",
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 0.0,
+          "streakCount": 2,
+          "repeat": null,
+          "spentMillis": 1500000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t02",
+          "title": "Draft the Q1 plan",
+          "description": null,
+          "dueAt": "2026-12-17T14:30:00Z",
+          "priority": "P3",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 1.0,
+          "streakCount": 0,
+          "repeat": null,
+          "spentMillis": 0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t03",
+          "title": "Water the plants",
+          "description": null,
+          "dueAt": "2027-01-02T16:15:00Z",
+          "priority": "P1",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": true,
+          "completedAt": "2026-12-25T12:00:00Z",
+          "sortIndex": 2.0,
+          "streakCount": 0,
+          "repeat": null,
+          "spentMillis": 0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t04",
+          "title": "Send the December invoice",
+          "description": "Keep it short, and check the note on the back.",
+          "dueAt": "2027-01-13T20:00:00Z",
+          "priority": "P2",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 3.0,
+          "streakCount": 0,
+          "repeat": {
+            "once": true
+          },
+          "spentMillis": 1500000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t05",
+          "title": "Book the tickets for Eid",
+          "description": null,
+          "dueAt": "2027-01-01T20:15:00Z",
+          "priority": "P4",
+          "projectId": "pr2",
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 4.0,
+          "streakCount": 0,
+          "repeat": {
+            "every_days": 1
+          },
+          "spentMillis": 0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t06",
+          "title": "Take the tablets",
+          "description": null,
+          "dueAt": "2027-01-05T09:30:00Z",
+          "priority": "P2",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 5.0,
+          "streakCount": 7,
+          "repeat": {
+            "weekdays": [
+              "MONDAY",
+              "FRIDAY"
+            ]
+          },
+          "spentMillis": 0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t07",
+          "title": "Reply to the landlord about the boiler",
+          "description": "Keep it short, and check the note on the back.",
+          "dueAt": "2027-01-12T14:30:00Z",
+          "priority": "P4",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 6.0,
+          "streakCount": 0,
+          "repeat": {
+            "cycle_on": 3,
+            "cycle_off": 2
+          },
+          "spentMillis": 4800000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t08",
+          "title": "Pick up rice and lentils",
+          "description": null,
+          "dueAt": "2027-01-08T14:00:00Z",
+          "priority": "P1",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 7.0,
+          "streakCount": 0,
+          "repeat": null,
+          "spentMillis": 3000000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t09",
+          "title": "Pay the internet bill",
+          "description": null,
+          "dueAt": "2026-12-11T09:30:00Z",
+          "priority": "P3",
+          "projectId": "pr3",
+          "parentTaskId": null,
+          "isCompleted": true,
+          "completedAt": "2026-12-21T12:00:00Z",
+          "sortIndex": 8.0,
+          "streakCount": 0,
+          "repeat": null,
+          "spentMillis": 4800000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t10",
+          "title": "Walk to the park before sunset",
+          "description": "Keep it short, and check the note on the back.",
+          "dueAt": "2026-12-26T11:30:00Z",
+          "priority": "P1",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 9.0,
+          "streakCount": 0,
+          "repeat": null,
+          "spentMillis": 1500000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t11",
+          "title": "Ask Ammu for the family recipe",
+          "description": null,
+          "dueAt": "2026-12-26T11:15:00Z",
+          "priority": "P4",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 10.0,
+          "streakCount": 4,
+          "repeat": {
+            "once": true
+          },
+          "spentMillis": 1500000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t12",
+          "title": "Back up the photos from the phone",
+          "description": null,
+          "dueAt": "2026-12-17T09:30:00Z",
+          "priority": "P3",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": true,
+          "completedAt": "2026-12-21T12:00:00Z",
+          "sortIndex": 11.0,
+          "streakCount": 0,
+          "repeat": {
+            "every_days": 1
+          },
+          "spentMillis": 4800000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t13",
+          "title": "Finish the chapter on memory",
+          "description": "Keep it short, and check the note on the back.",
+          "dueAt": "2026-12-09T18:30:00Z",
+          "priority": "P3",
+          "projectId": "pr1",
+          "parentTaskId": null,
+          "isCompleted": true,
+          "completedAt": "2026-12-21T12:00:00Z",
+          "sortIndex": 12.0,
+          "streakCount": 0,
+          "repeat": {
+            "weekdays": [
+              "MONDAY",
+              "FRIDAY"
+            ]
+          },
+          "spentMillis": 0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t14",
+          "title": "Clean the desk drawers",
+          "description": null,
+          "dueAt": "2027-01-02T14:30:00Z",
+          "priority": "P2",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 13.0,
+          "streakCount": 0,
+          "repeat": {
+            "cycle_on": 3,
+            "cycle_off": 2
+          },
+          "spentMillis": 4800000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t15",
+          "title": "Book a table for Friday",
+          "description": null,
+          "dueAt": "2026-12-18T20:30:00Z",
+          "priority": "P1",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": true,
+          "completedAt": "2026-12-21T12:00:00Z",
+          "sortIndex": 14.0,
+          "streakCount": 0,
+          "repeat": null,
+          "spentMillis": 3000000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t16",
+          "title": "Renew the library card",
+          "description": "Keep it short, and check the note on the back.",
+          "dueAt": "2026-12-23T20:00:00Z",
+          "priority": "P2",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 15.0,
+          "streakCount": 8,
+          "repeat": null,
+          "spentMillis": 3000000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t17",
+          "title": "Fix the leaking tap in the bathroom",
+          "description": null,
+          "dueAt": "2026-12-26T14:30:00Z",
+          "priority": "P4",
+          "projectId": "pr2",
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 16.0,
+          "streakCount": 0,
+          "repeat": null,
+          "spentMillis": 0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t18",
+          "title": "Write to the bank about the statement",
+          "description": null,
+          "dueAt": "2027-01-01T11:00:00Z",
+          "priority": "P1",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 17.0,
+          "streakCount": 0,
+          "repeat": {
+            "once": true
+          },
+          "spentMillis": 0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t19",
+          "title": "Call Nusrat about the wedding",
+          "description": "Keep it short, and check the note on the back.",
+          "dueAt": "2026-12-15T18:00:00Z",
+          "priority": "P2",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": true,
+          "completedAt": "2026-12-21T12:00:00Z",
+          "sortIndex": 18.0,
+          "streakCount": 0,
+          "repeat": {
+            "every_days": 1
+          },
+          "spentMillis": 3000000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t20",
+          "title": "Sort the receipts from last month",
+          "description": null,
+          "dueAt": "2026-12-14T18:00:00Z",
+          "priority": "P3",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": true,
+          "completedAt": "2026-12-21T12:00:00Z",
+          "sortIndex": 19.0,
+          "streakCount": 0,
+          "repeat": {
+            "weekdays": [
+              "MONDAY",
+              "FRIDAY"
+            ]
+          },
+          "spentMillis": 1500000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t21",
+          "title": "Prepare the Monday review notes",
+          "description": null,
+          "dueAt": "2026-12-28T14:15:00Z",
+          "priority": "P2",
+          "projectId": "pr3",
+          "parentTaskId": "t01",
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 20.0,
+          "streakCount": 8,
+          "repeat": {
+            "cycle_on": 3,
+            "cycle_off": 2
+          },
+          "spentMillis": 4800000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t22",
+          "title": "Buy a new notebook",
+          "description": "Keep it short, and check the note on the back.",
+          "dueAt": "2026-12-08T18:15:00Z",
+          "priority": "P4",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 21.0,
+          "streakCount": 0,
+          "repeat": null,
+          "spentMillis": 1500000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t23",
+          "title": "Check the train timetable",
+          "description": null,
+          "dueAt": "2027-01-09T14:30:00Z",
+          "priority": "P4",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 22.0,
+          "streakCount": 0,
+          "repeat": null,
+          "spentMillis": 0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "t24",
+          "title": "Reply to the message from Rafiq",
+          "description": null,
+          "dueAt": "2026-12-31T20:15:00Z",
+          "priority": "P2",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 23.0,
+          "streakCount": 0,
+          "repeat": null,
+          "spentMillis": 4800000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        }
+      ],
+      "people": [
+        {
+          "id": "p01",
+          "name": "Ammu",
+          "relationship": "Mother",
+          "birthday": "12-25",
+          "birthYear": 1965,
+          "anniversary": "03-12",
+          "anniversaryYear": 1993,
+          "anniversaryLabel": "married",
+          "lastContactedAt": "2026-12-23T09:00:00Z",
+          "contactCadenceDays": 7,
+          "accent": "SAGE",
+          "photoPath": null,
+          "notes": "Jasmine, and the radio on in the kitchen.",
+          "isArchived": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "p02",
+          "name": "Ayesha",
+          "relationship": "Old friend",
+          "birthday": "04-09",
+          "birthYear": 1991,
+          "anniversary": null,
+          "anniversaryYear": null,
+          "anniversaryLabel": null,
+          "lastContactedAt": "2026-11-14T09:00:00Z",
+          "contactCadenceDays": 30,
+          "accent": "SAND",
+          "photoPath": null,
+          "notes": null,
+          "isArchived": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "p03",
+          "name": "Nusrat",
+          "relationship": "Cousin in Toronto",
+          "birthday": "01-17",
+          "birthYear": 1994,
+          "anniversary": null,
+          "anniversaryYear": null,
+          "anniversaryLabel": null,
+          "lastContactedAt": "2026-12-16T09:00:00Z",
+          "contactCadenceDays": 14,
+          "accent": "CLAY",
+          "photoPath": null,
+          "notes": null,
+          "isArchived": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "p04",
+          "name": "Rafiq",
+          "relationship": "Brother",
+          "birthday": "08-03",
+          "birthYear": 1988,
+          "anniversary": null,
+          "anniversaryYear": null,
+          "anniversaryLabel": null,
+          "lastContactedAt": "2026-12-24T09:00:00Z",
+          "contactCadenceDays": 14,
+          "accent": "SLATE",
+          "photoPath": null,
+          "notes": null,
+          "isArchived": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "p05",
+          "name": "Sadia Rahman",
+          "relationship": "College friend",
+          "birthday": "06-21",
+          "birthYear": 1993,
+          "anniversary": null,
+          "anniversaryYear": null,
+          "anniversaryLabel": null,
+          "lastContactedAt": "2026-10-23T09:00:00Z",
+          "contactCadenceDays": 30,
+          "accent": "MOSS",
+          "photoPath": null,
+          "notes": null,
+          "isArchived": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "p06",
+          "name": "Mr Karim",
+          "relationship": "Neighbour",
+          "birthday": null,
+          "birthYear": null,
+          "anniversary": null,
+          "anniversaryYear": null,
+          "anniversaryLabel": null,
+          "lastContactedAt": null,
+          "contactCadenceDays": null,
+          "accent": "SAGE",
+          "photoPath": null,
+          "notes": null,
+          "isArchived": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "p07",
+          "name": "Dr Rahman",
+          "relationship": "Doctor",
+          "birthday": "11-02",
+          "birthYear": 1976,
+          "anniversary": null,
+          "anniversaryYear": null,
+          "anniversaryLabel": null,
+          "lastContactedAt": "2026-08-27T09:00:00Z",
+          "contactCadenceDays": 90,
+          "accent": "SAND",
+          "photoPath": null,
+          "notes": null,
+          "isArchived": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "p08",
+          "name": "Fatima",
+          "relationship": "Nurse on nights",
+          "birthday": "02-29",
+          "birthYear": 1992,
+          "anniversary": null,
+          "anniversaryYear": null,
+          "anniversaryLabel": null,
+          "lastContactedAt": "2026-12-20T09:00:00Z",
+          "contactCadenceDays": 21,
+          "accent": "CLAY",
+          "photoPath": null,
+          "notes": null,
+          "isArchived": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "p09",
+          "name": "Amma & Abbu",
+          "relationship": null,
+          "birthday": null,
+          "birthYear": null,
+          "anniversary": "03-12",
+          "anniversaryYear": 1993,
+          "anniversaryLabel": "married",
+          "lastContactedAt": "2026-12-13T09:00:00Z",
+          "contactCadenceDays": 30,
+          "accent": "SLATE",
+          "photoPath": null,
+          "notes": null,
+          "isArchived": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        }
+      ],
+      "moments": [
+        {
+          "id": "m01",
+          "personId": "p01",
+          "kind": "NOTE",
+          "occurredAt": "2026-10-13T19:00:00Z",
+          "note": "Long call about the new job in Chattogram"
+        },
+        {
+          "id": "m02",
+          "personId": "p02",
+          "kind": "CALL",
+          "occurredAt": "2026-09-05T16:00:00Z",
+          "note": "Sent photos from Cox's Bazar"
+        },
+        {
+          "id": "m03",
+          "personId": "p03",
+          "kind": "MET",
+          "occurredAt": "2026-09-11T17:00:00Z",
+          "note": "Tea on the balcony, talked for an hour"
+        },
+        {
+          "id": "m04",
+          "personId": "p04",
+          "kind": "MESSAGE",
+          "occurredAt": "2026-11-10T19:00:00Z",
+          "note": "Asked about the boiler"
+        },
+        {
+          "id": "m05",
+          "personId": "p05",
+          "kind": "NOTE",
+          "occurredAt": "2026-12-12T11:00:00Z",
+          "note": "Shared the old winter photos"
+        },
+        {
+          "id": "m06",
+          "personId": "p06",
+          "kind": "CALL",
+          "occurredAt": "2026-11-06T11:00:00Z",
+          "note": "Met at the bookshop"
+        },
+        {
+          "id": "m07",
+          "personId": "p07",
+          "kind": "MET",
+          "occurredAt": "2026-11-10T13:00:00Z",
+          "note": "Called to check on the new baby"
+        },
+        {
+          "id": "m08",
+          "personId": "p08",
+          "kind": "MESSAGE",
+          "occurredAt": "2026-09-04T12:00:00Z",
+          "note": "Walked together after dinner"
+        }
+      ],
+      "quotes": [
+        {
+          "id": 1,
+          "text": "What stands in the way becomes the way.",
+          "author": "Marcus Aurelius",
+          "category": "Stoicism",
+          "isDailyRotation": true,
+          "isFavourite": true
+        },
+        {
+          "id": 2,
+          "text": "The days are long, but the years are short.",
+          "author": "Gretchen Rubin",
+          "category": "Time",
+          "isDailyRotation": true,
+          "isFavourite": false
+        },
+        {
+          "id": 3,
+          "text": "You do not rise to the level of your goals. You fall to the level of your systems.",
+          "author": "James Clear",
+          "category": "Habits",
+          "isDailyRotation": true,
+          "isFavourite": true
+        },
+        {
+          "id": 4,
+          "text": "A quiet life is not a small life.",
+          "author": "TiringBiring",
+          "category": "Notes",
+          "isDailyRotation": true,
+          "isFavourite": false
+        },
+        {
+          "id": 5,
+          "text": "It is not enough to be busy; so are the ants.",
+          "author": "Henry David Thoreau",
+          "category": "Work",
+          "isDailyRotation": true,
+          "isFavourite": false
+        },
+        {
+          "id": 6,
+          "text": "We are what we repeatedly do.",
+          "author": "Will Durant",
+          "category": "Habits",
+          "isDailyRotation": true,
+          "isFavourite": true
+        },
+        {
+          "id": 7,
+          "text": "The secret of getting ahead is getting started.",
+          "author": "Mark Twain",
+          "category": "Work",
+          "isDailyRotation": false,
+          "isFavourite": false
+        },
+        {
+          "id": 8,
+          "text": "Keep close the people who make the day lighter.",
+          "author": "TiringBiring",
+          "category": "People",
+          "isDailyRotation": false,
+          "isFavourite": true
+        },
+        {
+          "id": 9,
+          "text": "Nothing can be done at once hastily and prudently.",
+          "author": "Publilius Syrus",
+          "category": "Time",
+          "isDailyRotation": false,
+          "isFavourite": false
+        },
+        {
+          "id": 10,
+          "text": "Small paper, kept honestly, outlasts a loud plan.",
+          "author": "TiringBiring",
+          "category": "Notes",
+          "isDailyRotation": false,
+          "isFavourite": false
+        }
+      ],
+      "reminders": [
+        {
+          "id": "r01",
+          "title": "Stand up and walk",
+          "remindAt": "2026-12-25T08:00:00Z",
+          "repeat": "NONE",
+          "taskId": "t01",
+          "isCompleted": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "r02",
+          "title": "Call mum",
+          "remindAt": "2026-12-26T08:30:00Z",
+          "repeat": "NONE",
+          "taskId": null,
+          "isCompleted": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "r03",
+          "title": "Take the tablets",
+          "remindAt": "2026-12-27T16:30:00Z",
+          "repeat": "DAILY",
+          "taskId": null,
+          "isCompleted": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "r04",
+          "title": "Water the plants",
+          "remindAt": "2026-12-28T08:30:00Z",
+          "repeat": "WEEKLY",
+          "taskId": "t04",
+          "isCompleted": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "r05",
+          "title": "Pay the internet bill",
+          "remindAt": "2026-12-30T08:00:00Z",
+          "repeat": "MONTHLY",
+          "taskId": null,
+          "isCompleted": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "r06",
+          "title": "Check the oven",
+          "remindAt": "2026-12-24T12:00:00Z",
+          "repeat": "NONE",
+          "taskId": null,
+          "isCompleted": true,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "r07",
+          "title": "Send the invoice",
+          "remindAt": "2027-01-01T21:00:00Z",
+          "repeat": "NONE",
+          "taskId": "t07",
+          "isCompleted": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "r08",
+          "title": "Weekly review",
+          "remindAt": "2027-01-04T08:30:00Z",
+          "repeat": "DAILY",
+          "taskId": null,
+          "isCompleted": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        }
+      ],
+      "habits": [
+        {
+          "id": "h1",
+          "name": "Read ten pages",
+          "sortIndex": 0.0,
+          "isArchived": false,
+          "days": [],
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "h2",
+          "name": "Walk outside",
+          "sortIndex": 1.0,
+          "isArchived": false,
+          "days": [],
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "h3",
+          "name": "No screens after ten",
+          "sortIndex": 2.0,
+          "isArchived": false,
+          "days": [
+            "MONDAY",
+            "WEDNESDAY",
+            "FRIDAY"
+          ],
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "h4",
+          "name": "Stretch",
+          "sortIndex": 3.0,
+          "isArchived": false,
+          "days": [
+            "TUESDAY",
+            "THURSDAY",
+            "SATURDAY"
+          ],
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "h5",
+          "name": "Write three lines",
+          "sortIndex": 4.0,
+          "isArchived": false,
+          "days": [],
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        }
+      ],
+      "projects": [
+        {
+          "id": "pr1",
+          "name": "Home",
+          "tint": 0,
+          "sortIndex": 0.0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "pr2",
+          "name": "Q1 planning",
+          "tint": 1,
+          "sortIndex": 1.0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "pr3",
+          "name": "Health",
+          "tint": 2,
+          "sortIndex": 2.0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        }
+      ],
+      "tags": [
+        {
+          "id": "tg1",
+          "name": "Home",
+          "tint": 0,
+          "sortIndex": 0.0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "tg2",
+          "name": "Work",
+          "tint": 1,
+          "sortIndex": 1.0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "tg3",
+          "name": "Health",
+          "tint": 2,
+          "sortIndex": 2.0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "tg4",
+          "name": "Errand",
+          "tint": 3,
+          "sortIndex": 3.0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "tg5",
+          "name": "Family",
+          "tint": 4,
+          "sortIndex": 4.0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "tg6",
+          "name": "Money",
+          "tint": 5,
+          "sortIndex": 5.0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        }
+      ],
+      "tagsByTask": {
+        "t01": [
+          {
+            "id": "tg1",
+            "name": "Home",
+            "tint": 0,
+            "sortIndex": 0.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          },
+          {
+            "id": "tg3",
+            "name": "Health",
+            "tint": 2,
+            "sortIndex": 2.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ],
+        "t03": [
+          {
+            "id": "tg3",
+            "name": "Health",
+            "tint": 2,
+            "sortIndex": 2.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          },
+          {
+            "id": "tg5",
+            "name": "Family",
+            "tint": 4,
+            "sortIndex": 4.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ],
+        "t05": [
+          {
+            "id": "tg5",
+            "name": "Family",
+            "tint": 4,
+            "sortIndex": 4.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          },
+          {
+            "id": "tg1",
+            "name": "Home",
+            "tint": 0,
+            "sortIndex": 0.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ],
+        "t07": [
+          {
+            "id": "tg1",
+            "name": "Home",
+            "tint": 0,
+            "sortIndex": 0.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          },
+          {
+            "id": "tg3",
+            "name": "Health",
+            "tint": 2,
+            "sortIndex": 2.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ],
+        "t09": [
+          {
+            "id": "tg3",
+            "name": "Health",
+            "tint": 2,
+            "sortIndex": 2.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          },
+          {
+            "id": "tg5",
+            "name": "Family",
+            "tint": 4,
+            "sortIndex": 4.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ],
+        "t11": [
+          {
+            "id": "tg5",
+            "name": "Family",
+            "tint": 4,
+            "sortIndex": 4.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          },
+          {
+            "id": "tg1",
+            "name": "Home",
+            "tint": 0,
+            "sortIndex": 0.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ],
+        "t13": [
+          {
+            "id": "tg1",
+            "name": "Home",
+            "tint": 0,
+            "sortIndex": 0.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          },
+          {
+            "id": "tg3",
+            "name": "Health",
+            "tint": 2,
+            "sortIndex": 2.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ],
+        "t15": [
+          {
+            "id": "tg3",
+            "name": "Health",
+            "tint": 2,
+            "sortIndex": 2.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          },
+          {
+            "id": "tg5",
+            "name": "Family",
+            "tint": 4,
+            "sortIndex": 4.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ],
+        "t17": [
+          {
+            "id": "tg5",
+            "name": "Family",
+            "tint": 4,
+            "sortIndex": 4.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          },
+          {
+            "id": "tg1",
+            "name": "Home",
+            "tint": 0,
+            "sortIndex": 0.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ],
+        "t19": [
+          {
+            "id": "tg1",
+            "name": "Home",
+            "tint": 0,
+            "sortIndex": 0.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          },
+          {
+            "id": "tg3",
+            "name": "Health",
+            "tint": 2,
+            "sortIndex": 2.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ],
+        "t21": [
+          {
+            "id": "tg3",
+            "name": "Health",
+            "tint": 2,
+            "sortIndex": 2.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          },
+          {
+            "id": "tg5",
+            "name": "Family",
+            "tint": 4,
+            "sortIndex": 4.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ],
+        "t23": [
+          {
+            "id": "tg5",
+            "name": "Family",
+            "tint": 4,
+            "sortIndex": 4.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          },
+          {
+            "id": "tg1",
+            "name": "Home",
+            "tint": 0,
+            "sortIndex": 0.0,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ]
+      },
+      "subtasksByParent": {
+        "t01": [
+          {
+            "id": "t21",
+            "title": "Prepare the Monday review notes",
+            "description": null,
+            "dueAt": "2026-12-28T14:15:00Z",
+            "priority": "P2",
+            "projectId": "pr3",
+            "parentTaskId": "t01",
+            "isCompleted": false,
+            "completedAt": null,
+            "sortIndex": 20.0,
+            "streakCount": 8,
+            "repeat": {
+              "cycle_on": 3,
+              "cycle_off": 2
+            },
+            "spentMillis": 4800000,
+            "createdAt": "2026-11-15T09:00:00Z",
+            "updatedAt": "2026-12-24T09:00:00Z"
+          }
+        ]
+      },
+      "sessions": [
+        {
+          "id": "s01",
+          "phase": "FOCUS",
+          "startedAt": "2026-12-24T10:00:00Z",
+          "endedAt": "2026-12-24T10:25:00Z",
+          "planned": "PT25M",
+          "actual": "PT21M",
+          "wasCompleted": false
+        },
+        {
+          "id": "s02",
+          "phase": "FOCUS",
+          "startedAt": "2026-12-23T10:00:00Z",
+          "endedAt": "2026-12-23T10:25:00Z",
+          "planned": "PT25M",
+          "actual": "PT17M",
+          "wasCompleted": true
+        },
+        {
+          "id": "s03",
+          "phase": "SHORT_BREAK",
+          "startedAt": "2026-12-22T10:00:00Z",
+          "endedAt": "2026-12-22T10:25:00Z",
+          "planned": "PT5M",
+          "actual": "PT5M",
+          "wasCompleted": true
+        },
+        {
+          "id": "s04",
+          "phase": "FOCUS",
+          "startedAt": "2026-12-21T10:00:00Z",
+          "endedAt": "2026-12-21T10:25:00Z",
+          "planned": "PT25M",
+          "actual": "PT25M",
+          "wasCompleted": true
+        },
+        {
+          "id": "s05",
+          "phase": "LONG_BREAK",
+          "startedAt": "2026-12-20T10:00:00Z",
+          "endedAt": "2026-12-20T10:25:00Z",
+          "planned": "PT25M",
+          "actual": "PT23M",
+          "wasCompleted": false
+        },
+        {
+          "id": "s06",
+          "phase": "FOCUS",
+          "startedAt": "2026-12-19T10:00:00Z",
+          "endedAt": "2026-12-19T10:25:00Z",
+          "planned": "PT25M",
+          "actual": "PT19M",
+          "wasCompleted": true
+        },
+        {
+          "id": "s07",
+          "phase": "FOCUS",
+          "startedAt": "2026-12-18T10:00:00Z",
+          "endedAt": "2026-12-18T10:25:00Z",
+          "planned": "PT25M",
+          "actual": "PT21M",
+          "wasCompleted": true
+        },
+        {
+          "id": "s08",
+          "phase": "SHORT_BREAK",
+          "startedAt": "2026-12-17T10:00:00Z",
+          "endedAt": "2026-12-17T10:25:00Z",
+          "planned": "PT5M",
+          "actual": "PT5M",
+          "wasCompleted": true
+        },
+        {
+          "id": "s09",
+          "phase": "FOCUS",
+          "startedAt": "2026-12-16T10:00:00Z",
+          "endedAt": "2026-12-16T10:25:00Z",
+          "planned": "PT25M",
+          "actual": "PT18M",
+          "wasCompleted": false
+        },
+        {
+          "id": "s10",
+          "phase": "LONG_BREAK",
+          "startedAt": "2026-12-15T10:00:00Z",
+          "endedAt": "2026-12-15T10:25:00Z",
+          "planned": "PT25M",
+          "actual": "PT19M",
+          "wasCompleted": true
+        }
+      ],
+      "voiceNotes": [
+        {
+          "id": "v1",
+          "taskId": "t01",
+          "filePath": "/nonexistent/visual-check-note-1.m4a",
+          "durationMillis": 42000,
+          "createdAt": "2026-12-25T11:00:00Z"
+        },
+        {
+          "id": "v2",
+          "taskId": "t02",
+          "filePath": "/nonexistent/visual-check-note-2.m4a",
+          "durationMillis": 42000,
+          "createdAt": "2026-12-24T11:00:00Z"
+        },
+        {
+          "id": "v3",
+          "taskId": "t03",
+          "filePath": "/nonexistent/visual-check-note-3.m4a",
+          "durationMillis": 42000,
+          "createdAt": "2026-12-23T11:00:00Z"
+        },
+        {
+          "id": "v4",
+          "taskId": "t04",
+          "filePath": "/nonexistent/visual-check-note-4.m4a",
+          "durationMillis": 275000,
+          "createdAt": "2026-12-22T11:00:00Z"
+        }
+      ],
+      "attachments": [
+        {
+          "id": "a1",
+          "taskId": "t01",
+          "label": "internet-bill-december.pdf",
+          "path": "/nonexistent/visual-check-1.pdf",
+          "sizeBytes": 248192,
+          "createdAt": "2026-12-25T12:00:00Z"
+        },
+        {
+          "id": "a2",
+          "taskId": "t02",
+          "label": "receipt-boiler.png",
+          "path": "/nonexistent/visual-check-2.pdf",
+          "sizeBytes": 1104880,
+          "createdAt": "2026-12-24T12:00:00Z"
+        },
+        {
+          "id": "a3",
+          "taskId": "t03",
+          "label": "q1-outline.pdf",
+          "path": "/nonexistent/visual-check-3.pdf",
+          "sizeBytes": 84210,
+          "createdAt": "2026-12-23T12:00:00Z"
+        },
+        {
+          "id": "a4",
+          "taskId": "t04",
+          "label": "photo-from-coxs-bazar.jpg",
+          "path": "/nonexistent/visual-check-4.pdf",
+          "sizeBytes": 2884112,
+          "createdAt": "2026-12-22T12:00:00Z"
+        }
+      ],
+      "templates": [
+        {
+          "id": "tp1",
+          "title": "Sunday: bins, plants, laundry",
+          "notes": "Keep the same words.",
+          "priority": "P1",
+          "createdAt": "2026-11-15T09:00:00Z"
+        },
+        {
+          "id": "tp2",
+          "title": "Weekly review",
+          "notes": "Keep the same words.",
+          "priority": "P2",
+          "createdAt": "2026-11-15T09:00:00Z"
+        },
+        {
+          "id": "tp3",
+          "title": "Call Ammu",
+          "notes": "Keep the same words.",
+          "priority": "P3",
+          "createdAt": "2026-11-15T09:00:00Z"
+        },
+        {
+          "id": "tp4",
+          "title": "Pay the bills",
+          "notes": "Keep the same words.",
+          "priority": "P4",
+          "createdAt": "2026-11-15T09:00:00Z"
+        },
+        {
+          "id": "tp5",
+          "title": "Prepare the Monday notes",
+          "notes": "Keep the same words.",
+          "priority": "P1",
+          "createdAt": "2026-11-15T09:00:00Z"
+        }
+      ],
+      "settings": {
+        "displayName": "Mahim",
+        "themeMode": "DARK",
+        "useDynamicColor": false,
+        "monochrome": false,
+        "quoteHour": 8,
+        "quoteMinute": 0,
+        "contactCadenceDays": 30,
+        "focusMinutes": 25,
+        "shortBreakMinutes": 5,
+        "message": null,
+        "isLoading": false
+      }
+    },
+    "empty": {
+      "tasks": [],
+      "people": [],
+      "moments": [],
+      "quotes": [],
+      "reminders": [],
+      "habits": [],
+      "projects": [],
+      "tags": [],
+      "tagsByTask": {},
+      "subtasksByParent": {},
+      "sessions": [],
+      "voiceNotes": [],
+      "attachments": [],
+      "templates": [],
+      "settings": {
+        "displayName": "",
+        "themeMode": "DARK",
+        "useDynamicColor": false,
+        "monochrome": false,
+        "quoteHour": 8,
+        "quoteMinute": 0,
+        "contactCadenceDays": 30,
+        "focusMinutes": 25,
+        "shortBreakMinutes": 5,
+        "message": null,
+        "isLoading": false
+      }
+    },
+    "loading": {
+      "tasks": [],
+      "people": [],
+      "moments": [],
+      "quotes": [],
+      "reminders": [],
+      "habits": [],
+      "projects": [],
+      "tags": [],
+      "tagsByTask": {},
+      "subtasksByParent": {},
+      "sessions": [],
+      "voiceNotes": [],
+      "attachments": [],
+      "templates": [],
+      "settings": {
+        "displayName": "",
+        "themeMode": "DARK",
+        "useDynamicColor": false,
+        "monochrome": false,
+        "quoteHour": 8,
+        "quoteMinute": 0,
+        "contactCadenceDays": 30,
+        "focusMinutes": 25,
+        "shortBreakMinutes": 5,
+        "message": null,
+        "isLoading": false
+      },
+      "loading": true
+    },
+    "hostile": {
+      "tasks": [
+        {
+          "id": "x1",
+          "title": "reply to the landlord about the boiler and also ask whether the deposit covers the hallway paint before friday",
+          "description": "Keep it short, and check the note on the back.",
+          "dueAt": "2022-01-04T09:00:00Z",
+          "priority": "P3",
+          "projectId": "pr1",
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 0.0,
+          "streakCount": 2,
+          "repeat": null,
+          "spentMillis": 1500000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "x2",
+          "title": "Read https://example.com/a/very/long/path/that/never/ends/and/keeps/going/article",
+          "description": null,
+          "dueAt": "2026-12-26T09:00:00Z",
+          "priority": "P3",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 1.0,
+          "streakCount": 0,
+          "repeat": null,
+          "spentMillis": 0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "x3",
+          "title": "Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz",
+          "description": null,
+          "dueAt": "2026-12-26T09:00:00Z",
+          "priority": "P1",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": true,
+          "completedAt": "2026-12-25T12:00:00Z",
+          "sortIndex": 2.0,
+          "streakCount": 0,
+          "repeat": null,
+          "spentMillis": 0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "x4",
+          "title": "اكتب ملاحظات الاجتماع قبل يوم الخميس",
+          "description": "Keep it short, and check the note on the back.",
+          "dueAt": "2026-12-27T09:00:00Z",
+          "priority": "P2",
+          "projectId": null,
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 3.0,
+          "streakCount": 0,
+          "repeat": {
+            "once": true
+          },
+          "spentMillis": 1500000,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "x5",
+          "title": "m",
+          "description": null,
+          "dueAt": null,
+          "priority": "P4",
+          "projectId": "pr2",
+          "parentTaskId": null,
+          "isCompleted": false,
+          "completedAt": null,
+          "sortIndex": 4.0,
+          "streakCount": 0,
+          "repeat": {
+            "every_days": 1
+          },
+          "spentMillis": 0,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        }
+      ],
+      "people": [
+        {
+          "id": "e1",
+          "name": "Mohammad Rafiqul Islam Chowdhury",
+          "relationship": null,
+          "birthday": "12-25",
+          "birthYear": 1965,
+          "anniversary": "03-12",
+          "anniversaryYear": 1993,
+          "anniversaryLabel": "married",
+          "lastContactedAt": "2015-12-25T09:00:00Z",
+          "contactCadenceDays": null,
+          "accent": "SAGE",
+          "photoPath": null,
+          "notes": "Jasmine, and the radio on in the kitchen.",
+          "isArchived": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "e2",
+          "name": "সাদিয়া রহমান",
+          "relationship": "the cousin from Toronto who only answers on Fridays",
+          "birthday": "04-09",
+          "birthYear": 1991,
+          "anniversary": null,
+          "anniversaryYear": null,
+          "anniversaryLabel": null,
+          "lastContactedAt": null,
+          "contactCadenceDays": null,
+          "accent": "SAND",
+          "photoPath": null,
+          "notes": null,
+          "isArchived": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        },
+        {
+          "id": "e3",
+          "name": "A",
+          "relationship": null,
+          "birthday": "01-17",
+          "birthYear": 1994,
+          "anniversary": null,
+          "anniversaryYear": null,
+          "anniversaryLabel": null,
+          "lastContactedAt": null,
+          "contactCadenceDays": null,
+          "accent": "CLAY",
+          "photoPath": null,
+          "notes": null,
+          "isArchived": false,
+          "createdAt": "2026-11-15T09:00:00Z",
+          "updatedAt": "2026-12-24T09:00:00Z"
+        }
+      ],
+      "moments": [],
+      "quotes": [],
+      "reminders": [],
+      "habits": [],
+      "projects": [],
+      "tags": [],
+      "tagsByTask": {},
+      "subtasksByParent": {},
+      "sessions": [],
+      "voiceNotes": [
+        {
+          "id": "v1",
+          "taskId": "t01",
+          "filePath": "/nonexistent/visual-check-note-1.m4a",
+          "durationMillis": 42000,
+          "createdAt": "2026-12-25T11:00:00Z"
+        },
+        {
+          "id": "v2",
+          "taskId": "t02",
+          "filePath": "/nonexistent/visual-check-note-2.m4a",
+          "durationMillis": 42000,
+          "createdAt": "2026-12-24T11:00:00Z"
+        }
+      ],
+      "attachments": [],
+      "templates": [],
+      "settings": {
+        "displayName": "Mahim",
+        "themeMode": "DARK",
+        "useDynamicColor": false,
+        "monochrome": false,
+        "quoteHour": 8,
+        "quoteMinute": 0,
+        "contactCadenceDays": 30,
+        "focusMinutes": 25,
+        "shortBreakMinutes": 5,
+        "message": null,
+        "isLoading": false
+      }
+    }
+  }
+}

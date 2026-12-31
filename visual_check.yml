@@ -146,6 +146,7 @@ captures:
   status: needed
   test: null
   id: core_dark/dashboard_loading/dark
+  fixture: loading
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -159,6 +160,7 @@ captures:
   status: needed
   test: null
   id: core_light/dashboard_loading/light
+  fixture: loading
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -172,6 +174,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.dashboard
   id: core_dark/dashboard_ready_populated/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -185,6 +188,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.dashboardLight
   id: core_light/dashboard_ready_populated/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -198,6 +202,7 @@ captures:
   status: needed
   test: null
   id: core_dark/dashboard_ready_empty/dark
+  fixture: empty
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -211,6 +216,7 @@ captures:
   status: needed
   test: null
   id: core_light/dashboard_ready_empty/light
+  fixture: empty
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -224,6 +230,8 @@ captures:
   status: needed
   test: null
   id: core_dark/dashboard_birthday_and_anniversary/dark
+  fixture: populated
+  overlay: birthday_anniversary
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -237,6 +245,8 @@ captures:
   status: needed
   test: null
   id: core_light/dashboard_birthday_and_anniversary/light
+  fixture: populated
+  overlay: birthday_anniversary
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -250,6 +260,8 @@ captures:
   status: needed
   test: null
   id: core_dark/dashboard_habits_sheet/dark
+  fixture: populated
+  overlay: habits_sheet
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -263,6 +275,8 @@ captures:
   status: needed
   test: null
   id: core_light/dashboard_habits_sheet/light
+  fixture: populated
+  overlay: habits_sheet
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -276,6 +290,8 @@ captures:
   status: needed
   test: null
   id: core_dark/dashboard_quick_add_speed_dial/dark
+  fixture: populated
+  overlay: quick_add_speed_dial
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -289,6 +305,8 @@ captures:
   status: needed
   test: null
   id: core_light/dashboard_quick_add_speed_dial/light
+  fixture: populated
+  overlay: quick_add_speed_dial
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -302,6 +320,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.tasks
   id: core_dark/tasks_board_populated/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -315,6 +334,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.tasksLight
   id: core_light/tasks_board_populated/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -328,6 +348,7 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_board_empty/dark
+  fixture: empty
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -341,6 +362,7 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_board_empty/light
+  fixture: empty
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -354,6 +376,8 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_board_tag_filtered/dark
+  fixture: populated
+  overlay: tag_filter
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -367,6 +391,8 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_board_tag_filtered/light
+  fixture: populated
+  overlay: tag_filter
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -380,6 +406,8 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_board_bulk_selecting/dark
+  fixture: populated
+  overlay: selecting
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -393,6 +421,8 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_board_bulk_selecting/light
+  fixture: populated
+  overlay: selecting
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -406,6 +436,8 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_board_pending_undo/dark
+  fixture: populated
+  overlay: undo
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -419,6 +451,8 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_board_pending_undo/light
+  fixture: populated
+  overlay: undo
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -432,6 +466,8 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_board_add_task_sheet/dark
+  fixture: populated
+  overlay: add_task_sheet
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -445,6 +481,8 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_board_add_task_sheet/light
+  fixture: populated
+  overlay: add_task_sheet
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -458,6 +496,8 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_board_edit_task_sheet/dark
+  fixture: populated
+  overlay: edit_task_sheet
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -471,6 +511,8 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_board_edit_task_sheet/light
+  fixture: populated
+  overlay: edit_task_sheet
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -484,6 +526,8 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_board_repeat_picker/dark
+  fixture: populated
+  overlay: repeat_picker
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -497,6 +541,8 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_board_repeat_picker/light
+  fixture: populated
+  overlay: repeat_picker
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -510,6 +556,8 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_board_calendar_picker_sheet/dark
+  fixture: populated
+  overlay: calendar_picker_sheet
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -523,6 +571,8 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_board_calendar_picker_sheet/light
+  fixture: populated
+  overlay: calendar_picker_sheet
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -536,6 +586,8 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_board_board_manage_sheet/dark
+  fixture: populated
+  overlay: board_manage_sheet
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -549,6 +601,8 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_board_board_manage_sheet/light
+  fixture: populated
+  overlay: board_manage_sheet
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -562,6 +616,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.tasksCalendar
   id: core_dark/tasks_calendar_populated/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -575,6 +630,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.tasksCalendarLight
   id: core_light/tasks_calendar_populated/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -588,6 +644,7 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_calendar_empty/dark
+  fixture: empty
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -601,6 +658,7 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_calendar_empty/light
+  fixture: empty
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -614,6 +672,7 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_week_populated/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -627,6 +686,7 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_week_populated/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -640,6 +700,7 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_week_empty/dark
+  fixture: empty
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -653,6 +714,7 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_week_empty/light
+  fixture: empty
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -666,6 +728,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.tasksDone
   id: core_dark/tasks_done_populated/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -679,6 +742,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.tasksDoneLight
   id: core_light/tasks_done_populated/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -692,6 +756,7 @@ captures:
   status: needed
   test: null
   id: core_dark/tasks_done_empty/dark
+  fixture: empty
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -705,6 +770,7 @@ captures:
   status: needed
   test: null
   id: core_light/tasks_done_empty/light
+  fixture: empty
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -718,6 +784,7 @@ captures:
   status: needed
   test: null
   id: core_dark/task_detail_ready_with_media/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -731,6 +798,7 @@ captures:
   status: needed
   test: null
   id: core_light/task_detail_ready_with_media/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -744,6 +812,7 @@ captures:
   status: needed
   test: null
   id: core_dark/task_detail_minimal/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -757,6 +826,7 @@ captures:
   status: needed
   test: null
   id: core_light/task_detail_minimal/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -770,6 +840,7 @@ captures:
   status: needed
   test: null
   id: core_dark/task_detail_loading/dark
+  fixture: loading
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -783,6 +854,7 @@ captures:
   status: needed
   test: null
   id: core_light/task_detail_loading/light
+  fixture: loading
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -796,6 +868,8 @@ captures:
   status: needed
   test: null
   id: core_dark/task_detail_edit_sheet/dark
+  fixture: populated
+  overlay: edit_sheet
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -809,6 +883,8 @@ captures:
   status: needed
   test: null
   id: core_light/task_detail_edit_sheet/light
+  fixture: populated
+  overlay: edit_sheet
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -822,6 +898,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.timers
   id: core_dark/timers_pomodoro_focus_running/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -835,6 +912,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.timersLight
   id: core_light/timers_pomodoro_focus_running/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -848,6 +926,7 @@ captures:
   status: needed
   test: null
   id: core_dark/timers_pomodoro_idle/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -861,6 +940,7 @@ captures:
   status: needed
   test: null
   id: core_light/timers_pomodoro_idle/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -874,6 +954,8 @@ captures:
   status: needed
   test: null
   id: core_dark/timers_pomodoro_short_break/dark
+  fixture: populated
+  overlay: short_break
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -887,6 +969,8 @@ captures:
   status: needed
   test: null
   id: core_light/timers_pomodoro_short_break/light
+  fixture: populated
+  overlay: short_break
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -900,6 +984,8 @@ captures:
   status: needed
   test: null
   id: core_dark/timers_pomodoro_long_break/dark
+  fixture: populated
+  overlay: long_break
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -913,6 +999,8 @@ captures:
   status: needed
   test: null
   id: core_light/timers_pomodoro_long_break/light
+  fixture: populated
+  overlay: long_break
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -926,6 +1014,8 @@ captures:
   status: needed
   test: null
   id: core_dark/timers_flow_mode/dark
+  fixture: populated
+  overlay: flow
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -939,6 +1029,8 @@ captures:
   status: needed
   test: null
   id: core_light/timers_flow_mode/light
+  fixture: populated
+  overlay: flow
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -952,6 +1044,8 @@ captures:
   status: needed
   test: null
   id: core_dark/timers_flow_break_available/dark
+  fixture: populated
+  overlay: flow_break
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -965,6 +1059,8 @@ captures:
   status: needed
   test: null
   id: core_light/timers_flow_break_available/light
+  fixture: populated
+  overlay: flow_break
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -978,6 +1074,8 @@ captures:
   status: needed
   test: null
   id: core_dark/timers_history_populated/dark
+  fixture: populated
+  overlay: history
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -991,6 +1089,8 @@ captures:
   status: needed
   test: null
   id: core_light/timers_history_populated/light
+  fixture: populated
+  overlay: history
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1004,6 +1104,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.people
   id: core_dark/people_populated/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1017,6 +1118,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.peopleLight
   id: core_light/people_populated/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1030,6 +1132,7 @@ captures:
   status: needed
   test: null
   id: core_dark/people_empty/dark
+  fixture: empty
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1043,6 +1146,7 @@ captures:
   status: needed
   test: null
   id: core_light/people_empty/light
+  fixture: empty
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1056,6 +1160,8 @@ captures:
   status: needed
   test: null
   id: core_dark/people_reach_out_overdue/dark
+  fixture: populated
+  overlay: overdue
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1069,6 +1175,8 @@ captures:
   status: needed
   test: null
   id: core_light/people_reach_out_overdue/light
+  fixture: populated
+  overlay: overdue
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1082,6 +1190,8 @@ captures:
   status: needed
   test: null
   id: core_dark/people_archived_section/dark
+  fixture: populated
+  overlay: archived
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1095,6 +1205,8 @@ captures:
   status: needed
   test: null
   id: core_light/people_archived_section/light
+  fixture: populated
+  overlay: archived
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1108,6 +1220,8 @@ captures:
   status: needed
   test: null
   id: core_dark/people_editor_add_sheet/dark
+  fixture: populated
+  overlay: editor_add
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1121,6 +1235,8 @@ captures:
   status: needed
   test: null
   id: core_light/people_editor_add_sheet/light
+  fixture: populated
+  overlay: editor_add
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1134,6 +1250,8 @@ captures:
   status: needed
   test: null
   id: core_dark/people_editor_edit_sheet/dark
+  fixture: populated
+  overlay: editor_edit
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1147,6 +1265,8 @@ captures:
   status: needed
   test: null
   id: core_light/people_editor_edit_sheet/light
+  fixture: populated
+  overlay: editor_edit
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1160,6 +1280,7 @@ captures:
   status: needed
   test: null
   id: core_dark/person_detail_with_moments/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1173,6 +1294,7 @@ captures:
   status: needed
   test: null
   id: core_light/person_detail_with_moments/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1186,6 +1308,7 @@ captures:
   status: needed
   test: null
   id: core_dark/person_detail_no_moments/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1199,6 +1322,7 @@ captures:
   status: needed
   test: null
   id: core_light/person_detail_no_moments/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1212,6 +1336,8 @@ captures:
   status: needed
   test: null
   id: core_dark/person_detail_moment_composer/dark
+  fixture: populated
+  overlay: moment_composer
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1225,6 +1351,8 @@ captures:
   status: needed
   test: null
   id: core_light/person_detail_moment_composer/light
+  fixture: populated
+  overlay: moment_composer
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1238,6 +1366,8 @@ captures:
   status: needed
   test: null
   id: core_dark/person_detail_edit_sheet/dark
+  fixture: populated
+  overlay: edit_sheet
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1251,6 +1381,8 @@ captures:
   status: needed
   test: null
   id: core_light/person_detail_edit_sheet/light
+  fixture: populated
+  overlay: edit_sheet
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1264,6 +1396,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.quotes
   id: core_dark/quotes_daily_and_library/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1277,6 +1410,7 @@ captures:
   status: needed
   test: null
   id: core_light/quotes_daily_and_library/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1290,6 +1424,8 @@ captures:
   status: needed
   test: null
   id: core_dark/quotes_spotlight/dark
+  fixture: populated
+  overlay: spotlight
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1303,6 +1439,8 @@ captures:
   status: needed
   test: null
   id: core_light/quotes_spotlight/light
+  fixture: populated
+  overlay: spotlight
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1316,6 +1454,8 @@ captures:
   status: needed
   test: null
   id: core_dark/quotes_search_and_favourites/dark
+  fixture: populated
+  overlay: search_favourites
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1329,6 +1469,8 @@ captures:
   status: needed
   test: null
   id: core_light/quotes_search_and_favourites/light
+  fixture: populated
+  overlay: search_favourites
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1342,6 +1484,7 @@ captures:
   status: needed
   test: null
   id: core_dark/quotes_empty/dark
+  fixture: empty
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1355,6 +1498,7 @@ captures:
   status: needed
   test: null
   id: core_light/quotes_empty/light
+  fixture: empty
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1368,6 +1512,8 @@ captures:
   status: needed
   test: null
   id: core_dark/quotes_share_image/dark
+  fixture: populated
+  overlay: share_image
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1381,6 +1527,8 @@ captures:
   status: needed
   test: null
   id: core_light/quotes_share_image/light
+  fixture: populated
+  overlay: share_image
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1394,6 +1542,8 @@ captures:
   status: existing
   test: ScreenGalleryTest.reminders
   id: core_dark/reminders_populated_with_preview/dark
+  fixture: populated
+  overlay: input_preview
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1407,6 +1557,8 @@ captures:
   status: needed
   test: null
   id: core_light/reminders_populated_with_preview/light
+  fixture: populated
+  overlay: input_preview
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1420,6 +1572,7 @@ captures:
   status: needed
   test: null
   id: core_dark/reminders_empty/dark
+  fixture: empty
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1433,6 +1586,7 @@ captures:
   status: needed
   test: null
   id: core_light/reminders_empty/light
+  fixture: empty
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1446,6 +1600,8 @@ captures:
   status: needed
   test: null
   id: core_dark/reminders_missed_sweep/dark
+  fixture: populated
+  overlay: missed
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1459,6 +1615,8 @@ captures:
   status: needed
   test: null
   id: core_light/reminders_missed_sweep/light
+  fixture: populated
+  overlay: missed
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1472,6 +1630,7 @@ captures:
   status: needed
   test: null
   id: core_dark/settings_populated/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1485,6 +1644,7 @@ captures:
   status: needed
   test: null
   id: core_light/settings_populated/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1498,6 +1658,7 @@ captures:
   status: needed
   test: null
   id: core_dark/settings_loading/dark
+  fixture: loading
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1511,6 +1672,7 @@ captures:
   status: needed
   test: null
   id: core_light/settings_loading/light
+  fixture: loading
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1524,6 +1686,8 @@ captures:
   status: needed
   test: null
   id: core_dark/settings_message_banner/dark
+  fixture: populated
+  overlay: message
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1537,6 +1701,8 @@ captures:
   status: needed
   test: null
   id: core_light/settings_message_banner/light
+  fixture: populated
+  overlay: message
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1550,6 +1716,7 @@ captures:
   status: needed
   test: null
   id: core_dark/licences_default/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1563,6 +1730,7 @@ captures:
   status: needed
   test: null
   id: core_light/licences_default/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1576,6 +1744,7 @@ captures:
   status: needed
   test: null
   id: core_dark/onboarding_welcome/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1589,6 +1758,7 @@ captures:
   status: needed
   test: null
   id: core_light/onboarding_welcome/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1602,6 +1772,8 @@ captures:
   status: needed
   test: null
   id: core_dark/onboarding_permission_undecided/dark
+  fixture: populated
+  overlay: permission_undecided
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1615,6 +1787,8 @@ captures:
   status: needed
   test: null
   id: core_light/onboarding_permission_undecided/light
+  fixture: populated
+  overlay: permission_undecided
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1628,6 +1802,8 @@ captures:
   status: needed
   test: null
   id: core_dark/onboarding_permission_denied/dark
+  fixture: populated
+  overlay: permission_denied
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1641,6 +1817,8 @@ captures:
   status: needed
   test: null
   id: core_light/onboarding_permission_denied/light
+  fixture: populated
+  overlay: permission_denied
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1654,6 +1832,7 @@ captures:
   status: needed
   test: null
   id: core_dark/onboarding_purpose/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1667,6 +1846,7 @@ captures:
   status: needed
   test: null
   id: core_light/onboarding_purpose/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1680,6 +1860,8 @@ captures:
   status: existing
   test: ScreenGalleryTest.shell
   id: core_dark/shell_compact_mini_timer/dark
+  fixture: populated
+  overlay: mini_timer
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1693,6 +1875,8 @@ captures:
   status: needed
   test: null
   id: core_light/shell_compact_mini_timer/light
+  fixture: populated
+  overlay: mini_timer
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1706,6 +1890,7 @@ captures:
   status: needed
   test: null
   id: core_dark/shell_medium_rail/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1719,6 +1904,7 @@ captures:
   status: needed
   test: null
   id: core_light/shell_medium_rail/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1732,6 +1918,7 @@ captures:
   status: needed
   test: null
   id: core_dark/shell_expanded_rail/dark
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1745,6 +1932,7 @@ captures:
   status: needed
   test: null
   id: core_light/shell_expanded_rail/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1758,6 +1946,8 @@ captures:
   status: needed
   test: null
   id: core_dark/shell_splash_loading/dark
+  fixture: loading
+  overlay: splash
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1771,6 +1961,8 @@ captures:
   status: needed
   test: null
   id: core_light/shell_splash_loading/light
+  fixture: loading
+  overlay: splash
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1784,6 +1976,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.dashboardMono
   id: monochrome/dashboard_ready_populated/dark-mono
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1797,6 +1990,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.dashboardMonoLight
   id: monochrome/dashboard_ready_populated/light-mono
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1810,6 +2004,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.tasksMono
   id: monochrome/tasks_board_populated/dark-mono
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1823,6 +2018,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.tasksMonoLight
   id: monochrome/tasks_board_populated/light-mono
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1836,6 +2032,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.timersMono
   id: monochrome/timers_pomodoro_focus_running/dark-mono
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1849,6 +2046,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.timersMonoLight
   id: monochrome/timers_pomodoro_focus_running/light-mono
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1862,6 +2060,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.peopleMono
   id: monochrome/people_populated/dark-mono
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1875,6 +2074,7 @@ captures:
   status: existing
   test: ScreenGalleryTest.peopleMonoLight
   id: monochrome/people_populated/light-mono
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1888,6 +2088,7 @@ captures:
   status: needed
   test: null
   id: monochrome/quotes_daily_and_library/dark-mono
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1901,6 +2102,7 @@ captures:
   status: needed
   test: null
   id: monochrome/quotes_daily_and_library/light-mono
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1914,6 +2116,8 @@ captures:
   status: needed
   test: null
   id: monochrome/reminders_populated_with_preview/dark-mono
+  fixture: populated
+  overlay: input_preview
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1927,6 +2131,8 @@ captures:
   status: needed
   test: null
   id: monochrome/reminders_populated_with_preview/light-mono
+  fixture: populated
+  overlay: input_preview
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1940,6 +2146,7 @@ captures:
   status: existing
   test: DynamicColorGalleryTest.taskListWithTheSystemAccentInTheDark
   id: dynamic_color/tasks_board_populated/dark-dynamic
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1953,6 +2160,7 @@ captures:
   status: existing
   test: DynamicColorGalleryTest.taskListWithTheSystemAccent
   id: dynamic_color/tasks_board_populated/light-dynamic
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1966,6 +2174,7 @@ captures:
   status: needed
   test: null
   id: dynamic_color/people_populated/dark-dynamic
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -1979,6 +2188,7 @@ captures:
   status: existing
   test: DynamicColorGalleryTest.peopleWithTheSystemAccent
   id: dynamic_color/people_populated/light-dynamic
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1992,6 +2202,7 @@ captures:
   status: needed
   test: null
   id: dynamic_color/dashboard_ready_populated/dark-dynamic
+  fixture: populated
 - theme: light
   font_scale: 1.0
   width_dp: 393
@@ -2005,6 +2216,7 @@ captures:
   status: needed
   test: null
   id: dynamic_color/dashboard_ready_populated/light-dynamic
+  fixture: populated
 - theme: dark
   font_scale: 1.5
   width_dp: 393
@@ -2018,6 +2230,7 @@ captures:
   status: needed
   test: null
   id: font_150/tasks_board_populated/dark-f1.5
+  fixture: populated
 - theme: dark
   font_scale: 1.5
   width_dp: 393
@@ -2031,6 +2244,7 @@ captures:
   status: needed
   test: null
   id: font_150/people_populated/dark-f1.5
+  fixture: populated
 - theme: dark
   font_scale: 1.5
   width_dp: 393
@@ -2044,6 +2258,7 @@ captures:
   status: needed
   test: null
   id: font_150/task_detail_ready_with_media/dark-f1.5
+  fixture: populated
 - theme: dark
   font_scale: 2.0
   width_dp: 393
@@ -2057,6 +2272,7 @@ captures:
   status: existing
   test: LargeFontGalleryTest.taskListAtDoubleText
   id: font_200/tasks_board_populated/dark-f2
+  fixture: populated
 - theme: dark
   font_scale: 2.0
   width_dp: 393
@@ -2070,6 +2286,7 @@ captures:
   status: existing
   test: LargeFontGalleryTest.peopleAtDoubleText
   id: font_200/people_populated/dark-f2
+  fixture: populated
 - theme: dark
   font_scale: 2.0
   width_dp: 393
@@ -2083,6 +2300,7 @@ captures:
   status: existing
   test: LargeFontGalleryTest.detailAtDoubleText
   id: font_200/task_detail_ready_with_media/dark-f2
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 320
@@ -2096,6 +2314,7 @@ captures:
   status: existing
   test: NarrowGalleryTest.taskListAt320dp
   id: narrow_320dp/tasks_board_populated/dark-w320
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 320
@@ -2109,6 +2328,7 @@ captures:
   status: existing
   test: NarrowGalleryTest.peopleAt320dp
   id: narrow_320dp/people_populated/dark-w320
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 320
@@ -2122,6 +2342,7 @@ captures:
   status: existing
   test: NarrowGalleryTest.detailAt320dp
   id: narrow_320dp/task_detail_ready_with_media/dark-w320
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -2135,6 +2356,7 @@ captures:
   status: existing
   test: RtlGalleryTest.taskListMirrors
   id: rtl/tasks_board_populated/dark-rtl
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -2148,6 +2370,7 @@ captures:
   status: existing
   test: RtlGalleryTest.peopleMirror
   id: rtl/people_populated/dark-rtl
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -2161,6 +2384,7 @@ captures:
   status: existing
   test: RtlGalleryTest.detailMirrors
   id: rtl/task_detail_ready_with_media/dark-rtl
+  fixture: populated
 - theme: dark
   font_scale: 1.5
   width_dp: 393
@@ -2175,6 +2399,7 @@ captures:
   test: EdgeCaseGalleryTest.edgeTasks
   note: 1.5x text, 130-char title, due 2022
   id: hostile_data/hostile_tasks/dark-f1.5
+  fixture: hostile
 - theme: dark
   font_scale: 1.5
   width_dp: 393
@@ -2189,6 +2414,7 @@ captures:
   test: EdgeCaseGalleryTest.edgePeople
   note: 1.5x text, long name, 3,988 days late
   id: hostile_data/hostile_people/dark-f1.5
+  fixture: hostile
 - theme: dark
   font_scale: 1.5
   width_dp: 393
@@ -2203,6 +2429,7 @@ captures:
   test: EdgeCaseGalleryTest.edgeTaskDetailWithVoiceNotes
   note: 1.5x text, two voice notes
   id: hostile_data/hostile_task_detail_voice/dark-f1.5
+  fixture: hostile
 - theme: light
   font_scale: 1.5
   width_dp: 393
@@ -2217,6 +2444,7 @@ captures:
   test: EdgeCaseGalleryTest.edgeEmptyStates
   note: light theme, empty reminders
   id: hostile_data/hostile_empty_states/light-f1.5
+  fixture: hostile
 - theme: dark
   font_scale: 1.0
   width_dp: 600
@@ -2229,6 +2457,7 @@ captures:
   state: dashboard.ready_populated
   status: needed
   id: tablet_600dp/dashboard_ready_populated/dark-w600
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 600
@@ -2241,6 +2470,7 @@ captures:
   state: tasks_board.populated
   status: needed
   id: tablet_600dp/tasks_board_populated/dark-w600
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 600
@@ -2253,6 +2483,7 @@ captures:
   state: timers.pomodoro_focus_running
   status: needed
   id: tablet_600dp/timers_pomodoro_focus_running/dark-w600
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 600
@@ -2265,6 +2496,7 @@ captures:
   state: people.populated
   status: needed
   id: tablet_600dp/people_populated/dark-w600
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 600
@@ -2277,6 +2509,7 @@ captures:
   state: quotes.daily_and_library
   status: needed
   id: tablet_600dp/quotes_daily_and_library/dark-w600
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 600
@@ -2289,6 +2522,8 @@ captures:
   state: reminders.populated_with_preview
   status: needed
   id: tablet_600dp/reminders_populated_with_preview/dark-w600
+  fixture: populated
+  overlay: input_preview
 - theme: dark
   font_scale: 1.0
   width_dp: 840
@@ -2301,6 +2536,7 @@ captures:
   state: dashboard.ready_populated
   status: needed
   id: tablet_840dp/dashboard_ready_populated/dark-w840
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 840
@@ -2313,6 +2549,7 @@ captures:
   state: tasks_board.populated
   status: needed
   id: tablet_840dp/tasks_board_populated/dark-w840
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 840
@@ -2325,6 +2562,7 @@ captures:
   state: timers.pomodoro_focus_running
   status: needed
   id: tablet_840dp/timers_pomodoro_focus_running/dark-w840
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 840
@@ -2337,6 +2575,7 @@ captures:
   state: people.populated
   status: needed
   id: tablet_840dp/people_populated/dark-w840
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 840
@@ -2349,6 +2588,7 @@ captures:
   state: quotes.daily_and_library
   status: needed
   id: tablet_840dp/quotes_daily_and_library/dark-w840
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 840
@@ -2361,3 +2601,5 @@ captures:
   state: reminders.populated_with_preview
   status: needed
   id: tablet_840dp/reminders_populated_with_preview/dark-w840
+  fixture: populated
+  overlay: input_preview
