@@ -1084,9 +1084,15 @@ def cmd_report() -> int:
         " uploads the `visual-check` artifact, and commits `visual_check.md` plus the staged PNGs"
         " back to the branch when run manually with `commit_report` enabled.",
         "",
-        "Each *not rendered yet* row needs a `paparazzi.snapshot { ... }` JUnit `@Test` in"
-        " `screenshots/src/test/kotlin/com/mahimmazidul/tiringbiring/screenshots/` calling the"
-        " real composable, the fixture described in the row, and the condition from its group.",
+        (f"Every row above has a `paparazzi.snapshot {{ ... }}` JUnit `@Test` behind it. A new row"
+         f" needs one too, in `screenshots/src/test/kotlin/com/mahimmazidul/tiringbiring/screenshots/`"
+         f" (or `app/src/test/kotlin/com/mahimmazidul/tiringbiring/gallery/` for the screens that"
+         f" live in the application module), calling the real composable, the fixture named in the"
+         f" row, and the condition from its group."
+         if s["needed"] == 0 else
+         f"{s['needed']} rows are marked *not rendered yet*: each needs a `paparazzi.snapshot"
+         f" {{ ... }}` JUnit `@Test` calling the real composable, the fixture named in the row, and"
+         f" the condition from its group."),
         "",
         "## Manual device pass (not renderable on the JVM)",
         "",

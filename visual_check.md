@@ -319,7 +319,7 @@ python3 scripts/visual_check.py report
 
 Paparazzi writes PNGs to `screenshots/src/test/snapshots/images/`; `report` sorts them into `visual_check/screenshots/<group>/<surface>_<state>/<condition>.png` and rebuilds this checklist. `.github/workflows/visual-check.yml` does the same in CI, uploads the `visual-check` artifact, and commits `visual_check.md` plus the staged PNGs back to the branch when run manually with `commit_report` enabled.
 
-Each *not rendered yet* row needs a `paparazzi.snapshot { ... }` JUnit `@Test` in `screenshots/src/test/kotlin/com/mahimmazidul/tiringbiring/screenshots/` calling the real composable, the fixture described in the row, and the condition from its group.
+Every row above has a `paparazzi.snapshot { ... }` JUnit `@Test` behind it. A new row needs one too, in `screenshots/src/test/kotlin/com/mahimmazidul/tiringbiring/screenshots/` (or `app/src/test/kotlin/com/mahimmazidul/tiringbiring/gallery/` for the screens that live in the application module), calling the real composable, the fixture named in the row, and the condition from its group.
 
 ## Manual device pass (not renderable on the JVM)
 
