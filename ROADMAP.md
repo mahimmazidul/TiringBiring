@@ -153,6 +153,20 @@ Status legend: `[ ]` not started · `[~]` in progress · `[x]` done
 - [x] Edge cases from QA.md covered where they are cheap to state as a test (empty states,
       undo, missed reminder sweep, reorder persistence)
 
+### Step 15 — Notes, and a routine read back
+- [x] Notes as a page behind Today rather than a seventh seat in the bar: a line and its hour, many
+      per day, today first and the days before it underneath
+- [x] Editing in place, a bin per line, and two clear verbs (previous days / everything) that each
+      name the count before they take it — and say there is no undo
+- [x] Notes in the backup file (format 4) and the database at version 12 with an index on the day
+- [x] `ExamRoutineParser`: day-first dates, Bengali numerals and month names, `সকাল`/`দুপুর` clocks,
+      a bare early hour read as the afternoon, and header lines dropped because they carry no date
+- [x] Paste a list on the board: an editable preview of what was understood, a task per included row
+      at the hour on the line, and a reminder an hour before when that hour is still ahead
+- [ ] Undo after a clear. The dialog and the count are there; the shelf to put them back on is not.
+- [ ] A camera path for a routine. Blocked on purpose: no on-device recogniser reads Bengali, and a
+      photographed table wraps and misaligns even where one does.
+
 ### Step 14 — Portability (stores dropped)
 - [x] No Play Services, Firebase, or proprietary SDKs
 - [x] Reproducible build check (`BUILD.md` → "Reproducible builds")
