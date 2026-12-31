@@ -201,7 +201,10 @@
     <string name="paste_field_helper">One paper per line. Dates, times and Bengali numerals are read as written.</string>
     <string name="paste_found">%1$d lines understood</string>
     <string name="paste_row_toggle">Include %1$s</string>
-    <string name="paste_add">Add %1$d tasks</string>
+    <plurals name="paste_add">
+        <item quantity="one">Add %1$d task</item>
+        <item quantity="other">Add %1$d tasks</item>
+    </plurals>
     <string name="paste_empty_title">Nothing pasted yet</string>
     <string name="paste_empty_body">Paste an exam routine above and each line becomes a task with its own date and time.</string>
     <string name="paste_nothing_title">No dates in that text</string>

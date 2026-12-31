@@ -4,7 +4,7 @@
     <string name="notes_back">Back</string>
     <string name="notes_menu">Notes actions</string>
 
-    <string name="notes_today_label">Today</string>
+    <string name="notes_today_label">New line</string>
     <string name="notes_today_placeholder">A line about the day. Anything at all.</string>
     <string name="notes_add">Add</string>
     <string name="notes_save">Save</string>
@@ -19,6 +19,9 @@
     <string name="notes_clear_all">Clear everything</string>
     <string name="notes_clear_previous_title">Clear previous days?</string>
     <string name="notes_clear_all_title">Clear every note?</string>
-    <string name="notes_clear_body">This deletes %1$d notes. There is no undo.</string>
+    <plurals name="notes_clear_body">
+        <item quantity="one">This deletes %1$d note. There is no undo.</item>
+        <item quantity="other">This deletes %1$d notes. There is no undo.</item>
+    </plurals>
     <string name="notes_clear_confirm">Delete</string>
 </resources>

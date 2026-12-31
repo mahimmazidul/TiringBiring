@@ -36,6 +36,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -397,7 +398,7 @@ private fun ClearDialog(pending: PendingClear, onConfirm: () -> Unit, onDismiss:
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(text = title) },
-        text = { Text(text = stringResource(R.string.notes_clear_body, pending.count)) },
+        text = { Text(text = pluralStringResource(R.plurals.notes_clear_body, pending.count, pending.count)) },
         confirmButton = {
             TextButton(onClick = onConfirm) {
                 Text(text = stringResource(R.string.notes_clear_confirm))

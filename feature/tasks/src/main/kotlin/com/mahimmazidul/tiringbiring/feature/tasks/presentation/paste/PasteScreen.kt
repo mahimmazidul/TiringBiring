@@ -18,6 +18,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -142,33 +143,50 @@ private fun PasteBody(state: PasteUiState, actions: PasteActions) {
 private fun Preview(state: PasteUiState, onToggleRow: (Int) -> Unit, onAdd: () -> Unit) {
     val spacing = TiringTheme.spacing
 
-    LazyColumn(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(spacing.sm),
-        contentPadding = PaddingValues(bottom = spacing.xxl + spacing.xl),
-    ) {
-        item(key = "count") {
-            Kicker(
-                text = stringResource(R.string.paste_found, state.rows.size),
-                color = TiringTheme.colors.faint,
-            )
-        }
-        items(state.rows, key = { row -> row.id }) { row ->
-            PasteRowCard(row = row, onToggle = { onToggleRow(row.id) })
-        }
-        item(key = "add") {
-            Spacer(modifier = Modifier.height(spacing.sm))
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                PillButton(
-                    onClick = onAdd,
-                    enabled = state.canAdd,
-                    style = PillStyle.Accent,
-                    size = PillSize.Medium,
-                ) {
-                    Text(text = stringResource(R.string.paste_add, state.included.size))
-                }
+    // The rows scroll; the button does not. Four papers already fill the phone, and a term's worth
+    // would put the only thing that writes anything below the fold.
+    Column(modifier = Modifier.fillMaxSize()) {
+        LazyColumn(
+            modifier = Modifier.weight(WEIGHT_FILL),
+            verticalArrangement = Arrangement.spacedBy(spacing.sm),
+            contentPadding = PaddingValues(bottom = spacing.sm),
+        ) {
+            item(key = "count") {
+                Kicker(
+                    text = stringResource(R.string.paste_found, state.rows.size),
+                    color = TiringTheme.colors.faint,
+                )
+            }
+            items(state.rows, key = { row -> row.id }) { row ->
+                PasteRowCard(row = row, onToggle = { onToggleRow(row.id) })
             }
         }
+
+        Spacer(modifier = Modifier.height(spacing.sm))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            PillButton(
+                onClick = onAdd,
+                enabled = state.canAdd,
+                style = PillStyle.Accent,
+                size = PillSize.Medium,
+            ) {
+                Text(
+                    text = pluralStringResource(
+                        R.plurals.paste_add,
+                        state.included.size,
+                        state.included.size,
+                    ),
+                    color = TiringTheme.colors.onAccent,
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(spacing.md))
     }
 }
 
