@@ -6,25 +6,25 @@ images_dir: screenshots/src/test/snapshots/images/
 staged_dir: visual_check/screenshots/
 report: visual_check.md
 summary:
-  catalogued_states: 63
-  total_captures: 172
+  catalogued_states: 53
+  total_captures: 152
   existing: 152
-  needed: 20
-  device_only: 12
+  needed: 0
+  device_only: 22
 groups:
   core_dark:
     description: Every catalogued screen/state in the dark paper palette, 1.0x text, 393dp phone
     condition: {}
-    total: 63
+    total: 53
     existing: 53
-    needed: 10
+    needed: 0
   core_light:
     description: The same catalog in the light paper palette
     condition:
       theme: light
-    total: 63
+    total: 53
     existing: 53
-    needed: 10
+    needed: 0
   monochrome:
     description: Six section-themed surfaces in monochrome, dark and light
     condition:
@@ -131,6 +131,37 @@ device_only:
   method: manual device / emulator
 - id: system.undo_after_delete
   description: Timed undo bar expiry on a real device
+  method: manual device / emulator
+- id: shell.splash_loading
+  description: "The first frame is the platform splash, held by setKeepOnScreenCondition until DataStore\
+    \ answers \u2014 there is no composable to render"
+  method: manual device / emulator
+- id: dashboard.habits_sheet
+  description: "HabitSheet open \u2014 a dialog window Paparazzi does not compose"
+  method: manual device / emulator
+- id: tasks_board.add_task_sheet
+  description: "AddTaskSheet open \u2014 a dialog window Paparazzi does not compose"
+  method: manual device / emulator
+- id: tasks_board.edit_task_sheet
+  description: "TaskEditSheet open \u2014 a dialog window Paparazzi does not compose"
+  method: manual device / emulator
+- id: tasks_board.calendar_picker_sheet
+  description: "CalendarPickerSheet open \u2014 a dialog window Paparazzi does not compose"
+  method: manual device / emulator
+- id: tasks_board.board_manage_sheet
+  description: "BoardManageSheet open \u2014 a dialog window Paparazzi does not compose"
+  method: manual device / emulator
+- id: people.editor_add_sheet
+  description: "PersonEditorSheet (adding) open \u2014 a dialog window Paparazzi does not compose"
+  method: manual device / emulator
+- id: people.editor_edit_sheet
+  description: "PersonEditorSheet (editing) open \u2014 a dialog window Paparazzi does not compose"
+  method: manual device / emulator
+- id: person_detail.edit_sheet
+  description: "PersonEditorSheet over a person open \u2014 a dialog window Paparazzi does not compose"
+  method: manual device / emulator
+- id: task_detail.edit_sheet
+  description: "TaskEditSheet over a task open \u2014 a dialog window Paparazzi does not compose"
   method: manual device / emulator
 captures:
 - theme: dark
@@ -247,36 +278,6 @@ captures:
   id: core_light/dashboard_birthday_and_anniversary/light
   fixture: populated
   overlay: birthday_anniversary
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
-  state: dashboard.habits_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.dark_dashboard_habits_sheet
-  id: core_dark/dashboard_habits_sheet/dark
-  fixture: populated
-  overlay: habits_sheet
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: dashboard.habits_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.light_dashboard_habits_sheet
-  id: core_light/dashboard_habits_sheet/light
-  fixture: populated
-  overlay: habits_sheet
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -462,66 +463,6 @@ captures:
   dynamic_color: false
   device: Pixel 5
   group: core_dark
-  state: tasks_board.add_task_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.dark_tasks_board_add_task_sheet
-  id: core_dark/tasks_board_add_task_sheet/dark
-  fixture: populated
-  overlay: add_task_sheet
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: tasks_board.add_task_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.light_tasks_board_add_task_sheet
-  id: core_light/tasks_board_add_task_sheet/light
-  fixture: populated
-  overlay: add_task_sheet
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
-  state: tasks_board.edit_task_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.dark_tasks_board_edit_task_sheet
-  id: core_dark/tasks_board_edit_task_sheet/dark
-  fixture: populated
-  overlay: edit_task_sheet
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: tasks_board.edit_task_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.light_tasks_board_edit_task_sheet
-  id: core_light/tasks_board_edit_task_sheet/light
-  fixture: populated
-  overlay: edit_task_sheet
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
   state: tasks_board.repeat_picker
   status: existing
   test: CatalogPhoneGalleryTest.dark_tasks_board_repeat_picker
@@ -543,66 +484,6 @@ captures:
   id: core_light/tasks_board_repeat_picker/light
   fixture: populated
   overlay: repeat_picker
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
-  state: tasks_board.calendar_picker_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.dark_tasks_board_calendar_picker_sheet
-  id: core_dark/tasks_board_calendar_picker_sheet/dark
-  fixture: populated
-  overlay: calendar_picker_sheet
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: tasks_board.calendar_picker_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.light_tasks_board_calendar_picker_sheet
-  id: core_light/tasks_board_calendar_picker_sheet/light
-  fixture: populated
-  overlay: calendar_picker_sheet
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
-  state: tasks_board.board_manage_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.dark_tasks_board_board_manage_sheet
-  id: core_dark/tasks_board_board_manage_sheet/dark
-  fixture: populated
-  overlay: board_manage_sheet
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: tasks_board.board_manage_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.light_tasks_board_board_manage_sheet
-  id: core_light/tasks_board_board_manage_sheet/light
-  fixture: populated
-  overlay: board_manage_sheet
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -855,36 +736,6 @@ captures:
   test: CatalogPhoneGalleryTest.light_task_detail_loading
   id: core_light/task_detail_loading/light
   fixture: loading
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
-  state: task_detail.edit_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.dark_task_detail_edit_sheet
-  id: core_dark/task_detail_edit_sheet/dark
-  fixture: populated
-  overlay: edit_sheet
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: task_detail.edit_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.light_task_detail_edit_sheet
-  id: core_light/task_detail_edit_sheet/light
-  fixture: populated
-  overlay: edit_sheet
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1216,66 +1067,6 @@ captures:
   dynamic_color: false
   device: Pixel 5
   group: core_dark
-  state: people.editor_add_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.dark_people_editor_add_sheet
-  id: core_dark/people_editor_add_sheet/dark
-  fixture: populated
-  overlay: editor_add
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: people.editor_add_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.light_people_editor_add_sheet
-  id: core_light/people_editor_add_sheet/light
-  fixture: populated
-  overlay: editor_add
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
-  state: people.editor_edit_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.dark_people_editor_edit_sheet
-  id: core_dark/people_editor_edit_sheet/dark
-  fixture: populated
-  overlay: editor_edit
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: people.editor_edit_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.light_people_editor_edit_sheet
-  id: core_light/people_editor_edit_sheet/light
-  fixture: populated
-  overlay: editor_edit
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
   state: person_detail.with_moments
   status: existing
   test: CatalogPhoneGalleryTest.dark_person_detail_with_moments
@@ -1353,36 +1144,6 @@ captures:
   id: core_light/person_detail_moment_composer/light
   fixture: populated
   overlay: moment_composer
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
-  state: person_detail.edit_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.dark_person_detail_edit_sheet
-  id: core_dark/person_detail_edit_sheet/dark
-  fixture: populated
-  overlay: edit_sheet
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: person_detail.edit_sheet
-  status: existing
-  test: CatalogOverlayGalleryTest.light_person_detail_edit_sheet
-  id: core_light/person_detail_edit_sheet/light
-  fixture: populated
-  overlay: edit_sheet
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1509,8 +1270,8 @@ captures:
   device: Pixel 5
   group: core_dark
   state: quotes.share_image
-  status: needed
-  test: null
+  status: existing
+  test: CatalogPhoneGalleryTest.dark_quotes_share_image
   id: core_dark/quotes_share_image/dark
   fixture: populated
   overlay: share_image
@@ -1524,8 +1285,8 @@ captures:
   device: Pixel 5
   group: core_light
   state: quotes.share_image
-  status: needed
-  test: null
+  status: existing
+  test: CatalogPhoneGalleryTest.light_quotes_share_image
   id: core_light/quotes_share_image/light
   fixture: populated
   overlay: share_image
@@ -1627,8 +1388,8 @@ captures:
   device: Pixel 5
   group: core_dark
   state: settings.populated
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.light_settings_populated
   id: core_dark/settings_populated/dark
   fixture: populated
 - theme: light
@@ -1641,8 +1402,8 @@ captures:
   device: Pixel 5
   group: core_light
   state: settings.populated
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.dark_settings_populated
   id: core_light/settings_populated/light
   fixture: populated
 - theme: dark
@@ -1655,8 +1416,8 @@ captures:
   device: Pixel 5
   group: core_dark
   state: settings.loading
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.light_settings_loading
   id: core_dark/settings_loading/dark
   fixture: loading
 - theme: light
@@ -1669,8 +1430,8 @@ captures:
   device: Pixel 5
   group: core_light
   state: settings.loading
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.dark_settings_loading
   id: core_light/settings_loading/light
   fixture: loading
 - theme: dark
@@ -1683,8 +1444,8 @@ captures:
   device: Pixel 5
   group: core_dark
   state: settings.message_banner
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.light_settings_message_banner
   id: core_dark/settings_message_banner/dark
   fixture: populated
   overlay: message
@@ -1698,8 +1459,8 @@ captures:
   device: Pixel 5
   group: core_light
   state: settings.message_banner
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.dark_settings_message_banner
   id: core_light/settings_message_banner/light
   fixture: populated
   overlay: message
@@ -1713,8 +1474,8 @@ captures:
   device: Pixel 5
   group: core_dark
   state: licences.default
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.light_licences_default
   id: core_dark/licences_default/dark
   fixture: populated
 - theme: light
@@ -1727,8 +1488,8 @@ captures:
   device: Pixel 5
   group: core_light
   state: licences.default
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.dark_licences_default
   id: core_light/licences_default/light
   fixture: populated
 - theme: dark
@@ -1741,8 +1502,8 @@ captures:
   device: Pixel 5
   group: core_dark
   state: onboarding.welcome
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.light_onboarding_welcome
   id: core_dark/onboarding_welcome/dark
   fixture: populated
 - theme: light
@@ -1755,8 +1516,8 @@ captures:
   device: Pixel 5
   group: core_light
   state: onboarding.welcome
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.dark_onboarding_welcome
   id: core_light/onboarding_welcome/light
   fixture: populated
 - theme: dark
@@ -1769,8 +1530,8 @@ captures:
   device: Pixel 5
   group: core_dark
   state: onboarding.permission_undecided
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.light_onboarding_permission_undecided
   id: core_dark/onboarding_permission_undecided/dark
   fixture: populated
   overlay: permission_undecided
@@ -1784,8 +1545,8 @@ captures:
   device: Pixel 5
   group: core_light
   state: onboarding.permission_undecided
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.dark_onboarding_permission_undecided
   id: core_light/onboarding_permission_undecided/light
   fixture: populated
   overlay: permission_undecided
@@ -1799,8 +1560,8 @@ captures:
   device: Pixel 5
   group: core_dark
   state: onboarding.permission_denied
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.light_onboarding_permission_denied
   id: core_dark/onboarding_permission_denied/dark
   fixture: populated
   overlay: permission_denied
@@ -1814,8 +1575,8 @@ captures:
   device: Pixel 5
   group: core_light
   state: onboarding.permission_denied
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.dark_onboarding_permission_denied
   id: core_light/onboarding_permission_denied/light
   fixture: populated
   overlay: permission_denied
@@ -1829,8 +1590,8 @@ captures:
   device: Pixel 5
   group: core_dark
   state: onboarding.purpose
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.light_onboarding_purpose
   id: core_dark/onboarding_purpose/dark
   fixture: populated
 - theme: light
@@ -1843,8 +1604,8 @@ captures:
   device: Pixel 5
   group: core_light
   state: onboarding.purpose
-  status: needed
-  test: null
+  status: existing
+  test: AppCatalogGalleryTest.dark_onboarding_purpose
   id: core_light/onboarding_purpose/light
   fixture: populated
 - theme: dark
@@ -1933,36 +1694,6 @@ captures:
   test: CatalogPhoneGalleryTest.light_shell_expanded_rail
   id: core_light/shell_expanded_rail/light
   fixture: populated
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
-  state: shell.splash_loading
-  status: needed
-  test: null
-  id: core_dark/shell_splash_loading/dark
-  fixture: loading
-  overlay: splash
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: shell.splash_loading
-  status: needed
-  test: null
-  id: core_light/shell_splash_loading/light
-  fixture: loading
-  overlay: splash
 - theme: dark
   font_scale: 1.0
   width_dp: 393

@@ -59,8 +59,8 @@ jobs:
         if: always()
         continue-on-error: true
         run: >-
-          ./gradlew :screenshots:recordPaparazziDebug -Ppaparazzi.test.record=true
-          --rerun-tasks --stacktrace
+          ./gradlew :screenshots:recordPaparazziDebug :app:recordPaparazziDebug
+          -Ppaparazzi.test.record=true --rerun-tasks --stacktrace
 
       - name: Upload screenshots
         if: always()

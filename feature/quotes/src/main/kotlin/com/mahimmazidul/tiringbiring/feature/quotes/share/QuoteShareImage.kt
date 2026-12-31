@@ -46,6 +46,20 @@ object QuoteShareImage {
     private const val SCHEME_MIST = 0xFFB9BFAE.toInt()
 
     fun write(context: Context, quote: Quote): Uri {
+        val bitmap = render(quote)
+
+        val file = destination(context, quote)
+        file.outputStream().use { stream -> bitmap.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, stream) }
+        bitmap.recycle()
+
+        return FileProvider.getUriForFile(context, context.packageName + AUTHORITY_SUFFIX, file)
+    }
+
+    /**
+     * The card itself, as a bitmap: no theme, no font scale, no screen. Split out from [write] so
+     * the image can be looked at — in the gallery, on a JVM, without a share sheet or a phone.
+     */
+    fun render(quote: Quote): Bitmap {
         val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
@@ -63,11 +77,7 @@ object QuoteShareImage {
         drawBlock(canvas = canvas, text = quote.author, paint = authorPaint(), startY = cursor)
         drawBlock(canvas = canvas, text = FOOTER, paint = footerPaint(), startY = (HEIGHT - MARGIN * 2).toInt())
 
-        val file = destination(context, quote)
-        file.outputStream().use { stream -> bitmap.compress(Bitmap.CompressFormat.PNG, PNG_QUALITY, stream) }
-        bitmap.recycle()
-
-        return FileProvider.getUriForFile(context, context.packageName + AUTHORITY_SUFFIX, file)
+        return bitmap
     }
 
     private fun drawBackground(canvas: Canvas) {

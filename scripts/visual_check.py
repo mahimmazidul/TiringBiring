@@ -13,6 +13,9 @@ MANIFEST = ROOT / "visual_check.yml"
 REPORT = ROOT / "visual_check.md"
 DATA = ROOT / "visual_check/data/sample_data.json"
 IMAGES = ROOT / "screenshots/src/test/snapshots/images"
+# Settings, Licences and onboarding live in the application module, which no feature module can
+# depend on — so their pictures are recorded from there.
+APP_IMAGES = ROOT / "app/src/test/snapshots/images"
 STAGED = ROOT / "visual_check/screenshots"
 DOCS = ROOT / "docs/screenshots"
 SEED = 20261225
@@ -23,18 +26,13 @@ STATES: list[tuple[str, str, str]] = [
     ("dashboard", "ready_populated", "Ready: tasks, quote, habits, birthday, focus total"),
     ("dashboard", "ready_empty", "Ready with no tasks, habits, birthdays or reminders"),
     ("dashboard", "birthday_and_anniversary", "Ready with a birthday today and a coming anniversary"),
-    ("dashboard", "habits_sheet", "HabitSheet open over the dashboard"),
     ("dashboard", "quick_add_speed_dial", "QuickAddSpeedDial expanded"),
     ("tasks_board", "populated", "BOARD with projects, tags, priorities, repeats and spent time"),
     ("tasks_board", "empty", "BOARD with the dashed empty state"),
     ("tasks_board", "tag_filtered", "BOARD narrowed to one tag"),
     ("tasks_board", "bulk_selecting", "Picking mode with a selection and the bulk action bar"),
     ("tasks_board", "pending_undo", "Delete undo bar above the list"),
-    ("tasks_board", "add_task_sheet", "AddTaskSheet open"),
-    ("tasks_board", "edit_task_sheet", "TaskEditSheet / template pills open"),
     ("tasks_board", "repeat_picker", "RepeatPicker: daily, every N days, weekdays, cycle"),
-    ("tasks_board", "calendar_picker_sheet", "CalendarPickerSheet open"),
-    ("tasks_board", "board_manage_sheet", "BoardManageSheet (projects, tags, templates)"),
     ("tasks_calendar", "populated", "CALENDAR with a dotted month and the next two weeks"),
     ("tasks_calendar", "empty", "CALENDAR with no dated tasks"),
     ("tasks_week", "populated", "WEEK with repeating rows and empty days"),
@@ -44,7 +42,6 @@ STATES: list[tuple[str, str, str]] = [
     ("task_detail", "ready_with_media", "Ready with description, attachments and voice notes"),
     ("task_detail", "minimal", "Ready: title only"),
     ("task_detail", "loading", "TaskDetailUiState.Loading"),
-    ("task_detail", "edit_sheet", "TaskEditDraft / TaskFactsEditor open"),
     ("timers", "pomodoro_focus_running", "POMODORO / FOCUS running, mini timer in the shell"),
     ("timers", "pomodoro_idle", "POMODORO idle, 25/5 profile"),
     ("timers", "pomodoro_short_break", "SHORT_BREAK with 50/10 profile"),
@@ -56,12 +53,9 @@ STATES: list[tuple[str, str, str]] = [
     ("people", "empty", "No people yet"),
     ("people", "reach_out_overdue", "Reach-out row years late, no cadence / never contacted"),
     ("people", "archived_section", "Put away section with a Put back action"),
-    ("people", "editor_add_sheet", "PersonEditorSheet adding a person"),
-    ("people", "editor_edit_sheet", "PersonEditorSheet editing a person"),
     ("person_detail", "with_moments", "Timeline of moments, birthday and reminder scheduled"),
     ("person_detail", "no_moments", "Empty timeline"),
     ("person_detail", "moment_composer", "MomentComposer open"),
-    ("person_detail", "edit_sheet", "PersonDetailEditor open"),
     ("quotes", "daily_and_library", "Daily card, library and category filter"),
     ("quotes", "spotlight", "Quote spotlight from Surprise me"),
     ("quotes", "search_and_favourites", "Search query with Favourites only on"),
@@ -81,10 +75,9 @@ STATES: list[tuple[str, str, str]] = [
     ("shell", "compact_mini_timer", "Compact bottom bar + MiniTimer mid-session"),
     ("shell", "medium_rail", "600dp navigation rail"),
     ("shell", "expanded_rail", "840dp navigation rail"),
-    ("shell", "splash_loading", "RootUiState.isReady = false"),
 ]
 
-assert len(STATES) == 63
+assert len(STATES) == 53
 assert len({(s, t) for s, t, _ in STATES}) == len(STATES)
 
 DESCRIPTIONS = {f"{s}.{t}": d for s, t, d in STATES}
@@ -159,6 +152,15 @@ CORE_DARK_EXISTING = {
     "quotes.spotlight": "CatalogPhoneGalleryTest.dark_quotes_spotlight",
     "quotes.search_and_favourites": "CatalogPhoneGalleryTest.dark_quotes_search_and_favourites",
     "quotes.empty": "CatalogPhoneGalleryTest.dark_quotes_empty",
+    "quotes.share_image": "CatalogPhoneGalleryTest.dark_quotes_share_image",
+    "settings.populated": "AppCatalogGalleryTest.light_settings_populated",
+    "settings.loading": "AppCatalogGalleryTest.light_settings_loading",
+    "settings.message_banner": "AppCatalogGalleryTest.light_settings_message_banner",
+    "licences.default": "AppCatalogGalleryTest.light_licences_default",
+    "onboarding.welcome": "AppCatalogGalleryTest.light_onboarding_welcome",
+    "onboarding.permission_undecided": "AppCatalogGalleryTest.light_onboarding_permission_undecided",
+    "onboarding.permission_denied": "AppCatalogGalleryTest.light_onboarding_permission_denied",
+    "onboarding.purpose": "AppCatalogGalleryTest.light_onboarding_purpose",
     "reminders.populated_with_preview": "CatalogPhoneGalleryTest.dark_reminders_populated_with_preview",
     "reminders.empty": "CatalogPhoneGalleryTest.dark_reminders_empty",
     "reminders.missed_sweep": "CatalogPhoneGalleryTest.dark_reminders_missed_sweep",
@@ -214,6 +216,15 @@ CORE_LIGHT_EXISTING = {
     "quotes.spotlight": "CatalogPhoneGalleryTest.light_quotes_spotlight",
     "quotes.search_and_favourites": "CatalogPhoneGalleryTest.light_quotes_search_and_favourites",
     "quotes.empty": "CatalogPhoneGalleryTest.light_quotes_empty",
+    "quotes.share_image": "CatalogPhoneGalleryTest.light_quotes_share_image",
+    "settings.populated": "AppCatalogGalleryTest.dark_settings_populated",
+    "settings.loading": "AppCatalogGalleryTest.dark_settings_loading",
+    "settings.message_banner": "AppCatalogGalleryTest.dark_settings_message_banner",
+    "licences.default": "AppCatalogGalleryTest.dark_licences_default",
+    "onboarding.welcome": "AppCatalogGalleryTest.dark_onboarding_welcome",
+    "onboarding.permission_undecided": "AppCatalogGalleryTest.dark_onboarding_permission_undecided",
+    "onboarding.permission_denied": "AppCatalogGalleryTest.dark_onboarding_permission_denied",
+    "onboarding.purpose": "AppCatalogGalleryTest.dark_onboarding_purpose",
     "reminders.populated_with_preview": "CatalogPhoneGalleryTest.light_reminders_populated_with_preview",
     "reminders.empty": "CatalogPhoneGalleryTest.light_reminders_empty",
     "reminders.missed_sweep": "CatalogPhoneGalleryTest.light_reminders_missed_sweep",
@@ -296,6 +307,17 @@ TABLET_SURFACES = [
     "quotes.daily_and_library",
     "reminders.populated_with_preview",
 ]
+SHEET_DEVICE_STATES = [
+    ("dashboard.habits_sheet", "HabitSheet"),
+    ("tasks_board.add_task_sheet", "AddTaskSheet"),
+    ("tasks_board.edit_task_sheet", "TaskEditSheet"),
+    ("tasks_board.calendar_picker_sheet", "CalendarPickerSheet"),
+    ("tasks_board.board_manage_sheet", "BoardManageSheet"),
+    ("people.editor_add_sheet", "PersonEditorSheet (adding)"),
+    ("people.editor_edit_sheet", "PersonEditorSheet (editing)"),
+    ("person_detail.edit_sheet", "PersonEditorSheet over a person"),
+    ("task_detail.edit_sheet", "TaskEditSheet over a task"),
+]
 DEVICE_ONLY = [
     ("widget.tall_with_tasks", "TodayTasksWidget 250x180dp, up to 4 open tasks (Glance RemoteViews)"),
     ("widget.tall_empty", "TodayTasksWidget 250x180dp, empty copy"),
@@ -309,6 +331,17 @@ DEVICE_ONLY = [
     ("system.microphone_permission", "RECORD_AUDIO grant and refusal, dictation, voice note"),
     ("system.photo_picker", "Avatar / attachment picker and decode failure"),
     ("system.undo_after_delete", "Timed undo bar expiry on a real device"),
+    (
+        "shell.splash_loading",
+        "The first frame is the platform splash, held by setKeepOnScreenCondition until DataStore "
+        "answers — there is no composable to render",
+    ),
+] + [
+    # A ModalBottomSheet is a dialog window. Paparazzi composes the screen behind it and not the
+    # sheet, so a "sheet open" render would be a picture of the ordinary screen wearing the name of
+    # a state it does not show. They are listed here instead of being counted as rendered.
+    (state, f"{sheet} open — a dialog window Paparazzi does not compose")
+    for state, sheet in SHEET_DEVICE_STATES
 ]
 LOCAL_IMAGES = {
     "core_dark/dashboard_ready_populated/dark": "dashboard.png",
@@ -524,7 +557,11 @@ def staged_path(capture_id: str) -> Path:
 
 
 def stage_images(captures: list[dict]) -> int:
-    rendered = sorted(IMAGES.glob("*.png")) if IMAGES.exists() else []
+    rendered = sorted(
+        list(IMAGES.glob("*.png")) + list(APP_IMAGES.glob("*.png"))
+        if IMAGES.exists() or APP_IMAGES.exists()
+        else []
+    )
     count = 0
     for c in captures:
         target = staged_path(c["id"])

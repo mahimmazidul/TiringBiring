@@ -48,9 +48,12 @@ fun OnboardingScreen(
     notificationAccess: NotificationAccess,
     onRequestNotifications: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Where it opens. The app always starts at the first page; the gallery photographs the others. */
+    initialPage: Int = 0,
+    initialName: String = "",
 ) {
-    var page by rememberSaveable { mutableIntStateOf(0) }
-    var name by rememberSaveable { mutableStateOf("") }
+    var page by rememberSaveable { mutableIntStateOf(initialPage) }
+    var name by rememberSaveable { mutableStateOf(initialName) }
 
     Column(
         modifier = modifier

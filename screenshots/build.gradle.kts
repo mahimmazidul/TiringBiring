@@ -36,6 +36,9 @@ dependencies {
     implementation(projects.feature.quotes)
     implementation(projects.feature.reminders)
 
+    // The person editor opens a photo picker, and a picker asks the window for a result registry.
+    // The gallery hands it a stand-in; that interface lives in activity-compose.
+    testImplementation(libs.androidx.activity.compose)
     testImplementation(libs.junit4)
     // Paparazzi's tests are JUnit 4; the rest of the project runs on the platform.
     testRuntimeOnly(libs.junit.vintage.engine)

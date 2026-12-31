@@ -2,6 +2,11 @@
 
 package com.mahimmazidul.tiringbiring.screenshots
 
+import androidx.activity.compose.LocalActivityResultRegistryOwner
+import androidx.activity.result.ActivityResultRegistry
+import androidx.activity.result.ActivityResultRegistryOwner
+import androidx.activity.result.contract.ActivityResultContract
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
@@ -13,10 +18,16 @@ import androidx.compose.material.icons.rounded.People
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
+import androidx.core.app.ActivityOptionsCompat
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroConfig
 import com.mahimmazidul.tiringbiring.core.domain.model.PomodoroPhase
 import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
+import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerMode
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhase
@@ -27,7 +38,6 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringBiringTheme
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringSection
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardScreen
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardUiState
-import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.HabitSheet
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.QuickAction
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.QuickAddSpeedDial
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleScreen
@@ -39,23 +49,22 @@ import com.mahimmazidul.tiringbiring.feature.people.presentation.detail.MomentCo
 import com.mahimmazidul.tiringbiring.feature.people.presentation.detail.PersonDetailScreen
 import com.mahimmazidul.tiringbiring.feature.people.presentation.detail.PersonDetailUiState
 import com.mahimmazidul.tiringbiring.feature.quotes.presentation.QuotesScreen
+import com.mahimmazidul.tiringbiring.feature.quotes.share.QuoteShareImage
 import com.mahimmazidul.tiringbiring.feature.quotes.presentation.QuotesUiState
 import com.mahimmazidul.tiringbiring.feature.reminders.presentation.ReminderPreview
 import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersScreen
 import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersUiState
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.ProjectSummary
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.RepeatPicker
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksScreen
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksUiState
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksView
-import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.AddTaskSheet
-import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.BoardManageSheet
-import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.CalendarPickerSheet
-import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.RepeatPicker
-import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.TaskEditSheet
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailScreen
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailUiState
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskEditDraft
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersScreen
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersUiState
+import java.time.DayOfWeek
 import java.time.Duration
 
 /**
@@ -74,30 +83,38 @@ internal object CatalogScene {
         monochrome: Boolean = false,
         dynamic: Boolean = false,
     ) {
-        val themeMode = if (light) ThemeMode.LIGHT else ThemeMode.DARK
-        val surface = stateId.substringBefore('.')
         TiringBiringTheme(
-            themeMode = themeMode,
+            themeMode = if (light) ThemeMode.LIGHT else ThemeMode.DARK,
             useDynamicColor = dynamic,
             monochrome = monochrome,
             reduceMotion = true,
-            section = sectionOf(surface),
+            section = sectionOf(stateId.substringBefore('.')),
         ) {
-            when (surface) {
-                "dashboard" -> Dashboard(stateId)
-                "tasks_board" -> Tasks(stateId, TasksView.BOARD)
-                "tasks_calendar" -> Tasks(stateId, TasksView.CALENDAR)
-                "tasks_week" -> Tasks(stateId, TasksView.WEEK)
-                "tasks_done" -> Tasks(stateId, TasksView.DONE)
-                "task_detail" -> TaskDetail(stateId)
-                "timers" -> Timers(stateId)
-                "people" -> People(stateId)
-                "person_detail" -> PersonDetail(stateId)
-                "quotes" -> Quotes(stateId)
-                "reminders" -> Reminders(stateId)
-                "shell" -> Shell(stateId)
-                else -> error("No scene for $stateId")
+            // The person editor opens the photo picker, and a picker asks for a result registry:
+            // inside a real window it finds the activity's, and here there is no activity. The
+            // stand-in below launches nothing, which is exactly what a screenshot wants.
+            CompositionLocalProvider(LocalActivityResultRegistryOwner provides SandboxResultOwner) {
+                Scene(stateId)
             }
+        }
+    }
+
+    /** The catalogue, one branch per surface. The state itself is built by [stateOf]. */
+    @Composable
+    private fun Scene(stateId: String) {
+        when (stateId.substringBefore('.')) {
+            "dashboard" -> Dashboard(stateId)
+            "tasks_board" -> Tasks(stateId, TasksView.BOARD)
+            "tasks_calendar" -> Tasks(stateId, TasksView.CALENDAR)
+            "tasks_week" -> Tasks(stateId, TasksView.WEEK)
+            "tasks_done" -> Tasks(stateId, TasksView.DONE)
+            "task_detail" -> TaskDetail(stateId)
+            "timers" -> Timers(stateId)
+            "people" -> People(stateId)
+            "person_detail" -> PersonDetail(stateId)
+            "quotes" -> Quotes(stateId)
+            "reminders" -> Reminders(stateId)
+            else -> Shell(stateId)
         }
     }
 
@@ -112,8 +129,7 @@ internal object CatalogScene {
 
     // ── dashboard ────────────────────────────────────────────────────────────
 
-    @Composable
-    private fun Dashboard(stateId: String) {
+    private fun dashboardState(stateId: String): DashboardUiState {
         val data = CatalogData
         val ready = DashboardUiState.Ready(
             displayName = "Mahim",
@@ -126,50 +142,38 @@ internal object CatalogScene {
             focusMillisToday = 75 * 60_000L,
             focusSessionsToday = 3,
             habits = data.HABITS,
+            nextBirthday = data.BIRTHDAY,
         )
-        val state: DashboardUiState = if (stateId.endsWith("loading")) {
-            DashboardUiState.Loading
-        } else {
-            when (stateId) {
-                "dashboard.ready_empty" -> ready.copy(
-                    taskSummary = data.SUMMARY.copy(total = 0, completed = 0),
-                    dailyQuote = null,
-                    openTasks = emptyList(),
-                    doneTasks = emptyList(),
-                    focusMillisToday = 0L,
-                    focusSessionsToday = 0,
-                    habits = emptyList(),
-                )
-                "dashboard.birthday_and_anniversary" -> ready.copy(
-                    nextBirthday = data.BIRTHDAY,
-                    nextAnniversary = data.ANNIVERSARY,
-                    upcomingMoments = data.COMING_UP,
-                )
-                "dashboard.ready_populated" -> ready.copy(
-                    nextBirthday = data.BIRTHDAY,
-                    upcomingMoments = data.COMING_UP,
-                )
-                else -> ready
-            }
+        return when (stateId) {
+            "dashboard.loading" -> DashboardUiState.Loading
+            "dashboard.ready_empty" -> ready.copy(
+                taskSummary = data.SUMMARY.copy(total = 0, completed = 0),
+                dailyQuote = null,
+                openTasks = emptyList(),
+                doneTasks = emptyList(),
+                focusMillisToday = 0L,
+                focusSessionsToday = 0,
+                habits = emptyList(),
+                nextBirthday = null,
+            )
+            "dashboard.birthday_and_anniversary" -> ready.copy(
+                nextAnniversary = data.ANNIVERSARY,
+                upcomingMoments = data.COMING_UP,
+            )
+            else -> ready.copy(upcomingMoments = data.COMING_UP)
         }
+    }
 
+    @Composable
+    private fun Dashboard(stateId: String) {
         Box(modifier = Modifier.fillMaxSize()) {
             DashboardScreen(
-                uiState = state,
+                uiState = dashboardState(stateId),
                 onOpenTasks = {},
                 onOpenSettings = {},
                 onOpenQuotes = {},
             )
             when (stateId) {
-                "dashboard.habits_sheet" -> HabitSheet(
-                    habits = data.HABITS,
-                    onAdd = { _, _ -> },
-                    onRename = { _, _ -> },
-                    onArchive = {},
-                    onRemove = {},
-                    onMove = { _, _ -> },
-                    onDismiss = {},
-                )
                 "dashboard.quick_add_speed_dial" -> QuickAddSpeedDial(
                     actions = listOf(
                         QuickAction("Task", Icons.Rounded.Add, {}),
@@ -185,18 +189,17 @@ internal object CatalogScene {
 
     // ── tasks ────────────────────────────────────────────────────────────────
 
-    @Composable
-    private fun Tasks(stateId: String, view: TasksView) {
+    private fun tasksState(stateId: String): TasksUiState {
         val data = CatalogData
         val base = TasksUiState(
-            isLoading = stateId.endsWith("loading"),
+            isLoading = false,
             tasks = data.TASKS,
             projects = listOf(data.PROJECT, data.READ_PROJECT),
             tags = listOf(data.TAG_ERRAND, data.TAG_DEEP),
             tagsByTask = data.TAGS_BY_TASK,
             subtasksByParent = data.SUBTASKS,
             templates = data.TEMPLATES,
-            project = com.mahimmazidul.tiringbiring.feature.tasks.presentation.ProjectSummary(
+            project = ProjectSummary(
                 project = data.PROJECT,
                 done = 1,
                 total = 3,
@@ -205,62 +208,33 @@ internal object CatalogScene {
             ),
             done = data.DONE_TASKS,
         )
-        val state = when (stateId) {
+        return when (stateId) {
             "tasks_board.empty", "tasks_calendar.empty", "tasks_week.empty", "tasks_done.empty" ->
                 base.copy(tasks = emptyList(), done = emptyList())
             "tasks_board.tag_filtered" -> base.copy(activeTagId = data.TAG_DEEP.id)
-            "tasks_board.bulk_selecting" ->
-                base.copy(selecting = true, selection = setOf("t1", "t3"))
+            "tasks_board.bulk_selecting" -> base.copy(selecting = true, selection = setOf("t1", "t3"))
             "tasks_board.pending_undo" -> base.copy(pendingUndo = listOf(data.TASKS.first()))
             "tasks_board.add_task_sheet" -> base.copy(isEditorVisible = true)
             "tasks_calendar.populated", "tasks_week.populated", "tasks_done.populated" ->
                 base.copy(tasks = data.DATED_TASKS)
             else -> base
         }
+    }
 
+    @Composable
+    private fun Tasks(stateId: String, view: TasksView) {
         Box(modifier = Modifier.fillMaxSize()) {
-            if (view == TasksView.DONE) {
-                TasksScreen(uiState = state, onIntent = {}, onOpenTask = {}, initialView = TasksView.DONE)
-            } else {
-                TasksScreen(uiState = state, onIntent = {}, onOpenTask = {}, initialView = view)
-            }
-            when (stateId) {
-                "tasks_board.add_task_sheet" -> AddTaskSheet(
-                    onDismiss = {},
-                    onCreate = {},
-                    templates = data.TEMPLATES,
-                )
-                "tasks_board.edit_task_sheet" -> TaskEditSheet(
-                    draft = TaskEditDraft.of(data.TASKS.first()),
-                    onIntent = {},
-                )
-                "tasks_board.repeat_picker" -> RepeatPicker(
-                    rule = RepeatRule.Weekdays(java.time.DayOfWeek.entries.toSet()),
-                    onChange = {},
-                )
-                "tasks_board.calendar_picker_sheet" -> CalendarPickerSheet(
-                    initial = data.TODAY,
-                    onDismiss = {},
-                    onPick = {},
-                    marks = data.DATED_TASKS
-                        .mapNotNull { task -> task.dueAt }
-                        .groupingBy { instant ->
-                            instant.atZone(CatalogData.ZONE).toLocalDate()
-                        }
-                        .eachCount(),
-                )
-                "tasks_board.board_manage_sheet" -> BoardManageSheet(
-                    tags = listOf(data.TAG_ERRAND, data.TAG_DEEP),
-                    projects = listOf(data.PROJECT, data.READ_PROJECT),
-                    onRenameTag = { _, _ -> },
-                    onDeleteTag = {},
-                    onCreateTag = {},
-                    onRenameProject = { _, _ -> },
-                    onDeleteProject = {},
-                    onCreateProject = {},
-                    onDismiss = {},
-                )
-                else -> Unit
+            TasksScreen(
+                uiState = tasksState(stateId),
+                onIntent = {},
+                onOpenTask = {},
+                initialView = view,
+            )
+            // The repeat picker is a row of pills inside the page, not a dialog, so it composes
+            // here the way it composes in the app. The rest of the drawers are sheets, and a sheet
+            // is a dialog window: those states are device states in visual_check.yml.
+            if (stateId == "tasks_board.repeat_picker") {
+                RepeatPicker(rule = RepeatRule.Weekdays(DayOfWeek.entries.toSet()), onChange = {})
             }
         }
     }
@@ -292,8 +266,7 @@ internal object CatalogScene {
 
     // ── timers ───────────────────────────────────────────────────────────────
 
-    @Composable
-    private fun Timers(stateId: String) {
+    private fun timersState(stateId: String): TimersUiState {
         val data = CatalogData
         val focusTask = data.TASKS[1]
         val idle = TimersUiState(
@@ -306,60 +279,67 @@ internal object CatalogScene {
             focusTaskTitle = focusTask.title,
             openTasks = data.TASKS,
         )
-        val state = when (stateId) {
-            "timers.pomodoro_focus_running" -> idle.copy(
-                remaining = Duration.ofMinutes(17).plusSeconds(12),
-                isRunning = true,
-                completedFocusSessions = 2,
-            )
-            "timers.pomodoro_idle" -> idle
-            "timers.pomodoro_short_break" -> idle.copy(
-                phase = PomodoroPhase.SHORT_BREAK,
-                remaining = Duration.ofMinutes(4).plusSeconds(30),
-                total = Duration.ofMinutes(10),
-                isRunning = true,
-                config = PomodoroConfig(
-                    focusMinutes = 50,
-                    shortBreakMinutes = 10,
-                    longBreakMinutes = 20,
-                    longBreakInterval = 3,
-                ),
-            )
-            "timers.pomodoro_long_break" -> idle.copy(
-                phase = PomodoroPhase.LONG_BREAK,
-                remaining = Duration.ofMinutes(17),
-                total = Duration.ofMinutes(20),
-                isRunning = true,
-                config = PomodoroConfig(
-                    focusMinutes = 90,
-                    shortBreakMinutes = 10,
-                    longBreakMinutes = 20,
-                    longBreakInterval = 2,
-                ),
-            )
-            "timers.flow_mode" -> idle.copy(
-                mode = TimerMode.FLOW,
-                remaining = Duration.ZERO,
-                total = Duration.ZERO,
-                isRunning = true,
-                flowElapsed = Duration.ofMinutes(48),
-                flowBudget = Duration.ofMinutes(6),
-            )
-            "timers.flow_break_available" -> idle.copy(
-                mode = TimerMode.FLOW,
-                isRunning = true,
-                flowElapsed = Duration.ofMinutes(71),
-                flowBudget = Duration.ofMinutes(12),
-                flowBreakRemaining = Duration.ofMinutes(3),
-            )
-            "timers.history_populated" -> idle.copy(
-                history = data.SESSIONS,
-                completedFocusSessions = 3,
-                isRunning = false,
-            )
-            else -> idle
+        return when (stateId) {
+            "timers.flow_mode", "timers.flow_break_available" -> flowState(idle, stateId)
+            "timers.history_populated" -> idle.copy(history = data.SESSIONS, completedFocusSessions = 3)
+            else -> pomodoroState(idle, stateId)
         }
-        TimersScreen(uiState = state, onIntent = {})
+    }
+
+    private fun pomodoroState(idle: TimersUiState, stateId: String): TimersUiState = when (stateId) {
+        "timers.pomodoro_focus_running" -> idle.copy(
+            remaining = Duration.ofMinutes(17).plusSeconds(12),
+            isRunning = true,
+            completedFocusSessions = 2,
+        )
+        "timers.pomodoro_short_break" -> idle.copy(
+            phase = PomodoroPhase.SHORT_BREAK,
+            remaining = Duration.ofMinutes(4).plusSeconds(30),
+            total = Duration.ofMinutes(10),
+            isRunning = true,
+            config = PomodoroConfig(
+                focusMinutes = 50,
+                shortBreakMinutes = 10,
+                longBreakMinutes = 20,
+                longBreakInterval = 3,
+            ),
+        )
+        "timers.pomodoro_long_break" -> idle.copy(
+            phase = PomodoroPhase.LONG_BREAK,
+            remaining = Duration.ofMinutes(17),
+            total = Duration.ofMinutes(20),
+            isRunning = true,
+            config = PomodoroConfig(
+                focusMinutes = 90,
+                shortBreakMinutes = 10,
+                longBreakMinutes = 20,
+                longBreakInterval = 2,
+            ),
+        )
+        else -> idle
+    }
+
+    private fun flowState(idle: TimersUiState, stateId: String): TimersUiState = when (stateId) {
+        "timers.flow_mode" -> idle.copy(
+            mode = TimerMode.FLOW,
+            remaining = Duration.ZERO,
+            total = Duration.ZERO,
+            isRunning = true,
+            flowElapsed = Duration.ofMinutes(48),
+            flowBudget = Duration.ofMinutes(6),
+        )
+        else -> idle.copy(
+            mode = TimerMode.FLOW,
+            isRunning = true,
+            flowElapsed = Duration.ofMinutes(71),
+            flowBudget = Duration.ofMinutes(12),
+            flowBreakRemaining = Duration.ofMinutes(3),
+        )
+    }
+
+    @Composable
+    private fun Timers(stateId: String) {
+        TimersScreen(uiState = timersState(stateId), onIntent = {})
     }
 
     // ── people ───────────────────────────────────────────────────────────────
@@ -478,9 +458,25 @@ internal object CatalogScene {
 
     // ── quotes and reminders ─────────────────────────────────────────────────
 
+    /** The card the share sheet writes: a bitmap, not a screen, so it is drawn rather than laid out. */
+    @Composable
+    private fun ShareCard() {
+        val bitmap = remember { QuoteShareImage.render(CatalogData.QUOTE).asImageBitmap() }
+        Image(
+            bitmap = bitmap,
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.FillWidth,
+        )
+    }
+
     @Composable
     private fun Quotes(stateId: String) {
         val data = CatalogData
+        if (stateId == "quotes.share_image") {
+            ShareCard()
+            return
+        }
         val state = when (stateId) {
             "quotes.spotlight" -> QuotesUiState(
                 daily = data.QUOTE,
@@ -579,4 +575,24 @@ internal object CatalogScene {
         BottomBarItem("Quotes", Icons.Rounded.FormatQuote),
         BottomBarItem("Reminders", Icons.Rounded.NotificationsActive),
     )
+}
+
+/** A result registry that launches nothing: a screenshot never picks a photo. */
+private object SandboxResultRegistry : ActivityResultRegistry() {
+    override fun <I, O> onLaunch(
+        requestCode: Int,
+        contract: ActivityResultContract<I, O>,
+        input: I,
+        options: ActivityOptionsCompat?,
+    ) = Unit
+
+    override fun <I, O> onLaunch(
+        requestCode: Int,
+        contract: ActivityResultContract<I, O>,
+        input: I,
+    ) = Unit
+}
+
+private object SandboxResultOwner : ActivityResultRegistryOwner {
+    override val activityResultRegistry: ActivityResultRegistry = SandboxResultRegistry
 }

@@ -55,7 +55,7 @@ jobs:
 
       - name: Record every Paparazzi gallery
         run: >-
-          ./gradlew :screenshots:recordPaparazziDebug
+          ./gradlew :screenshots:recordPaparazziDebug :app:recordPaparazziDebug
           -Ppaparazzi.test.record=true --rerun-tasks --stacktrace
 
       - name: Generate visual_check.md
@@ -78,6 +78,7 @@ jobs:
             visual_check/data/**
             visual_check/screenshots/**
             screenshots/src/test/snapshots/images/**
+            app/src/test/snapshots/images/**
             screenshots/build/reports/paparazzi/**
           retention-days: 30
           if-no-files-found: warn

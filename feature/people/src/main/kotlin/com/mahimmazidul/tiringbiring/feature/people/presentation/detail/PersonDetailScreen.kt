@@ -31,6 +31,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.domain.model.MomentKind
 import com.mahimmazidul.tiringbiring.core.domain.model.Person
@@ -165,9 +166,15 @@ private fun DetailTopBar(
             background = colors.card,
         )
 
-        Kicker(text = stringResource(R.string.people_detail_kicker))
-
-        Spacer(modifier = Modifier.weight(FILL_WEIGHT))
+        // The kicker is the flexible part of this row: with a fixed kicker and a weighted spacer,
+        // the two pills to its right were measured into what was left and "Archive" came out one
+        // letter per line on a 393dp phone.
+        Kicker(
+            text = stringResource(R.string.people_detail_kicker),
+            modifier = Modifier.weight(FILL_WEIGHT),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
 
         if (showActions) {
             // Somebody you cannot edit on the screen they live on is a dead end, and the grid's

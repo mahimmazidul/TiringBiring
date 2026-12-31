@@ -10,6 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
@@ -20,6 +21,9 @@ fun Kicker(
     modifier: Modifier = Modifier,
     color: Color = TiringTheme.colors.faint,
     dotColor: Color? = null,
+    /** A kicker beside buttons has to give way rather than stack one letter per line. */
+    maxLines: Int = Int.MAX_VALUE,
+    overflow: TextOverflow = TextOverflow.Clip,
 ) {
     Row(
         modifier = modifier,
@@ -37,6 +41,8 @@ fun Kicker(
             text = text.uppercase(),
             style = TiringTheme.type.kicker,
             color = color,
+            maxLines = maxLines,
+            overflow = overflow,
         )
     }
 }

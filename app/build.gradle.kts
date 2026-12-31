@@ -6,6 +6,9 @@ plugins {
     alias(libs.plugins.tiringbiring.android.hilt)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    // The Settings, Licences and onboarding screens live in this module, so the only way to
+    // photograph them is to record them from here.
+    alias(libs.plugins.paparazzi)
 }
 
 val RELEASE_ABIS = listOf("armeabi-v7a", "arm64-v8a", "x86_64")
@@ -144,6 +147,9 @@ dependencies {
 
     // The app module had no unit tests before, so it had no test framework at all; these are the
     // same three the library modules get from their convention plugin.
+    // Paparazzi's gallery is JUnit 4; the rest of this module's tests stay on the platform.
+    testImplementation(libs.junit4)
+    testRuntimeOnly(libs.junit.vintage.engine)
     testImplementation(libs.junit.jupiter)
     testImplementation(libs.truth)
     testRuntimeOnly(libs.junit.platform.launcher)
@@ -157,4 +163,18 @@ dependencies {
     androidTestImplementation(libs.androidx.test.runner)
     androidTestImplementation(libs.hilt.android.testing)
     add("kspAndroidTest", libs.hilt.compiler.get())
+}
+
+val recordingGallery: Provider<Boolean> =
+    providers.gradleProperty("paparazzi.test.record").map(String::toBoolean).orElse(false)
+
+// The settings/licences/onboarding gallery writes pictures for people to look at; it is not an
+// assertion and it has no business running on every push.
+tasks.withType<Test>().configureEach {
+    if (recordingGallery.getOrElse(false).not()) {
+        filter {
+            excludeTestsMatching("*CatalogGalleryTest*")
+            isFailOnNoMatchingTests = false
+        }
+    }
 }

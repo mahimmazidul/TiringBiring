@@ -14,20 +14,30 @@ import org.junit.Test
 class CatalogWideGalleryTest {
 
     @get:Rule
-    val paparazzi = Paparazzi(
-        deviceConfig = DeviceConfig.PIXEL_5.copy(screenWidth = 2425, screenHeight = 3430),
-    )
+    val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5.copy(screenWidth = 2_425, screenHeight = 3_430))
 
     @Test
-    fun dashboard_ready_populated() = paparazzi.snapshot { CatalogScene.Render("dashboard.ready_populated", light = false) }
+    fun dashboard_ready_populated() = paparazzi.snapshot {
+        CatalogScene.Render("dashboard.ready_populated", light = false)
+    }
     @Test
-    fun tasks_board_populated() = paparazzi.snapshot { CatalogScene.Render("tasks_board.populated", light = false) }
+    fun tasks_board_populated() = paparazzi.snapshot {
+        CatalogScene.Render("tasks_board.populated", light = false)
+    }
     @Test
-    fun timers_pomodoro_focus_running() = paparazzi.snapshot { CatalogScene.Render("timers.pomodoro_focus_running", light = false) }
+    fun timers_pomodoro_focus_running() = paparazzi.snapshot {
+        CatalogScene.Render("timers.pomodoro_focus_running", light = false)
+    }
     @Test
-    fun people_populated() = paparazzi.snapshot { CatalogScene.Render("people.populated", light = false) }
+    fun people_populated() = paparazzi.snapshot {
+        CatalogScene.Render("people.populated", light = false)
+    }
     @Test
-    fun quotes_daily_and_library() = paparazzi.snapshot { CatalogScene.Render("quotes.daily_and_library", light = false) }
+    fun quotes_daily_and_library() = paparazzi.snapshot {
+        CatalogScene.Render("quotes.daily_and_library", light = false)
+    }
     @Test
-    fun reminders_populated_with_preview() = paparazzi.snapshot { CatalogScene.Render("reminders.populated_with_preview", light = false) }
+    fun reminders_populated_with_preview() = paparazzi.snapshot {
+        CatalogScene.Render("reminders.populated_with_preview", light = false)
+    }
 }
