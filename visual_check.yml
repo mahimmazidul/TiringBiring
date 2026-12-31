@@ -1903,7 +1903,7 @@ captures:
   group: font_150
   state: tasks_board.populated
   status: existing
-  test: CatalogFontGalleryTest.tasks_board_populated
+  test: CatalogFontGalleryTest.f15_tasks_board_populated
   id: font_150/tasks_board_populated/dark-f1.5
   fixture: populated
 - theme: dark
@@ -1917,7 +1917,7 @@ captures:
   group: font_150
   state: people.populated
   status: existing
-  test: CatalogFontGalleryTest.people_populated
+  test: CatalogFontGalleryTest.f15_people_populated
   id: font_150/people_populated/dark-f1.5
   fixture: populated
 - theme: dark
@@ -1931,7 +1931,7 @@ captures:
   group: font_150
   state: task_detail.ready_with_media
   status: existing
-  test: CatalogFontGalleryTest.task_detail_ready_with_media
+  test: CatalogFontGalleryTest.f15_task_detail_ready_with_media
   id: font_150/task_detail_ready_with_media/dark-f1.5
   fixture: populated
 - theme: dark

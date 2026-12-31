@@ -17,27 +17,27 @@ class CatalogWideGalleryTest {
     val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5.copy(screenWidth = 2_425, screenHeight = 3_430))
 
     @Test
-    fun dashboard_ready_populated() = paparazzi.snapshot {
+    fun w840_dashboard_ready_populated() = paparazzi.snapshot {
         CatalogScene.RenderInShell("dashboard.ready_populated", light = false)
     }
     @Test
-    fun tasks_board_populated() = paparazzi.snapshot {
+    fun w840_tasks_board_populated() = paparazzi.snapshot {
         CatalogScene.RenderInShell("tasks_board.populated", light = false)
     }
     @Test
-    fun timers_pomodoro_focus_running() = paparazzi.snapshot {
+    fun w840_timers_pomodoro_focus_running() = paparazzi.snapshot {
         CatalogScene.RenderInShell("timers.pomodoro_focus_running", light = false)
     }
     @Test
-    fun people_populated() = paparazzi.snapshot {
+    fun w840_people_populated() = paparazzi.snapshot {
         CatalogScene.RenderInShell("people.populated", light = false)
     }
     @Test
-    fun quotes_daily_and_library() = paparazzi.snapshot {
+    fun w840_quotes_daily_and_library() = paparazzi.snapshot {
         CatalogScene.RenderInShell("quotes.daily_and_library", light = false)
     }
     @Test
-    fun reminders_populated_with_preview() = paparazzi.snapshot {
+    fun w840_reminders_populated_with_preview() = paparazzi.snapshot {
         CatalogScene.RenderInShell("reminders.populated_with_preview", light = false)
     }
 }

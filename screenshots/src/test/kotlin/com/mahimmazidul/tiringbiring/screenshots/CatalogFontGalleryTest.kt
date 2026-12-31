@@ -17,15 +17,15 @@ class CatalogFontGalleryTest {
     val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5.copy(fontScale = 1.5f))
 
     @Test
-    fun tasks_board_populated() = paparazzi.snapshot {
+    fun f15_tasks_board_populated() = paparazzi.snapshot {
         CatalogScene.Render("tasks_board.populated", light = false)
     }
     @Test
-    fun people_populated() = paparazzi.snapshot {
+    fun f15_people_populated() = paparazzi.snapshot {
         CatalogScene.Render("people.populated", light = false)
     }
     @Test
-    fun task_detail_ready_with_media() = paparazzi.snapshot {
+    fun f15_task_detail_ready_with_media() = paparazzi.snapshot {
         CatalogScene.Render("task_detail.ready_with_media", light = false)
     }
 }

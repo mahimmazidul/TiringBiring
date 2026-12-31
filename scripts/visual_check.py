@@ -271,9 +271,9 @@ DENSE_SURFACES = [
     "task_detail.ready_with_media",
 ]
 FONT_150_EXISTING = {
-    "tasks_board.populated": "CatalogFontGalleryTest.tasks_board_populated",
-    "people.populated": "CatalogFontGalleryTest.people_populated",
-    "task_detail.ready_with_media": "CatalogFontGalleryTest.task_detail_ready_with_media",
+    "tasks_board.populated": "CatalogFontGalleryTest.f15_tasks_board_populated",
+    "people.populated": "CatalogFontGalleryTest.f15_people_populated",
+    "task_detail.ready_with_media": "CatalogFontGalleryTest.f15_task_detail_ready_with_media",
 }
 
 FONT_200_EXISTING = {
@@ -565,7 +565,7 @@ def stage_images(captures: list[dict]) -> int:
         target = staged_path(c["id"])
         source = None
         for file in rendered:
-            if c.get("test") and c["test"].split(".")[-1] in file.name:
+            if c.get("test") and file.name.endswith(f"_{c['test'].split('.')[-1]}.png"):
                 source = file
                 break
         if source is None and c["id"] in LOCAL_IMAGES:
