@@ -58,12 +58,15 @@ jobs:
           ./gradlew :screenshots:recordPaparazziDebug :app:recordPaparazziDebug
           -Ppaparazzi.test.record=true --rerun-tasks --stacktrace
 
+      - name: Check the pictures against the manifest
+        run: python3 scripts/visual_check.py validate --images
+
       - name: Generate visual_check.md
         run: python3 scripts/visual_check.py report
 
       - name: Visual check before uploading
         run: |
-          python3 scripts/visual_check.py validate
+          python3 scripts/visual_check.py validate --images
           python3 scripts/visual_check.py report
           test -s visual_check.md
 
@@ -94,9 +97,9 @@ jobs:
             echo "visual check is already up to date"
           else
             git commit -m "docs(qa): refresh visual check screenshots and checklist"
-            python3 scripts/visual_check.py validate
+            python3 scripts/visual_check.py validate --images
             git fetch origin "$BRANCH"
             git rebase -X ours "origin/$BRANCH"
-            python3 scripts/visual_check.py validate
+            python3 scripts/visual_check.py validate --images
             git push
           fi

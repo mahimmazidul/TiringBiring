@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import random
+import struct
 import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -65,10 +67,10 @@ STATES: list[tuple[str, str, str]] = [
     ("reminders", "empty", "Dashed empty state"),
     ("reminders", "missed_sweep", "Missed tasks list without an input preview"),
     ("settings", "populated", "Name, theme, dynamic colour, mono, quote hour, cadence, backup"),
-    ("settings", "loading", "SettingsUiState.isLoading = true"),
     ("settings", "message_banner", "Export/import/seed result message shown"),
     ("licences", "default", "Bundled font and library licences"),
     ("onboarding", "welcome", "Page 1 — name"),
+    ("onboarding", "permission_allowed", "Page 2 — notifications already on"),
     ("onboarding", "permission_undecided", "Page 2 — Allow notifications (never asked)"),
     ("onboarding", "permission_denied", "Page 2 — Open notification settings (refused twice)"),
     ("onboarding", "purpose", "Page 3 — purpose"),
@@ -152,10 +154,10 @@ CORE_DARK_EXISTING = {
     "quotes.empty": "CatalogPhoneGalleryTest.dark_quotes_empty",
     "quotes.share_image": "CatalogPhoneGalleryTest.dark_quotes_share_image",
     "settings.populated": "AppCatalogGalleryTest.light_settings_populated",
-    "settings.loading": "AppCatalogGalleryTest.light_settings_loading",
     "settings.message_banner": "AppCatalogGalleryTest.light_settings_message_banner",
     "licences.default": "AppCatalogGalleryTest.light_licences_default",
     "onboarding.welcome": "AppCatalogGalleryTest.light_onboarding_welcome",
+    "onboarding.permission_allowed": "AppCatalogGalleryTest.light_onboarding_permission_allowed",
     "onboarding.permission_undecided": "AppCatalogGalleryTest.light_onboarding_permission_undecided",
     "onboarding.permission_denied": "AppCatalogGalleryTest.light_onboarding_permission_denied",
     "onboarding.purpose": "AppCatalogGalleryTest.light_onboarding_purpose",
@@ -216,10 +218,10 @@ CORE_LIGHT_EXISTING = {
     "quotes.empty": "CatalogPhoneGalleryTest.light_quotes_empty",
     "quotes.share_image": "CatalogPhoneGalleryTest.light_quotes_share_image",
     "settings.populated": "AppCatalogGalleryTest.dark_settings_populated",
-    "settings.loading": "AppCatalogGalleryTest.dark_settings_loading",
     "settings.message_banner": "AppCatalogGalleryTest.dark_settings_message_banner",
     "licences.default": "AppCatalogGalleryTest.dark_licences_default",
     "onboarding.welcome": "AppCatalogGalleryTest.dark_onboarding_welcome",
+    "onboarding.permission_allowed": "AppCatalogGalleryTest.dark_onboarding_permission_allowed",
     "onboarding.permission_undecided": "AppCatalogGalleryTest.dark_onboarding_permission_undecided",
     "onboarding.permission_denied": "AppCatalogGalleryTest.dark_onboarding_permission_denied",
     "onboarding.purpose": "AppCatalogGalleryTest.dark_onboarding_purpose",
@@ -386,8 +388,8 @@ GROUP_DESCRIPTIONS = {
     "narrow_320dp": "320dp (880px at 440dpi) phone width",
     "rtl": "Forced RTL layout direction on the same three screens",
     "hostile_data": "1.5x text with unbreakable URLs, German compounds, Arabic, long names, years-late dates, empty lists",
-    "tablet_600dp": "600dp medium width — AdaptiveScaffold navigation rail",
-    "tablet_840dp": "840dp expanded width — AdaptiveScaffold navigation rail",
+    "tablet_600dp": "600x960dp medium window — AdaptiveScaffold navigation rail",
+    "tablet_840dp": "840x1184dp expanded window — AdaptiveScaffold navigation rail",
 }
 
 
@@ -459,7 +461,7 @@ def build_captures() -> list[dict]:
             group="narrow_320dp",
             state=state_id,
             width_dp=320,
-            height_dp=445,
+            height_dp=647,
             status="existing",
             test=NARROW_EXISTING[state_id],
         ))
@@ -892,7 +894,50 @@ def cmd_generate() -> int:
     return 0
 
 
-def cmd_validate() -> int:
+def png_size(path: Path) -> tuple[int, int]:
+    """Width and height straight out of the IHDR chunk — no Pillow in CI."""
+    header = path.read_bytes()[:24]
+    if header[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("not a png")
+    return struct.unpack(">II", header[16:24])
+
+
+def staged_problems(captures: list[dict]) -> list[str]:
+    """
+    The two ways a picture can lie without the manifest noticing.
+
+    A render whose shape does not match the window the row asks for was taken on some other
+    device — a 840dp capture that is really a phone picture still counts as "existing". And two
+    rows that show the same bytes are one picture wearing two names, which is what happens when a
+    state is catalogued but the gallery never sets it.
+    """
+    problems: list[str] = []
+    by_digest: dict[str, list[str]] = {}
+    for c in captures:
+        path = STAGED / f"{c['id']}.png"
+        if not path.exists():
+            continue
+        try:
+            width, height = png_size(path)
+        except ValueError:
+            problems.append(f"{c['id']}: staged file is not a png")
+            continue
+        want = c["width_dp"] / c["height_dp"]
+        got = width / height
+        if abs(got - want) / want > 0.03:
+            problems.append(
+                f"{c['id']}: render is {width}x{height} ({got:.3f}) but the row asks for "
+                f"{c['width_dp']}x{c['height_dp']} ({want:.3f})"
+            )
+        by_digest.setdefault(hashlib.md5(path.read_bytes()).hexdigest(), []).append(c["id"])
+    for ids in by_digest.values():
+        states = {i.split("/")[1] for i in ids}
+        if len(ids) > 1 and len(states) > 1:
+            problems.append(f"one picture, several states: {', '.join(sorted(ids))}")
+    return problems
+
+
+def cmd_validate(check_images: bool = False) -> int:
     manifest = load_manifest()
     s = manifest["summary"]
     captures = manifest["captures"]
@@ -915,6 +960,8 @@ def cmd_validate() -> int:
             errors.append(f"{c['id']}: existing without test")
         if c["status"] == "needed" and c.get("test"):
             errors.append(f"{c['id']}: needed with test")
+    if check_images:
+        errors.extend(staged_problems(captures))
     print(f"Manifest valid: {s['total_captures']} captures ({s['existing']} existing, {s['needed']} needed)")
     if errors:
         for e in errors:
@@ -1113,6 +1160,12 @@ COMMANDS = {
 }
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or sys.argv[1] not in COMMANDS:
+    if len(sys.argv) < 2 or sys.argv[1] not in COMMANDS:
+        raise SystemExit(2)
+    # `validate` checks the manifest; `validate --images` also inspects the staged pictures, which
+    # only makes sense once a gallery has just recorded them.
+    if sys.argv[1] == "validate":
+        raise SystemExit(cmd_validate(check_images="--images" in sys.argv[2:]))
+    if len(sys.argv) != 2:
         raise SystemExit(2)
     raise SystemExit(COMMANDS[sys.argv[1]]())

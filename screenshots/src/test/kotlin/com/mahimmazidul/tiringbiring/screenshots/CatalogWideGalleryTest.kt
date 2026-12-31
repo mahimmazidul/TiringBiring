@@ -14,7 +14,7 @@ import org.junit.Test
 class CatalogWideGalleryTest {
 
     @get:Rule
-    val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5.copy(screenWidth = 2_425, screenHeight = 3_430))
+    val paparazzi = Paparazzi(deviceConfig = DeviceConfig.PIXEL_5.copy(screenWidth = 2_310, screenHeight = 3_256))
 
     @Test
     fun w840_dashboard_ready_populated() = paparazzi.snapshot {

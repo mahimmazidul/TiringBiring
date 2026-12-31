@@ -59,7 +59,7 @@ groups:
     description: 320dp (880px at 440dpi) phone width
     condition:
       width_dp: 320
-      height_dp: 445
+      height_dp: 647
     total: 3
     existing: 3
     needed: 0
@@ -80,7 +80,7 @@ groups:
     existing: 4
     needed: 0
   tablet_600dp:
-    description: "600dp medium width \u2014 AdaptiveScaffold navigation rail"
+    description: "600x960dp medium window \u2014 AdaptiveScaffold navigation rail"
     condition:
       width_dp: 600
       height_dp: 960
@@ -88,7 +88,7 @@ groups:
     existing: 6
     needed: 0
   tablet_840dp:
-    description: "840dp expanded width \u2014 AdaptiveScaffold navigation rail"
+    description: "840x1184dp expanded window \u2014 AdaptiveScaffold navigation rail"
     condition:
       width_dp: 840
       height_dp: 1184
@@ -1415,34 +1415,6 @@ captures:
   dynamic_color: false
   device: Pixel 5
   group: core_dark
-  state: settings.loading
-  status: existing
-  test: AppCatalogGalleryTest.light_settings_loading
-  id: core_dark/settings_loading/dark
-  fixture: loading
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: settings.loading
-  status: existing
-  test: AppCatalogGalleryTest.dark_settings_loading
-  id: core_light/settings_loading/light
-  fixture: loading
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
   state: settings.message_banner
   status: existing
   test: AppCatalogGalleryTest.light_settings_message_banner
@@ -1519,6 +1491,34 @@ captures:
   status: existing
   test: AppCatalogGalleryTest.dark_onboarding_welcome
   id: core_light/onboarding_welcome/light
+  fixture: populated
+- theme: dark
+  font_scale: 1.0
+  width_dp: 393
+  height_dp: 851
+  direction: ltr
+  monochrome: false
+  dynamic_color: false
+  device: Pixel 5
+  group: core_dark
+  state: onboarding.permission_allowed
+  status: existing
+  test: AppCatalogGalleryTest.light_onboarding_permission_allowed
+  id: core_dark/onboarding_permission_allowed/dark
+  fixture: populated
+- theme: light
+  font_scale: 1.0
+  width_dp: 393
+  height_dp: 851
+  direction: ltr
+  monochrome: false
+  dynamic_color: false
+  device: Pixel 5
+  group: core_light
+  state: onboarding.permission_allowed
+  status: existing
+  test: AppCatalogGalleryTest.dark_onboarding_permission_allowed
+  id: core_light/onboarding_permission_allowed/light
   fixture: populated
 - theme: dark
   font_scale: 1.0
@@ -1979,7 +1979,7 @@ captures:
 - theme: dark
   font_scale: 1.0
   width_dp: 320
-  height_dp: 445
+  height_dp: 647
   direction: ltr
   monochrome: false
   dynamic_color: false
@@ -1993,7 +1993,7 @@ captures:
 - theme: dark
   font_scale: 1.0
   width_dp: 320
-  height_dp: 445
+  height_dp: 647
   direction: ltr
   monochrome: false
   dynamic_color: false
@@ -2007,7 +2007,7 @@ captures:
 - theme: dark
   font_scale: 1.0
   width_dp: 320
-  height_dp: 445
+  height_dp: 647
   direction: ltr
   monochrome: false
   dynamic_color: false

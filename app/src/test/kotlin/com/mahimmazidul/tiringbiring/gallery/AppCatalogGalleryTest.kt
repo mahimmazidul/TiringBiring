@@ -35,12 +35,6 @@ class AppCatalogGalleryTest {
     fun light_settings_populated() = paparazzi.snapshot { Scene("settings.populated", light = true) }
 
     @Test
-    fun dark_settings_loading() = paparazzi.snapshot { Scene("settings.loading", light = false) }
-
-    @Test
-    fun light_settings_loading() = paparazzi.snapshot { Scene("settings.loading", light = true) }
-
-    @Test
     fun dark_settings_message_banner() = paparazzi.snapshot {
         Scene("settings.message_banner", light = false)
     }
@@ -61,6 +55,16 @@ class AppCatalogGalleryTest {
 
     @Test
     fun light_onboarding_welcome() = paparazzi.snapshot { Scene("onboarding.welcome", light = true) }
+
+    @Test
+    fun dark_onboarding_permission_allowed() = paparazzi.snapshot {
+        Scene("onboarding.permission_allowed", light = false)
+    }
+
+    @Test
+    fun light_onboarding_permission_allowed() = paparazzi.snapshot {
+        Scene("onboarding.permission_allowed", light = true)
+    }
 
     @Test
     fun dark_onboarding_permission_undecided() = paparazzi.snapshot {
@@ -96,15 +100,24 @@ class AppCatalogGalleryTest {
             section = TiringSection.TODAY,
         ) {
             when (stateId) {
-                "settings.loading" -> Settings(state = SETTINGS.copy(isLoading = true))
                 "settings.message_banner" -> Settings(
                     state = SETTINGS.copy(message = "Exported 24 tasks to a file"),
                 )
                 "settings.populated" -> Settings(state = SETTINGS)
                 "licences.default" -> LicencesScreen(onBack = {})
                 "onboarding.welcome" -> Onboarding(access = NotificationAccess.Allowed)
-                "onboarding.permission_undecided" -> Onboarding(access = NotificationAccess.Askable)
-                "onboarding.permission_denied" -> Onboarding(access = NotificationAccess.NeedsSettings)
+                "onboarding.permission_allowed" -> Onboarding(
+                    access = NotificationAccess.Allowed,
+                    page = PERMISSION_PAGE,
+                )
+                "onboarding.permission_undecided" -> Onboarding(
+                    access = NotificationAccess.Askable,
+                    page = PERMISSION_PAGE,
+                )
+                "onboarding.permission_denied" -> Onboarding(
+                    access = NotificationAccess.NeedsSettings,
+                    page = PERMISSION_PAGE,
+                )
                 else -> Onboarding(access = NotificationAccess.Allowed, page = PURPOSE_PAGE)
             }
         }
@@ -134,6 +147,7 @@ class AppCatalogGalleryTest {
     }
 
     private companion object {
+        const val PERMISSION_PAGE = 1
         const val PURPOSE_PAGE = 2
 
         val SETTINGS = SettingsUiState(

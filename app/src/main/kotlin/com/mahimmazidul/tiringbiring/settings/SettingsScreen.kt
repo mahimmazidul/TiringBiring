@@ -71,6 +71,18 @@ fun SettingsScreen(
     ) {
         SettingsHeader(onBack = onBack)
 
+        // The confirmation for an export or an import belongs where the eye already is: it used to
+        // be the last row of the list, which meant it appeared below About, off the bottom of the
+        // screen, several sections away from the button that caused it.
+        uiState.message?.let { message ->
+            Text(
+                text = message,
+                style = TiringTheme.type.meta,
+                color = colors.leaf,
+                modifier = Modifier.padding(top = spacing.sm, bottom = spacing.xs),
+            )
+        }
+
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -101,16 +113,6 @@ fun SettingsScreen(
             }
 
             item { AboutSection(onOpenLicences = onOpenLicences) }
-
-            uiState.message?.let { message ->
-                item {
-                    Text(
-                        text = message,
-                        style = TiringTheme.type.meta,
-                        color = colors.leaf,
-                    )
-                }
-            }
         }
     }
 }
