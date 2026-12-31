@@ -31,17 +31,18 @@ class MigrationTest {
     )
 
     @Test
-    fun everyStepFromSevenToElevenMatchesTheSchemaRoomExported() {
+    fun everyStepFromSevenToTwelveMatchesTheSchemaRoomExported() {
         helper.createDatabase(DB_NAME, 7).close()
 
         helper.runMigrationsAndValidate(DB_NAME, 8, true, MIGRATION_7_8).close()
         helper.runMigrationsAndValidate(DB_NAME, 9, true, MIGRATION_8_9).close()
         helper.runMigrationsAndValidate(DB_NAME, 10, true, MIGRATION_9_10).close()
         helper.runMigrationsAndValidate(DB_NAME, 11, true, MIGRATION_10_11).close()
+        helper.runMigrationsAndValidate(DB_NAME, 12, true, MIGRATION_11_12).close()
     }
 
     @Test
-    fun aTaskWrittenAtSevenIsStillThereAtEleven() {
+    fun aTaskWrittenAtSevenIsStillThereAtTwelve() {
         helper.createDatabase(DB_NAME, 7).apply {
             execSQL(
                 "INSERT INTO `tasks` (" +
@@ -56,12 +57,13 @@ class MigrationTest {
 
         val db = helper.runMigrationsAndValidate(
             DB_NAME,
-            11,
+            12,
             true,
             MIGRATION_7_8,
             MIGRATION_8_9,
             MIGRATION_9_10,
             MIGRATION_10_11,
+            MIGRATION_11_12,
         )
 
         db.query("SELECT `title`, `priority`, `repeat_rule` FROM `tasks` WHERE `id` = 'carried'").use { cursor ->
@@ -85,6 +87,32 @@ class MigrationTest {
                 assertThat(cursor.moveToFirst()).isTrue()
                 assertThat(cursor.getInt(0)).isEqualTo(0)
             }
+        }
+        db.close()
+    }
+
+    @Test
+    fun theNotesTableElevenToTwelveAddedStartsEmptyAndTakesALine() {
+        helper.createDatabase(DB_NAME, 11).close()
+
+        val db = helper.runMigrationsAndValidate(DB_NAME, 12, true, MIGRATION_11_12)
+
+        db.query("SELECT COUNT(*) FROM `notes`").use { cursor ->
+            assertThat(cursor.moveToFirst()).isTrue()
+            assertThat(cursor.getInt(0)).isEqualTo(0)
+        }
+
+        // The day is a string on purpose: "before today" is then a comparison the database can do
+        // with an index, rather than a range of timestamps the app has to convert on every clear.
+        db.execSQL(
+            "INSERT INTO `notes` (`id`, `text`, `day`, `created_at`, `updated_at`)" +
+                " VALUES (?, ?, ?, ?, ?)",
+            arrayOf("n1", "the boiler man comes at four", "2026-12-30", 1L, 1L),
+        )
+        db.query("SELECT `text`, `day` FROM `notes` WHERE `day` < '2026-12-31'").use { cursor ->
+            assertThat(cursor.moveToFirst()).isTrue()
+            assertThat(cursor.getString(0)).isEqualTo("the boiler man comes at four")
+            assertThat(cursor.getString(1)).isEqualTo("2026-12-30")
         }
         db.close()
     }

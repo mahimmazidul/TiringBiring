@@ -8,6 +8,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.google.common.truth.Truth.assertThat
 import com.mahimmazidul.tiringbiring.core.data.local.TiringBiringDatabase
 import com.mahimmazidul.tiringbiring.core.data.local.entity.HabitCheckEntity
+import com.mahimmazidul.tiringbiring.core.data.local.entity.NoteEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.HabitEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.PersonEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.PersonMomentEntity
@@ -74,6 +75,7 @@ class BackupRoundTripTest {
         assertThat(exported.reminders).isEqualTo(1)
         assertThat(exported.timerSessions).isEqualTo(1)
         assertThat(exported.quotes).isEqualTo(1)
+        assertThat(exported.notes).isEqualTo(1)
 
         repositoryFor(restored).import(uri).getOrThrow()
 
@@ -110,6 +112,11 @@ class BackupRoundTripTest {
             val session = timerSessionDao().listAll().single()
             assertThat(session.phase).isEqualTo("focus")
             assertThat(session.actualMillis).isEqualTo(25 * 60_000L)
+
+            val note = noteDao().listAll().single()
+            assertThat(note.text).isEqualTo("The boiler man comes at four.")
+            assertThat(note.day).isEqualTo("2026-12-30")
+            assertThat(note.createdAt).isEqualTo(CREATED_AT)
 
             assertThat(quoteDao().listAll().single().author).isEqualTo("Marcus Aurelius")
             assertThat(taskExtrasDao().listTemplates().single().title).isEqualTo("Weekly review")
@@ -148,6 +155,7 @@ class BackupRoundTripTest {
             assertThat(taskDao().listAll()).hasSize(3)
             assertThat(tagDao().listAllLinks()).hasSize(1)
             assertThat(personDao().listAll()).hasSize(1)
+            assertThat(noteDao().listAll()).hasSize(1)
             assertThat(quoteDao().listAll()).hasSize(1)
         }
     }
@@ -216,6 +224,15 @@ class BackupRoundTripTest {
                     updatedAt = 1L,
                 ),
             )
+            noteDao().upsert(
+                NoteEntity(
+                    id = "boiler",
+                    text = "The boiler man comes at four.",
+                    day = "2026-12-30",
+                    createdAt = CREATED_AT,
+                    updatedAt = CREATED_AT,
+                ),
+            )
             timerSessionDao().upsert(
                 TimerSessionEntity(
                     id = "session",
@@ -256,6 +273,7 @@ class BackupRoundTripTest {
             reminderDao = db.reminderDao(),
             timerSessionDao = db.timerSessionDao(),
             quoteDao = db.quoteDao(),
+            noteDao = db.noteDao(),
         ),
         templateTables = BackupTemplateTables(db.taskExtrasDao()),
         quoteSeeder = QuoteSeeder(context, db.quoteDao()),
@@ -336,5 +354,6 @@ class BackupRoundTripTest {
     private companion object {
         const val DUE_AT = 1_800_000_000_000L
         const val REMIND_AT = 1_800_003_600_000L
+        const val CREATED_AT = 1_800_003_000_000L
     }
 }

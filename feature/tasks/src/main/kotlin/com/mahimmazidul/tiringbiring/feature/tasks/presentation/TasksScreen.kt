@@ -291,6 +291,7 @@ private fun TasksBody(
                 onOpenTask = onOpenTask,
                 onViewChanged = onViewChanged,
                 onOpenManage = onOpenManage,
+                onOpenPaste = onOpenPaste,
             )
 
             else -> PanelPage(
@@ -389,6 +390,7 @@ private fun BoardPage(
     onOpenTask: (String) -> Unit,
     onViewChanged: (TasksView) -> Unit,
     onOpenManage: () -> Unit,
+    onOpenPaste: () -> Unit,
 ) {
     val spacing = TiringTheme.spacing
     val listState = rememberLazyListState()
@@ -845,7 +847,6 @@ private fun SelectionPanel(state: TasksUiState, onIntent: (TasksIntent) -> Unit)
  * How picking several rows starts. Long-press on a row already means "reorder", so it cannot also
  * mean "pick this one", and a hidden gesture nobody finds is not a feature.
  */
-@Composable
 /**
  * The two quiet actions the board owns: pick rows, or read a routine somebody pasted.
  *

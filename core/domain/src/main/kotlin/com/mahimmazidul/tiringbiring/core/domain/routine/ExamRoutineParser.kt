@@ -3,6 +3,7 @@ package com.mahimmazidul.tiringbiring.core.domain.routine
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.Month
+import javax.inject.Inject
 
 /**
  * One line of a routine that understood itself: a subject, a day, and sometimes a time.
@@ -41,7 +42,7 @@ data class RoutineRow(
  * - **A bare early hour is the afternoon.** A school routine that says `2:00` means 14:00; one that
  *   says `10:00` means ten in the morning. Hours up to 7 with no am/pm are read as afternoon.
  */
-class ExamRoutineParser {
+class ExamRoutineParser @Inject constructor() {
 
     fun parse(text: String, today: LocalDate = LocalDate.now()): List<RoutineRow> {
         val lines = text.lines()
