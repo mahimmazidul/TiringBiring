@@ -489,7 +489,7 @@ def build_captures() -> list[dict]:
                 width_dp=width,
                 height_dp=960 if width == 600 else 1184,
                 status="existing",
-                test=f"{gallery}.{state_id.replace('.', '_')}",
+                test=f"{gallery}.w{width}_{state_id.replace('.', '_')}",
             ))
     return out
 

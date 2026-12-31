@@ -140,6 +140,28 @@ screen: Hind Siliguri's descenders must not clip inside the headline card.
 browser or the mail client, including on a phone where the app is not installed — the links are
 plain https and mailto, not intent URIs that need a package to be present.
 
+## The picture pass, and what it is for
+
+`visual_check.md` is the index: 148 renders of 51 screen/state combinations, plus 22 states that
+need a device and say why. Every capture names the Paparazzi test that draws it, so "rendered" is a
+claim the repository can check rather than a promise in a table. `visual_check.yml` is the manifest
+it is generated from, and `python3 scripts/visual_check.py validate` fails when the two disagree.
+
+Two families of pictures: `:screenshots` records the feature modules and the shell, and `:app`
+records Settings, Licences and onboarding — they live in the application module, which no feature
+module can depend on, which is why they had never been photographed before.
+
+What the renders are for, in practice: this release they caught a chrome strip that held nothing,
+"Archive" wrapping one letter per line on a person, a wordmark drawn in the colour of the dark page
+behind it, a 600dp capture that was really a phone picture, and a composer asking "what happened?"
+about a date in the future. None of those would have failed a unit test.
+
+**Still not a picture.** Nine sheet states (the habit sheet, the task composer, the editors, the
+calendar, the board's drawers) are dialog windows, which Paparazzi composes as the screen beneath
+and not as the sheet; the platform splash is the system's, held until DataStore answers. All of them
+are listed in the manifest's `device_only` section with that reason, rather than being counted as
+rendered.
+
 ## Still unverified, and why
 
 - **Migrations 1 → 6** cannot be replayed by a test: Room only started exporting schemas at

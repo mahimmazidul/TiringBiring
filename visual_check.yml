@@ -2131,7 +2131,7 @@ captures:
   group: tablet_600dp
   state: dashboard.ready_populated
   status: existing
-  test: CatalogRailGalleryTest.dashboard_ready_populated
+  test: CatalogRailGalleryTest.w600_dashboard_ready_populated
   id: tablet_600dp/dashboard_ready_populated/dark-w600
   fixture: populated
 - theme: dark
@@ -2145,7 +2145,7 @@ captures:
   group: tablet_600dp
   state: tasks_board.populated
   status: existing
-  test: CatalogRailGalleryTest.tasks_board_populated
+  test: CatalogRailGalleryTest.w600_tasks_board_populated
   id: tablet_600dp/tasks_board_populated/dark-w600
   fixture: populated
 - theme: dark
@@ -2159,7 +2159,7 @@ captures:
   group: tablet_600dp
   state: timers.pomodoro_focus_running
   status: existing
-  test: CatalogRailGalleryTest.timers_pomodoro_focus_running
+  test: CatalogRailGalleryTest.w600_timers_pomodoro_focus_running
   id: tablet_600dp/timers_pomodoro_focus_running/dark-w600
   fixture: populated
 - theme: dark
@@ -2173,7 +2173,7 @@ captures:
   group: tablet_600dp
   state: people.populated
   status: existing
-  test: CatalogRailGalleryTest.people_populated
+  test: CatalogRailGalleryTest.w600_people_populated
   id: tablet_600dp/people_populated/dark-w600
   fixture: populated
 - theme: dark
@@ -2187,7 +2187,7 @@ captures:
   group: tablet_600dp
   state: quotes.daily_and_library
   status: existing
-  test: CatalogRailGalleryTest.quotes_daily_and_library
+  test: CatalogRailGalleryTest.w600_quotes_daily_and_library
   id: tablet_600dp/quotes_daily_and_library/dark-w600
   fixture: populated
 - theme: dark
@@ -2201,7 +2201,7 @@ captures:
   group: tablet_600dp
   state: reminders.populated_with_preview
   status: existing
-  test: CatalogRailGalleryTest.reminders_populated_with_preview
+  test: CatalogRailGalleryTest.w600_reminders_populated_with_preview
   id: tablet_600dp/reminders_populated_with_preview/dark-w600
   fixture: populated
   overlay: input_preview
@@ -2216,7 +2216,7 @@ captures:
   group: tablet_840dp
   state: dashboard.ready_populated
   status: existing
-  test: CatalogWideGalleryTest.dashboard_ready_populated
+  test: CatalogWideGalleryTest.w840_dashboard_ready_populated
   id: tablet_840dp/dashboard_ready_populated/dark-w840
   fixture: populated
 - theme: dark
@@ -2230,7 +2230,7 @@ captures:
   group: tablet_840dp
   state: tasks_board.populated
   status: existing
-  test: CatalogWideGalleryTest.tasks_board_populated
+  test: CatalogWideGalleryTest.w840_tasks_board_populated
   id: tablet_840dp/tasks_board_populated/dark-w840
   fixture: populated
 - theme: dark
@@ -2244,7 +2244,7 @@ captures:
   group: tablet_840dp
   state: timers.pomodoro_focus_running
   status: existing
-  test: CatalogWideGalleryTest.timers_pomodoro_focus_running
+  test: CatalogWideGalleryTest.w840_timers_pomodoro_focus_running
   id: tablet_840dp/timers_pomodoro_focus_running/dark-w840
   fixture: populated
 - theme: dark
@@ -2258,7 +2258,7 @@ captures:
   group: tablet_840dp
   state: people.populated
   status: existing
-  test: CatalogWideGalleryTest.people_populated
+  test: CatalogWideGalleryTest.w840_people_populated
   id: tablet_840dp/people_populated/dark-w840
   fixture: populated
 - theme: dark
@@ -2272,7 +2272,7 @@ captures:
   group: tablet_840dp
   state: quotes.daily_and_library
   status: existing
-  test: CatalogWideGalleryTest.quotes_daily_and_library
+  test: CatalogWideGalleryTest.w840_quotes_daily_and_library
   id: tablet_840dp/quotes_daily_and_library/dark-w840
   fixture: populated
 - theme: dark
@@ -2286,7 +2286,7 @@ captures:
   group: tablet_840dp
   state: reminders.populated_with_preview
   status: existing
-  test: CatalogWideGalleryTest.reminders_populated_with_preview
+  test: CatalogWideGalleryTest.w840_reminders_populated_with_preview
   id: tablet_840dp/reminders_populated_with_preview/dark-w840
   fixture: populated
   overlay: input_preview
