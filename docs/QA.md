@@ -156,6 +156,12 @@ What the renders are for, in practice: this release they caught a chrome strip t
 behind it, a 600dp capture that was really a phone picture, and a composer asking "what happened?"
 about a date in the future. None of those would have failed a unit test.
 
+The pictures are only as good as their honesty, so the manifest is checked against them rather than
+the other way round: `python3 scripts/visual_check.py validate --images` fails when a render's shape
+disagrees with the window its row asks for (a 840dp capture that is really a phone picture), or when
+two rows show the same bytes (a state the gallery never actually set). That check found four states
+that were one picture wearing several names the first time it ran.
+
 **Still not a picture.** Nine sheet states (the habit sheet, the task composer, the editors, the
 calendar, the board's drawers) are dialog windows, which Paparazzi composes as the screen beneath
 and not as the sheet; the platform splash is the system's, held until DataStore answers. All of them

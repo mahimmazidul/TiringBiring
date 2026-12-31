@@ -108,7 +108,6 @@ CORE_DARK_EXISTING = {
     "dashboard.loading": "CatalogPhoneGalleryTest.dark_dashboard_loading",
     "dashboard.ready_populated": "CatalogPhoneGalleryTest.dark_dashboard_ready_populated",
     "dashboard.ready_empty": "CatalogPhoneGalleryTest.dark_dashboard_ready_empty",
-    "dashboard.birthday_and_anniversary": "CatalogPhoneGalleryTest.dark_dashboard_birthday_and_anniversary",
     "dashboard.habits_sheet": "CatalogOverlayGalleryTest.dark_dashboard_habits_sheet",
     "dashboard.quick_add_speed_dial": "CatalogPhoneGalleryTest.dark_dashboard_quick_add_speed_dial",
     "tasks_board.populated": "CatalogPhoneGalleryTest.dark_tasks_board_populated",
@@ -172,7 +171,6 @@ CORE_LIGHT_EXISTING = {
     "dashboard.loading": "CatalogPhoneGalleryTest.light_dashboard_loading",
     "dashboard.ready_populated": "CatalogPhoneGalleryTest.light_dashboard_ready_populated",
     "dashboard.ready_empty": "CatalogPhoneGalleryTest.light_dashboard_ready_empty",
-    "dashboard.birthday_and_anniversary": "CatalogPhoneGalleryTest.light_dashboard_birthday_and_anniversary",
     "dashboard.habits_sheet": "CatalogOverlayGalleryTest.light_dashboard_habits_sheet",
     "dashboard.quick_add_speed_dial": "CatalogPhoneGalleryTest.light_dashboard_quick_add_speed_dial",
     "tasks_board.populated": "CatalogPhoneGalleryTest.light_tasks_board_populated",
@@ -386,6 +384,7 @@ GROUP_DESCRIPTIONS = {
     "font_150": "Accessibility 1.5x text on the three furniture-heavy screens",
     "font_200": "Accessibility 2.0x text on the same three screens",
     "narrow_320dp": "320dp (880px at 440dpi) phone width",
+    "tall_phone": "393x1400dp — a phone taller than any real one, for the part of a page below the fold",
     "rtl": "Forced RTL layout direction on the same three screens",
     "hostile_data": "1.5x text with unbreakable URLs, German compounds, Arabic, long names, years-late dates, empty lists",
     "tablet_600dp": "600x960dp medium window — AdaptiveScaffold navigation rail",
@@ -411,10 +410,24 @@ def capture(**kwargs) -> dict:
     return entry
 
 
+# States whose difference is below a normal phone's fold: they are photographed in `tall_phone`
+# instead of at 393x851, where the two conditions would be the same picture.
+TALL_PHONE_ONLY = {"dashboard.birthday_and_anniversary"}
+
+TALL_PHONE_EXISTING = {
+    ("dashboard.birthday_and_anniversary", "dark"):
+        "CatalogTallPhoneGalleryTest.tall_dark_dashboard_birthday_and_anniversary",
+    ("dashboard.birthday_and_anniversary", "light"):
+        "CatalogTallPhoneGalleryTest.tall_light_dashboard_birthday_and_anniversary",
+}
+
+
 def build_captures() -> list[dict]:
     out: list[dict] = []
     for surface, state, _ in STATES:
         state_id = f"{surface}.{state}"
+        if state_id in TALL_PHONE_ONLY:
+            continue
         for theme, existing in (("dark", CORE_DARK_EXISTING), ("light", CORE_LIGHT_EXISTING)):
             test = existing.get(state_id)
             out.append(capture(
@@ -424,6 +437,16 @@ def build_captures() -> list[dict]:
                 status="existing" if test else "needed",
                 test=test,
             ))
+    for (state_id, theme), test in TALL_PHONE_EXISTING.items():
+        out.append(capture(
+            group="tall_phone",
+            state=state_id,
+            theme=theme,
+            width_dp=393,
+            height_dp=1400,
+            status="existing",
+            test=test,
+        ))
     for state_id in MONO_SURFACES:
         for theme in ("dark", "light"):
             test = MONO_EXISTING.get((state_id, theme))

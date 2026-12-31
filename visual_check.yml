@@ -15,15 +15,23 @@ groups:
   core_dark:
     description: Every catalogued screen/state in the dark paper palette, 1.0x text, 393dp phone
     condition: {}
-    total: 51
-    existing: 51
+    total: 50
+    existing: 50
     needed: 0
   core_light:
     description: The same catalog in the light paper palette
     condition:
       theme: light
-    total: 51
-    existing: 51
+    total: 50
+    existing: 50
+    needed: 0
+  tall_phone:
+    description: "393x1400dp \u2014 a phone taller than any real one, for the part of a page below the\
+      \ fold"
+    condition:
+      height_dp: 1400
+    total: 2
+    existing: 2
     needed: 0
   monochrome:
     description: Six section-themed surfaces in monochrome, dark and light
@@ -248,36 +256,6 @@ captures:
   test: CatalogPhoneGalleryTest.light_dashboard_ready_empty
   id: core_light/dashboard_ready_empty/light
   fixture: empty
-- theme: dark
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_dark
-  state: dashboard.birthday_and_anniversary
-  status: existing
-  test: CatalogPhoneGalleryTest.dark_dashboard_birthday_and_anniversary
-  id: core_dark/dashboard_birthday_and_anniversary/dark
-  fixture: populated
-  overlay: birthday_anniversary
-- theme: light
-  font_scale: 1.0
-  width_dp: 393
-  height_dp: 851
-  direction: ltr
-  monochrome: false
-  dynamic_color: false
-  device: Pixel 5
-  group: core_light
-  state: dashboard.birthday_and_anniversary
-  status: existing
-  test: CatalogPhoneGalleryTest.light_dashboard_birthday_and_anniversary
-  id: core_light/dashboard_birthday_and_anniversary/light
-  fixture: populated
-  overlay: birthday_anniversary
 - theme: dark
   font_scale: 1.0
   width_dp: 393
@@ -1638,6 +1616,36 @@ captures:
   id: core_light/shell_compact_mini_timer/light
   fixture: populated
   overlay: mini_timer
+- theme: dark
+  font_scale: 1.0
+  width_dp: 393
+  height_dp: 1400
+  direction: ltr
+  monochrome: false
+  dynamic_color: false
+  device: Pixel 5
+  group: tall_phone
+  state: dashboard.birthday_and_anniversary
+  status: existing
+  test: CatalogTallPhoneGalleryTest.tall_dark_dashboard_birthday_and_anniversary
+  id: tall_phone/dashboard_birthday_and_anniversary/dark
+  fixture: populated
+  overlay: birthday_anniversary
+- theme: light
+  font_scale: 1.0
+  width_dp: 393
+  height_dp: 1400
+  direction: ltr
+  monochrome: false
+  dynamic_color: false
+  device: Pixel 5
+  group: tall_phone
+  state: dashboard.birthday_and_anniversary
+  status: existing
+  test: CatalogTallPhoneGalleryTest.tall_light_dashboard_birthday_and_anniversary
+  id: tall_phone/dashboard_birthday_and_anniversary/light
+  fixture: populated
+  overlay: birthday_anniversary
 - theme: dark
   font_scale: 1.0
   width_dp: 393
