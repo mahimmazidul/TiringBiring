@@ -1,0 +1,103 @@
+name: Visual check
+
+on:
+  workflow_dispatch:
+    inputs:
+      commit_report:
+        description: Commit the regenerated visual_check.md to this branch
+        type: boolean
+        default: true
+  push:
+    branches: [dev]
+    paths:
+      - "visual_check.yml"
+      - "scripts/visual_check.py"
+      - "screenshots/**"
+      - "feature/**"
+      - "app/src/main/**"
+      - "core/ui/**"
+  pull_request:
+    branches: [dev]
+    paths:
+      - "visual_check.yml"
+      - "scripts/visual_check.py"
+      - "screenshots/**"
+      - "feature/**"
+      - "app/src/main/**"
+      - "core/ui/**"
+
+concurrency:
+  group: visual-check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    name: Record all screens and publish visual_check.md
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Cache Gradle caches
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', 'gradle/libs.versions.toml') }}
+          restore-keys: gradle-${{ runner.os }}-
+
+      - name: Validate capture manifest
+        run: python3 scripts/visual_check.py validate
+
+      - name: Record every Paparazzi gallery
+        run: >-
+          ./gradlew :screenshots:recordPaparazziDebug
+          -Ppaparazzi.test.record=true --rerun-tasks --stacktrace
+
+      - name: Generate visual_check.md
+        run: python3 scripts/visual_check.py report
+
+      - name: Upload visual inspection bundle
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-check
+          path: |
+            visual_check.md
+            visual_check.yml
+            visual_check/screenshots/**
+            screenshots/src/test/snapshots/images/**
+            screenshots/build/reports/paparazzi/**
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Commit refreshed visual check
+        if: >-
+          (github.event_name == 'workflow_dispatch' || github.event_name == 'push') &&
+          (github.event_name != 'workflow_dispatch' || inputs.commit_report)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add visual_check.md visual_check/screenshots
+          if git diff --cached --quiet; then
+            echo "visual check is already up to date"
+          else
+            git commit -m "docs(qa): refresh visual check screenshots and checklist"
+            git push
+          fi
