@@ -11,7 +11,8 @@ data class BackupSummary(
     val reminders: Int = 0,
     val timerSessions: Int = 0,
     val quotes: Int = 0,
+    val notes: Int = 0,
 ) {
     val total: Int get() = tasks + projects + tags + habits + people + moments +
-        reminders + timerSessions + quotes
+        reminders + timerSessions + quotes + notes
 }

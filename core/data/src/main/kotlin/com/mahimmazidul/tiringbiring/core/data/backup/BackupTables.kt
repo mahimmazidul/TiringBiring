@@ -1,6 +1,7 @@
 package com.mahimmazidul.tiringbiring.core.data.backup
 
 import com.mahimmazidul.tiringbiring.core.data.local.dao.HabitDao
+import com.mahimmazidul.tiringbiring.core.data.local.dao.NoteDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonMomentDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.ProjectDao
@@ -26,6 +27,7 @@ class BackupTables @Inject constructor(
     private val reminderDao: ReminderDao,
     private val timerSessionDao: TimerSessionDao,
     private val quoteDao: QuoteDao,
+    private val noteDao: NoteDao,
 ) {
 
     suspend fun read(exportedAt: String): BackupFile = BackupFile(
@@ -41,6 +43,7 @@ class BackupTables @Inject constructor(
         reminders = reminderDao.listAll(),
         timerSessions = timerSessionDao.listAll(),
         quotes = quoteDao.listAll(),
+        notes = noteDao.listAll(),
     )
 
     /** Upsert by id, so importing twice is harmless and a merge never duplicates a row. */
@@ -56,5 +59,6 @@ class BackupTables @Inject constructor(
         reminderDao.upsertAll(file.reminders)
         timerSessionDao.upsertAll(file.timerSessions)
         quoteDao.upsertAll(file.quotes)
+        noteDao.upsertAll(file.notes)
     }
 }

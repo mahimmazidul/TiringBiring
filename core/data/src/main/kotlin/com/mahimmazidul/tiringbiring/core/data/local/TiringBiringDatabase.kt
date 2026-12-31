@@ -4,6 +4,7 @@ import androidx.room.Database
 import androidx.room.RoomDatabase
 import com.mahimmazidul.tiringbiring.core.data.local.dao.AppMetaDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.HabitDao
+import com.mahimmazidul.tiringbiring.core.data.local.dao.NoteDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.ProjectDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonMomentDao
@@ -27,6 +28,7 @@ import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskAttachmentEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskTagEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TaskTemplateEntity
+import com.mahimmazidul.tiringbiring.core.data.local.entity.NoteEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.TimerSessionEntity
 import com.mahimmazidul.tiringbiring.core.data.local.entity.VoiceNoteEntity
 
@@ -47,6 +49,7 @@ import com.mahimmazidul.tiringbiring.core.data.local.entity.VoiceNoteEntity
         HabitCheckEntity::class,
         TaskAttachmentEntity::class,
         TaskTemplateEntity::class,
+        NoteEntity::class,
     ],
     version = TiringBiringDatabase.VERSION,
     exportSchema = true,
@@ -54,6 +57,8 @@ import com.mahimmazidul.tiringbiring.core.data.local.entity.VoiceNoteEntity
 abstract class TiringBiringDatabase : RoomDatabase() {
 
     abstract fun appMetaDao(): AppMetaDao
+
+    abstract fun noteDao(): NoteDao
 
     abstract fun taskDao(): TaskDao
 
@@ -79,6 +84,6 @@ abstract class TiringBiringDatabase : RoomDatabase() {
 
     companion object {
         const val NAME = "tiringbiring.db"
-        const val VERSION = 11
+        const val VERSION = 12
     }
 }

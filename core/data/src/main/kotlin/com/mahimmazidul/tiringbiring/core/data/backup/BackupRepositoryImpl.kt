@@ -64,6 +64,7 @@ class BackupRepositoryImpl @Inject constructor(
         reminders = reminders.size,
         timerSessions = timerSessions.size,
         quotes = quotes.size,
+        notes = notes.size,
     )
 
     private companion object {

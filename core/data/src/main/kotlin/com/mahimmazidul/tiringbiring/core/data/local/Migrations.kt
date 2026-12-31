@@ -13,6 +13,7 @@ private const val SCHEMA_V8 = 8
 private const val SCHEMA_V9 = 9
 private const val SCHEMA_V10 = 10
 private const val SCHEMA_V11 = 11
+private const val SCHEMA_V12 = 12
 
 val MIGRATION_1_2 = object : Migration(1, SCHEMA_V2) {
     override fun migrate(db: SupportSQLiteDatabase) {
@@ -294,4 +295,23 @@ private fun addAnniversary(db: SupportSQLiteDatabase) {
     db.execSQL("ALTER TABLE `people` ADD COLUMN `anniversary_day` INTEGER")
     db.execSQL("ALTER TABLE `people` ADD COLUMN `anniversary_year` INTEGER")
     db.execSQL("ALTER TABLE `people` ADD COLUMN `anniversary_label` TEXT")
+}
+
+/**
+ * Notes. One table, one index: the screen reads "this day" and "everything before this day", and
+ * both are a scan over `day`.
+ */
+val MIGRATION_11_12 = object : Migration(SCHEMA_V11, SCHEMA_V12) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `notes` (" +
+                "`id` TEXT NOT NULL, " +
+                "`text` TEXT NOT NULL, " +
+                "`day` TEXT NOT NULL, " +
+                "`created_at` INTEGER NOT NULL, " +
+                "`updated_at` INTEGER NOT NULL, " +
+                "PRIMARY KEY(`id`))",
+        )
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_notes_day` ON `notes` (`day`)")
+    }
 }

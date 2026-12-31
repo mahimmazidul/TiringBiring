@@ -3,6 +3,7 @@ package com.mahimmazidul.tiringbiring.core.data.di
 import android.content.Context
 import androidx.room.Room
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_10_11
+import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_11_12
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_1_2
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_2_3
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_3_4
@@ -14,6 +15,7 @@ import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_8_9
 import com.mahimmazidul.tiringbiring.core.data.local.MIGRATION_9_10
 import com.mahimmazidul.tiringbiring.core.data.local.TiringBiringDatabase
 import com.mahimmazidul.tiringbiring.core.data.local.dao.AppMetaDao
+import com.mahimmazidul.tiringbiring.core.data.local.dao.NoteDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.PersonMomentDao
 import com.mahimmazidul.tiringbiring.core.data.local.dao.QuoteDao
@@ -52,11 +54,15 @@ object DatabaseModule {
         MIGRATION_8_9,
         MIGRATION_9_10,
         MIGRATION_10_11,
+        MIGRATION_11_12,
         )
         .build()
 
     @Provides
     fun provideAppMetaDao(database: TiringBiringDatabase): AppMetaDao = database.appMetaDao()
+
+    @Provides
+    fun provideNoteDao(database: TiringBiringDatabase): NoteDao = database.noteDao()
 
     @Provides
     fun provideTaskDao(database: TiringBiringDatabase): TaskDao = database.taskDao()
