@@ -22,10 +22,12 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.mahimmazidul.tiringbiring.core.ui.theme.BrandInk
+import com.mahimmazidul.tiringbiring.core.ui.theme.BrandSage
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
 /**
- * The mark: a tomato squircle with two sleeping eyes and a small mouth.
+ * The mark: a sage squircle with two sleeping eyes and a small mouth.
  *
  * The eyes are dots and the mouth is a shallow curve rather than the thin strokes of the web
  * mockup, because the mark has to survive a 24dp launcher preview and a 22dp top bar, where
@@ -38,39 +40,38 @@ fun LogoMark(
     size: Dp = 34.dp,
     awake: Boolean = false,
 ) {
-    val colors = TiringTheme.colors
     Canvas(modifier = modifier.size(size)) {
         val unit = this.size.minDimension / 40f
         val edge = 2.5f * unit
         drawRoundRect(
-            color = colors.tomato,
+            color = BrandSage,
             topLeft = Offset(2 * unit, 2 * unit),
             size = Size(36 * unit, 36 * unit),
             cornerRadius = CornerRadius(12 * unit, 12 * unit),
         )
         drawRoundRect(
-            color = colors.ink,
+            color = BrandInk,
             topLeft = Offset(2 * unit, 2 * unit),
             size = Size(36 * unit, 36 * unit),
             cornerRadius = CornerRadius(12 * unit, 12 * unit),
             style = Stroke(width = edge),
         )
         if (awake) {
-            drawCircle(colors.ink, radius = 2.6f * unit, center = Offset(13.8f * unit, 17.2f * unit))
-            drawCircle(colors.ink, radius = 2.6f * unit, center = Offset(26.2f * unit, 17.2f * unit))
+            drawCircle(BrandInk, radius = 2.6f * unit, center = Offset(13.8f * unit, 17.2f * unit))
+            drawCircle(BrandInk, radius = 2.6f * unit, center = Offset(26.2f * unit, 17.2f * unit))
         } else {
             drawOval(
-                color = colors.ink,
+                color = BrandInk,
                 topLeft = Offset(11.1f * unit, 15f * unit),
                 size = Size(5.4f * unit, 4.4f * unit),
             )
             drawOval(
-                color = colors.ink,
+                color = BrandInk,
                 topLeft = Offset(23.5f * unit, 15f * unit),
                 size = Size(5.4f * unit, 4.4f * unit),
             )
         }
-        drawPath(mouthPath(unit), colors.ink, style = Stroke(width = 2.5f * unit, cap = StrokeCap.Round))
+        drawPath(mouthPath(unit), BrandInk, style = Stroke(width = 2.5f * unit, cap = StrokeCap.Round))
     }
 }
 
@@ -85,31 +86,30 @@ fun WebLogoMark(
     size: Dp = 34.dp,
     awake: Boolean = false,
 ) {
-    val colors = TiringTheme.colors
     Canvas(modifier = modifier.size(size)) {
         val unit = this.size.minDimension / 40f
         drawRoundRect(
-            color = colors.tomato,
+            color = BrandSage,
             topLeft = Offset(2 * unit, 2 * unit),
             size = Size(36 * unit, 36 * unit),
             cornerRadius = CornerRadius(12 * unit, 12 * unit),
         )
         drawRoundRect(
-            color = colors.ink,
+            color = BrandInk,
             topLeft = Offset(2 * unit, 2 * unit),
             size = Size(36 * unit, 36 * unit),
             cornerRadius = CornerRadius(12 * unit, 12 * unit),
             style = Stroke(width = 2.5f * unit),
         )
         if (awake) {
-            drawCircle(colors.ink, radius = 2.6f * unit, center = Offset(13.5f * unit, 17f * unit))
-            drawCircle(colors.ink, radius = 2.6f * unit, center = Offset(26.5f * unit, 17f * unit))
+            drawCircle(BrandInk, radius = 2.6f * unit, center = Offset(13.5f * unit, 17f * unit))
+            drawCircle(BrandInk, radius = 2.6f * unit, center = Offset(26.5f * unit, 17f * unit))
         } else {
-            drawPath(eyePath(unit, 9.5f), colors.ink, style = Stroke(width = 2.6f * unit, cap = StrokeCap.Round))
-            drawPath(eyePath(unit, 22.5f), colors.ink, style = Stroke(width = 2.6f * unit, cap = StrokeCap.Round))
+            drawPath(eyePath(unit, 9.5f), BrandInk, style = Stroke(width = 2.6f * unit, cap = StrokeCap.Round))
+            drawPath(eyePath(unit, 22.5f), BrandInk, style = Stroke(width = 2.6f * unit, cap = StrokeCap.Round))
         }
         drawOval(
-            color = colors.ink,
+            color = BrandInk,
             topLeft = Offset(17f * unit, 25.5f * unit),
             size = Size(6f * unit, if (awake) 4.4f * unit else 7.2f * unit),
         )
@@ -127,13 +127,12 @@ private fun eyePath(unit: Float, startX: Float): Path = Path().apply {
     quadraticTo(13.5f * unit, 21.1f * unit, 17.5f * unit, 17.5f * unit)
 }
 
-/** "Tiring" in the grotesque, "Biring" in the serif italic — the wordmark is always both. */
+/** "Tiring" in Roboto, "Biring" in the display face — the wordmark is always both, never slanted. */
 @Composable
 fun Wordmark(
     modifier: Modifier = Modifier,
     fontSize: androidx.compose.ui.unit.TextUnit = 21.sp,
 ) {
-    val colors = TiringTheme.colors
     val type = TiringTheme.type
     Text(
         text = buildAnnotatedString {
@@ -150,7 +149,7 @@ fun Wordmark(
             }
         },
         modifier = modifier,
-        color = colors.ink,
+        color = BrandInk,
         fontSize = fontSize,
         letterSpacing = (-0.6).sp,
     )

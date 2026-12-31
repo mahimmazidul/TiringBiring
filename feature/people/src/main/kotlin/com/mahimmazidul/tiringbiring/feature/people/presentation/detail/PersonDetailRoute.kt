@@ -33,6 +33,7 @@ fun PersonDetailRoute(
         onCloseComposer = viewModel::onCloseComposer,
         onKindChanged = viewModel::onMomentKindChanged,
         onNoteChanged = viewModel::onMomentNoteChanged,
+        onDateChanged = viewModel::onMomentDateChanged,
         onSaveMoment = viewModel::onSaveMoment,
         onDeleteMoment = viewModel::onDeleteMoment,
         onArchive = viewModel::onArchive,

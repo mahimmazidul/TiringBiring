@@ -6,6 +6,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.PersonMoment
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PersonEditor
 import com.mahimmazidul.tiringbiring.feature.people.presentation.SinceContact
+import java.time.LocalDate
 
 object PersonDetailArgs {
     const val PERSON_ID = "personId"
@@ -25,6 +26,8 @@ data class PersonDetailUiState(
     val reminderScheduled: Boolean = false,
     /** The edit sheet, open on this person. Null means it is closed. */
     val editor: PersonEditor? = null,
+    /** Today, from the app's clock, so the composer and the timeline agree on what "today" is. */
+    val today: LocalDate = LocalDate.now(),
 ) {
     val daysSinceContact: Long? get() = (sinceContact as? SinceContact.DaysAgo)?.days
 
@@ -36,6 +39,8 @@ data class MomentComposer(
     val isOpen: Boolean = false,
     val kind: MomentKind = MomentKind.NOTE,
     val note: String = "",
+    /** The day it happened, or the day it will. Null means today, which is most of them. */
+    val date: LocalDate? = null,
 ) {
     val canSave: Boolean get() = note.isNotBlank()
 }

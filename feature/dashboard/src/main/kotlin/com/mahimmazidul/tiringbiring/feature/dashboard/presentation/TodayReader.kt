@@ -7,6 +7,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.TaskSummary
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingAnniversary
 import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingBirthday
+import com.mahimmazidul.tiringbiring.core.domain.model.UpcomingMoment
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveDailyQuoteUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveDoneTodayUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveHabitWeekUseCase
@@ -69,6 +70,7 @@ class TodayReader @Inject constructor(
             nextBirthday = celebrations.nextBirthday,
             habits = habits,
             nextAnniversary = celebrations.nextAnniversary,
+            upcomingMoments = celebrations.upcomingMoments,
         )
     }
 
@@ -102,4 +104,6 @@ data class TodaySnapshot(
     val nextBirthday: UpcomingBirthday?,
     val habits: List<HabitWeek>,
     val nextAnniversary: UpcomingAnniversary? = null,
+    /** The moments dated ahead, soonest first — a trip, a wedding, an exam. */
+    val upcomingMoments: List<UpcomingMoment> = emptyList(),
 )

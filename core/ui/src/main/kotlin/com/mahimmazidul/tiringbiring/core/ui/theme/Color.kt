@@ -305,6 +305,16 @@ val TiringMonoDarkColors: TiringColors = TiringColors(
 )
 
 /**
+ * The mark's own sage, fixed rather than themed: the launcher tile, the top bar logo and the social
+ * card all use this one value, so the app is recognisably the same thing wherever it appears. It is
+ * the night palette's sage, because a tile has to read on somebody else's home screen, not ours.
+ */
+val BrandSage: Color = Color(0xFFA6BE9E)
+
+/** The ink on [BrandSage]: the same near-black the launcher's face is drawn in. */
+val BrandInk: Color = Color(0xFF211F19)
+
+/**
  * Type that sits on an accent fill, chosen by the fill's own lightness: cream on the deep hues,
  * ink on the pale ones. Hand-picking per palette is how a yellow pill ends up with white words.
  */

@@ -86,6 +86,7 @@ import com.mahimmazidul.tiringbiring.core.ui.theme.TiringEasing
 import com.mahimmazidul.tiringbiring.core.ui.adaptive.ShellInsets
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.AnniversaryCard
+import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.ComingUpCard
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.HabitSheet
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.HabitsCard
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTween
@@ -109,6 +110,7 @@ fun DashboardScreen(
     onOpenSettings: () -> Unit,
     onOpenQuotes: () -> Unit,
     modifier: Modifier = Modifier,
+    onOpenPeople: () -> Unit = {},
     onCreateTask: (String) -> Unit = {},
     onToggleTask: (String) -> Unit = {},
     onToggleHabit: (String, Boolean) -> Unit = { _, _ -> },
@@ -272,7 +274,7 @@ private fun TodayBody(
             UtilityCards(state = state)
         }
 
-        LaterCards(state, onToggleHabit, onManageHabits, onOpenQuotes)
+        LaterCards(state, onToggleHabit, onManageHabits, onOpenQuotes, onOpenPeople)
 
         Spacer(modifier = Modifier.height(spacing.xxl + ShellInsets.bottomBar))
     }
@@ -285,6 +287,7 @@ private fun LaterCards(
     onToggleHabit: (String, Boolean) -> Unit,
     onManageHabits: () -> Unit,
     onOpenQuotes: () -> Unit,
+    onOpenPeople: () -> Unit,
 ) {
     StaggeredEntrance(index = 5) {
         HabitsCard(
@@ -297,6 +300,12 @@ private fun LaterCards(
     state.nextAnniversary?.let { anniversary ->
         StaggeredEntrance(index = 6) {
             AnniversaryCard(anniversary = anniversary)
+        }
+    }
+
+    if (state.upcomingMoments.isNotEmpty()) {
+        StaggeredEntrance(index = 6) {
+            ComingUpCard(moments = state.upcomingMoments, onOpenPeople = onOpenPeople)
         }
     }
 

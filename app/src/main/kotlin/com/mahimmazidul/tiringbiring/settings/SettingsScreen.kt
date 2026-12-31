@@ -7,6 +7,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -186,6 +188,7 @@ private fun SettingsHeader(onBack: () -> Unit) {
  * package rather than pasted in, so an About box cannot go stale behind a release.
  */
 @Composable
+@OptIn(ExperimentalLayoutApi::class)
 private fun AboutSection(onOpenLicences: () -> Unit) {
     val colors = TiringTheme.colors
     val context = LocalContext.current
@@ -212,17 +215,26 @@ private fun AboutSection(onOpenLicences: () -> Unit) {
             color = colors.faint,
         )
         Spacer(modifier = Modifier.height(12.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            LinkPill(text = stringResource(R.string.settings_about_source), url = SOURCE_URL)
-            LinkPill(text = stringResource(R.string.settings_about_site), url = SITE_URL)
-        }
-        Spacer(modifier = Modifier.height(8.dp))
-        PillButton(
-            onClick = onOpenLicences,
-            style = PillStyle.Outline,
-            size = PillSize.Small,
+        // Every door out of the card, in one wrapping row: the code, the page, the person, and
+        // what the app is made of. FlowRow so a 320dp screen or 200% text wraps onto a second line
+        // instead of pushing a pill off the card, which is what a plain Row did.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            Text(text = stringResource(R.string.settings_licences))
+            LinkPill(text = stringResource(R.string.settings_about_source), url = AboutLinks.SOURCE)
+            LinkPill(text = stringResource(R.string.settings_about_site), url = AboutLinks.SITE)
+            LinkPill(text = stringResource(R.string.settings_about_github), url = AboutLinks.GITHUB)
+            LinkPill(text = stringResource(R.string.settings_about_telegram), url = AboutLinks.TELEGRAM)
+            LinkPill(text = stringResource(R.string.settings_about_facebook), url = AboutLinks.FACEBOOK)
+            LinkPill(text = stringResource(R.string.settings_about_email), url = AboutLinks.EMAIL)
+            PillButton(
+                onClick = onOpenLicences,
+                style = PillStyle.Outline,
+                size = PillSize.Small,
+            ) {
+                Text(text = stringResource(R.string.settings_licences))
+            }
         }
     }
 }
@@ -474,5 +486,4 @@ private const val FOCUS_FORWARD_LABEL = "+5m"
 private const val BREAK_BACK_LABEL = "−1m"
 private const val BREAK_FORWARD_LABEL = "+1m"
 
-private const val SOURCE_URL = "https://github.com/mahimmazidul/TiringBiring"
-private const val SITE_URL = "https://mahimmazidul.github.io/TiringBiring/"
+

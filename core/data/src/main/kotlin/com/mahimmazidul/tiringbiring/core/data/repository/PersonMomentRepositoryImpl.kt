@@ -19,6 +19,10 @@ class PersonMomentRepositoryImpl @Inject constructor(
         personMomentDao.observeForPerson(personId)
             .map { entities -> entities.map { it.toDomain() } }
 
+    override fun observeAllMoments(): Flow<List<PersonMoment>> =
+        personMomentDao.observeAll()
+            .map { entities -> entities.map { it.toDomain() } }
+
     override suspend fun addMoment(moment: PersonMoment) = personMomentDao.upsert(moment.toEntity())
 
     override suspend fun deleteMoment(momentId: String) = personMomentDao.deleteById(momentId)

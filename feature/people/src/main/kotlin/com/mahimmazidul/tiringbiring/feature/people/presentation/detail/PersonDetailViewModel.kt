@@ -81,6 +81,7 @@ class PersonDetailViewModel @Inject constructor(
             composer = panel.first,
             reminderScheduled = panel.second,
             editor = panel.third,
+            today = today,
         )
     }.stateIn(
         scope = viewModelScope,
@@ -104,6 +105,11 @@ class PersonDetailViewModel @Inject constructor(
         composer.value = composer.value.copy(kind = kind)
     }
 
+    /** The day the moment belongs to — behind today, or ahead of it. */
+    fun onMomentDateChanged(date: LocalDate) {
+        composer.value = composer.value.copy(date = date)
+    }
+
     fun onMomentNoteChanged(note: String) {
         composer.value = composer.value.copy(note = note)
     }
@@ -113,7 +119,7 @@ class PersonDetailViewModel @Inject constructor(
         if (!current.canSave) return
 
         viewModelScope.launch {
-            addMoment(personId = personId, kind = current.kind, note = current.note)
+            addMoment(personId = personId, kind = current.kind, note = current.note, on = current.date)
             composer.value = MomentComposer()
         }
     }

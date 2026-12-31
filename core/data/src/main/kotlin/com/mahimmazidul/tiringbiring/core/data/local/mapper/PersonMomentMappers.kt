@@ -8,7 +8,9 @@ import java.time.Instant
 fun PersonMomentEntity.toDomain(): PersonMoment = PersonMoment(
     id = id,
     personId = personId,
-    kind = MomentKind.valueOf(kind),
+    // A backup written by a newer build can carry a kind this build has never heard of; reading it
+    // as the general event is better than crashing on somebody's file during an import.
+    kind = MomentKind.entries.firstOrNull { entry -> entry.name == kind } ?: MomentKind.EVENT,
     occurredAt = Instant.ofEpochMilli(occurredAt),
     note = note,
 )

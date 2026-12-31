@@ -75,6 +75,17 @@
     <string name="people_moment_meet">Met up</string>
     <string name="people_moment_gift">Gift</string>
     <string name="people_moment_letter">Letter</string>
+    <string name="people_moment_event">Event</string>
+    <string name="people_detail_moment_today">Today</string>
+    <string name="people_detail_moment_yesterday">Yesterday</string>
+    <string name="people_detail_moment_back_today">Back to today</string>
+    <string name="people_detail_moment_previous_month">Previous month</string>
+    <string name="people_detail_moment_next_month">Next month</string>
+    <string name="people_moment_today">Today · %1$s</string>
+    <plurals name="people_moment_in_days">
+        <item quantity="one">in %1$d day</item>
+        <item quantity="other">in %1$d days</item>
+    </plurals>
     <string name="people_detail_remind_me">Remind me to reach out</string>
     <string name="people_detail_reminder_set">Reminder set for tomorrow, 9:00</string>
     <string name="people_photo_add">Add a photo</string>

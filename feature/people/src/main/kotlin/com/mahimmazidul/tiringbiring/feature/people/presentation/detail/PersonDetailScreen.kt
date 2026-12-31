@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -18,6 +20,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.Text
+import androidx.activity.compose.BackHandler
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -35,6 +42,8 @@ import com.mahimmazidul.tiringbiring.core.ui.components.BlobAvatar
 import com.mahimmazidul.tiringbiring.core.ui.components.ChoicePill
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
 import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
+import com.mahimmazidul.tiringbiring.core.ui.components.MonthGrid
+import com.mahimmazidul.tiringbiring.core.ui.components.MonthStepper
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperCard
 import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
 import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
@@ -50,7 +59,10 @@ import com.mahimmazidul.tiringbiring.feature.people.R
 import com.mahimmazidul.tiringbiring.feature.people.presentation.SinceContact
 import com.mahimmazidul.tiringbiring.feature.people.presentation.components.toColor
 import com.mahimmazidul.tiringbiring.feature.people.presentation.personNameKey
+import java.time.LocalDate
+import java.time.YearMonth
 import java.time.ZoneId
+import java.time.temporal.ChronoUnit
 import java.time.format.DateTimeFormatter
 
 @Composable
@@ -63,6 +75,7 @@ fun PersonDetailScreen(
     onCloseComposer: () -> Unit,
     onKindChanged: (MomentKind) -> Unit,
     onNoteChanged: (String) -> Unit,
+    onDateChanged: (LocalDate) -> Unit,
     onSaveMoment: () -> Unit,
     onDeleteMoment: (String) -> Unit,
     onArchive: () -> Unit,
@@ -98,6 +111,7 @@ fun PersonDetailScreen(
                 onCloseComposer = onCloseComposer,
                 onKindChanged = onKindChanged,
                 onNoteChanged = onNoteChanged,
+                onDateChanged = onDateChanged,
                 onSaveMoment = onSaveMoment,
                 onDeleteMoment = onDeleteMoment,
             )
@@ -176,6 +190,7 @@ private fun DetailBody(
     onCloseComposer: () -> Unit,
     onKindChanged: (MomentKind) -> Unit,
     onNoteChanged: (String) -> Unit,
+    onDateChanged: (LocalDate) -> Unit,
     onSaveMoment: () -> Unit,
     onDeleteMoment: (String) -> Unit,
 ) {
@@ -203,15 +218,25 @@ private fun DetailBody(
             onOpenComposer = onOpenComposer,
         )
         birthdayItem(uiState.nextBirthday)
+        // Back closes the composer it opened, rather than walking out of the person and losing
+        // the words the composer was holding.
+        BackHandler(enabled = uiState.composer.isOpen) { onCloseComposer() }
+
         composerItem(
             composer = uiState.composer.takeIf(MomentComposer::isOpen),
+            today = uiState.today,
             onKindChanged = onKindChanged,
             onNoteChanged = onNoteChanged,
+            onDateChanged = onDateChanged,
             onSave = onSaveMoment,
             onClose = onCloseComposer,
         )
         timelineItem(momentCount = uiState.moments.size)
-        momentsItems(moments = uiState.moments, onDeleteMoment = onDeleteMoment)
+        momentsItems(
+            moments = uiState.moments,
+            today = uiState.today,
+            onDeleteMoment = onDeleteMoment,
+        )
     }
 }
 
@@ -278,8 +303,10 @@ private fun LazyListScope.birthdayItem(birthday: UpcomingBirthday?) {
 
 private fun LazyListScope.composerItem(
     composer: MomentComposer?,
+    today: LocalDate,
     onKindChanged: (MomentKind) -> Unit,
     onNoteChanged: (String) -> Unit,
+    onDateChanged: (LocalDate) -> Unit,
     onSave: () -> Unit,
     onClose: () -> Unit,
 ) {
@@ -288,8 +315,10 @@ private fun LazyListScope.composerItem(
     item {
         MomentComposerPanel(
             composer = composer,
+            today = today,
             onKindChanged = onKindChanged,
             onNoteChanged = onNoteChanged,
+            onDateChanged = onDateChanged,
             onSave = onSave,
             onClose = onClose,
         )
@@ -315,10 +344,11 @@ private fun LazyListScope.timelineItem(momentCount: Int) {
 
 private fun LazyListScope.momentsItems(
     moments: List<PersonMoment>,
+    today: LocalDate,
     onDeleteMoment: (String) -> Unit,
 ) {
     items(items = moments, key = PersonMoment::id) { moment ->
-        MomentRow(moment = moment, onDelete = { onDeleteMoment(moment.id) })
+        MomentRow(moment = moment, today = today, onDelete = { onDeleteMoment(moment.id) })
     }
 }
 
@@ -410,22 +440,31 @@ private fun ActionRow(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MomentComposerPanel(
     composer: MomentComposer,
+    today: LocalDate,
     onKindChanged: (MomentKind) -> Unit,
     onNoteChanged: (String) -> Unit,
+    onDateChanged: (LocalDate) -> Unit,
     onSave: () -> Unit,
     onClose: () -> Unit,
 ) {
     val colors = TiringTheme.colors
+    val chosen = composer.date ?: today
+    var pickingDay by remember(composer.isOpen) { mutableStateOf(false) }
 
     PaperCard(modifier = Modifier.fillMaxWidth()) {
         Kicker(text = stringResource(R.string.people_detail_new_moment))
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // Six kinds wrap on a narrow phone; one row of them did not fit once "Event" joined.
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
             MomentKind.entries.forEach { kind ->
                 ChoicePill(
                     text = stringResource(kind.labelRes()),
@@ -434,6 +473,53 @@ private fun MomentComposerPanel(
                     onClick = { onKindChanged(kind) },
                 )
             }
+        }
+
+        Spacer(modifier = Modifier.height(10.dp))
+
+        // When it happened — or when it will. The day is the whole point for an event; for a call
+        // it is simply today, which is why today is what the pill already says.
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            ChoicePill(
+                text = when {
+                    chosen == today -> stringResource(R.string.people_detail_moment_today)
+                    chosen == today.minusDays(1) -> stringResource(R.string.people_detail_moment_yesterday)
+                    else -> chosen.format(dayFormat)
+                },
+                active = pickingDay || chosen != today,
+                fill = colors.sageSoft,
+                onClick = { pickingDay = !pickingDay },
+            )
+            if (chosen != today) {
+                PillButton(
+                    onClick = { onDateChanged(today); pickingDay = false },
+                    style = PillStyle.Ghost,
+                    size = PillSize.Small,
+                ) {
+                    Text(text = stringResource(R.string.people_detail_moment_back_today), color = colors.faint)
+                }
+            }
+        }
+
+        if (pickingDay) {
+            Spacer(modifier = Modifier.height(8.dp))
+            MonthStepper(
+                month = YearMonth.from(chosen),
+                previousLabel = stringResource(R.string.people_detail_moment_previous_month),
+                nextLabel = stringResource(R.string.people_detail_moment_next_month),
+                onPrevious = { onDateChanged(chosen.minusMonths(1)) },
+                onNext = { onDateChanged(chosen.plusMonths(1)) },
+            )
+            MonthGrid(
+                month = YearMonth.from(chosen),
+                today = today,
+                selected = chosen,
+                marks = emptyMap(),
+                onPick = { day -> onDateChanged(day); pickingDay = false },
+            )
         }
 
         Spacer(modifier = Modifier.height(12.dp))
@@ -465,7 +551,7 @@ private fun MomentComposerPanel(
 }
 
 @Composable
-private fun MomentRow(moment: PersonMoment, onDelete: () -> Unit) {
+private fun MomentRow(moment: PersonMoment, today: LocalDate, onDelete: () -> Unit) {
     val colors = TiringTheme.colors
     val type = TiringTheme.type
 
@@ -486,7 +572,7 @@ private fun MomentRow(moment: PersonMoment, onDelete: () -> Unit) {
                     textColor = colors.ink,
                 )
                 Text(
-                    text = moment.occurredAt.atZone(ZoneId.systemDefault()).format(momentFormat),
+                    text = momentLine(moment = moment, today = today),
                     style = type.mono,
                     color = colors.faint,
                 )
@@ -518,6 +604,7 @@ private fun MomentKind.labelRes(): Int = when (this) {
     MomentKind.MEET -> R.string.people_moment_meet
     MomentKind.GIFT -> R.string.people_moment_gift
     MomentKind.LETTER -> R.string.people_moment_letter
+    MomentKind.EVENT -> R.string.people_moment_event
 }
 
 private val AVATAR_SIZE = 68.dp
@@ -526,4 +613,26 @@ private const val TODAY_DAYS = 0L
 private const val CHIP_ALPHA = 0.28f
 private const val BIRTHDAY_FILL = 0.22f
 private val birthdayFormat = DateTimeFormatter.ofPattern("d MMMM")
-private val momentFormat = DateTimeFormatter.ofPattern("d MMM yyyy · HH:mm")
+private val dayFormat = DateTimeFormatter.ofPattern("d MMM yyyy")
+private val clockFormat = DateTimeFormatter.ofPattern("HH:mm")
+
+/**
+ * A moment's day, in the words the app already uses elsewhere: today keeps its clock, because the
+ * time of a call is a fact; anything else is a day. A date ahead says how far ahead it is, because
+ * that is the number a reader is actually after.
+ */
+@Composable
+private fun momentLine(moment: PersonMoment, today: LocalDate): String {
+    val local = moment.occurredAt.atZone(ZoneId.systemDefault())
+    val days = ChronoUnit.DAYS.between(today, local.toLocalDate())
+
+    return when {
+        days == 0L -> stringResource(R.string.people_moment_today, local.format(clockFormat))
+        days > 0L -> {
+            val date = local.format(dayFormat)
+            val away = pluralStringResource(R.plurals.people_moment_in_days, days.toInt(), days)
+            "$date · $away"
+        }
+        else -> local.format(dayFormat)
+    }
+}

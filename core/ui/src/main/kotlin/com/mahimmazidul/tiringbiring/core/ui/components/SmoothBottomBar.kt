@@ -28,6 +28,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
@@ -54,15 +57,18 @@ fun SmoothBottomBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .padding(horizontal = spacing.md)
+            .padding(horizontal = spacing.sm)
             .shadow(elevation = 18.dp, shape = PillShape, clip = false)
             .clip(PillShape)
             .background(colors.chrome)
             .border(Edges.hairline, colors.ink, PillShape)
-            .padding(6.dp),
+            .padding(5.dp),
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
             val slotWidth = maxWidth / items.size
+            // Six labels in a floating pill: at 320dp each slot is under 50dp, where a 9sp word
+            // like "Reminders" is wider than the space it has and spills past the pill's edge.
+            val labelSize = if (slotWidth < 52.dp) COMPACT_LABEL else LABEL
             val selectedColor = items.getOrNull(selectedIndex)?.color
             val pillColor = if (selectedColor == null || selectedColor == Color.Unspecified) {
                 colors.accent
@@ -96,6 +102,7 @@ fun SmoothBottomBar(
                         item = item,
                         selected = index == selectedIndex,
                         onClick = { onSelect(index) },
+                        labelSize = labelSize,
                         modifier = Modifier.weight(ONE_WEIGHT),
                     )
                 }
@@ -109,6 +116,7 @@ private fun NavTab(
     item: BottomBarItem,
     selected: Boolean,
     onClick: () -> Unit,
+    labelSize: TextUnit,
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -140,13 +148,18 @@ private fun NavTab(
         )
         Text(
             text = item.label,
-            style = TiringTheme.type.kicker.copy(fontSize = 9.sp, letterSpacing = 0.6.sp),
+            style = TiringTheme.type.kicker.copy(fontSize = labelSize, letterSpacing = 0.2.sp),
             color = contentColor,
             maxLines = 1,
             softWrap = false,
+            overflow = TextOverflow.Ellipsis,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
 
 private val NAV_HEIGHT = 52.dp
 private const val ONE_WEIGHT = 1f
+private val LABEL = 9.sp
+private val COMPACT_LABEL = 8.sp

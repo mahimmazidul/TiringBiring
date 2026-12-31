@@ -11,6 +11,7 @@ fun DashboardRoute(
     onOpenTasks: () -> Unit,
     onOpenSettings: () -> Unit,
     onOpenQuotes: () -> Unit,
+    onOpenPeople: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: DashboardViewModel = hiltViewModel(),
 ) {
@@ -22,6 +23,7 @@ fun DashboardRoute(
         onOpenSettings = onOpenSettings,
         onOpenQuotes = onOpenQuotes,
         modifier = modifier,
+        onOpenPeople = onOpenPeople,
         onCreateTask = viewModel::onCreateTask,
         onToggleTask = viewModel::onToggleTask,
         onToggleHabit = viewModel::onToggleHabit,

@@ -35,6 +35,9 @@ internal fun NavGraphBuilder.primaryDestinations(navController: NavHostControlle
                 onOpenQuotes = {
                     navController.navigate(AppDestinations.QUOTES) { launchSingleTop = true }
                 },
+                onOpenPeople = {
+                    navController.navigate(AppDestinations.PEOPLE) { launchSingleTop = true }
+                },
             )
         }
     }

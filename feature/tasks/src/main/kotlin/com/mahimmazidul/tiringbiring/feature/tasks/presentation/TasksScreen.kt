@@ -35,6 +35,7 @@ import androidx.compose.material.icons.rounded.Checklist
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -104,6 +105,10 @@ fun TasksScreen(
     var manageOpen by rememberSaveable { mutableStateOf(false) }
     var view by rememberSaveable { mutableStateOf(initialView) }
     var addForDay by remember { mutableStateOf<LocalDate?>(null) }
+
+    // Picking rows is a mode; back leaves the mode. Everything else on this screen is a sheet,
+    // and a sheet already answers back by itself.
+    BackHandler(enabled = uiState.isSelecting) { onIntent(TasksIntent.ClearSelection) }
 
     Box(
         modifier = modifier

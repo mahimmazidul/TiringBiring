@@ -49,6 +49,7 @@ class DashboardViewModel @Inject constructor(
             nextBirthday = day.nextBirthday,
             habits = day.habits,
             nextAnniversary = day.nextAnniversary,
+            upcomingMoments = day.upcomingMoments,
         )
     }.stateIn(
         scope = viewModelScope,

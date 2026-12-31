@@ -12,7 +12,10 @@ interface PersonMomentDao {
     @Query("SELECT * FROM person_moments WHERE person_id = :personId ORDER BY occurred_at DESC")
     fun observeForPerson(personId: String): Flow<List<PersonMomentEntity>>
 
-        @Query("SELECT * FROM person_moments")
+    @Query("SELECT * FROM person_moments ORDER BY occurred_at ASC")
+    fun observeAll(): Flow<List<PersonMomentEntity>>
+
+    @Query("SELECT * FROM person_moments")
     suspend fun listAll(): List<PersonMomentEntity>
 
     @Upsert
