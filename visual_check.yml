@@ -6,24 +6,24 @@ images_dir: screenshots/src/test/snapshots/images/
 staged_dir: visual_check/screenshots/
 report: visual_check.md
 summary:
-  catalogued_states: 55
-  total_captures: 148
-  existing: 148
+  catalogued_states: 59
+  total_captures: 156
+  existing: 156
   needed: 0
   device_only: 22
 groups:
   core_dark:
     description: Every catalogued screen/state in the dark paper palette, 1.0x text, 393dp phone
     condition: {}
-    total: 50
-    existing: 50
+    total: 54
+    existing: 54
     needed: 0
   core_light:
     description: The same catalog in the light paper palette
     condition:
       theme: light
-    total: 50
-    existing: 50
+    total: 54
+    existing: 54
     needed: 0
   tall_phone:
     description: "393x1400dp \u2014 a phone taller than any real one, for the part of a page below the\
@@ -1414,6 +1414,118 @@ captures:
   id: core_light/settings_message_banner/light
   fixture: populated
   overlay: message
+- theme: dark
+  font_scale: 1.0
+  width_dp: 393
+  height_dp: 851
+  direction: ltr
+  monochrome: false
+  dynamic_color: false
+  device: Pixel 5
+  group: core_dark
+  state: notes.populated
+  status: existing
+  test: CatalogPhoneGalleryTest.dark_notes_populated
+  id: core_dark/notes_populated/dark
+  fixture: populated
+- theme: light
+  font_scale: 1.0
+  width_dp: 393
+  height_dp: 851
+  direction: ltr
+  monochrome: false
+  dynamic_color: false
+  device: Pixel 5
+  group: core_light
+  state: notes.populated
+  status: existing
+  test: CatalogPhoneGalleryTest.light_notes_populated
+  id: core_light/notes_populated/light
+  fixture: populated
+- theme: dark
+  font_scale: 1.0
+  width_dp: 393
+  height_dp: 851
+  direction: ltr
+  monochrome: false
+  dynamic_color: false
+  device: Pixel 5
+  group: core_dark
+  state: notes.empty
+  status: existing
+  test: CatalogPhoneGalleryTest.dark_notes_empty
+  id: core_dark/notes_empty/dark
+  fixture: empty
+- theme: light
+  font_scale: 1.0
+  width_dp: 393
+  height_dp: 851
+  direction: ltr
+  monochrome: false
+  dynamic_color: false
+  device: Pixel 5
+  group: core_light
+  state: notes.empty
+  status: existing
+  test: CatalogPhoneGalleryTest.light_notes_empty
+  id: core_light/notes_empty/light
+  fixture: empty
+- theme: dark
+  font_scale: 1.0
+  width_dp: 393
+  height_dp: 851
+  direction: ltr
+  monochrome: false
+  dynamic_color: false
+  device: Pixel 5
+  group: core_dark
+  state: paste.preview
+  status: existing
+  test: CatalogPhoneGalleryTest.dark_paste_preview
+  id: core_dark/paste_preview/dark
+  fixture: populated
+- theme: light
+  font_scale: 1.0
+  width_dp: 393
+  height_dp: 851
+  direction: ltr
+  monochrome: false
+  dynamic_color: false
+  device: Pixel 5
+  group: core_light
+  state: paste.preview
+  status: existing
+  test: CatalogPhoneGalleryTest.light_paste_preview
+  id: core_light/paste_preview/light
+  fixture: populated
+- theme: dark
+  font_scale: 1.0
+  width_dp: 393
+  height_dp: 851
+  direction: ltr
+  monochrome: false
+  dynamic_color: false
+  device: Pixel 5
+  group: core_dark
+  state: paste.added
+  status: existing
+  test: CatalogPhoneGalleryTest.dark_paste_added
+  id: core_dark/paste_added/dark
+  fixture: populated
+- theme: light
+  font_scale: 1.0
+  width_dp: 393
+  height_dp: 851
+  direction: ltr
+  monochrome: false
+  dynamic_color: false
+  device: Pixel 5
+  group: core_light
+  state: paste.added
+  status: existing
+  test: CatalogPhoneGalleryTest.light_paste_added
+  id: core_light/paste_added/light
+  fixture: populated
 - theme: dark
   font_scale: 1.0
   width_dp: 393

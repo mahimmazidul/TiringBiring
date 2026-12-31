@@ -30,6 +30,7 @@ import com.mahimmazidul.tiringbiring.core.domain.model.RepeatRule
 import com.mahimmazidul.tiringbiring.core.domain.model.Task
 import com.mahimmazidul.tiringbiring.core.domain.model.TimerMode
 import com.mahimmazidul.tiringbiring.core.domain.preferences.ThemeMode
+import com.mahimmazidul.tiringbiring.core.domain.routine.ExamRoutineParser
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhase
 import com.mahimmazidul.tiringbiring.core.ui.adaptive.AdaptiveScaffold
 import com.mahimmazidul.tiringbiring.core.ui.components.BottomBarItem
@@ -40,6 +41,10 @@ import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardScr
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardUiState
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.QuickAction
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.components.QuickAddSpeedDial
+import com.mahimmazidul.tiringbiring.feature.notes.presentation.NoteDay
+import com.mahimmazidul.tiringbiring.feature.notes.presentation.NoteLine
+import com.mahimmazidul.tiringbiring.feature.notes.presentation.NotesScreen
+import com.mahimmazidul.tiringbiring.feature.notes.presentation.NotesUiState
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleScreen
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleUiState
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PersonCardUi
@@ -49,23 +54,27 @@ import com.mahimmazidul.tiringbiring.feature.people.presentation.detail.MomentCo
 import com.mahimmazidul.tiringbiring.feature.people.presentation.detail.PersonDetailScreen
 import com.mahimmazidul.tiringbiring.feature.people.presentation.detail.PersonDetailUiState
 import com.mahimmazidul.tiringbiring.feature.quotes.presentation.QuotesScreen
-import com.mahimmazidul.tiringbiring.feature.quotes.share.QuoteShareImage
 import com.mahimmazidul.tiringbiring.feature.quotes.presentation.QuotesUiState
+import com.mahimmazidul.tiringbiring.feature.quotes.share.QuoteShareImage
 import com.mahimmazidul.tiringbiring.feature.reminders.presentation.ReminderPreview
 import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersScreen
 import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersUiState
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.ProjectSummary
-import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.RepeatPicker
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksScreen
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksUiState
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksView
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.components.RepeatPicker
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailScreen
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailUiState
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskEditDraft
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.paste.PasteRow
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.paste.PasteScreen
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.paste.PasteUiState
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersScreen
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersUiState
 import java.time.DayOfWeek
 import java.time.Duration
+import java.time.LocalTime
 
 /**
  * Every catalogued screen or state, drawn once per condition.
@@ -133,6 +142,8 @@ internal object CatalogScene {
             "person_detail" -> PersonDetail(stateId)
             "quotes" -> Quotes(stateId)
             "reminders" -> Reminders(stateId)
+            "notes" -> Notes(stateId)
+            "paste" -> Paste(stateId)
             else -> Shell(stateId)
         }
     }
@@ -143,7 +154,69 @@ internal object CatalogScene {
         "timers" -> TiringSection.TIMERS
         "people", "person_detail" -> TiringSection.PEOPLE
         "quotes" -> TiringSection.QUOTES
+        "paste" -> TiringSection.TASKS
+        "notes" -> TiringSection.TODAY
         else -> TiringSection.REMINDERS
+    }
+
+    // ── notes ────────────────────────────────────────────────────────────────
+
+    @Composable
+    private fun Notes(stateId: String) {
+        val notes = if (stateId == "notes.empty") emptyList() else NOTES_DAYS
+        NotesScreen(
+            uiState = NotesUiState(
+                isLoading = false,
+                days = notes,
+                today = CatalogData.TODAY,
+                draft = if (stateId == "notes.draft") "The boiler man comes at four." else "",
+            ),
+            onBack = {},
+            onDraftChange = {},
+            onAdd = {},
+            onStartEditing = { _, _ -> },
+            onEditingChange = {},
+            onSaveEditing = {},
+            onCancelEditing = {},
+            onDelete = {},
+            onAskClear = {},
+            onCancelClear = {},
+            onConfirmClear = {},
+            onDismissMessage = {},
+        )
+    }
+
+    // ── paste ────────────────────────────────────────────────────────────────
+
+    /**
+     * The real parser running over a real routine: the preview is only worth a picture if the rows
+     * in it were read rather than typed into the fixture.
+     */
+    @Composable
+    private fun Paste(stateId: String) {
+        val text = SAMPLE_ROUTINE
+        val parsed = ExamRoutineParser().parse(text, today = CatalogData.TODAY).mapIndexed { index, row ->
+            PasteRow(
+                id = index,
+                subject = row.subject,
+                day = row.day,
+                time = row.time,
+                isIncluded = index != 1,
+                raw = row.raw,
+            )
+        }
+        PasteScreen(
+            uiState = when (stateId) {
+                "paste.empty" -> PasteUiState()
+                "paste.added" -> PasteUiState(text = text, rows = parsed, addedTasks = parsed.size - 1)
+                "paste.preview" -> PasteUiState(text = text, rows = parsed)
+                else -> PasteUiState(text = text, rows = parsed)
+            },
+            onBack = {},
+            onTextChange = {},
+            onToggleRow = {},
+            onAdd = {},
+        )
     }
 
     // ── dashboard ────────────────────────────────────────────────────────────
@@ -608,4 +681,55 @@ private object SandboxResultRegistry : ActivityResultRegistry() {
 
 private object SandboxResultOwner : ActivityResultRegistryOwner {
     override val activityResultRegistry: ActivityResultRegistry = SandboxResultRegistry
+
+    private val NOTES_DAYS: List<NoteDay> = listOf(
+        NoteDay(
+            day = CatalogData.TODAY,
+            isToday = true,
+            notes = listOf(
+                NoteLine(
+                    id = "n1",
+                    text = "Slept badly, but the walk fixed most of it.",
+                    time = LocalTime.of(9, 12),
+                ),
+                NoteLine(
+                    id = "n2",
+                    text = "Ayesha called back. She sounds better than in March.",
+                    time = LocalTime.of(7, 40),
+                ),
+            ),
+        ),
+        NoteDay(
+            day = CatalogData.TODAY.minusDays(1),
+            isToday = false,
+            notes = listOf(
+                NoteLine(
+                    id = "n3",
+                    text = "Spent the afternoon on the board and got nowhere.",
+                    time = LocalTime.of(18, 5),
+                ),
+            ),
+        ),
+        NoteDay(
+            day = CatalogData.TODAY.minusDays(4),
+            isToday = false,
+            notes = listOf(
+                NoteLine(
+                    id = "n4",
+                    text = "The exam routine is out. Two papers in the first week.",
+                    time = LocalTime.of(21, 30),
+                ),
+            ),
+        ),
+    )
+
+    private val SAMPLE_ROUTINE = """
+        Dhaka Education Board — HSC Examination 2027
+        Exam Centre: 1234, Narayanganj  Page 1 of 2
+        Date        Day       Subject                       Time
+        12/01/2027  Tuesday   Physics 1st Paper             10:00 AM
+        14/01/2027  Thursday  Mathematics 1st Paper         10:00 AM
+        18 Jan 2027 Monday    Chemistry 1st Paper            2:00 PM
+        22 January 2027 Friday  English 1st Paper           2:00 PM
+    """.trimIndent()
 }

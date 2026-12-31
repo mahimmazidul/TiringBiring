@@ -15,6 +15,7 @@ cases only.
  ├── :feature:people
  ├── :feature:quotes
  ├── :feature:reminders
+ ├── :feature:notes
  ├── :core:ui
  ├── :core:data
  └── :core:domain

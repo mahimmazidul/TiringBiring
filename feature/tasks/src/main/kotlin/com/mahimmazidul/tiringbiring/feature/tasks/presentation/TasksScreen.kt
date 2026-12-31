@@ -100,6 +100,7 @@ fun TasksScreen(
     modifier: Modifier = Modifier,
     onManage: TasksManageHandler = TasksManageHandler.Empty,
     initialView: TasksView = TasksView.BOARD,
+    onOpenPaste: () -> Unit = {},
 ) {
     val colors = TiringTheme.colors
     var manageOpen by rememberSaveable { mutableStateOf(false) }
@@ -128,6 +129,7 @@ fun TasksScreen(
             },
             onManageOpen = { manageOpen = true },
             onAddForDay = { day -> addForDay = day },
+            onOpenPaste = onOpenPaste,
         )
 
         // An empty board already draws its own Add task button in the middle of the card; a second
@@ -174,6 +176,7 @@ private fun TasksPane(
     onViewChanged: (TasksView) -> Unit,
     onManageOpen: () -> Unit,
     onAddForDay: (LocalDate) -> Unit,
+    onOpenPaste: () -> Unit,
 ) {
     val spacing = TiringTheme.spacing
 
@@ -190,6 +193,7 @@ private fun TasksPane(
             onViewChanged = onViewChanged,
             onOpenManage = onManageOpen,
             onAddForDay = onAddForDay,
+            onOpenPaste = onOpenPaste,
         )
     }
 }
@@ -259,6 +263,7 @@ private fun TasksBody(
     onViewChanged: (TasksView) -> Unit,
     onOpenManage: () -> Unit,
     onAddForDay: (LocalDate) -> Unit,
+    onOpenPaste: () -> Unit,
 ) {
     val toggle = { taskId: String -> onIntent(TasksIntent.ToggleCompletion(taskId)) }
 
@@ -415,7 +420,12 @@ private fun BoardPage(
                     onViewChanged = onViewChanged,
                 )
                 Spacer(modifier = Modifier.height(spacing.lg))
-                BoardHeader(state = state, onIntent = onIntent, onOpenManage = onOpenManage)
+                BoardHeader(
+                    state = state,
+                    onIntent = onIntent,
+                    onOpenManage = onOpenManage,
+                    onOpenPaste = onOpenPaste,
+                )
                 // The list's own gap closes the rest of the air above the first row, so the page
                 // sits where it always did before anything is scrolled.
                 Spacer(modifier = Modifier.height(spacing.lg - ROW_GAP))
@@ -461,6 +471,7 @@ private fun BoardHeader(
     state: TasksUiState,
     onIntent: (TasksIntent) -> Unit,
     onOpenManage: () -> Unit,
+    onOpenPaste: () -> Unit,
 ) {
     val spacing = TiringTheme.spacing
 
@@ -489,7 +500,7 @@ private fun BoardHeader(
             onManage = onOpenManage,
         )
 
-        SelectPill(state = state, onIntent = onIntent)
+        BoardPills(state = state, onIntent = onIntent, onOpenPaste = onOpenPaste)
 
         state.nextAnniversary?.let { anniversary ->
             Spacer(modifier = Modifier.height(spacing.md))
@@ -835,24 +846,51 @@ private fun SelectionPanel(state: TasksUiState, onIntent: (TasksIntent) -> Unit)
  * mean "pick this one", and a hidden gesture nobody finds is not a feature.
  */
 @Composable
-private fun SelectPill(state: TasksUiState, onIntent: (TasksIntent) -> Unit) {
-    if (state.visibleTasks.isEmpty()) return
+/**
+ * The two quiet actions the board owns: pick rows, or read a routine somebody pasted.
+ *
+ * Pasting is offered even when the board is empty — that is exactly when a term's worth of papers is
+ * worth adding in one go — while picking rows needs rows to pick.
+ */
+@Composable
+private fun BoardPills(
+    state: TasksUiState,
+    onIntent: (TasksIntent) -> Unit,
+    onOpenPaste: () -> Unit,
+) {
+    if (state.visibleTasks.isEmpty() && !state.isSelecting) {
+        Spacer(modifier = Modifier.height(8.dp))
+        PillButton(onClick = onOpenPaste, style = PillStyle.Ghost, size = PillSize.Small) {
+            Text(text = stringResource(R.string.paste_action), color = TiringTheme.colors.faint)
+        }
+        return
+    }
 
     Spacer(modifier = Modifier.height(8.dp))
 
-    PillButton(
-        onClick = {
-            onIntent(if (state.isSelecting) TasksIntent.ClearSelection else TasksIntent.StartSelection)
-        },
-        style = PillStyle.Ghost,
-        size = PillSize.Small,
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(
-            text = stringResource(
-                if (state.isSelecting) R.string.tasks_selection_stop else R.string.tasks_select,
-            ),
-            color = TiringTheme.colors.faint,
-        )
+        PillButton(
+            onClick = {
+                onIntent(
+                    if (state.isSelecting) TasksIntent.ClearSelection else TasksIntent.StartSelection,
+                )
+            },
+            style = PillStyle.Ghost,
+            size = PillSize.Small,
+        ) {
+            Text(
+                text = stringResource(
+                    if (state.isSelecting) R.string.tasks_selection_stop else R.string.tasks_select,
+                ),
+                color = TiringTheme.colors.faint,
+            )
+        }
+        PillButton(onClick = onOpenPaste, style = PillStyle.Ghost, size = PillSize.Small) {
+            Text(text = stringResource(R.string.paste_action), color = TiringTheme.colors.faint)
+        }
     }
 }
 

@@ -63,6 +63,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.style.TextOverflow
 import com.mahimmazidul.tiringbiring.core.domain.model.Habit
 import com.mahimmazidul.tiringbiring.core.domain.model.Priority
 import com.mahimmazidul.tiringbiring.core.domain.model.Quote
@@ -119,6 +120,7 @@ fun DashboardScreen(
     onRenameHabit: (Habit, String) -> Unit = { _, _ -> },
     onArchiveHabit: (Habit) -> Unit = {},
     onMoveHabit: (Habit, Int) -> Unit = { _, _ -> },
+    onOpenNotes: () -> Unit = {},
 ) {
     val colors = TiringTheme.colors
 
@@ -278,7 +280,7 @@ private fun TodayBody(
             UtilityCards(state = state)
         }
 
-        LaterCards(state, onToggleHabit, onManageHabits, onOpenQuotes, onOpenPeople)
+        LaterCards(state, onToggleHabit, onManageHabits, onOpenQuotes, onOpenPeople, onOpenNotes)
 
         Spacer(modifier = Modifier.height(spacing.xxl + ShellInsets.bottomBar))
     }
@@ -292,6 +294,7 @@ private fun LaterCards(
     onManageHabits: () -> Unit,
     onOpenQuotes: () -> Unit,
     onOpenPeople: () -> Unit,
+    onOpenNotes: () -> Unit,
 ) {
     StaggeredEntrance(index = 5) {
         HabitsCard(
@@ -316,6 +319,52 @@ private fun LaterCards(
     state.dailyQuote?.let { quote ->
         StaggeredEntrance(index = 7) {
             DailyQuoteCard(quote = quote, onOpenQuotes = onOpenQuotes)
+        }
+    }
+
+    StaggeredEntrance(index = 8) {
+        NotesCard(latestNote = state.latestNote, onOpenNotes = onOpenNotes)
+    }
+}
+
+/**
+ * The way into Notes from the screen people actually open.
+ *
+ * It shows the last line rather than a label alone, because "Today · 09:12" and the words you wrote
+ * this morning are what make the card worth pressing — and a card that says nothing but "Notes"
+ * never tells you whether you already wrote one.
+ */
+@Composable
+private fun NotesCard(latestNote: NoteLineSummary?, onOpenNotes: () -> Unit) {
+    val colors = TiringTheme.colors
+    val spacing = TiringTheme.spacing
+
+    PaperCard(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onOpenNotes),
+        contentPadding = PaddingValues(spacing.md),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(spacing.sm),
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Kicker(
+                    text = latestNote?.let { note -> "Notes · today ${note.time}" } ?: "Notes",
+                    color = colors.faint,
+                )
+                Spacer(modifier = Modifier.height(6.dp))
+                Text(
+                    text = latestNote?.text ?: "Nothing written today. A line is enough.",
+                    style = if (latestNote == null) TiringTheme.type.meta else TiringTheme.type.body,
+                    color = if (latestNote == null) colors.faint else colors.ink,
+                    maxLines = MAX_NOTE_LINES,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            Text(text = "Open", style = TiringTheme.type.meta, color = colors.accent)
         }
     }
 }
@@ -908,6 +957,7 @@ private const val MAX_DONE_ROWS = 2
 private const val WEIGHT_FILL = 1f
 private const val CONTENT_ENTRY_SCALE = 0.98f
 private const val MIN_GLOW = 0.25f
+private const val MAX_NOTE_LINES = 3
 private const val MAX_GLOW = 0.6f
 private const val SHIMMER_DURATION_MILLIS = 900
 private val SHIMMER_BLOCK_HEIGHT = 96.dp

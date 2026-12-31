@@ -10,6 +10,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.mahimmazidul.tiringbiring.core.ui.transition.LocalNavAnimatedVisibilityScope
 import com.mahimmazidul.tiringbiring.feature.dashboard.presentation.DashboardRoute
+import com.mahimmazidul.tiringbiring.feature.notes.presentation.NotesRoute
 import com.mahimmazidul.tiringbiring.feature.people.presentation.PeopleRoute
 import com.mahimmazidul.tiringbiring.feature.people.presentation.detail.PersonDetailArgs
 import com.mahimmazidul.tiringbiring.feature.people.presentation.detail.PersonDetailRoute
@@ -18,6 +19,7 @@ import com.mahimmazidul.tiringbiring.feature.reminders.presentation.RemindersRou
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.TasksRoute
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailArgs
 import com.mahimmazidul.tiringbiring.feature.tasks.presentation.detail.TaskDetailRoute
+import com.mahimmazidul.tiringbiring.feature.tasks.presentation.paste.PasteRoute
 import com.mahimmazidul.tiringbiring.feature.timers.presentation.TimersRoute
 import com.mahimmazidul.tiringbiring.settings.LicencesScreen
 import com.mahimmazidul.tiringbiring.settings.SettingsRoute
@@ -38,6 +40,9 @@ internal fun NavGraphBuilder.primaryDestinations(navController: NavHostControlle
                 onOpenPeople = {
                     navController.navigate(AppDestinations.PEOPLE) { launchSingleTop = true }
                 },
+                onOpenNotes = {
+                    navController.navigate(AppDestinations.NOTES) { launchSingleTop = true }
+                },
             )
         }
     }
@@ -46,6 +51,7 @@ internal fun NavGraphBuilder.primaryDestinations(navController: NavHostControlle
         AnimatedDestination(scope = this) {
             TasksRoute(
                 onOpenTask = { taskId -> navController.navigate(TaskDetailArgs.route(taskId)) },
+                onOpenPaste = { navController.navigate(AppDestinations.TASKS_PASTE) },
             )
         }
     }
@@ -68,6 +74,22 @@ internal fun NavGraphBuilder.primaryDestinations(navController: NavHostControlle
 
     composable(AppDestinations.REMINDERS) {
         AnimatedDestination(scope = this) { RemindersRoute() }
+    }
+}
+
+internal fun NavGraphBuilder.notesDestination(navController: NavHostController) {
+    composable(AppDestinations.NOTES) {
+        AnimatedDestination(scope = this) {
+            NotesRoute(onBack = { navController.popBackStack() })
+        }
+    }
+}
+
+internal fun NavGraphBuilder.pasteDestination(navController: NavHostController) {
+    composable(AppDestinations.TASKS_PASTE) {
+        AnimatedDestination(scope = this) {
+            PasteRoute(onBack = { navController.popBackStack() })
+        }
     }
 }
 

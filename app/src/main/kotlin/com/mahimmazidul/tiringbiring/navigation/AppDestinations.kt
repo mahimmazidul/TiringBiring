@@ -8,6 +8,12 @@ object AppDestinations {
     const val QUOTES = "quotes"
     const val REMINDERS = "reminders"
 
+    /** Reached from Today, not from the bar: the six slots stay as they are. */
+    const val NOTES = "notes"
+
+    /** The paste importer, a pushed screen inside the tasks section. */
+    const val TASKS_PASTE = "tasks/paste"
+
     const val SETTINGS = "settings"
     const val LICENCES = "licences"
 

@@ -32,6 +32,8 @@ fun TiringBiringNavHost(
         },
     ) {
         primaryDestinations(navController)
+        notesDestination(navController)
+        pasteDestination(navController)
         taskDetailDestination(navController)
         personDetailDestination(navController)
         settingsDestinations(navController)

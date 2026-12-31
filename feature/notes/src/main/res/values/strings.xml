@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notes_kicker">Notes · what the day said</string>
+    <string name="notes_back">Back</string>
+    <string name="notes_menu">Notes actions</string>
+
+    <string name="notes_today_label">Today</string>
+    <string name="notes_today_placeholder">A line about the day. Anything at all.</string>
+    <string name="notes_add">Add</string>
+    <string name="notes_save">Save</string>
+    <string name="notes_cancel">Cancel</string>
+    <string name="notes_delete">Delete this note</string>
+
+    <string name="notes_message_dismiss">Dismiss</string>
+    <string name="notes_empty_title">Nothing written yet</string>
+    <string name="notes_empty_body">The first line is the hardest one. One is enough.</string>
+
+    <string name="notes_clear_previous">Clear previous days</string>
+    <string name="notes_clear_all">Clear everything</string>
+    <string name="notes_clear_previous_title">Clear previous days?</string>
+    <string name="notes_clear_all_title">Clear every note?</string>
+    <string name="notes_clear_body">This deletes %1$d notes. There is no undo.</string>
+    <string name="notes_clear_confirm">Delete</string>
+</resources>

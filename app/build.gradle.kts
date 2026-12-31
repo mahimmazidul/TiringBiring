@@ -128,6 +128,7 @@ dependencies {
     implementation(projects.feature.people)
     implementation(projects.feature.quotes)
     implementation(projects.feature.reminders)
+    implementation(projects.feature.notes)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

@@ -186,6 +186,22 @@ class CatalogPhoneGalleryTest {
         CatalogScene.Render("quotes.share_image", light = true)
     }
     @Test
+    fun dark_notes_populated() = paparazzi.snapshot {
+        CatalogScene.Render("notes.populated", light = false)
+    }
+    @Test
+    fun dark_notes_empty() = paparazzi.snapshot {
+        CatalogScene.Render("notes.empty", light = false)
+    }
+    @Test
+    fun dark_paste_preview() = paparazzi.snapshot {
+        CatalogScene.Render("paste.preview", light = false)
+    }
+    @Test
+    fun dark_paste_added() = paparazzi.snapshot {
+        CatalogScene.Render("paste.added", light = false)
+    }
+    @Test
     fun dark_reminders_populated_with_preview() = paparazzi.snapshot {
         CatalogScene.Render("reminders.populated_with_preview", light = false)
     }
@@ -353,6 +369,22 @@ class CatalogPhoneGalleryTest {
     @Test
     fun light_quotes_empty() = paparazzi.snapshot {
         CatalogScene.Render("quotes.empty", light = true)
+    }
+    @Test
+    fun light_notes_populated() = paparazzi.snapshot {
+        CatalogScene.Render("notes.populated", light = true)
+    }
+    @Test
+    fun light_notes_empty() = paparazzi.snapshot {
+        CatalogScene.Render("notes.empty", light = true)
+    }
+    @Test
+    fun light_paste_preview() = paparazzi.snapshot {
+        CatalogScene.Render("paste.preview", light = true)
+    }
+    @Test
+    fun light_paste_added() = paparazzi.snapshot {
+        CatalogScene.Render("paste.added", light = true)
     }
     @Test
     fun light_reminders_populated_with_preview() = paparazzi.snapshot {

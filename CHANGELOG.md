@@ -4,6 +4,60 @@ All notable changes to TiringBiring are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] — 2026-12-31
+
+Two ways to get things out of your head and into the app, and both of them start from a screen you
+already had open.
+
+The first is Notes. It is one page, reached from a card on Today, and a note is a line and a clock
+time. There is no title field, no folder, no colour: you write "the boiler man comes at four" and it
+keeps the hour. A day's lines stack under that day, newest first, and the days before it stack
+underneath — Today, Yesterday, then dates — so this morning is a tap away and last Tuesday is still
+findable without a search box. Everything written is editable where it sits, and a line you regret
+goes with the bin beside it.
+
+Clearing is asked for, never assumed. The menu offers two different verbs — *clear previous days*
+and *clear everything, including today* — and each one names how many lines it would take before it
+takes them. There is no undo yet; the confirm dialog says so in as many words.
+
+The second is Paste a list, which lives on the Tasks board beside Select. An exam routine pasted
+into that box — a term's worth of papers copied out of a PDF or a message — is read line by line and
+shown back to you as tasks before anything is written: subject, date, time, one row per paper, each
+with a box to leave it out. Press the button and each row becomes a task due at the hour on the line,
+with a reminder an hour before it.
+
+It reads what people actually paste: `12/01/2027`, `20-01-2027`, `12.1.27`, `18 Jan 2027`,
+`January 24, 2027`, `১০:০০` and `১২/০১/২০২৭` and `১৮ জানুয়ারি ২০২৭`, `10:00 AM`, `2:00pm`, `10.30`,
+`সকাল ১০টা`, `দুপুর ২টা`. Headers, page numbers and "Exam Centre" lines carry no date, so they drop
+out by themselves instead of becoming tasks called "Page 1 of 2". A line with a date but no hour
+still becomes a task, at nine in the morning, and the preview says so rather than pretending. A
+paper whose hour has already passed is still added — it just does not get a reminder for a time that
+is gone. Bengali numerals are read as numerals, which is the reason this is a paste box and not a
+camera: no on-device text recogniser reads Bengali, so a photo of a Bengali routine would give back
+noise, and a photographed table wraps and misaligns even when it does work.
+
+### Added
+
+- **Notes**, reached from Today instead of taking a seventh seat in the bar — the six sections stay
+  as they are. Many notes per day, grouped by day, editable in place, deletable one at a time, and
+  clearable by one of two explicitly different scopes, each with a count and a confirm.
+- **Paste a list** on the board: an editable preview of what was understood, one row per paper, and
+  a task per included row at the time on the line with a reminder an hour before.
+- Notes are part of the backup file. The export format went to version 4 and carries a `notes`
+  array; an older file still imports, it simply has no notes to bring back.
+- **156 photographs** of 55 screen/state combinations, up from 148, with the two new screens in both
+  themes — the gallery runs the real parser over a real routine rather than a fixture typed to look
+  right.
+
+### Changed
+
+- The Tasks board's quiet row is now two pills, Select and Paste a list. Pasting is offered even on
+  an empty board, which is when a whole routine is worth adding at once; picking rows still waits
+  for rows.
+- Today ends with a Notes card that shows the last line written today, or says that nothing has been
+  written yet. A card that only said "Notes" would never tell you whether you already wrote one.
+- The database is at version 12: one new `notes` table, indexed by day, with a migration from 11.
+
 ## [1.2.0] — 2026-12-31
 
 This one is mostly about a machine looking at the app instead of me guessing at it — and about what

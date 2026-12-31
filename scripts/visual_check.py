@@ -68,6 +68,10 @@ STATES: list[tuple[str, str, str]] = [
     ("reminders", "missed_sweep", "Missed tasks list without an input preview"),
     ("settings", "populated", "Name, theme, dynamic colour, mono, quote hour, cadence, backup"),
     ("settings", "message_banner", "Export/import/seed result message shown"),
+    ("notes", "populated", "Today's lines, with the days before them underneath"),
+    ("notes", "empty", "Nothing written yet, and the field waiting for the first line"),
+    ("paste", "preview", "A routine pasted, parsed into rows of subject, day and time"),
+    ("paste", "added", "What the importer reports after writing the tasks"),
     ("licences", "default", "Bundled font and library licences"),
     ("onboarding", "welcome", "Page 1 — name"),
     ("onboarding", "permission_allowed", "Page 2 — notifications already on"),
@@ -77,7 +81,7 @@ STATES: list[tuple[str, str, str]] = [
     ("shell", "compact_mini_timer", "Compact bottom bar + MiniTimer mid-session"),
 ]
 
-assert len(STATES) == 51
+assert len(STATES) == 55
 assert len({(s, t) for s, t, _ in STATES}) == len(STATES)
 
 DESCRIPTIONS = {f"{s}.{t}": d for s, t, d in STATES}
@@ -94,6 +98,8 @@ SURFACE_LABELS = {
     "person_detail": "Person Detail",
     "quotes": "Quotes",
     "reminders": "Reminders",
+    "notes": "Notes",
+    "paste": "Paste a routine",
     "settings": "Settings",
     "licences": "Licences",
     "onboarding": "Onboarding",
@@ -154,6 +160,10 @@ CORE_DARK_EXISTING = {
     "quotes.share_image": "CatalogPhoneGalleryTest.dark_quotes_share_image",
     "settings.populated": "AppCatalogGalleryTest.dark_settings_populated",
     "settings.message_banner": "AppCatalogGalleryTest.dark_settings_message_banner",
+    "notes.populated": "CatalogPhoneGalleryTest.dark_notes_populated",
+    "notes.empty": "CatalogPhoneGalleryTest.dark_notes_empty",
+    "paste.preview": "CatalogPhoneGalleryTest.dark_paste_preview",
+    "paste.added": "CatalogPhoneGalleryTest.dark_paste_added",
     "licences.default": "AppCatalogGalleryTest.dark_licences_default",
     "onboarding.welcome": "AppCatalogGalleryTest.dark_onboarding_welcome",
     "onboarding.permission_allowed": "AppCatalogGalleryTest.dark_onboarding_permission_allowed",
@@ -217,6 +227,10 @@ CORE_LIGHT_EXISTING = {
     "quotes.share_image": "CatalogPhoneGalleryTest.light_quotes_share_image",
     "settings.populated": "AppCatalogGalleryTest.light_settings_populated",
     "settings.message_banner": "AppCatalogGalleryTest.light_settings_message_banner",
+    "notes.populated": "CatalogPhoneGalleryTest.light_notes_populated",
+    "notes.empty": "CatalogPhoneGalleryTest.light_notes_empty",
+    "paste.preview": "CatalogPhoneGalleryTest.light_paste_preview",
+    "paste.added": "CatalogPhoneGalleryTest.light_paste_added",
     "licences.default": "AppCatalogGalleryTest.light_licences_default",
     "onboarding.welcome": "AppCatalogGalleryTest.light_onboarding_welcome",
     "onboarding.permission_allowed": "AppCatalogGalleryTest.light_onboarding_permission_allowed",

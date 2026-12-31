@@ -35,6 +35,7 @@ dependencies {
     implementation(projects.feature.people)
     implementation(projects.feature.quotes)
     implementation(projects.feature.reminders)
+    implementation(projects.feature.notes)
 
     // The person editor opens a photo picker, and a picker asks the window for a result registry.
     // The gallery hands it a stand-in; that interface lives in activity-compose.

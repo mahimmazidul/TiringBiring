@@ -7,14 +7,16 @@ import java.time.DayOfWeek
 import com.mahimmazidul.tiringbiring.core.domain.time.ClockProvider
 import com.mahimmazidul.tiringbiring.core.domain.time.DayPhaseResolver
 import com.mahimmazidul.tiringbiring.core.domain.usecase.CreateTaskUseCase
+import com.mahimmazidul.tiringbiring.core.domain.usecase.ObserveNotesUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ManageBoardUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleHabitCheckUseCase
 import com.mahimmazidul.tiringbiring.core.domain.usecase.ToggleTaskCompletionUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
+import java.time.format.DateTimeFormatter
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -31,10 +33,13 @@ class DashboardViewModel @Inject constructor(
     private val toggleTask: ToggleTaskCompletionUseCase,
     private val toggleHabit: ToggleHabitCheckUseCase,
     private val board: ManageBoardUseCase,
+    private val notes: ObserveNotesUseCase,
     private val clockProvider: ClockProvider,
 ) : ViewModel() {
 
-    val uiState: StateFlow<DashboardUiState> = reader.day.map { day ->
+    private val zone = clockProvider.zone()
+
+    val uiState: StateFlow<DashboardUiState> = combine(reader.day, notes()) { day, written ->
         DashboardUiState.Ready(
             displayName = day.displayName,
             dayPhase = DayPhaseResolver.resolve(clockProvider.localTime()),
@@ -50,6 +55,15 @@ class DashboardViewModel @Inject constructor(
             habits = day.habits,
             nextAnniversary = day.nextAnniversary,
             upcomingMoments = day.upcomingMoments,
+            // Today's newest line, if there is one: the card is a door with something behind it.
+            latestNote = written.firstOrNull { note -> note.day == clockProvider.today() }
+                ?.let { note ->
+                    NoteLineSummary(
+                        text = note.text,
+                        time = note.createdAt.atZone(zone).toLocalTime()
+                            .format(DateTimeFormatter.ofPattern("HH:mm")),
+                    )
+                },
         )
     }.stateIn(
         scope = viewModelScope,

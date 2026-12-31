@@ -32,6 +32,7 @@ include(":feature:timers")
 include(":feature:people")
 include(":feature:quotes")
 include(":feature:reminders")
+include(":feature:notes")
 
 // Renders the real screens to PNG on the JVM for the README and the store listing.
 include(":screenshots")

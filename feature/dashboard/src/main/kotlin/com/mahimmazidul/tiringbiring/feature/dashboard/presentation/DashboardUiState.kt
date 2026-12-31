@@ -36,5 +36,13 @@ sealed interface DashboardUiState {
         val nextAnniversary: UpcomingAnniversary? = null,
         /** What is coming up for the people you keep: written on a person, dated ahead. */
         val upcomingMoments: List<UpcomingMoment> = emptyList(),
+        /** The last line written today, so the card that opens Notes can show it. */
+        val latestNote: NoteLineSummary? = null,
     ) : DashboardUiState
 }
+
+/** A note as the Today card draws it: the words, and the clock time they were written at. */
+data class NoteLineSummary(
+    val text: String,
+    val time: String,
+)

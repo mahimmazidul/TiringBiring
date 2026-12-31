@@ -60,6 +60,22 @@ for the week. Finishing a task files it here, with the hour it happened.
 Tap the microphone and speak the task; the words arrive typed. Blips of thought can be recorded as
 voice notes on a task and played back later.
 
+A routine can be pasted in instead of typed. Press **Paste a list** under the board's header, paste
+an exam routine — or any list of dates and subjects — and every line with a date on it comes back as
+a row: subject, day, hour, with a box to leave that row out. Press Add and each included row is a
+task due at the hour on the line, with a reminder an hour before. Nothing is written until you press
+Add, so a wrapped or mangled copy is fixed in the preview rather than on the board. Bengali numerals
+and Bengali month names are read as written, which is the reason this is a paste box rather than a
+camera: no on-device recogniser reads Bengali.
+
+### Notes
+
+One page, reached from the card at the bottom of Today rather than a seventh seat in the bar. A note
+is a line and the hour you wrote it: no title, no folder. Today's lines stack newest first, the days
+before them underneath, and every line is editable where it sits. The header menu clears either
+*previous days* or *everything including today*, each naming the count before it takes anything.
+See [docs/NOTES.md](docs/NOTES.md).
+
 ### Focus
 
 A Pomodoro timer with three profiles: 25/5, 50/10 and 90/20. Flow mode counts up and pays out break
@@ -136,7 +152,7 @@ away from the code. Regenerate with:
 |---|---|---|---|
 | ![Focus](docs/screenshots/timers.png) | ![People](docs/screenshots/people.png) | ![Quotes](docs/screenshots/quotes.png) | ![Reminders](docs/screenshots/reminders.png) |
 
-The table above is the short version. Every screen in every state it can be in — 148 renders of 51
+The table above is the short version. Every screen in every state it can be in — 156 renders of 55
 states, plus the 22 that need a real device and why — is indexed in
 [`visual_check.md`](visual_check.md) and stored under `visual_check/screenshots/`. That index is
 generated from the tests, not hand-maintained: `python3 scripts/visual_check.py validate` fails if
@@ -188,7 +204,7 @@ app/                navigation, settings, onboarding, widget, launcher icon
 core/domain/        models, engines, use cases, interfaces, in plain Kotlin
 core/data/          Room with migrations, DataStore, alarms, notifications, repositories
 core/ui/            theme, motion, components, platform helpers (dictation, recorder, photos)
-feature/            dashboard, tasks, timers, people, quotes, reminders
+feature/            dashboard, tasks, notes, timers, people, quotes, reminders
 screenshots/        Paparazzi galleries that render the real screens
 site/               the landing page, a static build deployed on its own
 ```
@@ -197,6 +213,7 @@ site/               the landing page, a static build deployed on its own
 |---|---|
 | [docs/DESIGN.md](docs/DESIGN.md) | the paper-and-sage system: tokens, type, edge, shadow, the mark |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | modules, data flow, why the boundaries sit where they do |
+| [docs/NOTES.md](docs/NOTES.md) | notes, and what the paste importer reads and refuses |
 | [docs/QA.md](docs/QA.md) | what the snapshot pass covers, and its limits |
 | [ROADMAP.md](ROADMAP.md) | what is shipped, what is next, what was dropped and why |
 | [BUILD.md](BUILD.md) | signing, splitting, versionCodes, reproducible builds |

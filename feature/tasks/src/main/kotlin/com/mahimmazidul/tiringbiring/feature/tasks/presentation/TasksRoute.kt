@@ -9,6 +9,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 @Composable
 fun TasksRoute(
     onOpenTask: (String) -> Unit,
+    onOpenPaste: () -> Unit,
     modifier: Modifier = Modifier,
     viewModel: TasksViewModel = hiltViewModel(),
 ) {
@@ -18,6 +19,7 @@ fun TasksRoute(
         uiState = uiState,
         onIntent = viewModel::onIntent,
         onOpenTask = onOpenTask,
+        onOpenPaste = onOpenPaste,
         modifier = modifier,
         onManage = TasksManageHandler(
             renameTag = viewModel.admin::renameTag,

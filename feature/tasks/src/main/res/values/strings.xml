@@ -192,4 +192,22 @@
         <item quantity="one">%1$d task picked</item>
         <item quantity="other">%1$d tasks picked</item>
     </plurals>
+
+    <string name="paste_action">Paste a list</string>
+    <string name="paste_kicker">Tasks · paste a routine</string>
+    <string name="paste_back">Back</string>
+    <string name="paste_field_label">Paste the routine</string>
+    <string name="paste_field_placeholder">12/01/2027  Physics 1st Paper  10:00 AM</string>
+    <string name="paste_field_helper">One paper per line. Dates, times and Bengali numerals are read as written.</string>
+    <string name="paste_found">%1$d lines understood</string>
+    <string name="paste_row_toggle">Include %1$s</string>
+    <string name="paste_add">Add %1$d tasks</string>
+    <string name="paste_empty_title">Nothing pasted yet</string>
+    <string name="paste_empty_body">Paste an exam routine above and each line becomes a task with its own date and time.</string>
+    <string name="paste_nothing_title">No dates in that text</string>
+    <string name="paste_nothing_body">A line becomes a task when it carries a date: 12/01/2027, 18 Jan, ১২/০১/২০২৭.</string>
+    <string name="paste_added_title">%1$d tasks added</string>
+    <string name="paste_added_body_reminders">Each one is due at the time on the line, with a reminder an hour before.</string>
+    <string name="paste_added_body">Rows whose hour had already passed were added without a reminder.</string>
+    <string name="paste_done">Back to the board</string>
 </resources>
