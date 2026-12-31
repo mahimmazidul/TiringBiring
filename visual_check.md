@@ -1,6 +1,6 @@
 # visual_check.md — manual visual inspection
 
-**152 screenshots** cover **53 distinct screen/state combinations** in 11 capture groups. **149** are ready to inspect below; **3** more have Paparazzi `@Test` methods and appear after running the workflow; **0** still need new tests. **22** system/widget states need a real device and are listed at the end.
+**148 screenshots** cover **51 distinct screen/state combinations** in 11 capture groups. **148** are ready to inspect below; **0** more have Paparazzi `@Test` methods and appear after running the workflow; **0** still need new tests. **22** system/widget states need a real device and are listed at the end.
 
 Generated from [`visual_check.yml`](visual_check.yml) by [`scripts/visual_check.py`](scripts/visual_check.py). Images are organized as `visual_check/screenshots/<group>/<surface>_<state>/<condition>.png`. Tick a box as you inspect it.
 
@@ -9,20 +9,20 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 ## Contents
 
 - [Dashboard](#dashboard) — 16/16 rendered
-- [Tasks Board](#tasks-board) — 21/22 rendered
+- [Tasks Board](#tasks-board) — 22/22 rendered
 - [Tasks Calendar](#tasks-calendar) — 4/4 rendered
 - [Tasks Week](#tasks-week) — 4/4 rendered
 - [Tasks Done](#tasks-done) — 4/4 rendered
-- [Task Detail](#task-detail) — 9/10 rendered
+- [Task Detail](#task-detail) — 10/10 rendered
 - [Focus Timers](#focus-timers) — 18/18 rendered
-- [People](#people) — 17/18 rendered
+- [People](#people) — 18/18 rendered
 - [Person Detail](#person-detail) — 6/6 rendered
 - [Quotes](#quotes) — 14/14 rendered
 - [Reminders](#reminders) — 10/10 rendered
 - [Settings](#settings) — 6/6 rendered
 - [Licences](#licences) — 2/2 rendered
 - [Onboarding](#onboarding) — 8/8 rendered
-- [Shell and Adaptive Navigation](#shell-and-adaptive-navigation) — 6/6 rendered
+- [Shell and Adaptive Navigation](#shell-and-adaptive-navigation) — 2/2 rendered
 - [Edge Empty States](#edge-empty-states) — 1/1 rendered
 - [Edge Hostile People](#edge-hostile-people) — 1/1 rendered
 - [Edge Task Detail with Voice Notes](#edge-task-detail-with-voice-notes) — 1/1 rendered
@@ -67,7 +67,7 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 
 ### Tasks Board
 
-21/22 rendered
+22/22 rendered
 
 - [ ] **`core_dark/tasks_board_populated/dark`** — BOARD with projects, tags, priorities, repeats and spent time (dark; data `populated`) — <img src="visual_check/screenshots/core_dark/tasks_board_populated/dark.png" width="200" alt="core_dark/tasks_board_populated/dark"> [full size](visual_check/screenshots/core_dark/tasks_board_populated/dark.png)
 - [ ] **`core_light/tasks_board_populated/light`** — BOARD with projects, tags, priorities, repeats and spent time (light; data `populated`) — <img src="visual_check/screenshots/core_light/tasks_board_populated/light.png" width="200" alt="core_light/tasks_board_populated/light"> [full size](visual_check/screenshots/core_light/tasks_board_populated/light.png)
@@ -85,7 +85,7 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 - [ ] **`monochrome/tasks_board_populated/light-mono`** — BOARD with projects, tags, priorities, repeats and spent time (light, mono; data `populated`) — <img src="visual_check/screenshots/monochrome/tasks_board_populated/light-mono.png" width="200" alt="monochrome/tasks_board_populated/light-mono"> [full size](visual_check/screenshots/monochrome/tasks_board_populated/light-mono.png)
 - [ ] **`dynamic_color/tasks_board_populated/dark-dynamic`** — BOARD with projects, tags, priorities, repeats and spent time (dark, dynamic colour; data `populated`) — <img src="visual_check/screenshots/dynamic_color/tasks_board_populated/dark-dynamic.png" width="200" alt="dynamic_color/tasks_board_populated/dark-dynamic"> [full size](visual_check/screenshots/dynamic_color/tasks_board_populated/dark-dynamic.png)
 - [ ] **`dynamic_color/tasks_board_populated/light-dynamic`** — BOARD with projects, tags, priorities, repeats and spent time (light, dynamic colour; data `populated`) — <img src="visual_check/screenshots/dynamic_color/tasks_board_populated/light-dynamic.png" width="200" alt="dynamic_color/tasks_board_populated/light-dynamic"> [full size](visual_check/screenshots/dynamic_color/tasks_board_populated/light-dynamic.png)
-- [ ] **`font_150/tasks_board_populated/dark-f1.5`** — BOARD with projects, tags, priorities, repeats and spent time (dark, 1.5x text; data `populated`) — *not rendered yet*
+- [ ] **`font_150/tasks_board_populated/dark-f1.5`** — BOARD with projects, tags, priorities, repeats and spent time (dark, 1.5x text; data `populated`) — <img src="visual_check/screenshots/font_150/tasks_board_populated/dark-f1.5.png" width="200" alt="font_150/tasks_board_populated/dark-f1.5"> [full size](visual_check/screenshots/font_150/tasks_board_populated/dark-f1.5.png)
 - [ ] **`font_200/tasks_board_populated/dark-f2`** — BOARD with projects, tags, priorities, repeats and spent time (dark, 2x text; data `populated`) — <img src="visual_check/screenshots/font_200/tasks_board_populated/dark-f2.png" width="200" alt="font_200/tasks_board_populated/dark-f2"> [full size](visual_check/screenshots/font_200/tasks_board_populated/dark-f2.png)
 - [ ] **`narrow_320dp/tasks_board_populated/dark-w320`** — BOARD with projects, tags, priorities, repeats and spent time (dark, 320dp; data `populated`) — <img src="visual_check/screenshots/narrow_320dp/tasks_board_populated/dark-w320.png" width="200" alt="narrow_320dp/tasks_board_populated/dark-w320"> [full size](visual_check/screenshots/narrow_320dp/tasks_board_populated/dark-w320.png)
 - [ ] **`rtl/tasks_board_populated/dark-rtl`** — BOARD with projects, tags, priorities, repeats and spent time (dark, RTL; data `populated`) — <img src="visual_check/screenshots/rtl/tasks_board_populated/dark-rtl.png" width="200" alt="rtl/tasks_board_populated/dark-rtl"> [full size](visual_check/screenshots/rtl/tasks_board_populated/dark-rtl.png)
@@ -121,7 +121,7 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 
 ### Task Detail
 
-9/10 rendered
+10/10 rendered
 
 - [ ] **`core_dark/task_detail_ready_with_media/dark`** — Ready with description, attachments and voice notes (dark; data `populated`) — <img src="visual_check/screenshots/core_dark/task_detail_ready_with_media/dark.png" width="200" alt="core_dark/task_detail_ready_with_media/dark"> [full size](visual_check/screenshots/core_dark/task_detail_ready_with_media/dark.png)
 - [ ] **`core_light/task_detail_ready_with_media/light`** — Ready with description, attachments and voice notes (light; data `populated`) — <img src="visual_check/screenshots/core_light/task_detail_ready_with_media/light.png" width="200" alt="core_light/task_detail_ready_with_media/light"> [full size](visual_check/screenshots/core_light/task_detail_ready_with_media/light.png)
@@ -129,7 +129,7 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 - [ ] **`core_light/task_detail_minimal/light`** — Ready: title only (light; data `populated`) — <img src="visual_check/screenshots/core_light/task_detail_minimal/light.png" width="200" alt="core_light/task_detail_minimal/light"> [full size](visual_check/screenshots/core_light/task_detail_minimal/light.png)
 - [ ] **`core_dark/task_detail_loading/dark`** — TaskDetailUiState.Loading (dark; data `loading`) — <img src="visual_check/screenshots/core_dark/task_detail_loading/dark.png" width="200" alt="core_dark/task_detail_loading/dark"> [full size](visual_check/screenshots/core_dark/task_detail_loading/dark.png)
 - [ ] **`core_light/task_detail_loading/light`** — TaskDetailUiState.Loading (light; data `loading`) — <img src="visual_check/screenshots/core_light/task_detail_loading/light.png" width="200" alt="core_light/task_detail_loading/light"> [full size](visual_check/screenshots/core_light/task_detail_loading/light.png)
-- [ ] **`font_150/task_detail_ready_with_media/dark-f1.5`** — Ready with description, attachments and voice notes (dark, 1.5x text; data `populated`) — *not rendered yet*
+- [ ] **`font_150/task_detail_ready_with_media/dark-f1.5`** — Ready with description, attachments and voice notes (dark, 1.5x text; data `populated`) — <img src="visual_check/screenshots/font_150/task_detail_ready_with_media/dark-f1.5.png" width="200" alt="font_150/task_detail_ready_with_media/dark-f1.5"> [full size](visual_check/screenshots/font_150/task_detail_ready_with_media/dark-f1.5.png)
 - [ ] **`font_200/task_detail_ready_with_media/dark-f2`** — Ready with description, attachments and voice notes (dark, 2x text; data `populated`) — <img src="visual_check/screenshots/font_200/task_detail_ready_with_media/dark-f2.png" width="200" alt="font_200/task_detail_ready_with_media/dark-f2"> [full size](visual_check/screenshots/font_200/task_detail_ready_with_media/dark-f2.png)
 - [ ] **`narrow_320dp/task_detail_ready_with_media/dark-w320`** — Ready with description, attachments and voice notes (dark, 320dp; data `populated`) — <img src="visual_check/screenshots/narrow_320dp/task_detail_ready_with_media/dark-w320.png" width="200" alt="narrow_320dp/task_detail_ready_with_media/dark-w320"> [full size](visual_check/screenshots/narrow_320dp/task_detail_ready_with_media/dark-w320.png)
 - [ ] **`rtl/task_detail_ready_with_media/dark-rtl`** — Ready with description, attachments and voice notes (dark, RTL; data `populated`) — <img src="visual_check/screenshots/rtl/task_detail_ready_with_media/dark-rtl.png" width="200" alt="rtl/task_detail_ready_with_media/dark-rtl"> [full size](visual_check/screenshots/rtl/task_detail_ready_with_media/dark-rtl.png)
@@ -159,7 +159,7 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 
 ### People
 
-17/18 rendered
+18/18 rendered
 
 - [ ] **`core_dark/people_populated/dark`** — Grid with monograms, photos and cadence (dark; data `populated`) — <img src="visual_check/screenshots/core_dark/people_populated/dark.png" width="200" alt="core_dark/people_populated/dark"> [full size](visual_check/screenshots/core_dark/people_populated/dark.png)
 - [ ] **`core_light/people_populated/light`** — Grid with monograms, photos and cadence (light; data `populated`) — <img src="visual_check/screenshots/core_light/people_populated/light.png" width="200" alt="core_light/people_populated/light"> [full size](visual_check/screenshots/core_light/people_populated/light.png)
@@ -173,7 +173,7 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 - [ ] **`monochrome/people_populated/light-mono`** — Grid with monograms, photos and cadence (light, mono; data `populated`) — <img src="visual_check/screenshots/monochrome/people_populated/light-mono.png" width="200" alt="monochrome/people_populated/light-mono"> [full size](visual_check/screenshots/monochrome/people_populated/light-mono.png)
 - [ ] **`dynamic_color/people_populated/dark-dynamic`** — Grid with monograms, photos and cadence (dark, dynamic colour; data `populated`) — <img src="visual_check/screenshots/dynamic_color/people_populated/dark-dynamic.png" width="200" alt="dynamic_color/people_populated/dark-dynamic"> [full size](visual_check/screenshots/dynamic_color/people_populated/dark-dynamic.png)
 - [ ] **`dynamic_color/people_populated/light-dynamic`** — Grid with monograms, photos and cadence (light, dynamic colour; data `populated`) — <img src="visual_check/screenshots/dynamic_color/people_populated/light-dynamic.png" width="200" alt="dynamic_color/people_populated/light-dynamic"> [full size](visual_check/screenshots/dynamic_color/people_populated/light-dynamic.png)
-- [ ] **`font_150/people_populated/dark-f1.5`** — Grid with monograms, photos and cadence (dark, 1.5x text; data `populated`) — *not rendered yet*
+- [ ] **`font_150/people_populated/dark-f1.5`** — Grid with monograms, photos and cadence (dark, 1.5x text; data `populated`) — <img src="visual_check/screenshots/font_150/people_populated/dark-f1.5.png" width="200" alt="font_150/people_populated/dark-f1.5"> [full size](visual_check/screenshots/font_150/people_populated/dark-f1.5.png)
 - [ ] **`font_200/people_populated/dark-f2`** — Grid with monograms, photos and cadence (dark, 2x text; data `populated`) — <img src="visual_check/screenshots/font_200/people_populated/dark-f2.png" width="200" alt="font_200/people_populated/dark-f2"> [full size](visual_check/screenshots/font_200/people_populated/dark-f2.png)
 - [ ] **`narrow_320dp/people_populated/dark-w320`** — Grid with monograms, photos and cadence (dark, 320dp; data `populated`) — <img src="visual_check/screenshots/narrow_320dp/people_populated/dark-w320.png" width="200" alt="narrow_320dp/people_populated/dark-w320"> [full size](visual_check/screenshots/narrow_320dp/people_populated/dark-w320.png)
 - [ ] **`rtl/people_populated/dark-rtl`** — Grid with monograms, photos and cadence (dark, RTL; data `populated`) — <img src="visual_check/screenshots/rtl/people_populated/dark-rtl.png" width="200" alt="rtl/people_populated/dark-rtl"> [full size](visual_check/screenshots/rtl/people_populated/dark-rtl.png)
@@ -258,14 +258,10 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 
 ### Shell and Adaptive Navigation
 
-6/6 rendered
+2/2 rendered
 
 - [ ] **`core_dark/shell_compact_mini_timer/dark`** — Compact bottom bar + MiniTimer mid-session (dark; data `populated` + `mini_timer`) — <img src="visual_check/screenshots/core_dark/shell_compact_mini_timer/dark.png" width="200" alt="core_dark/shell_compact_mini_timer/dark"> [full size](visual_check/screenshots/core_dark/shell_compact_mini_timer/dark.png)
 - [ ] **`core_light/shell_compact_mini_timer/light`** — Compact bottom bar + MiniTimer mid-session (light; data `populated` + `mini_timer`) — <img src="visual_check/screenshots/core_light/shell_compact_mini_timer/light.png" width="200" alt="core_light/shell_compact_mini_timer/light"> [full size](visual_check/screenshots/core_light/shell_compact_mini_timer/light.png)
-- [ ] **`core_dark/shell_medium_rail/dark`** — 600dp navigation rail (dark; data `populated`) — <img src="visual_check/screenshots/core_dark/shell_medium_rail/dark.png" width="200" alt="core_dark/shell_medium_rail/dark"> [full size](visual_check/screenshots/core_dark/shell_medium_rail/dark.png)
-- [ ] **`core_light/shell_medium_rail/light`** — 600dp navigation rail (light; data `populated`) — <img src="visual_check/screenshots/core_light/shell_medium_rail/light.png" width="200" alt="core_light/shell_medium_rail/light"> [full size](visual_check/screenshots/core_light/shell_medium_rail/light.png)
-- [ ] **`core_dark/shell_expanded_rail/dark`** — 840dp navigation rail (dark; data `populated`) — <img src="visual_check/screenshots/core_dark/shell_expanded_rail/dark.png" width="200" alt="core_dark/shell_expanded_rail/dark"> [full size](visual_check/screenshots/core_dark/shell_expanded_rail/dark.png)
-- [ ] **`core_light/shell_expanded_rail/light`** — 840dp navigation rail (light; data `populated`) — <img src="visual_check/screenshots/core_light/shell_expanded_rail/light.png" width="200" alt="core_light/shell_expanded_rail/light"> [full size](visual_check/screenshots/core_light/shell_expanded_rail/light.png)
 
 ### Edge Empty States
 
@@ -295,18 +291,18 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 
 | Group | Captures | Ready | Condition |
 |---|---:|---:|---|
-| `core_dark` | 53 | 53 | baseline (dark, 1.0×, 393dp, LTR) |
-| `core_light` | 53 | 53 | theme=light |
+| `core_dark` | 51 | 51 | baseline (dark, 1.0×, 393dp, LTR) |
+| `core_light` | 51 | 51 | theme=light |
 | `monochrome` | 12 | 12 | monochrome=True, theme=dark + light |
 | `dynamic_color` | 6 | 6 | dynamic_color=True, theme=dark + light |
-| `font_150` | 3 | 0 | font_scale=1.5 |
+| `font_150` | 3 | 3 | font_scale=1.5 |
 | `font_200` | 3 | 3 | font_scale=2.0 |
 | `narrow_320dp` | 3 | 3 | width_dp=320, height_dp=445 |
 | `rtl` | 3 | 3 | direction=rtl |
 | `hostile_data` | 4 | 4 | font_scale=1.5, theme=dark (+ 1 light empty state) |
 | `tablet_600dp` | 6 | 6 | width_dp=600, height_dp=960 |
 | `tablet_840dp` | 6 | 6 | width_dp=840, height_dp=1184 |
-| **Total** | **152** | **149** | |
+| **Total** | **148** | **148** | |
 
 A literal Cartesian product of 63 states × 4 palettes × 7 condition classes, plus dynamic colour on every screen, would be **2,646 PNGs**. This manifest is exhaustive over *states* and covers every palette / condition class where the design can break, at a reviewable size.
 
