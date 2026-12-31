@@ -203,7 +203,14 @@ internal object CatalogScene {
         PasteScreen(
             uiState = when (stateId) {
                 "paste.empty" -> PasteUiState()
-                "paste.added" -> PasteUiState(text = text, rows = parsed, addedTasks = parsed.size - 1)
+                // Three rows in, two of them still ahead of the clock: the usual case, and the one
+                // whose sentence mentions reminders.
+                "paste.added" -> PasteUiState(
+                    text = text,
+                    rows = parsed,
+                    addedTasks = parsed.size - 1,
+                    addedReminders = parsed.size - 2,
+                )
                 else -> PasteUiState(text = text, rows = parsed)
             },
         )
