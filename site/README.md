@@ -5,6 +5,7 @@ The GitHub Pages landing page: one scrolling document in the app's own colours a
 - `npm ci && npm run dev` — local preview
 - `npm run build` — one self-contained `dist/index.html` (fonts inlined, no external requests)
 - `.github/workflows/pages.yml` builds and deploys it to https://mahimmazidul.github.io/TiringBiring/ on every push to `dev` that touches `site/`
+- `python3 site/tools/make-og.py` — rebuilds both social cards from the CI screenshot and the app's own TTFs: `public/og.png` (1200×630, what `index.html` advertises) and `public/og-github.png` (1280×640, for the repository's Social preview, which GitHub crops to 2:1)
 
 The three font families are OFL and are the same ones the APK ships; the notices are in
 `../LICENSES/`.

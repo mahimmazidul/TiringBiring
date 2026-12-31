@@ -129,7 +129,7 @@ export default function Status() {
             <span className="text-muted">without the polish.</span>
           </h2>
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
-            {count("done")} of {ROWS.length} areas are shipped as of v1.0.1. The rest are listed as they are: {count("next")} in the
+            {count("done")} of {ROWS.length} areas are shipped as of v1.0.2. The rest are listed as they are: {count("next")} in the
             queue, and one area that stays local by design.
           </p>
         </div>

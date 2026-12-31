@@ -52,7 +52,7 @@ export default function Install() {
           <p className="max-w-[28rem] text-[15.5px] leading-relaxed text-muted">
             Every release is signed with the same key and a higher versionCode, so a new build
             installs straight over the last one and keeps your data. The current one is{" "}
-            <strong>v1.0.1</strong>.
+            <strong>v1.0.2</strong>.
           </p>
         </div>
 
