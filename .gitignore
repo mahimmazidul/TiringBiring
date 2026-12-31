@@ -21,3 +21,7 @@ google-services.json
 secrets.properties
 
 *.hprof
+
+# Python bytecode from the scripts
+__pycache__/
+*.pyc
