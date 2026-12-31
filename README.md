@@ -136,6 +136,12 @@ away from the code. Regenerate with:
 |---|---|---|---|
 | ![Focus](docs/screenshots/timers.png) | ![People](docs/screenshots/people.png) | ![Quotes](docs/screenshots/quotes.png) | ![Reminders](docs/screenshots/reminders.png) |
 
+The table above is the short version. Every screen in every state it can be in — 148 renders of 51
+states, plus the 22 that need a real device and why — is indexed in
+[`visual_check.md`](visual_check.md) and stored under `visual_check/screenshots/`. That index is
+generated from the tests, not hand-maintained: `python3 scripts/visual_check.py validate` fails if
+it and the galleries ever disagree.
+
 <details>
 <summary>Light theme, monochrome, and the shell mid-session</summary>
 
