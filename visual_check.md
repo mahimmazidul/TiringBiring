@@ -1,6 +1,6 @@
 # visual_check.md — manual visual inspection
 
-**156 screenshots** cover **59 distinct screen/state combinations** in 12 capture groups. **148** are ready to inspect below; **8** more have Paparazzi `@Test` methods and appear after running the workflow; **0** still need new tests. **22** system/widget states need a real device and are listed at the end.
+**156 screenshots** cover **59 distinct screen/state combinations** in 12 capture groups. **156** are ready to inspect below; **0** more have Paparazzi `@Test` methods and appear after running the workflow; **0** still need new tests. **22** system/widget states need a real device and are listed at the end.
 
 Generated from [`visual_check.yml`](visual_check.yml) by [`scripts/visual_check.py`](scripts/visual_check.py). Images are organized as `visual_check/screenshots/<group>/<surface>_<state>/<condition>.png`. Tick a box as you inspect it.
 
@@ -20,8 +20,8 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 - [Quotes](#quotes) — 14/14 rendered
 - [Reminders](#reminders) — 10/10 rendered
 - [Settings](#settings) — 4/4 rendered
-- [Notes](#notes) — 0/4 rendered
-- [Paste a routine](#paste-a-routine) — 0/4 rendered
+- [Notes](#notes) — 4/4 rendered
+- [Paste a routine](#paste-a-routine) — 4/4 rendered
 - [Licences](#licences) — 2/2 rendered
 - [Onboarding](#onboarding) — 10/10 rendered
 - [Shell and Adaptive Navigation](#shell-and-adaptive-navigation) — 2/2 rendered
@@ -238,21 +238,21 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 
 ### Notes
 
-0/4 rendered
+4/4 rendered
 
-- [ ] **`core_dark/notes_populated/dark`** — Today's lines, with the days before them underneath (dark; data `populated`) — *not rendered yet*
-- [ ] **`core_light/notes_populated/light`** — Today's lines, with the days before them underneath (light; data `populated`) — *not rendered yet*
-- [ ] **`core_dark/notes_empty/dark`** — Nothing written yet, and the field waiting for the first line (dark; data `empty`) — *not rendered yet*
-- [ ] **`core_light/notes_empty/light`** — Nothing written yet, and the field waiting for the first line (light; data `empty`) — *not rendered yet*
+- [ ] **`core_dark/notes_populated/dark`** — Today's lines, with the days before them underneath (dark; data `populated`) — <img src="visual_check/screenshots/core_dark/notes_populated/dark.png" width="200" alt="core_dark/notes_populated/dark"> [full size](visual_check/screenshots/core_dark/notes_populated/dark.png)
+- [ ] **`core_light/notes_populated/light`** — Today's lines, with the days before them underneath (light; data `populated`) — <img src="visual_check/screenshots/core_light/notes_populated/light.png" width="200" alt="core_light/notes_populated/light"> [full size](visual_check/screenshots/core_light/notes_populated/light.png)
+- [ ] **`core_dark/notes_empty/dark`** — Nothing written yet, and the field waiting for the first line (dark; data `empty`) — <img src="visual_check/screenshots/core_dark/notes_empty/dark.png" width="200" alt="core_dark/notes_empty/dark"> [full size](visual_check/screenshots/core_dark/notes_empty/dark.png)
+- [ ] **`core_light/notes_empty/light`** — Nothing written yet, and the field waiting for the first line (light; data `empty`) — <img src="visual_check/screenshots/core_light/notes_empty/light.png" width="200" alt="core_light/notes_empty/light"> [full size](visual_check/screenshots/core_light/notes_empty/light.png)
 
 ### Paste a routine
 
-0/4 rendered
+4/4 rendered
 
-- [ ] **`core_dark/paste_preview/dark`** — A routine pasted, parsed into rows of subject, day and time (dark; data `populated`) — *not rendered yet*
-- [ ] **`core_light/paste_preview/light`** — A routine pasted, parsed into rows of subject, day and time (light; data `populated`) — *not rendered yet*
-- [ ] **`core_dark/paste_added/dark`** — What the importer reports after writing the tasks (dark; data `populated`) — *not rendered yet*
-- [ ] **`core_light/paste_added/light`** — What the importer reports after writing the tasks (light; data `populated`) — *not rendered yet*
+- [ ] **`core_dark/paste_preview/dark`** — A routine pasted, parsed into rows of subject, day and time (dark; data `populated`) — <img src="visual_check/screenshots/core_dark/paste_preview/dark.png" width="200" alt="core_dark/paste_preview/dark"> [full size](visual_check/screenshots/core_dark/paste_preview/dark.png)
+- [ ] **`core_light/paste_preview/light`** — A routine pasted, parsed into rows of subject, day and time (light; data `populated`) — <img src="visual_check/screenshots/core_light/paste_preview/light.png" width="200" alt="core_light/paste_preview/light"> [full size](visual_check/screenshots/core_light/paste_preview/light.png)
+- [ ] **`core_dark/paste_added/dark`** — What the importer reports after writing the tasks (dark; data `populated`) — <img src="visual_check/screenshots/core_dark/paste_added/dark.png" width="200" alt="core_dark/paste_added/dark"> [full size](visual_check/screenshots/core_dark/paste_added/dark.png)
+- [ ] **`core_light/paste_added/light`** — What the importer reports after writing the tasks (light; data `populated`) — <img src="visual_check/screenshots/core_light/paste_added/light.png" width="200" alt="core_light/paste_added/light"> [full size](visual_check/screenshots/core_light/paste_added/light.png)
 
 ### Licences
 
@@ -311,8 +311,8 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 
 | Group | Captures | Ready | Condition |
 |---|---:|---:|---|
-| `core_dark` | 54 | 50 | baseline (dark, 1.0×, 393dp, LTR) |
-| `core_light` | 54 | 50 | theme=light |
+| `core_dark` | 54 | 54 | baseline (dark, 1.0×, 393dp, LTR) |
+| `core_light` | 54 | 54 | theme=light |
 | `tall_phone` | 2 | 2 | height_dp=1400 |
 | `monochrome` | 12 | 12 | monochrome=True, theme=dark + light |
 | `dynamic_color` | 6 | 6 | dynamic_color=True, theme=dark + light |
@@ -323,7 +323,7 @@ Every capture names a `fixture` from [`visual_check/data/sample_data.json`](visu
 | `hostile_data` | 4 | 4 | font_scale=1.5, theme=dark (+ 1 light empty state) |
 | `tablet_600dp` | 6 | 6 | width_dp=600, height_dp=960 |
 | `tablet_840dp` | 6 | 6 | width_dp=840, height_dp=1184 |
-| **Total** | **156** | **148** | |
+| **Total** | **156** | **156** | |
 
 A literal Cartesian product of 63 states × 4 palettes × 7 condition classes, plus dynamic colour on every screen, would be **2,646 PNGs**. This manifest is exhaustive over *states* and covers every palette / condition class where the design can break, at a reviewable size.
 
