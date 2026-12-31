@@ -7,26 +7,6 @@ on:
         description: Commit the regenerated visual_check.md to this branch
         type: boolean
         default: true
-  push:
-    branches: [dev]
-    paths:
-      - "visual_check.yml"
-      - "visual_check/data/**"
-      - "scripts/visual_check.py"
-      - "screenshots/**"
-      - "feature/**"
-      - "app/src/main/**"
-      - "core/ui/**"
-  pull_request:
-    branches: [dev]
-    paths:
-      - "visual_check.yml"
-      - "visual_check/data/**"
-      - "scripts/visual_check.py"
-      - "screenshots/**"
-      - "feature/**"
-      - "app/src/main/**"
-      - "core/ui/**"
 
 concurrency:
   group: visual-check-${{ github.ref }}
@@ -91,9 +71,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Commit refreshed visual check
-        if: >-
-          (github.event_name == 'workflow_dispatch' || github.event_name == 'push') &&
-          (github.event_name != 'workflow_dispatch' || inputs.commit_report)
+        if: inputs.commit_report
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

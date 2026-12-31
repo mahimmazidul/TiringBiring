@@ -936,7 +936,7 @@ def cmd_report() -> int:
         " `report` sorts them into `visual_check/screenshots/<group>/<surface>_<state>/<condition>.png`"
         " and rebuilds this checklist. `.github/workflows/visual-check.yml` does the same in CI,"
         " uploads the `visual-check` artifact, and commits `visual_check.md` plus the staged PNGs"
-        " back to the branch on `workflow_dispatch` / pushes to `dev`.",
+        " back to the branch when run manually with `commit_report` enabled.",
         "",
         "Each *not rendered yet* row needs a `paparazzi.snapshot { ... }` JUnit `@Test` in"
         " `screenshots/src/test/kotlin/com/mahimmazidul/tiringbiring/screenshots/` calling the"
