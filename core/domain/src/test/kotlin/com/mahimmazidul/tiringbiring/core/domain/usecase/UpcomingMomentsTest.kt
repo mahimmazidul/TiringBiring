@@ -73,7 +73,8 @@ class UpcomingMomentsTest {
     fun `today itself counts as coming up`() = runTest {
         val amma = person(id = "amma", name = "Amma")
         every { personRepository.observePeople() } returns flowOf(listOf(amma))
-        every { momentRepository.observeAllMoments() } returns flowOf(listOf(moment(id = "now", person = amma, days = 0)))
+        every { momentRepository.observeAllMoments() } returns
+            flowOf(listOf(moment(id = "now", person = amma, days = 0)))
 
         val upcoming = ObserveUpcomingMomentsUseCase(personRepository, momentRepository, clockProvider)().first()
 

@@ -442,7 +442,6 @@ private fun ActionRow(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun MomentComposerPanel(
     composer: MomentComposer,
@@ -462,64 +461,23 @@ private fun MomentComposerPanel(
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // Six kinds wrap on a narrow phone; one row of them did not fit once "Event" joined.
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
-        ) {
-            MomentKind.entries.forEach { kind ->
-                ChoicePill(
-                    text = stringResource(kind.labelRes()),
-                    active = kind == composer.kind,
-                    fill = colors.rose,
-                    onClick = { onKindChanged(kind) },
-                )
-            }
-        }
+        MomentKindRow(selected = composer.kind, onKindChanged = onKindChanged)
 
         Spacer(modifier = Modifier.height(10.dp))
 
-        // When it happened — or when it will. The day is the whole point for an event; for a call
-        // it is simply today, which is why today is what the pill already says.
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            ChoicePill(
-                text = when {
-                    chosen == today -> stringResource(R.string.people_detail_moment_today)
-                    chosen == today.minusDays(1) -> stringResource(R.string.people_detail_moment_yesterday)
-                    else -> chosen.format(dayFormat)
-                },
-                active = pickingDay || chosen != today,
-                fill = colors.sageSoft,
-                onClick = { pickingDay = !pickingDay },
-            )
-            if (chosen != today) {
-                PillButton(
-                    onClick = { onDateChanged(today); pickingDay = false },
-                    style = PillStyle.Ghost,
-                    size = PillSize.Small,
-                ) {
-                    Text(text = stringResource(R.string.people_detail_moment_back_today), color = colors.faint)
-                }
-            }
-        }
+        MomentDayRow(
+            chosen = chosen,
+            today = today,
+            picking = pickingDay,
+            onTogglePicking = { pickingDay = !pickingDay },
+            onBackToToday = { onDateChanged(today); pickingDay = false },
+        )
 
         if (pickingDay) {
-            Spacer(modifier = Modifier.height(8.dp))
-            MonthStepper(
-                month = YearMonth.from(chosen),
-                previousLabel = stringResource(R.string.people_detail_moment_previous_month),
-                nextLabel = stringResource(R.string.people_detail_moment_next_month),
-                onPrevious = { onDateChanged(chosen.minusMonths(1)) },
-                onNext = { onDateChanged(chosen.plusMonths(1)) },
-            )
-            MonthGrid(
-                month = YearMonth.from(chosen),
+            MomentCalendar(
+                chosen = chosen,
                 today = today,
-                selected = chosen,
-                marks = emptyMap(),
+                onMoveMonth = onDateChanged,
                 onPick = { day -> onDateChanged(day); pickingDay = false },
             )
         }
@@ -550,6 +508,72 @@ private fun MomentComposerPanel(
             }
         }
     }
+}
+
+/**
+ * The day of the moment, as a pill that opens the calendar under it. Today is what the pill says
+ * before anybody touches it, because most moments happen today; yesterday is spelled out because a
+ * call last night is still today's news. Any other day is the date itself.
+ */
+@Composable
+private fun MomentDayRow(
+    chosen: LocalDate,
+    today: LocalDate,
+    picking: Boolean,
+    onTogglePicking: () -> Unit,
+    onBackToToday: () -> Unit,
+) {
+    val colors = TiringTheme.colors
+
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        ChoicePill(
+            text = when {
+                chosen == today -> stringResource(R.string.people_detail_moment_today)
+                chosen == today.minusDays(1) -> stringResource(R.string.people_detail_moment_yesterday)
+                else -> chosen.format(dayFormat)
+            },
+            active = picking || chosen != today,
+            fill = colors.sageSoft,
+            onClick = onTogglePicking,
+        )
+        if (chosen != today) {
+            PillButton(
+                onClick = onBackToToday,
+                style = PillStyle.Ghost,
+                size = PillSize.Small,
+            ) {
+                Text(text = stringResource(R.string.people_detail_moment_back_today), color = colors.faint)
+            }
+        }
+    }
+}
+
+/** A month at a time, in both directions: a moment can be behind today as easily as ahead of it. */
+@Composable
+private fun MomentCalendar(
+    chosen: LocalDate,
+    today: LocalDate,
+    onMoveMonth: (LocalDate) -> Unit,
+    onPick: (LocalDate) -> Unit,
+) {
+    Spacer(modifier = Modifier.height(8.dp))
+    MonthStepper(
+        month = YearMonth.from(chosen),
+        previousLabel = stringResource(R.string.people_detail_moment_previous_month),
+        nextLabel = stringResource(R.string.people_detail_moment_next_month),
+        onPrevious = { onMoveMonth(chosen.minusMonths(1)) },
+        onNext = { onMoveMonth(chosen.plusMonths(1)) },
+    )
+    MonthGrid(
+        month = YearMonth.from(chosen),
+        today = today,
+        selected = chosen,
+        marks = emptyMap(),
+        onPick = onPick,
+    )
 }
 
 @Composable
