@@ -937,6 +937,20 @@ def staged_problems(captures: list[dict]) -> list[str]:
     return problems
 
 
+def prune_staged(captures: list[dict]) -> int:
+    """Drop staged pictures whose catalogue row is gone, so the folder and the manifest agree."""
+    keep = {staged_path(c["id"]) for c in captures}
+    removed = 0
+    for path in sorted(STAGED.rglob("*.png")):
+        if path not in keep:
+            path.unlink()
+            removed += 1
+    for folder in sorted((p for p in STAGED.rglob("*") if p.is_dir()), reverse=True):
+        if not any(folder.iterdir()):
+            folder.rmdir()
+    return removed
+
+
 def cmd_validate(check_images: bool = False) -> int:
     manifest = load_manifest()
     s = manifest["summary"]
@@ -961,6 +975,7 @@ def cmd_validate(check_images: bool = False) -> int:
         if c["status"] == "needed" and c.get("test"):
             errors.append(f"{c['id']}: needed with test")
     if check_images:
+        stage_images(captures)
         errors.extend(staged_problems(captures))
     print(f"Manifest valid: {s['total_captures']} captures ({s['existing']} existing, {s['needed']} needed)")
     if errors:
@@ -975,6 +990,7 @@ def cmd_report() -> int:
     s = manifest["summary"]
     captures = manifest["captures"]
     staged = stage_images(captures)
+    pruned = prune_staged(captures)
     ready = [c for c in captures if staged_path(c["id"]).exists()]
     missing = [c for c in captures if not staged_path(c["id"]).exists()]
 
@@ -1148,6 +1164,8 @@ def cmd_report() -> int:
         lines.append(f"- [ ] **`{item['id']}`** — {item['description']}")
     lines.append("")
     REPORT.write_text("\n".join(lines), encoding="utf-8")
+    if pruned:
+        print(f"Removed {pruned} staged pictures with no row left")
     print(f"Wrote {REPORT.relative_to(ROOT)}: {len(ready)} ready, {len(missing)} pending, {staged} staged")
     return 0
 
