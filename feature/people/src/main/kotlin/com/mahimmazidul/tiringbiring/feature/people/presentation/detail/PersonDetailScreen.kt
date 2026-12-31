@@ -197,6 +197,11 @@ private fun DetailBody(
     val spacing = TiringTheme.spacing
     val accent = person.accent.toColor()
 
+    // Back closes the composer it opened, rather than walking out of the person and losing the
+    // words the composer was holding. It sits outside the list because a lazy scope is not a
+    // composable scope and cannot host a handler.
+    BackHandler(enabled = uiState.composer.isOpen) { onCloseComposer() }
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -218,9 +223,6 @@ private fun DetailBody(
             onOpenComposer = onOpenComposer,
         )
         birthdayItem(uiState.nextBirthday)
-        // Back closes the composer it opened, rather than walking out of the person and losing
-        // the words the composer was holding.
-        BackHandler(enabled = uiState.composer.isOpen) { onCloseComposer() }
 
         composerItem(
             composer = uiState.composer.takeIf(MomentComposer::isOpen),
