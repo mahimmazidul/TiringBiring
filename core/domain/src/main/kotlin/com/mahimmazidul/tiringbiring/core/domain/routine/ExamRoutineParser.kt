@@ -41,7 +41,13 @@ data class RoutineRow(
  *   not guessed from the numbers; ambiguity is resolved the way every routine in front of it is.
  * - **A bare early hour is the afternoon.** A school routine that says `2:00` means 14:00; one that
  *   says `10:00` means ten in the morning. Hours up to 7 with no am/pm are read as afternoon.
+ *
+ * The magic numbers in here are the regular expressions' own group numbers and the arithmetic of a
+ * calendar (twelve months, thirty-one days at most, noon at twelve) — they are named where a name
+ * helps and left as the grammar's numbering where it does not, which is why the rule is switched off
+ * for this class rather than for the module.
  */
+@Suppress("MagicNumber")
 class ExamRoutineParser @Inject constructor() {
 
     fun parse(text: String, today: LocalDate = LocalDate.now()): List<RoutineRow> {

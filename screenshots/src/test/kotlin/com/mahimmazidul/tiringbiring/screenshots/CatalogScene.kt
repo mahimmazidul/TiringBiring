@@ -671,55 +671,55 @@ private object SandboxResultRegistry : ActivityResultRegistry() {
 
 private object SandboxResultOwner : ActivityResultRegistryOwner {
     override val activityResultRegistry: ActivityResultRegistry = SandboxResultRegistry
-
-    private val NOTES_DAYS: List<NoteDay> = listOf(
-        NoteDay(
-            day = CatalogData.TODAY,
-            isToday = true,
-            notes = listOf(
-                NoteLine(
-                    id = "n1",
-                    text = "Slept badly, but the walk fixed most of it.",
-                    time = LocalTime.of(9, 12),
-                ),
-                NoteLine(
-                    id = "n2",
-                    text = "Ayesha called back. She sounds better than in March.",
-                    time = LocalTime.of(7, 40),
-                ),
-            ),
-        ),
-        NoteDay(
-            day = CatalogData.TODAY.minusDays(1),
-            isToday = false,
-            notes = listOf(
-                NoteLine(
-                    id = "n3",
-                    text = "Spent the afternoon on the board and got nowhere.",
-                    time = LocalTime.of(18, 5),
-                ),
-            ),
-        ),
-        NoteDay(
-            day = CatalogData.TODAY.minusDays(4),
-            isToday = false,
-            notes = listOf(
-                NoteLine(
-                    id = "n4",
-                    text = "The exam routine is out. Two papers in the first week.",
-                    time = LocalTime.of(21, 30),
-                ),
-            ),
-        ),
-    )
-
-    private val SAMPLE_ROUTINE = """
-        Dhaka Education Board — HSC Examination 2027
-        Exam Centre: 1234, Narayanganj  Page 1 of 2
-        Date        Day       Subject                       Time
-        12/01/2027  Tuesday   Physics 1st Paper             10:00 AM
-        14/01/2027  Thursday  Mathematics 1st Paper         10:00 AM
-        18 Jan 2027 Monday    Chemistry 1st Paper            2:00 PM
-        22 January 2027 Friday  English 1st Paper           2:00 PM
-    """.trimIndent()
 }
+
+private val NOTES_DAYS: List<NoteDay> = listOf(
+    NoteDay(
+        day = CatalogData.TODAY,
+        isToday = true,
+        notes = listOf(
+            NoteLine(
+                id = "n1",
+                text = "Slept badly, but the walk fixed most of it.",
+                time = LocalTime.of(9, 12),
+            ),
+            NoteLine(
+                id = "n2",
+                text = "Ayesha called back. She sounds better than in March.",
+                time = LocalTime.of(7, 40),
+            ),
+        ),
+    ),
+    NoteDay(
+        day = CatalogData.TODAY.minusDays(1),
+        isToday = false,
+        notes = listOf(
+            NoteLine(
+                id = "n3",
+                text = "Spent the afternoon on the board and got nowhere.",
+                time = LocalTime.of(18, 5),
+            ),
+        ),
+    ),
+    NoteDay(
+        day = CatalogData.TODAY.minusDays(4),
+        isToday = false,
+        notes = listOf(
+            NoteLine(
+                id = "n4",
+                text = "The exam routine is out. Two papers in the first week.",
+                time = LocalTime.of(21, 30),
+            ),
+        ),
+    ),
+)
+
+private val SAMPLE_ROUTINE = """
+    Dhaka Education Board — HSC Examination 2027
+    Exam Centre: 1234, Narayanganj  Page 1 of 2
+    Date        Day       Subject                       Time
+    12/01/2027  Tuesday   Physics 1st Paper             10:00 AM
+    14/01/2027  Thursday  Mathematics 1st Paper         10:00 AM
+    18 Jan 2027 Monday    Chemistry 1st Paper            2:00 PM
+    22 January 2027 Friday  English 1st Paper           2:00 PM
+""".trimIndent()
