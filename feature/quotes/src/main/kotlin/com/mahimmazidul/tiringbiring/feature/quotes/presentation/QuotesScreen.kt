@@ -63,7 +63,7 @@ fun QuotesScreen(
             .padding(horizontal = spacing.screenGutter),
         verticalArrangement = Arrangement.spacedBy(spacing.md),
         contentPadding = PaddingValues(
-            top = spacing.sm + LocalChromeTopInset.current,
+            top = spacing.md + LocalChromeTopInset.current,
             bottom = spacing.xxl + spacing.xl,
         ),
     ) {

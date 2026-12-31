@@ -87,8 +87,6 @@ fun AdaptiveScaffold(
             selectedIndex = selectedIndex,
             onSelect = onSelect,
             modifier = modifier,
-            onSearch = onSearch,
-            onSettings = onSettings,
             miniTimer = miniTimer,
             content = content,
         )
@@ -112,16 +110,14 @@ private fun CompactLayout(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier,
-    onSearch: (() -> Unit)?,
-    onSettings: (() -> Unit)?,
     miniTimer: (@Composable () -> Unit)?,
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    // The bar is part of the material, not a shelf above it: the content fills the window, starts
-    // below the bar through its own padding, and scrolls underneath it from there.
-    val chromeTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding() +
-        TOP_BAR_HEIGHT +
-        Edges.hairline
+    // There is no bar on a phone any more. Every screen prints its own heading — Today its date and
+    // greeting, a person their face — so a wordmark strip above them was a second bar saying
+    // nothing, and on a screen that has its own back bar it landed on top of the buttons. The
+    // status bar is the only thing the chrome still owns here.
+    val chromeTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
 
     Box(modifier = modifier.fillMaxSize().background(TiringTheme.colors.paper)) {
         CompositionLocalProvider(LocalChromeTopInset provides chromeTop) {
@@ -131,12 +127,6 @@ private fun CompactLayout(
                 ),
             )
         }
-
-        TopBar(
-            onSearch = onSearch,
-            onSettings = onSettings,
-            modifier = Modifier.align(Alignment.TopCenter),
-        )
 
         Column(
             modifier = Modifier

@@ -92,6 +92,8 @@ fun PersonDetailScreen(
         modifier = modifier
             .fillMaxSize()
             .background(colors.paper)
+            // The back bar is this screen's own; the status bar is the only chrome left above it.
+            .padding(top = LocalChromeTopInset.current)
             .padding(horizontal = spacing.screenGutter),
     ) {
         DetailTopBar(
@@ -206,7 +208,7 @@ private fun DetailBody(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(12.dp),
         contentPadding = PaddingValues(
-            top = spacing.sm + LocalChromeTopInset.current,
+            top = spacing.sm,
             bottom = spacing.xxl + spacing.xl,
         ),
     ) {
@@ -487,7 +489,13 @@ private fun MomentComposerPanel(
         PaperTextField(
             value = composer.note,
             onValueChange = onNoteChanged,
-            label = stringResource(R.string.people_detail_moment_note),
+            label = stringResource(
+                if (chosen.isAfter(today)) {
+                    R.string.people_detail_moment_note_future
+                } else {
+                    R.string.people_detail_moment_note
+                },
+            ),
             singleLine = false,
         )
 

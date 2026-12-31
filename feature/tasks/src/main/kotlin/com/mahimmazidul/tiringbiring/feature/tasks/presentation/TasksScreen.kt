@@ -335,7 +335,7 @@ private fun PanelPage(
     val spacing = TiringTheme.spacing
 
     Column(modifier = Modifier.fillMaxSize()) {
-        Spacer(modifier = Modifier.height(spacing.sm + LocalChromeTopInset.current))
+        Spacer(modifier = Modifier.height(spacing.md + LocalChromeTopInset.current))
         PageHeader(view = view, state = state, onIntent = onIntent, onViewChanged = onViewChanged)
         Spacer(modifier = Modifier.height(spacing.lg))
 
@@ -402,7 +402,7 @@ private fun BoardPage(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(ROW_GAP),
         contentPadding = PaddingValues(
-            top = spacing.sm + LocalChromeTopInset.current,
+            top = spacing.md + LocalChromeTopInset.current,
             bottom = LIST_BOTTOM_PADDING,
         ),
     ) {

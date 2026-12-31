@@ -61,7 +61,7 @@ fun PeopleScreen(
             .background(colors.paper)
             .padding(horizontal = spacing.screenGutter),
     ) {
-        Spacer(modifier = Modifier.height(spacing.sm + LocalChromeTopInset.current))
+        Spacer(modifier = Modifier.height(spacing.md + LocalChromeTopInset.current))
 
         PageIntro(
             kicker = stringResource(R.string.people_eyebrow),

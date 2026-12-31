@@ -75,7 +75,7 @@ fun TimersScreen(
             .padding(horizontal = spacing.screenGutter),
         verticalArrangement = Arrangement.spacedBy(spacing.md),
     ) {
-        Spacer(modifier = Modifier.height(spacing.sm + LocalChromeTopInset.current))
+        Spacer(modifier = Modifier.height(spacing.md + LocalChromeTopInset.current))
 
         PageIntro(
             kicker = focusKicker(uiState),

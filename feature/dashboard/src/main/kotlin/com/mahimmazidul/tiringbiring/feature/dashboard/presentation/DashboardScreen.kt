@@ -248,7 +248,7 @@ private fun TodayBody(
         verticalArrangement = Arrangement.spacedBy(spacing.md),
     ) {
         // The bar floats over this column, so the page starts below it and scrolls under it.
-        Spacer(modifier = Modifier.height(spacing.sm + LocalChromeTopInset.current))
+        Spacer(modifier = Modifier.height(spacing.md + LocalChromeTopInset.current))
 
         TodayTop(
             state = state,

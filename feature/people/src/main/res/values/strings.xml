@@ -66,6 +66,7 @@
     <string name="people_detail_add_moment">Add a moment</string>
     <string name="people_detail_new_moment">A moment worth keeping</string>
     <string name="people_detail_moment_note">What happened?</string>
+    <string name="people_detail_moment_note_future">What will happen?</string>
     <string name="people_detail_remove_moment">Remove</string>
     <string name="people_detail_missing_title">This person is gone</string>
     <string name="people_detail_missing_body">The record was archived or deleted. Head back to the list.</string>

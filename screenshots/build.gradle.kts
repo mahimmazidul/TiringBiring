@@ -19,7 +19,7 @@ tasks.withType<Test>().configureEach {
     // has to be read here because the record task drives the same Test task.
     if (recording.getOrElse(false).not()) {
         filter {
-            excludeTestsMatching("*ScreenGalleryTest*")
+            excludeTestsMatching("*GalleryTest*")
             isFailOnNoMatchingTests = false
         }
     }
