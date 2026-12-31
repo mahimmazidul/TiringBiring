@@ -30,7 +30,7 @@ import com.mahimmazidul.tiringbiring.core.ui.components.PaperTextField
 import com.mahimmazidul.tiringbiring.core.ui.components.PillButton
 import com.mahimmazidul.tiringbiring.core.ui.components.PillSize
 import com.mahimmazidul.tiringbiring.core.ui.components.PillStyle
-import com.mahimmazidul.tiringbiring.core.ui.theme.LocalChromeTopInset
+import com.mahimmazidul.tiringbiring.core.ui.adaptive.LocalChromeTopInset
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 import com.mahimmazidul.tiringbiring.feature.tasks.R
 import java.time.format.DateTimeFormatter

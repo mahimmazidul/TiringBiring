@@ -187,6 +187,7 @@ private fun DashboardContent(
         onToggleTask = onToggleTask,
         onToggleHabit = onToggleHabit,
         onManageHabits = { habitsOpen = true },
+        onOpenNotes = onOpenNotes,
     )
 
     if (habitsOpen) {
@@ -238,6 +239,7 @@ private fun TodayBody(
     onToggleTask: (String) -> Unit,
     onToggleHabit: (String, Boolean) -> Unit,
     onManageHabits: () -> Unit,
+    onOpenNotes: () -> Unit,
 ) {
     val spacing = TiringTheme.spacing
     val scroll = rememberScrollState()
