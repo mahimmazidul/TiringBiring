@@ -32,18 +32,19 @@ class NoteUseCasesTest {
 
     @Test
     fun `a note is stamped with the phone's day, not the day of the file's time zone`() = runTest {
-        // 04:30 UTC is 10:30 in Dhaka, and still the twenty-fifth either way — but a note written at
-        // 23:59 in Dhaka is the twenty-fifth while UTC is already on the twenty-sixth, which is the
-        // case this pins down with a clock that straddles midnight locally.
-        val lateNight = SystemClockProvider(
+        // Half past six in the evening in UTC is half past midnight in Dhaka: the same moment is the
+        // twenty-fifth to one clock and the twenty-sixth to the other, and the phone is the one that
+        // decides which day a note was written on.
+        val justAfterMidnight = SystemClockProvider(
             Clock.fixed(Instant.parse("2026-12-25T18:30:00Z"), zone),
         )
         val stored = slot<Note>()
         coEvery { repository.upsert(capture(stored)) } returns Unit
 
-        SaveNoteUseCase(repository, lateNight)("the boiler man comes at four")
+        SaveNoteUseCase(repository, justAfterMidnight)("the boiler man comes at four")
 
-        assertThat(stored.captured.day).isEqualTo(today)
+        assertThat(stored.captured.day).isEqualTo(LocalDate.of(2026, 12, 26))
+        assertThat(stored.captured.day).isNotEqualTo(today)
         assertThat(stored.captured.createdAt).isEqualTo(Instant.parse("2026-12-25T18:30:00Z"))
     }
 
