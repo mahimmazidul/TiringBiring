@@ -468,6 +468,9 @@ internal object CatalogData {
         ageTurning = 32,
     )
 
+    /** The same birthday four days out: the ordinary day, where the card counts down instead. */
+    val BIRTHDAY_SOON = BIRTHDAY.copy(date = TODAY.plusDays(4), daysAway = 4)
+
     val ANNIVERSARY = UpcomingAnniversary(
         person = NUSRAT,
         date = TODAY.plusDays(6),

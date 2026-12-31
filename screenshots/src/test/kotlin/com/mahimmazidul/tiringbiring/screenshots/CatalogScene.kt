@@ -161,7 +161,7 @@ internal object CatalogScene {
             focusMillisToday = 75 * 60_000L,
             focusSessionsToday = 3,
             habits = data.HABITS,
-            nextBirthday = data.BIRTHDAY,
+            nextBirthday = data.BIRTHDAY_SOON,
         )
         return when (stateId) {
             "dashboard.loading" -> DashboardUiState.Loading

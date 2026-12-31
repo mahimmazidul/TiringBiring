@@ -904,12 +904,14 @@ def png_size(path: Path) -> tuple[int, int]:
 
 def staged_problems(captures: list[dict]) -> list[str]:
     """
-    The two ways a picture can lie without the manifest noticing.
+    The three ways a picture can lie without the manifest noticing.
 
-    A render whose shape does not match the window the row asks for was taken on some other
-    device — a 840dp capture that is really a phone picture still counts as "existing". And two
-    rows that show the same bytes are one picture wearing two names, which is what happens when a
-    state is catalogued but the gallery never sets it.
+    1. A render whose shape disagrees with the window the row asks for was taken on some other
+       device. Paparazzi writes every snapshot at the device's aspect ratio, so a 840dp capture that
+       is really a phone picture is a phone-shaped file claiming a tablet row.
+    2. Two rows showing the same bytes: one picture wearing several names, which is what a state the
+       gallery never actually sets looks like.
+    3. A staged file that is not a png at all.
     """
     problems: list[str] = []
     by_digest: dict[str, list[str]] = {}
@@ -926,8 +928,8 @@ def staged_problems(captures: list[dict]) -> list[str]:
         got = width / height
         if abs(got - want) / want > 0.03:
             problems.append(
-                f"{c['id']}: render is {width}x{height} ({got:.3f}) but the row asks for "
-                f"{c['width_dp']}x{c['height_dp']} ({want:.3f})"
+                f"{c['id']}: {width}x{height} is {got:.3f}, but the row asks for "
+                f"{c['width_dp']}x{c['height_dp']}dp ({want:.3f})"
             )
         by_digest.setdefault(hashlib.md5(path.read_bytes()).hexdigest(), []).append(c["id"])
     for ids in by_digest.values():
