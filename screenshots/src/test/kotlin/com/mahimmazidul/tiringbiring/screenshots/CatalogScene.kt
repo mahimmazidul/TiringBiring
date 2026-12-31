@@ -585,12 +585,6 @@ private object SandboxResultRegistry : ActivityResultRegistry() {
         input: I,
         options: ActivityOptionsCompat?,
     ) = Unit
-
-    override fun <I, O> onLaunch(
-        requestCode: Int,
-        contract: ActivityResultContract<I, O>,
-        input: I,
-    ) = Unit
 }
 
 private object SandboxResultOwner : ActivityResultRegistryOwner {
