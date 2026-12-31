@@ -152,14 +152,14 @@ CORE_DARK_EXISTING = {
     "quotes.search_and_favourites": "CatalogPhoneGalleryTest.dark_quotes_search_and_favourites",
     "quotes.empty": "CatalogPhoneGalleryTest.dark_quotes_empty",
     "quotes.share_image": "CatalogPhoneGalleryTest.dark_quotes_share_image",
-    "settings.populated": "AppCatalogGalleryTest.light_settings_populated",
-    "settings.message_banner": "AppCatalogGalleryTest.light_settings_message_banner",
-    "licences.default": "AppCatalogGalleryTest.light_licences_default",
-    "onboarding.welcome": "AppCatalogGalleryTest.light_onboarding_welcome",
-    "onboarding.permission_allowed": "AppCatalogGalleryTest.light_onboarding_permission_allowed",
-    "onboarding.permission_undecided": "AppCatalogGalleryTest.light_onboarding_permission_undecided",
-    "onboarding.permission_denied": "AppCatalogGalleryTest.light_onboarding_permission_denied",
-    "onboarding.purpose": "AppCatalogGalleryTest.light_onboarding_purpose",
+    "settings.populated": "AppCatalogGalleryTest.dark_settings_populated",
+    "settings.message_banner": "AppCatalogGalleryTest.dark_settings_message_banner",
+    "licences.default": "AppCatalogGalleryTest.dark_licences_default",
+    "onboarding.welcome": "AppCatalogGalleryTest.dark_onboarding_welcome",
+    "onboarding.permission_allowed": "AppCatalogGalleryTest.dark_onboarding_permission_allowed",
+    "onboarding.permission_undecided": "AppCatalogGalleryTest.dark_onboarding_permission_undecided",
+    "onboarding.permission_denied": "AppCatalogGalleryTest.dark_onboarding_permission_denied",
+    "onboarding.purpose": "AppCatalogGalleryTest.dark_onboarding_purpose",
     "reminders.populated_with_preview": "CatalogPhoneGalleryTest.dark_reminders_populated_with_preview",
     "reminders.empty": "CatalogPhoneGalleryTest.dark_reminders_empty",
     "reminders.missed_sweep": "CatalogPhoneGalleryTest.dark_reminders_missed_sweep",
@@ -215,14 +215,14 @@ CORE_LIGHT_EXISTING = {
     "quotes.search_and_favourites": "CatalogPhoneGalleryTest.light_quotes_search_and_favourites",
     "quotes.empty": "CatalogPhoneGalleryTest.light_quotes_empty",
     "quotes.share_image": "CatalogPhoneGalleryTest.light_quotes_share_image",
-    "settings.populated": "AppCatalogGalleryTest.dark_settings_populated",
-    "settings.message_banner": "AppCatalogGalleryTest.dark_settings_message_banner",
-    "licences.default": "AppCatalogGalleryTest.dark_licences_default",
-    "onboarding.welcome": "AppCatalogGalleryTest.dark_onboarding_welcome",
-    "onboarding.permission_allowed": "AppCatalogGalleryTest.dark_onboarding_permission_allowed",
-    "onboarding.permission_undecided": "AppCatalogGalleryTest.dark_onboarding_permission_undecided",
-    "onboarding.permission_denied": "AppCatalogGalleryTest.dark_onboarding_permission_denied",
-    "onboarding.purpose": "AppCatalogGalleryTest.dark_onboarding_purpose",
+    "settings.populated": "AppCatalogGalleryTest.light_settings_populated",
+    "settings.message_banner": "AppCatalogGalleryTest.light_settings_message_banner",
+    "licences.default": "AppCatalogGalleryTest.light_licences_default",
+    "onboarding.welcome": "AppCatalogGalleryTest.light_onboarding_welcome",
+    "onboarding.permission_allowed": "AppCatalogGalleryTest.light_onboarding_permission_allowed",
+    "onboarding.permission_undecided": "AppCatalogGalleryTest.light_onboarding_permission_undecided",
+    "onboarding.permission_denied": "AppCatalogGalleryTest.light_onboarding_permission_denied",
+    "onboarding.purpose": "AppCatalogGalleryTest.light_onboarding_purpose",
     "reminders.populated_with_preview": "CatalogPhoneGalleryTest.light_reminders_populated_with_preview",
     "reminders.empty": "CatalogPhoneGalleryTest.light_reminders_empty",
     "reminders.missed_sweep": "CatalogPhoneGalleryTest.light_reminders_missed_sweep",
@@ -925,6 +925,94 @@ def png_size(path: Path) -> tuple[int, int]:
     return struct.unpack(">II", header[16:24])
 
 
+def png_mean_luminance(path: Path) -> float:
+    """
+    Average brightness of a png, using only the standard library.
+
+    Enough for the one question worth asking of a themed pair: is the "dark" picture actually
+    darker than the "light" one? Paparazzi writes plain non-interlaced 8-bit RGB/RGBA, so a few
+    lines of unfiltering is all the decoder this needs.
+    """
+    import zlib
+
+    data = path.read_bytes()
+    pos, width, height, depth, colour, idat = 8, 0, 0, 0, 0, bytearray()
+    while pos < len(data):
+        length = struct.unpack(">I", data[pos:pos + 4])[0]
+        kind = data[pos + 4:pos + 8]
+        body = data[pos + 8:pos + 8 + length]
+        if kind == b"IHDR":
+            width, height, depth, colour = (*struct.unpack(">IIBB", body[:10]),)[0:4]
+        elif kind == b"IDAT":
+            idat += body
+        elif kind == b"IEND":
+            break
+        pos += 12 + length
+    if depth != 8 or colour not in (2, 6):
+        raise ValueError("unsupported png")
+    channels = 3 if colour == 2 else 4
+    stride = width * channels
+    raw = zlib.decompress(bytes(idat))
+    previous = bytearray(stride)
+    total = 0
+    for row in range(height):
+        start = row * (stride + 1)
+        filter_type = raw[start]
+        line = bytearray(raw[start + 1:start + 1 + stride])
+        if filter_type == 1:
+            for i in range(channels, stride):
+                line[i] = (line[i] + line[i - channels]) & 0xFF
+        elif filter_type == 2:
+            for i in range(stride):
+                line[i] = (line[i] + previous[i]) & 0xFF
+        elif filter_type == 3:
+            for i in range(stride):
+                left = line[i - channels] if i >= channels else 0
+                line[i] = (line[i] + ((left + previous[i]) >> 1)) & 0xFF
+        elif filter_type == 4:
+            for i in range(stride):
+                a = line[i - channels] if i >= channels else 0
+                b = previous[i]
+                c = previous[i - channels] if i >= channels else 0
+                pa, pb, pc = abs(b - c), abs(a - c), abs(a + b - 2 * c)
+                guess = a if pa <= pb and pa <= pc else (b if pb <= pc else c)
+                line[i] = (line[i] + guess) & 0xFF
+        for i in range(0, stride, channels):
+            total += line[i] + line[i + 1] + line[i + 2]
+        previous = line
+    return total / (width * height * 3)
+
+
+def swap_problems(captures: list[dict]) -> list[str]:
+    """A themed pair whose "dark" picture is the lighter one is labelled backwards."""
+    problems: list[str] = []
+    pairs: dict[tuple[str, str], dict[str, str]] = {}
+    for c in captures:
+        theme = c.get("theme")
+        if theme not in ("dark", "light"):
+            continue
+        path = STAGED / f"{c['id']}.png"
+        if not path.exists():
+            continue
+        key = (c["state"], bool(c.get("monochrome")), bool(c.get("dynamic_color")))
+        pairs.setdefault(key, {})[theme] = str(path)
+    for (state, _mono, _dynamic), sides in pairs.items():
+        if set(sides) != {"dark", "light"}:
+            continue
+        try:
+            dark = png_mean_luminance(Path(sides["dark"]))
+            light = png_mean_luminance(Path(sides["light"]))
+        except (ValueError, OSError) as error:
+            print(f"luminance check skipped for {state}: {error}")
+            continue
+        if dark >= light:
+            problems.append(
+                f"{state}: the dark picture is brighter than the light one "
+                f"({dark:.1f} vs {light:.1f}) — the two are labelled backwards"
+            )
+    return problems
+
+
 def staged_problems(captures: list[dict]) -> list[str]:
     """
     The three ways a picture can lie without the manifest noticing.
@@ -999,9 +1087,15 @@ def cmd_validate(check_images: bool = False) -> int:
             errors.append(f"{c['id']}: existing without test")
         if c["status"] == "needed" and c.get("test"):
             errors.append(f"{c['id']}: needed with test")
+        tail = (c.get("test") or "").split(".")[-1]
+        if c.get("theme") == "dark" and tail.startswith("light_"):
+            errors.append(f"{c['id']}: a dark row pointed at the light test ({tail})")
+        if c.get("theme") == "light" and tail.startswith("dark_"):
+            errors.append(f"{c['id']}: a light row pointed at the dark test ({tail})")
     if check_images:
         stage_images(captures)
         errors.extend(staged_problems(captures))
+        errors.extend(swap_problems(captures))
     print(f"Manifest valid: {s['total_captures']} captures ({s['existing']} existing, {s['needed']} needed)")
     if errors:
         for e in errors:
