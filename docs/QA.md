@@ -105,6 +105,41 @@ it → the button still says "Allow notifications"; refuse again → the button 
 notification settings"; allow it there → return to Settings → the row says notifications are on
 without a restart.
 
+## A date on a moment, and what Today does with it
+
+A moment's day is now the reader's choice, so the questions moved from "does the timeline sort
+correctly" to "does the app agree with the calendar on the wall".
+
+**What runs in CI.** `UpcomingMomentsTest` in `:core:domain` holds four claims: only days ahead
+appear, only inside the thirty-day horizon, a person who was forgotten or archived never appears,
+and today itself counts with `daysAway == 0`. The clock is fixed, so the arithmetic cannot drift
+with the machine running the test.
+
+**What only a phone can answer:**
+
+- Set a moment to **three days ago** on a person. The timeline row reads "28 Dec 2026" with no "in
+  N days", and Today does not show it. Set it to **three days ahead**: the row reads "31 Dec 2026 ·
+  in 3 days" and Today shows it under the anniversary card.
+- Set a moment to **today** twice — once through the pill left untouched, once by picking today in
+  the calendar. Both read "Today · HH:mm" and neither is counted as coming up.
+- Pick a day **in the last week of a month** and step forward one month, then back: the grid must
+  land on the same month you were looking at, short months included.
+- Timezone: a moment dated tomorrow still reads "tomorrow" with the phone set to another zone, or
+  at worst "today". A moment dated another day is stored at noon in the phone's own zone, which is
+  what keeps it away from midnight.
+- Fill in **five** moments dated ahead. Today shows three and no more; forgetting the person who
+  owns one of them removes it without a relaunch.
+
+**Fonts, for this release.** Both families ship as static files, so a weight that is asked for
+exists. The checks that a picture cannot make: open a quote in Bengali beside an English one and
+confirm the two share a baseline, watch the timer's digits for a jump as the seconds change (they
+must not move — that is what the mono is for), and set the system font scale to 200% on the Today
+screen: Hind Siliguri's descenders must not clip inside the headline card.
+
+**Socials in the app.** The About card carries GitHub, Telegram, Facebook and email. Each opens the
+browser or the mail client, including on a phone where the app is not installed — the links are
+plain https and mailto, not intent URIs that need a package to be present.
+
 ## Still unverified, and why
 
 - **Migrations 1 → 6** cannot be replayed by a test: Room only started exporting schemas at

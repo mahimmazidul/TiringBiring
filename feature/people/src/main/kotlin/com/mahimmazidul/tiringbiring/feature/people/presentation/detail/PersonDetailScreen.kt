@@ -510,6 +510,27 @@ private fun MomentComposerPanel(
     }
 }
 
+/** Six kinds wrap on a narrow phone; one row of them did not fit once "Event" joined. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MomentKindRow(selected: MomentKind, onKindChanged: (MomentKind) -> Unit) {
+    val colors = TiringTheme.colors
+
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        MomentKind.entries.forEach { kind ->
+            ChoicePill(
+                text = stringResource(kind.labelRes()),
+                active = kind == selected,
+                fill = colors.rose,
+                onClick = { onKindChanged(kind) },
+            )
+        }
+    }
+}
+
 /**
  * The day of the moment, as a pill that opens the calendar under it. Today is what the pill says
  * before anybody touches it, because most moments happen today; yesterday is spelled out because a
