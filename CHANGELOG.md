@@ -4,6 +4,51 @@ All notable changes to TiringBiring are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.0] — 2026-12-31
+
+This one is mostly about a machine looking at the app instead of me guessing at it — and about what
+it saw. Four things changed on screen, all of them small, all of them the kind nobody writes a test
+for.
+
+### Changed
+
+- **The phone screens own their top edge.** Every screen used to sit under a thin strip that held the
+  wordmark and nothing else: no search, no settings, nothing to press. It was a second heading above
+  screens that already print one, and on a person it overlapped the back and edit buttons. It is
+  gone. On a tablet the rail still carries the wordmark, because there
+  it is the only place the app says its name, and the thin strip above the content no longer repeats
+  it in small caps.
+- **Telling you something happens where you are looking.** The confirmation after an export, an
+  import or a sample week used to be the last row of the Settings list — under About, off the bottom
+  of the screen. It sits under the header now, where the button you pressed was.
+- **A person's header says "One person".** It said "One person · the whole thread", which had to
+  truncate to reach Edit and Archive; the line fits without an ellipsis now.
+- **The wordmark is legible in the dark.** It was drawn in the colour of the ink on paper — nearly
+  black — so on the dark onboarding page "Tiring" was invisible against the page behind it.
+- **Archive is a word again.** On a person, the header gave all its spare width to a spacer, so
+  "Archive" was measured into what was left and came out one letter per line.
+
+### Added
+
+- **A picture of everything.** `visual_check.md` is now 148 photographs of 51 screen/state
+  combinations, and every one of them names the test that draws it. Settings, Licences and onboarding
+  are photographed for the first time — they live in the application module, which no feature module
+  can reach, so no gallery had ever seen them. So is the quote card that leaves the app in a share
+  sheet.
+- **`validate --images`, a check with teeth.** It fails when a picture's shape disagrees with the
+  window its row asks for, when two rows are the same bytes, when a dark row names a light test, and
+  when a "dark" picture is lighter than its "light" twin. It found four states that were one picture
+  under several names, the two swapped theme tables, and a 840dp capture that was a phone picture.
+- **A phone taller than any phone** (393x1400dp), so the part of a page below the fold is in a
+  picture: the birthday card, the anniversary, the habits, the quote.
+
+### Fixed
+
+
+- Twenty-two states that cannot be photographed on the JVM — nine bottom sheets, the platform splash,
+  the keyboard, permissions, the notification shade, the widgets — are listed with the reason instead
+  of being counted as rendered.
+
 ## [1.1.0] — 2026-12-31
 
 A moment can now carry a date, Today can count the ones ahead, and the app is set in type that has a

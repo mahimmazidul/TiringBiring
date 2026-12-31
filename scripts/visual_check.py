@@ -999,6 +999,10 @@ def swap_problems(captures: list[dict]) -> list[str]:
     for (state, _mono, _dynamic), sides in pairs.items():
         if set(sides) != {"dark", "light"}:
             continue
+        if Path(sides["dark"]).read_bytes() == Path(sides["light"]).read_bytes():
+            # The surface is opaque or theme-independent — the share card is a bitmap. Equal bytes
+            # are the identity check's business, not this one's.
+            continue
         try:
             dark = png_mean_luminance(Path(sides["dark"]))
             light = png_mean_luminance(Path(sides["light"]))
