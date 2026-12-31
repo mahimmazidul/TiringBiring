@@ -4,6 +4,49 @@ All notable changes to TiringBiring are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] — 2026-12-31
+
+A moment can now carry a date, Today can count the ones ahead, and the app is set in type that has a
+file for every weight it asks for.
+
+### Added
+
+- **A day on a moment.** The composer on a person opens a calendar under the day pill: behind today
+  for something that happened, ahead of it for something that will. Another day lands at noon in the
+  phone's own zone, so it cannot slip into the day before. The timeline reads "Today · 20:15", "4
+  Jan 2027 · in 4 days" or "28 Dec 2026" depending on where the day sits.
+- **Event**, a sixth moment kind that assumes nothing — the other five are about contact, this one
+  leaves the words to the reader.
+- **Coming up on Today.** Moments dated inside thirty days appear as a card under the anniversary:
+  the person, the words, the date and "in 4 days", three at most, opening People. One query across
+  every person; forgotten and archived people are left out, and today counts as coming up.
+- `docs/LEFT.md` — what is built but unproven, what is not built, what is deliberately not being
+  fixed and why, and the next three things worth doing.
+- `docs/BACK.md` — where back goes on every screen and panel, and the code behind the two places
+  that needed it.
+- Four tests over the upcoming-moments arithmetic with a fixed clock.
+
+### Changed
+
+- **The mark is sage everywhere**: launcher tile at every density and its round twin, the monochrome
+  twin, the web foreground, the splash and the in-app logo. The tomato is gone from the icon.
+- **The bottom bar fits six labels.** Labels take their size from the slot they sit in — 8sp at or
+  below 52dp, 9sp above — with an ellipsis for translations longer than English.
+- **Roboto and Hind Siliguri replace the three old families.** Hind Siliguri is the display face
+  (it draws Bengali and Latin to match, so a heading can hold both), Roboto carries the structure,
+  Roboto Mono carries counts and clocks. Nothing is italic: no style asks for one and no file offers
+  one.
+- **The About card is a door, not a wall**: code, site, GitHub, Telegram, Facebook, email and the
+  licences on one wrapping row, so 320dp and 200% text push the last pill to a second line instead
+  of off the card.
+- A moment kind the importer has never heard of now reads as Event rather than failing the import.
+
+### Documentation
+
+- `docs/QA.md` gains the pass this release needs: what the tests hold and what only a phone can
+  answer. `docs/DESIGN.md` §2 describes the new type stack, `LICENSES/` matches the shipped files,
+  and the site — fonts, tokens, social cards — is re-anchored to the same faces.
+
 ## [1.0.2] — 2026-12-30
 
 The board joins the rest of the app: the last screen that still kept a shelf of header above a
