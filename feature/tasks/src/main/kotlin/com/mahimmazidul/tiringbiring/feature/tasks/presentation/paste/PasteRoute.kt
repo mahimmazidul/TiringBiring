@@ -16,10 +16,12 @@ fun PasteRoute(
 
     PasteScreen(
         uiState = uiState,
-        onBack = onBack,
-        onTextChange = viewModel::onTextChange,
-        onToggleRow = viewModel::onToggleRow,
-        onAdd = viewModel::onAdd,
+        actions = PasteActions(
+            onBack = onBack,
+            onTextChange = viewModel::onTextChange,
+            onToggleRow = viewModel::onToggleRow,
+            onAdd = viewModel::onAdd,
+        ),
         modifier = modifier,
     )
 }

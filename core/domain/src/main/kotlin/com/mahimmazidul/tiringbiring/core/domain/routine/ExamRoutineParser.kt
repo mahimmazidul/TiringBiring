@@ -66,31 +66,37 @@ class ExamRoutineParser @Inject constructor() {
 
     private fun numericDate(text: String, yearHint: Int): LocalDate? {
         val match = NUMERIC_DATE.find(text) ?: return null
-        val day = match.groupValues[1].toIntOrNull() ?: return null
-        val month = match.groupValues[2].toIntOrNull() ?: return null
-        val year = when (val written = match.groupValues[3]) {
-            "" -> yearHint
-            else -> written.toInt().let { if (written.length == 2) 2000 + it else it }
-        }
-        if (month !in 1..12 || day !in 1..31) return null
-        return runCatching { LocalDate.of(year, month, day) }.getOrNull()
+        val day = match.groupValues[1].toIntOrNull()
+        val month = match.groupValues[2].toIntOrNull()
+        if (day == null || month == null) return null
+        if (month !in 1..MONTHS_IN_YEAR || day !in 1..MAX_DAY_OF_MONTH) return null
+        return dateOrNull(yearOf(match.groupValues[3], yearHint), month, day)
     }
+
+    /** A date written as a bare `27` is this century's, not the year 27. */
+    private fun yearOf(written: String, yearHint: Int): Int = when {
+        written.isEmpty() -> yearHint
+        written.length == SHORT_YEAR_LENGTH -> CENTURY + written.toInt()
+        else -> written.toInt()
+    }
+
+    private fun dateOrNull(year: Int, month: Int, day: Int): LocalDate? =
+        runCatching { LocalDate.of(year, month, day) }.getOrNull()
 
     private fun namedDate(text: String, yearHint: Int): LocalDate? {
         val match = NAME_DATE.find(text) ?: return null
         val month = monthOf(match.groupValues[2]) ?: return null
-        val day = dayOf(match) ?: return null
+        val day = dayOf(match)?.takeIf { it in 1..MAX_DAY_OF_MONTH } ?: return null
         val written = match.groupValues[4]
         val year = if (written.isEmpty()) yearHint else written.toInt()
-        if (day !in 1..31) return null
-        return runCatching { LocalDate.of(year, month, day) }.getOrNull()
+        return dateOrNull(year, month, day)
     }
 
     /** "12 January" carries the day before the month, "January 12" after it. Either will do. */
     private fun dayOf(match: MatchResult): Int? {
         val before = match.groupValues[1].toIntOrNull()
         val after = match.groupValues[3].toIntOrNull()
-        return listOfNotNull(before, after).firstOrNull { it in 1..31 }
+        return listOfNotNull(before, after).firstOrNull { it in 1..MAX_DAY_OF_MONTH }
     }
 
     private fun monthOf(name: String): Int? = ENGLISH_MONTHS[name.lowercase().take(3)]
@@ -99,20 +105,31 @@ class ExamRoutineParser @Inject constructor() {
     // ── times ───────────────────────────────────────────────────────────────────────────────────
 
     private fun timeOf(text: String): LocalTime? {
-        BENGALI_CLOCK.find(text)?.let { match ->
-            val hour = match.groupValues[2].toIntOrNull() ?: return null
-            val shifted = if (match.groupValues[1] in AFTERNOON_WORDS && hour < 12) hour + 12 else hour
-            return runCatching { LocalTime.of(shifted, 0) }.getOrNull()
-        }
+        val bengali = BENGALI_CLOCK.find(text)
+        if (bengali != null) return bengaliTimeOf(bengali)
 
         val match = CLOCK.find(text) ?: return null
-        var hour = match.groupValues[1].toIntOrNull() ?: return null
-        val minute = match.groupValues[2].toIntOrNull() ?: return null
+        val hour = match.groupValues[1].toIntOrNull()
+        val minute = match.groupValues[2].toIntOrNull()
+        if (hour == null || minute == null) return null
         val meridiem = match.groupValues[3].replace(".", "").lowercase()
-        if (meridiem.startsWith("p") && hour < 12) hour += 12
-        if (meridiem.isEmpty() && hour <= 7) hour += 12
-        return runCatching { LocalTime.of(hour, minute) }.getOrNull()
+        val resolved = when {
+            meridiem.startsWith("p") && hour < MIDDAY -> hour + AFTERNOON_SHIFT
+            meridiem.isEmpty() && hour <= MORNING_LIMIT -> hour + AFTERNOON_SHIFT
+            else -> hour
+        }
+        return timeOrNull(resolved, minute)
     }
+
+    /** `দুপুর ২টা` says the part of the day in a word, and the hour as a bare number. */
+    private fun bengaliTimeOf(match: MatchResult): LocalTime? {
+        val hour = match.groupValues[2].toIntOrNull() ?: return null
+        val afternoon = match.groupValues[1] in AFTERNOON_WORDS && hour < MIDDAY
+        return timeOrNull(if (afternoon) hour + AFTERNOON_SHIFT else hour, 0)
+    }
+
+    private fun timeOrNull(hour: Int, minute: Int): LocalTime? =
+        runCatching { LocalTime.of(hour, minute) }.getOrNull()
 
     // ── the subject is whatever is left ─────────────────────────────────────────────────────────
 
@@ -140,8 +157,19 @@ class ExamRoutineParser @Inject constructor() {
     }
 
     private companion object {
-        val BENGALI_DIGITS = "০১২৩৪৫৬৭৮৯"
-        val LATIN_DIGITS = "0123456789"
+        const val BENGALI_DIGITS = "০১২৩৪৫৬৭৮৯"
+        const val LATIN_DIGITS = "0123456789"
+
+        /** A two-digit year is this century's: `12.1.27` is 2027, not the year 27. */
+        const val CENTURY = 2000
+        const val SHORT_YEAR_LENGTH = 2
+        const val MONTHS_IN_YEAR = 12
+        const val MAX_DAY_OF_MONTH = 31
+        const val MIDDAY = 12
+        const val AFTERNOON_SHIFT = 12
+
+        /** A bare hour of seven or less, with no am/pm, is the afternoon: `2` is two o'clock. */
+        const val MORNING_LIMIT = 7
         val AFTERNOON_WORDS = setOf("দুপুর", "বিকাল", "বিকেল", "সন্ধ্যা", "রাত")
         val WHITESPACE = Regex("\\s{2,}")
 

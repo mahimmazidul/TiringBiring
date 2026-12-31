@@ -107,7 +107,7 @@ class MigrationTest {
         db.execSQL(
             "INSERT INTO `notes` (`id`, `text`, `day`, `created_at`, `updated_at`)" +
                 " VALUES (?, ?, ?, ?, ?)",
-            arrayOf("n1", "the boiler man comes at four", "2026-12-30", 1L, 1L),
+            arrayOf<Any?>("n1", "the boiler man comes at four", "2026-12-30", 1L, 1L),
         )
         db.query("SELECT `text`, `day` FROM `notes` WHERE `day` < '2026-12-31'").use { cursor ->
             assertThat(cursor.moveToFirst()).isTrue()

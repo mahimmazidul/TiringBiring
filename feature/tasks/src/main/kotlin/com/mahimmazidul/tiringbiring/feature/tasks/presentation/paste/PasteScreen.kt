@@ -46,10 +46,7 @@ import java.util.Locale
 @Composable
 fun PasteScreen(
     uiState: PasteUiState,
-    onBack: () -> Unit,
-    onTextChange: (String) -> Unit,
-    onToggleRow: (Int) -> Unit,
-    onAdd: () -> Unit,
+    actions: PasteActions = PasteActions(),
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -62,33 +59,14 @@ fun PasteScreen(
             .padding(horizontal = spacing.screenGutter)
             .padding(top = LocalChromeTopInset.current),
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            IconAction(
-                icon = Icons.Rounded.ArrowBack,
-                contentDescription = stringResource(R.string.paste_back),
-                onClick = onBack,
-            )
-            Kicker(
-                text = stringResource(R.string.paste_kicker),
-                color = colors.faint,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(WEIGHT_FILL),
-            )
-        }
+        PasteHeader(onBack = actions.onBack)
 
         Spacer(modifier = Modifier.height(spacing.sm))
 
         PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(spacing.md)) {
             PaperTextField(
                 value = uiState.text,
-                onValueChange = onTextChange,
+                onValueChange = actions.onTextChange,
                 label = stringResource(R.string.paste_field_label),
                 placeholder = stringResource(R.string.paste_field_placeholder),
                 helper = stringResource(R.string.paste_field_helper),
@@ -98,27 +76,65 @@ fun PasteScreen(
 
         Spacer(modifier = Modifier.height(spacing.md))
 
-        when {
-            uiState.addedTasks != null -> Added(
-                tasks = uiState.addedTasks ?: ZERO,
-                reminders = uiState.addedReminders,
-                onDone = onBack,
-            )
+        PasteBody(state = uiState, actions = actions)
+    }
+}
 
-            uiState.isEmptyText -> AnimatedEmptyState(
-                title = stringResource(R.string.paste_empty_title),
-                body = stringResource(R.string.paste_empty_body),
-                modifier = Modifier.fillMaxWidth(),
-            )
+/** What the screen can ask for: the pasted text, the rows, the button, and the way back. */
+data class PasteActions(
+    val onBack: () -> Unit = {},
+    val onTextChange: (String) -> Unit = {},
+    val onToggleRow: (Int) -> Unit = {},
+    val onAdd: () -> Unit = {},
+)
 
-            uiState.foundNothing -> AnimatedEmptyState(
-                title = stringResource(R.string.paste_nothing_title),
-                body = stringResource(R.string.paste_nothing_body),
-                modifier = Modifier.fillMaxWidth(),
-            )
+@Composable
+private fun PasteHeader(onBack: () -> Unit) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        IconAction(
+            icon = Icons.Rounded.ArrowBack,
+            contentDescription = stringResource(R.string.paste_back),
+            onClick = onBack,
+        )
+        Kicker(
+            text = stringResource(R.string.paste_kicker),
+            color = TiringTheme.colors.faint,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(WEIGHT_FILL),
+        )
+    }
+}
 
-            else -> Preview(state = uiState, onToggleRow = onToggleRow, onAdd = onAdd)
-        }
+/**
+ * The four things the screen can be showing at once: nothing pasted, a paste with no dates in it,
+ * rows to review, or the receipt after writing them.
+ */
+@Composable
+private fun PasteBody(state: PasteUiState, actions: PasteActions) {
+    val added = state.addedTasks
+    when {
+        added != null -> Added(tasks = added, reminders = state.addedReminders, onDone = actions.onBack)
+
+        state.isEmptyText -> AnimatedEmptyState(
+            title = stringResource(R.string.paste_empty_title),
+            body = stringResource(R.string.paste_empty_body),
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        state.foundNothing -> AnimatedEmptyState(
+            title = stringResource(R.string.paste_nothing_title),
+            body = stringResource(R.string.paste_nothing_body),
+            modifier = Modifier.fillMaxWidth(),
+        )
+
+        else -> Preview(state = state, onToggleRow = actions.onToggleRow, onAdd = actions.onAdd)
     }
 }
 
@@ -221,4 +237,3 @@ private fun whenLabel(row: PasteRow): String {
 private val TIME_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
 private val DAY_FORMAT: DateTimeFormatter = DateTimeFormatter.ofPattern("d MMM", Locale.getDefault())
 private const val WEIGHT_FILL = 1f
-private const val ZERO = 0

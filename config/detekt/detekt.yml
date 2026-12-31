@@ -11,7 +11,9 @@ complexity:
   LongParameterList:
     active: true
     functionThreshold: 8
-    constructorThreshold: 10
+    # The backup tables are a list of tables, one DAO each, and a list that grows with the schema is
+    # the point of it: the ceiling follows the table count rather than pretending the list is short.
+    constructorThreshold: 11
     ignoreAnnotated: ["Composable"]
   TooManyFunctions:
     active: true

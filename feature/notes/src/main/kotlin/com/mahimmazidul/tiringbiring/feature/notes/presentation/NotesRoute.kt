@@ -16,18 +16,20 @@ fun NotesRoute(
 
     NotesScreen(
         uiState = uiState,
-        onBack = onBack,
+        actions = NotesActions(
+            onBack = onBack,
+            onDraftChange = viewModel::onDraftChange,
+            onAdd = viewModel::onAdd,
+            onStartEditing = viewModel::onStartEditing,
+            onEditingChange = viewModel::onEditingChange,
+            onSaveEditing = viewModel::onSaveEditing,
+            onCancelEditing = viewModel::onCancelEditing,
+            onDelete = viewModel::onDelete,
+            onAskClear = viewModel::onAskClear,
+            onCancelClear = viewModel::onCancelClear,
+            onConfirmClear = viewModel::onConfirmClear,
+            onDismissMessage = viewModel::onDismissMessage,
+        ),
         modifier = modifier,
-        onDraftChange = viewModel::onDraftChange,
-        onAdd = viewModel::onAdd,
-        onStartEditing = viewModel::onStartEditing,
-        onEditingChange = viewModel::onEditingChange,
-        onSaveEditing = viewModel::onSaveEditing,
-        onCancelEditing = viewModel::onCancelEditing,
-        onDelete = viewModel::onDelete,
-        onAskClear = viewModel::onAskClear,
-        onCancelClear = viewModel::onCancelClear,
-        onConfirmClear = viewModel::onConfirmClear,
-        onDismissMessage = viewModel::onDismissMessage,
     )
 }

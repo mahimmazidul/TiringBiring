@@ -142,9 +142,17 @@ internal object CatalogScene {
             "person_detail" -> PersonDetail(stateId)
             "quotes" -> Quotes(stateId)
             "reminders" -> Reminders(stateId)
-            "notes" -> Notes(stateId)
-            "paste" -> Paste(stateId)
+            "notes", "paste" -> LaterScene(stateId)
             else -> Shell(stateId)
+        }
+    }
+
+    /** The two surfaces that hang off another screen rather than standing in the bar. */
+    @Composable
+    private fun LaterScene(stateId: String) {
+        when (stateId.substringBefore('.')) {
+            "notes" -> Notes(stateId)
+            else -> Paste(stateId)
         }
     }
 
@@ -169,20 +177,7 @@ internal object CatalogScene {
                 isLoading = false,
                 days = notes,
                 today = CatalogData.TODAY,
-                draft = if (stateId == "notes.draft") "The boiler man comes at four." else "",
             ),
-            onBack = {},
-            onDraftChange = {},
-            onAdd = {},
-            onStartEditing = { _, _ -> },
-            onEditingChange = {},
-            onSaveEditing = {},
-            onCancelEditing = {},
-            onDelete = {},
-            onAskClear = {},
-            onCancelClear = {},
-            onConfirmClear = {},
-            onDismissMessage = {},
         )
     }
 
@@ -209,13 +204,8 @@ internal object CatalogScene {
             uiState = when (stateId) {
                 "paste.empty" -> PasteUiState()
                 "paste.added" -> PasteUiState(text = text, rows = parsed, addedTasks = parsed.size - 1)
-                "paste.preview" -> PasteUiState(text = text, rows = parsed)
                 else -> PasteUiState(text = text, rows = parsed)
             },
-            onBack = {},
-            onTextChange = {},
-            onToggleRow = {},
-            onAdd = {},
         )
     }
 

@@ -65,18 +65,7 @@ import java.util.Locale
 @Composable
 fun NotesScreen(
     uiState: NotesUiState,
-    onBack: () -> Unit,
-    onDraftChange: (String) -> Unit,
-    onAdd: () -> Unit,
-    onStartEditing: (String, String) -> Unit,
-    onEditingChange: (String) -> Unit,
-    onSaveEditing: () -> Unit,
-    onCancelEditing: () -> Unit,
-    onDelete: (String) -> Unit,
-    onAskClear: (ClearScope) -> Unit,
-    onCancelClear: () -> Unit,
-    onConfirmClear: () -> Unit,
-    onDismissMessage: () -> Unit,
+    actions: NotesActions = NotesActions(),
     modifier: Modifier = Modifier,
 ) {
     val colors = TiringTheme.colors
@@ -91,40 +80,22 @@ fun NotesScreen(
             .padding(top = LocalChromeTopInset.current),
     ) {
         NotesHeader(
-            onBack = onBack,
+            onBack = actions.onBack,
             menuOpen = menuOpen,
             onMenuOpen = { menuOpen = true },
             onMenuDismiss = { menuOpen = false },
             onClearPrevious = {
                 menuOpen = false
-                onAskClear(ClearScope.BEFORE_TODAY)
+                actions.onAskClear(ClearScope.BEFORE_TODAY)
             },
             onClearAll = {
                 menuOpen = false
-                onAskClear(ClearScope.ALL)
+                actions.onAskClear(ClearScope.ALL)
             },
         )
 
         uiState.message?.let { message ->
-            Spacer(modifier = Modifier.height(spacing.sm))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween,
-            ) {
-                Text(
-                    text = message,
-                    style = TiringTheme.type.meta,
-                    color = colors.leaf,
-                    modifier = Modifier.weight(WEIGHT_FILL),
-                )
-                IconAction(
-                    icon = Icons.Rounded.Close,
-                    contentDescription = stringResource(R.string.notes_message_dismiss),
-                    onClick = onDismissMessage,
-                    size = 32.dp,
-                )
-            }
+            NotesMessage(message = message, onDismiss = actions.onDismissMessage)
         }
 
         Spacer(modifier = Modifier.height(spacing.md))
@@ -132,46 +103,105 @@ fun NotesScreen(
         Composer(
             draft = uiState.draft,
             canAdd = uiState.canAdd,
-            onDraftChange = onDraftChange,
-            onAdd = onAdd,
+            onDraftChange = actions.onDraftChange,
+            onAdd = actions.onAdd,
         )
 
         Spacer(modifier = Modifier.height(spacing.md))
 
         if (uiState.isEmpty) {
-            AnimatedEmptyState(
-                title = stringResource(R.string.notes_empty_title),
-                body = stringResource(R.string.notes_empty_body),
-                modifier = Modifier.fillMaxWidth(),
-            )
+            NotesEmpty()
         } else {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(spacing.sm),
-                contentPadding = PaddingValues(bottom = spacing.xxl + spacing.xl),
-            ) {
-                uiState.days.forEach { day ->
-                    item(key = "day-${day.day}") {
-                        DayHeader(day = day, today = uiState.today)
-                    }
-                    items(day.notes, key = { note -> note.id }) { note ->
-                        NoteRow(
-                            note = note,
-                            editing = uiState.editing?.takeIf { it.id == note.id },
-                            onStartEditing = onStartEditing,
-                            onEditingChange = onEditingChange,
-                            onSave = onSaveEditing,
-                            onCancel = onCancelEditing,
-                            onDelete = onDelete,
-                        )
-                    }
-                }
-            }
+            NotesList(uiState = uiState, actions = actions)
         }
     }
 
     uiState.confirmClear?.let { pending ->
-        ClearDialog(pending = pending, onConfirm = onConfirmClear, onDismiss = onCancelClear)
+        ClearDialog(pending = pending, onConfirm = actions.onConfirmClear, onDismiss = actions.onCancelClear)
+    }
+}
+
+/**
+ * Everything the screen can ask for, in one bag.
+ *
+ * Notes has nine things to report — a draft, an edit, a save, a cancel, a delete, two clear verbs and
+ * a dismissal — and a screen whose signature is nine lambdas is a screen nobody reads. The bag also
+ * means [NotesList] can be handed the same three words as the screen above it.
+ */
+data class NotesActions(
+    val onBack: () -> Unit = {},
+    val onDraftChange: (String) -> Unit = {},
+    val onAdd: () -> Unit = {},
+    val onStartEditing: (String, String) -> Unit = { _, _ -> },
+    val onEditingChange: (String) -> Unit = {},
+    val onSaveEditing: () -> Unit = {},
+    val onCancelEditing: () -> Unit = {},
+    val onDelete: (String) -> Unit = {},
+    val onAskClear: (ClearScope) -> Unit = {},
+    val onCancelClear: () -> Unit = {},
+    val onConfirmClear: () -> Unit = {},
+    val onDismissMessage: () -> Unit = {},
+)
+
+/** Nothing written yet, and the field above it already waiting. */
+@Composable
+private fun NotesEmpty() {
+    AnimatedEmptyState(
+        title = stringResource(R.string.notes_empty_title),
+        body = stringResource(R.string.notes_empty_body),
+        modifier = Modifier.fillMaxWidth(),
+    )
+}
+
+/** What the screen has to say after an add, an edit or a clear: one line, and a way to dismiss it. */
+@Composable
+private fun NotesMessage(message: String, onDismiss: () -> Unit) {
+    val colors = TiringTheme.colors
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = TiringTheme.spacing.sm),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        Text(
+            text = message,
+            style = TiringTheme.type.meta,
+            color = colors.leaf,
+            modifier = Modifier.weight(WEIGHT_FILL),
+        )
+        IconAction(
+            icon = Icons.Rounded.Close,
+            contentDescription = stringResource(R.string.notes_message_dismiss),
+            onClick = onDismiss,
+            size = 32.dp,
+        )
+    }
+}
+
+/** Every day with a line on it, today first: the header only appears above lines it belongs to. */
+@Composable
+private fun NotesList(uiState: NotesUiState, actions: NotesActions) {
+    val spacing = TiringTheme.spacing
+
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(spacing.sm),
+        contentPadding = PaddingValues(bottom = spacing.xxl + spacing.xl),
+    ) {
+        uiState.days.forEach { day ->
+            item(key = "day-${day.day}") {
+                DayHeader(day = day, today = uiState.today)
+            }
+            items(day.notes, key = { note -> note.id }) { note ->
+                NoteRow(
+                    note = note,
+                    editing = uiState.editing?.takeIf { it.id == note.id },
+                    actions = actions,
+                )
+            }
+        }
     }
 }
 
@@ -276,46 +306,18 @@ private fun DayHeader(day: NoteDay, today: LocalDate) {
 }
 
 @Composable
-private fun NoteRow(
-    note: NoteLine,
-    editing: EditingNote?,
-    onStartEditing: (String, String) -> Unit,
-    onEditingChange: (String) -> Unit,
-    onSave: () -> Unit,
-    onCancel: () -> Unit,
-    onDelete: (String) -> Unit,
-) {
+private fun NoteRow(note: NoteLine, editing: EditingNote?, actions: NotesActions) {
     val colors = TiringTheme.colors
     val spacing = TiringTheme.spacing
 
     PaperCard(modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(spacing.md)) {
         if (editing != null) {
-            PaperTextField(
-                value = editing.text,
-                onValueChange = onEditingChange,
-                singleLine = false,
+            EditingRow(
+                editing = editing,
+                onEditingChange = actions.onEditingChange,
+                onSave = actions.onSaveEditing,
+                onCancel = actions.onCancelEditing,
             )
-            Spacer(modifier = Modifier.height(spacing.sm))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                PillButton(onClick = onCancel, style = PillStyle.Ghost, size = PillSize.Small) {
-                    Text(text = stringResource(R.string.notes_cancel), color = colors.faint)
-                }
-                Spacer(modifier = Modifier.width(8.dp))
-                PillButton(onClick = onSave, style = PillStyle.Accent, size = PillSize.Small) {
-                    Icon(
-                        imageVector = Icons.Rounded.Check,
-                        contentDescription = null,
-                        tint = colors.onAccent,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(text = stringResource(R.string.notes_save), color = colors.onAccent)
-                }
-            }
         } else {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -325,7 +327,7 @@ private fun NoteRow(
                 Column(
                     modifier = Modifier
                         .weight(WEIGHT_FILL)
-                        .clickable { onStartEditing(note.id, note.text) },
+                        .clickable { actions.onStartEditing(note.id, note.text) },
                 ) {
                     Text(
                         text = note.time.format(TIME_FORMAT),
@@ -338,10 +340,49 @@ private fun NoteRow(
                 IconAction(
                     icon = Icons.Rounded.DeleteOutline,
                     contentDescription = stringResource(R.string.notes_delete),
-                    onClick = { onDelete(note.id) },
+                    onClick = { actions.onDelete(note.id) },
                     size = 32.dp,
                 )
             }
+        }
+    }
+}
+
+/** A line being rewritten where it sits: the words in a field, a tick and a way out. */
+@Composable
+private fun EditingRow(
+    editing: EditingNote,
+    onEditingChange: (String) -> Unit,
+    onSave: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    val colors = TiringTheme.colors
+    val spacing = TiringTheme.spacing
+
+    PaperTextField(
+        value = editing.text,
+        onValueChange = onEditingChange,
+        singleLine = false,
+    )
+    Spacer(modifier = Modifier.height(spacing.sm))
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.End,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        PillButton(onClick = onCancel, style = PillStyle.Ghost, size = PillSize.Small) {
+            Text(text = stringResource(R.string.notes_cancel), color = colors.faint)
+        }
+        Spacer(modifier = Modifier.width(8.dp))
+        PillButton(onClick = onSave, style = PillStyle.Accent, size = PillSize.Small) {
+            Icon(
+                imageVector = Icons.Rounded.Check,
+                contentDescription = null,
+                tint = colors.onAccent,
+                modifier = Modifier.size(16.dp),
+            )
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(text = stringResource(R.string.notes_save), color = colors.onAccent)
         }
     }
 }

@@ -3,7 +3,6 @@ package com.mahimmazidul.tiringbiring.core.data.di
 import com.mahimmazidul.tiringbiring.core.data.preferences.UserSettingsRepository
 import com.mahimmazidul.tiringbiring.core.data.backup.BackupRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.HabitRepositoryImpl
-import com.mahimmazidul.tiringbiring.core.data.repository.NoteRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.PersonMomentRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.PersonRepositoryImpl
 import com.mahimmazidul.tiringbiring.core.data.repository.ProjectRepositoryImpl
@@ -18,7 +17,6 @@ import com.mahimmazidul.tiringbiring.core.data.repository.VoiceNoteRepositoryImp
 import com.mahimmazidul.tiringbiring.core.domain.backup.BackupRepository
 import com.mahimmazidul.tiringbiring.core.domain.preferences.SettingsRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.HabitRepository
-import com.mahimmazidul.tiringbiring.core.domain.repository.NoteRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.PersonMomentRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.PersonRepository
 import com.mahimmazidul.tiringbiring.core.domain.repository.ProjectRepository
@@ -48,9 +46,6 @@ abstract class RepositoryModule {
     @Singleton
     abstract fun bindBackupRepository(impl: BackupRepositoryImpl): BackupRepository
 
-    @Binds
-    @Singleton
-    abstract fun bindNoteRepository(impl: NoteRepositoryImpl): NoteRepository
 
     @Binds
     @Singleton
