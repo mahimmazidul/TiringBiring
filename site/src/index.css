@@ -1,48 +1,55 @@
 @import "tailwindcss";
 
-/* The app's own type, bundled — Newsreader for the written half of a headline, Bricolage
-   Grotesque for everything structural, JetBrains Mono for kickers and clocks. Converted from the
-   TTFs in core/ui/src/main/res/font/ so this page cannot drift from the app it is selling. */
+/* The app's own type, bundled — Hind Siliguri for the half of a headline that should feel
+   written, Roboto for everything structural, Roboto Mono for kickers and clocks. Converted from
+   the TTFs in core/ui/src/main/res/font/ so this page cannot drift from the app it is selling. */
 @font-face {
-  font-family: "Bricolage";
-  src: url("./assets/fonts/bricolage-400.woff2") format("woff2");
+  font-family: "Roboto";
+  src: url("./assets/fonts/roboto-400.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "Bricolage";
-  src: url("./assets/fonts/bricolage-500.woff2") format("woff2");
+  font-family: "Roboto";
+  src: url("./assets/fonts/roboto-500.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: "Bricolage";
-  src: url("./assets/fonts/bricolage-600.woff2") format("woff2");
+  font-family: "Roboto";
+  src: url("./assets/fonts/roboto-600.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
 }
 @font-face {
-  font-family: "Bricolage";
-  src: url("./assets/fonts/bricolage-700.woff2") format("woff2");
+  font-family: "Roboto";
+  src: url("./assets/fonts/roboto-700.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
 @font-face {
-  font-family: "Newsreader";
-  src: url("./assets/fonts/newsreader-400.woff2") format("woff2");
+  font-family: "Hind Siliguri";
+  src: url("./assets/fonts/hind-siliguri-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url("./assets/fonts/jbmono-400.woff2") format("woff2");
+  font-family: "Hind Siliguri";
+  src: url("./assets/fonts/hind-siliguri-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Roboto Mono";
+  src: url("./assets/fonts/roboto-mono-400.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url("./assets/fonts/jbmono-700.woff2") format("woff2");
+  font-family: "Roboto Mono";
+  src: url("./assets/fonts/roboto-mono-700.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
@@ -103,10 +110,10 @@
 }
 
 @theme inline {
-  --font-sans: "Bricolage", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Bricolage", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
-  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
   --color-bg: var(--bg);
   --color-sidebar: var(--sidebar);
   --color-panel: var(--panel);
@@ -198,8 +205,8 @@ body {
 }
 
 @layer components {
-  /* A headline is one sentence split between two families: Bricolage for the structure, the
-     upright serif for the half that should feel written. Same rule as TiringType. */
+  /* A headline is one sentence split between two families: Roboto for the structure, Hind
+     Siliguri for the half that should feel written. Same rule as TiringType. */
   .display {
     font-family: var(--font-display);
     font-weight: 600;

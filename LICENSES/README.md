@@ -4,9 +4,9 @@ TiringBiring is GPL-3.0 (see `../LICENSE`). Everything it bundles is listed here
 
 | Asset | Licence | Text |
 |---|---|---|
-| Bricolage Grotesque | SIL Open Font License 1.1 | `OFL-Bricolage-Grotesque.txt` |
-| Instrument Serif | SIL Open Font License 1.1 | `OFL-Instrument-Serif.txt` |
-| JetBrains Mono | SIL Open Font License 1.1 | `OFL-JetBrains-Mono.txt` |
+| Roboto | Apache License 2.0 | `Apache-2.0-Roboto.txt` |
+| Roboto Mono | Apache License 2.0 | `Apache-2.0-Roboto.txt` |
+| Hind Siliguri | SIL Open Font License 1.1 | `OFL-Hind-Siliguri.txt` |
 
 Libraries (AndroidX, Compose, Hilt, Room, Kotlin, WorkManager, kotlinx.serialization and the
 test stack) are all Apache-2.0 or MIT and are resolved through Gradle; their licence metadata

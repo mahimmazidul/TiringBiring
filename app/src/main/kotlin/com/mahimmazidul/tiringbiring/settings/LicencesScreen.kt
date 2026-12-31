@@ -41,9 +41,8 @@ private val entries = listOf(
     LicenceEntry("WorkManager", "Apache-2.0"),
     LicenceEntry("DataStore", "Apache-2.0"),
     LicenceEntry("Kotlin, kotlinx.coroutines, kotlinx.serialization", "Apache-2.0"),
-    LicenceEntry("Bricolage Grotesque", "SIL Open Font License 1.1"),
-    LicenceEntry("Instrument Serif", "SIL Open Font License 1.1"),
-    LicenceEntry("JetBrains Mono", "SIL Open Font License 1.1"),
+    LicenceEntry("Roboto, Roboto Mono", "Apache-2.0"),
+    LicenceEntry("Hind Siliguri", "SIL Open Font License 1.1"),
     LicenceEntry("Truth, JUnit 5, Turbine (tests only)", "Apache-2.0 / EPL-2.0"),
 )
 

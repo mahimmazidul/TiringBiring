@@ -48,7 +48,7 @@ export const LAYERS = [
   {
     token: "text",
     title: "The words",
-    line: "Newsreader for the half of a headline that should feel written, Bricolage Grotesque for the interface, JetBrains Mono for counts and clocks.",
+    line: "Hind Siliguri for the half of a headline that should feel written, Roboto for the interface, Roboto Mono for counts and clocks.",
     hex: { dark: "#f1ecdf", light: "#211f19" },
   },
 ] as const;

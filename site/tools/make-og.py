@@ -83,24 +83,24 @@ def render_wide() -> None:
     d = ImageDraw.Draw(img)
 
     mark(d, 128, 168, 96)
-    d.text((250, 216), "TiringBiring", font=font("bricolage_bold.ttf", 84), fill=INK, anchor="lm")
+    d.text((250, 216), "TiringBiring", font=font("roboto_bold.ttf", 84), fill=INK, anchor="lm")
 
     # Three lines stacked by their own ascent so nothing collides. The third is the serif the
     # app sets its own headings in — roman, never italic, which is the one typographic rule here.
     y = 356
     for text, name, size, fill in (
-        ("Tasks, focus and", "bricolage_extrabold.ttf", 108, INK),
-        ("people,", "bricolage_extrabold.ttf", 108, INK),
-        ("all on your phone.", "newsreader_regular.ttf", 116, SAGE),
+        ("Tasks, focus and", "roboto_bold.ttf", 108, INK),
+        ("people,", "roboto_bold.ttf", 108, INK),
+        ("all on your phone.", "hind_siliguri_regular.ttf", 116, SAGE),
     ):
         d.text((128, y), text, font=font(name, size), fill=fill)
         y += int(size * 1.04) + 10
 
-    body = font("bricolage_regular.ttf", 46)
+    body = font("roboto_regular.ttf", 46)
     d.text((128, 800), "An offline Android app for the day you actually have.", font=body, fill=SOFT)
     d.text((128, 862), "No account, no cloud, no trackers.", font=body, fill=SOFT)
 
-    footer(d, 128, 1046, font("jb_mono_regular.ttf", 32))
+    footer(d, 128, 1046, font("roboto_mono_regular.ttf", 32))
 
     phone(img, d, Image.open(SHOT).convert("RGB"), 1800, 128, 1000)
 
@@ -122,22 +122,22 @@ def render_github() -> None:
     phone(img, d, shot, px, 140, height)
 
     mark(d, 120, 124, 92)
-    d.text((244, 170), "TiringBiring", font=font("bricolage_bold.ttf", 78), fill=INK, anchor="lm")
+    d.text((244, 170), "TiringBiring", font=font("roboto_bold.ttf", 78), fill=INK, anchor="lm")
 
     y = 330
     for text, name, size, fill in (
-        ("Tasks, focus and people,", "bricolage_extrabold.ttf", 96, INK),
-        ("all on your phone.", "newsreader_regular.ttf", 104, SAGE),
+        ("Tasks, focus and people,", "roboto_bold.ttf", 96, INK),
+        ("all on your phone.", "hind_siliguri_regular.ttf", 104, SAGE),
     ):
         d.text((120, y), text, font=font(name, size), fill=fill)
         y += int(size * 1.06) + 8
 
-    body = font("bricolage_regular.ttf", 42)
+    body = font("roboto_regular.ttf", 42)
     d.text((120, 700), "An offline Android app for the day you", font=body, fill=SOFT)
     d.text((120, 758), "actually have. No account, no cloud,", font=body, fill=SOFT)
     d.text((120, 816), "no trackers.", font=body, fill=SOFT)
 
-    footer(d, 120, 1140, font("jb_mono_regular.ttf", 28), spacing=3, gap=44)
+    footer(d, 120, 1140, font("roboto_mono_regular.ttf", 28), spacing=3, gap=44)
 
     img = img.resize((1280, 640), Image.LANCZOS)
     img.save(OUT_SQUARE, optimize=True)

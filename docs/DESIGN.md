@@ -67,19 +67,24 @@ for reduced motion and never sits above text.
 
 ## 2. Type
 
-Three families, all bundled (`core/ui/src/main/res/font/`), all OFL:
+Three families, all bundled (`core/ui/src/main/res/font/`): two Apache-2.0 and one OFL. Every
+weight ships as its own file — a synthesised bold is a smeared bold, and a synthesised italic is a
+lean nobody drew — and **nothing in the app is italic**:
 
-- **Newsreader** — anything that should carry a feeling: headlines, the one word in a sentence
-  that should sing, big numbers, quotes. Upright 400/500 and a real italic, so a headline and a
-  quote are the same family at two volumes.
-- **Bricolage Grotesque** — everything structural: buttons, card titles, body, kickers.
-- **JetBrains Mono** — counts and small clocks, because a number that changes width is a number
+- **Hind Siliguri** — anything that should carry a feeling: headlines, the one word in a sentence
+  that should sing, big numbers, quotes. It is a Bengali face with a Latin companion drawn to
+  match, which is why it is the display family: a heading can hold "আজ" and "Today" and neither
+  turns into boxes.
+- **Roboto** — everything structural: buttons, card titles, body, kickers.
+- **Roboto Mono** — counts and small clocks, because a number that changes width is a number
   that jumps.
 
-Slots live in `TiringType`: `hero` (Newsreader 40/44, −0.8), `display` (Newsreader 30/34, −0.5),
-`title` (16/21), `subtitle` (15/20), `body` (15/22), `meta` (13/18), `kicker` (Bricolage
-SemiBold 11/14, +0.16em, uppercase), `mono`, `monoClock`, `serif` (Newsreader italic 26/30),
-`serifSmall`, and `dial` — the one number a focus screen is allowed to make a hero of.
+Slots live in `TiringType`: `hero` (Hind Siliguri 40/44, −0.8), `display` (Hind Siliguri 30/34,
+−0.5), `title` (16/21), `subtitle` (15/20), `body` (15/22), `meta` (13/18), `kicker` (Roboto
+SemiBold 11/14, +0.16em, uppercase), `mono`, `monoClock`, `serif` (Hind Siliguri 26/30),
+`serifSmall`, and `dial` — the one number a focus screen is allowed to make a hero of. The slot
+names survive the family change on purpose: a screen asks for "the voice that carries a feeling",
+not for a foundry.
 
 Kickers are uppercase, mono, letterspaced, and prefixed with a 6dp accent dot — that dot is the
 only decoration a label gets.

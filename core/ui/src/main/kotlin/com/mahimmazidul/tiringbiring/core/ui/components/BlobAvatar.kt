@@ -20,7 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import java.io.File
-import com.mahimmazidul.tiringbiring.core.ui.theme.BricolageFamily
+import com.mahimmazidul.tiringbiring.core.ui.theme.UiFamily
 import com.mahimmazidul.tiringbiring.core.ui.theme.Edges
 import com.mahimmazidul.tiringbiring.core.ui.theme.TiringTheme
 
@@ -68,7 +68,7 @@ fun BlobAvatar(
             Text(
                 text = initials(name),
                 color = TiringTheme.colors.onAccent,
-                fontFamily = BricolageFamily,
+                fontFamily = UiFamily,
                 fontWeight = FontWeight.Bold,
                 fontSize = (size.value * 0.36f).sp,
             )

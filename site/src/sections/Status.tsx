@@ -13,7 +13,7 @@ const ROWS: { area: string; state: State; detail: string }[] = [
     area: "Design system",
     state: "done",
     detail:
-      "Paper and sage in light and dark, plus monochrome \u2014 a hue-free twin of each, on its own switch, so a reader can run hue-free at either lightness. Sage is the one accent, ember is only for what is live, and tomato, sun, rose, lake and leaf label data. Newsreader, Bricolage Grotesque and JetBrains Mono bundled. Radii 8 to 28, edges at 1.5dp.",
+      "Paper and sage in light and dark, plus monochrome \u2014 a hue-free twin of each, on its own switch, so a reader can run hue-free at either lightness. Sage is the one accent, ember is only for what is live, and tomato, sun, rose, lake and leaf label data. Roboto, Roboto Mono and Hind Siliguri bundled, the last of them so Bengali and Latin can share a heading. Radii 8 to 28, edges at 1.5dp.",
   },
   {
     area: "Component library",
