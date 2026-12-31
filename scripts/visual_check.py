@@ -927,10 +927,16 @@ def cmd_report() -> int:
         "## How to capture the rest",
         "",
         "```bash",
+        "./scripts/visual_check_rebase.sh",
         manifest["command"],
         "python3 scripts/visual_check.py validate",
         "python3 scripts/visual_check.py report",
         "```",
+        "",
+        "`visual_check_rebase.sh` fetches and rebases onto the current branch, then regenerates"
+        " and validates the manifest before anything is pushed. The manual workflow does the same"
+        " rebase before recording and again before committing, so the upload always sits on top"
+        " of the latest `dev`.",
         "",
         "Paparazzi writes PNGs to `screenshots/src/test/snapshots/images/`;"
         " `report` sorts them into `visual_check/screenshots/<group>/<surface>_<state>/<condition>.png`"
