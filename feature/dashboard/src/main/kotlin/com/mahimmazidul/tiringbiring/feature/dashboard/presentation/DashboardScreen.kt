@@ -153,6 +153,7 @@ fun DashboardScreen(
                     onRenameHabit = onRenameHabit,
                     onArchiveHabit = onArchiveHabit,
                     onMoveHabit = onMoveHabit,
+                    onOpenNotes = onOpenNotes,
                 )
             }
         }
@@ -174,6 +175,7 @@ private fun DashboardContent(
     onRenameHabit: (Habit, String) -> Unit,
     onArchiveHabit: (Habit) -> Unit,
     onMoveHabit: (Habit, Int) -> Unit,
+    onOpenNotes: () -> Unit,
 ) {
     var habitsOpen by rememberSaveable { mutableStateOf(false) }
 
