@@ -45,7 +45,6 @@ import androidx.compose.ui.unit.sp
 import com.mahimmazidul.tiringbiring.core.ui.components.BottomBarItem
 import com.mahimmazidul.tiringbiring.core.ui.components.GrainOverlay
 import com.mahimmazidul.tiringbiring.core.ui.components.IconAction
-import com.mahimmazidul.tiringbiring.core.ui.components.Kicker
 import com.mahimmazidul.tiringbiring.core.ui.components.LogoMark
 import com.mahimmazidul.tiringbiring.core.ui.components.SmoothBottomBar
 import com.mahimmazidul.tiringbiring.core.ui.components.Wordmark
@@ -301,8 +300,6 @@ private fun TopBar(
             if (showWordmark) {
                 LogoMark(size = 30.dp)
                 Wordmark(fontSize = 20.sp)
-            } else {
-                Kicker(text = "TiringBiring", color = colors.faint)
             }
             Box(modifier = Modifier.weight(WEIGHT_FILL))
             trailing?.invoke()
