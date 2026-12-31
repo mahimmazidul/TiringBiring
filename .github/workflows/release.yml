@@ -148,7 +148,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          # The page is the changelog entry for this version: what changed, for a person. A tag
+          # without an entry fails here rather than publishing a page that says nothing.
+          {
+            echo "Signed with the project release key — installs over an existing install without"
+            echo "uninstalling. Pick the APK for your phone's CPU (\`arm64-v8a\` for almost every modern"
+            echo "phone), or \`universal\` if unsure. versionCode ${{ steps.version.outputs.code }}."
+            echo
+            echo "---"
+            echo
+            python3 scripts/release_notes.py "${{ steps.version.outputs.name }}"
+          } > "$RUNNER_TEMP/notes.md"
           gh release create "$GITHUB_REF_NAME" dist/*.apk dist/SHA256SUMS.txt \
             --title "TiringBiring ${{ steps.version.outputs.name }}" \
-            --generate-notes \
-            --notes "Signed with the project release key — installs over an existing install without uninstalling. Pick the APK for your phone's CPU (\`arm64-v8a\` for almost every modern phone), or \`universal\` if unsure. versionCode ${{ steps.version.outputs.code }}."
+            --notes-file "$RUNNER_TEMP/notes.md"
